@@ -1,0 +1,6 @@
+module Pods_bible_app_project {
+  umbrella header "Pods-bible_app_project-umbrella.h"
+
+  export *
+  module * { export * }
+}

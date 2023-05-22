@@ -1,0 +1,6 @@
+module Pods_bible_app_project_bible_app_projectTests {
+  umbrella header "Pods-bible_app_project-bible_app_projectTests-umbrella.h"
+
+  export *
+  module * { export * }
+}
