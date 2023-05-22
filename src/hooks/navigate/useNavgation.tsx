@@ -1,3 +1,3 @@
-export const useSwrFetcher = () => {};
+export const useNavgation = () => {};
 
-export default useSwrFetcher;
+export default useNavgation;
