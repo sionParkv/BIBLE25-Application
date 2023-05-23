@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Box, Button, HStack, IconButton, Image, StatusBar, Text } from 'native-base';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import { color } from '../../utils';
 import { DrawerHeaderProps, useDrawerProgress } from '@react-navigation/drawer';
 import Animated from 'react-native-reanimated';
 import { useBaseStyle } from '../../hooks/style/useBaseStyle';
@@ -11,10 +12,8 @@ interface Props {
 
 export default function Header({ props }: Props) {
   const [pageState, setPageState] = useState();
-
-  const { toggleDrawer } = props.navigation;
-
   const { color } = useBaseStyle();
+  const { toggleDrawer } = props.navigation;
 
   const onToggle = () => {
     toggleDrawer();
