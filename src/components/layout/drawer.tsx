@@ -4,7 +4,8 @@ import { useBaseStyle } from '../../hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { TouchableOpacity } from 'react-native';
 import { WithLocalSvg } from 'react-native-svg';
-import { navigationData } from '../../utils/nav';
+import { navigationData, navigationDataType, upDownIcon } from '../../utils/nav';
+import { useReducer } from 'react';
 
 interface Props {
   props: DrawerContentComponentProps;
@@ -14,8 +15,66 @@ export default function DrawerLayout({ props }: Props) {
   const { color } = useBaseStyle();
   const { closeDrawer } = props.navigation;
 
+  const [toggle, onToggle] = useReducer(
+    (state: any, name: string) => {
+      return { ...state, [name]: !state[name] };
+    },
+    navigationData.map(({ name }) => ({ [name]: false }))
+  );
+
   const onClose = () => {
     closeDrawer();
+  };
+
+  const ListComponent = (): JSX.Element => {
+    return (
+      <Box pt={['3', '3']}>
+        {navigationData.map(({ name, svg, sub }) => (
+          <Box key={name}>
+            <Box
+              pl={['0', '4']}
+              pr={['3', '5']}
+              py="2"
+              marginLeft={6}
+              flexDirection={'row'}
+              justifyContent={'space-between'}
+            >
+              <TouchableOpacity>
+                <HStack space={[2, 3]} color={'#000000'} justifyContent={'flex-start'}>
+                  <WithLocalSvg width={18} height={18} asset={svg} />
+                  <Text fontWeight={'medium'}>{name}</Text>
+                </HStack>
+              </TouchableOpacity>
+              {sub && (
+                <TouchableOpacity onPress={() => onToggle(name)}>
+                  <WithLocalSvg width={18} height={18} asset={upDownIcon} />
+                </TouchableOpacity>
+              )}
+            </Box>
+            {sub &&
+              toggle[name] &&
+              sub.map(({ name, svg }) => (
+                <Box
+                  key={name}
+                  pl={['6', '4']}
+                  pr={['3', '5']}
+                  py="2"
+                  marginLeft={6}
+                  flexDirection={'row'}
+                  justifyContent={'space-between'}
+                >
+                  <TouchableOpacity>
+                    <HStack space={[2, 3]} color={'#000000'} justifyContent={'flex-start'}>
+                      <WithLocalSvg width={18} height={18} asset={svg} />
+                      <Text fontWeight={'medium'}>{name}</Text>
+                    </HStack>
+                  </TouchableOpacity>
+                </Box>
+              ))}
+          </Box>
+        ))}
+      </Box>
+    );
   };
 
   return (
@@ -40,16 +99,7 @@ export default function DrawerLayout({ props }: Props) {
       </Box>
       <DrawerContentScrollView {...props} contentContainerStyle={{ paddingTop: 0 }}>
         <Box pt={['3', '3']}>
-          {navigationData.map(({ name, svg }) => (
-            <Box pl={['0', '4']} pr={['3', '5']} py="2" key={name} marginLeft={6}>
-              <TouchableOpacity>
-                <HStack space={[2, 3]} color={'#000000'} justifyContent="flex-start">
-                  <WithLocalSvg width={18} height={18} asset={svg} />
-                  <Text fontWeight={'medium'}>{name}</Text>
-                </HStack>
-              </TouchableOpacity>
-            </Box>
-          ))}
+          <ListComponent />
         </Box>
       </DrawerContentScrollView>
     </>

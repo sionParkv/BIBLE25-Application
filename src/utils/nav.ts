@@ -1,4 +1,15 @@
+import { ImageSourcePropType } from 'react-native';
+import up_down from '../assets/svg/up_down.svg';
+
 import m_01 from '../assets/svg/m_01.svg';
+import m_01_01 from '../assets/svg/m_01_01.svg';
+import m_01_02 from '../assets/svg/m_01_02.svg';
+import m_01_03 from '../assets/svg/m_01_03.svg';
+import m_01_04 from '../assets/svg/m_01_04.svg';
+import m_01_05 from '../assets/svg/m_01_05.svg';
+import m_01_06 from '../assets/svg/m_01_06.svg';
+import m_01_07 from '../assets/svg/m_01_07.svg';
+import m_01_08 from '../assets/svg/m_01_08.svg';
 import m_02 from '../assets/svg/m_02.svg';
 import m_03 from '../assets/svg/m_03.svg';
 import m_04 from '../assets/svg/m_04.svg';
@@ -13,75 +24,101 @@ import m_12 from '../assets/svg/m_12.svg';
 import m_13 from '../assets/svg/m_13.svg';
 import m_14 from '../assets/svg/m_14.svg';
 
-export const navigationData = [
+export type navigationDataType = {
+  name: string;
+  svg: ImageSourcePropType;
+  sub?: { name: string; svg: ImageSourcePropType }[];
+}[];
+export const upDownIcon = up_down;
+export const navigationData: navigationDataType = [
   {
     name: '오늘',
-
     svg: m_01,
+    sub: [
+      {
+        name: '말씀따라',
+        svg: m_01_01,
+      },
+      {
+        name: '칼럼',
+        svg: m_01_02,
+      },
+      {
+        name: '십자가',
+        svg: m_01_03,
+      },
+      {
+        name: '오늘의책',
+        svg: m_01_04,
+      },
+      {
+        name: '오늘하루',
+        svg: m_01_05,
+      },
+      {
+        name: '축복기도문',
+        svg: m_01_06,
+      },
+      {
+        name: '말씀',
+        svg: m_01_07,
+      },
+      {
+        name: '손편지',
+        svg: m_01_08,
+      },
+    ],
   },
   {
     name: '기독교뉴스',
-
     svg: m_02,
   },
   {
     name: '성경연구',
-
     svg: m_03,
   },
   {
     name: '성경사전',
-
     svg: m_04,
   },
   {
     name: '포토성경사전',
-
     svg: m_05,
   },
   {
     name: '성경',
-
     svg: m_06,
   },
   {
     name: '찬송',
-
     svg: m_07,
   },
   {
     name: '성경일독',
-
     svg: m_08,
   },
   {
     name: '말씀노트',
-
     svg: m_09,
   },
   {
     name: '북마크',
-
     svg: m_10,
   },
   {
     name: '형광펜',
-
     svg: m_11,
   },
   {
     name: '즐겨찾기',
-
     svg: m_12,
   },
   {
     name: '환경설정',
-
     svg: m_13,
   },
   {
     name: '사용설명서',
-
     svg: m_14,
   },
 ];
