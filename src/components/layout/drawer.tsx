@@ -21,40 +21,43 @@ export default function DrawerLayout({ props }: Props) {
 
   const onAnimation = (type: 'start' | 'stop') => {
     return Animated.timing(heightValue, {
-      toValue: type === 'start' ? 100 : 0,
-      duration: 1000,
+      toValue: type === 'start' ? 30 : 0,
+      duration: 500,
       useNativeDriver: false,
     });
   };
 
-  const [toggle, onToggle] = useReducer(
-    (state: any, name: string) => {
-      /*  !state[name] ? onAnimation("start").start() : onAnimation("stop").reset();
-      setHeightAnimation(onAnimation()); */
-      return { ...state, [name]: !state[name] };
-    },
-    navigationData.map(({ name }) => ({ [name]: false }))
-  );
-  useEffect(() => {
-    return () => {
-      if (heightAnimation) {
-        heightAnimation.stop(); // Stop the animation when the component unmounts
-      }
-    };
-  }, []);
   const onClose = () => {
     closeDrawer();
   };
 
   const onNavigate = (route: string) => {
-    navigate('BibleScreen');
+    console.log(route);
+
+    route !== 'Drow' && navigate(route);
   };
+
+  const [toggle, onToggle] = useReducer(
+    (state: any, name: string) => {
+      !state[name] ? onAnimation('start').start() : onAnimation('stop').reset();
+      setHeightAnimation(!state[name] ? onAnimation('start') : onAnimation('stop'));
+      return { ...state, [name]: !state[name] };
+    },
+    navigationData.map(({ name }) => ({ [name]: false }))
+  );
+
+  useEffect(() => {
+    return () => {
+      if (heightAnimation) {
+        heightAnimation.stop();
+      }
+    };
+  }, []);
 
   const ListComponent = (): JSX.Element => {
     return (
       <Box pt={['3', '3']}>
-        <></>
-        {navigationData.map(({ name, svg, sub }) => (
+        {navigationData.map(({ name, svg, sub, route }) => (
           <Box key={name}>
             <Box
               pl={['0', '4']}
@@ -64,7 +67,7 @@ export default function DrawerLayout({ props }: Props) {
               flexDirection={'row'}
               justifyContent={'space-between'}
             >
-              <TouchableOpacity onPress={() => onNavigate('BibleScreen')}>
+              <TouchableOpacity onPress={() => onNavigate(route)}>
                 <HStack space={[2, 3]} color={'#000000'} justifyContent={'flex-start'}>
                   <WithLocalSvg width={18} height={18} asset={svg} />
                   <Text fontWeight={'medium'}>{name}</Text>
@@ -79,15 +82,8 @@ export default function DrawerLayout({ props }: Props) {
             {sub &&
               toggle[name] &&
               sub.map(({ name, svg }) => (
-                <Animated.View
-                  style={[
-                    {
-                      height: heightValue,
-                    },
-                  ]}
-                >
+                <Animated.View key={name} style={[{ height: heightValue }]}>
                   <Box
-                    key={name}
                     pl={['6', '4']}
                     pr={['3', '5']}
                     py="2"
@@ -95,7 +91,7 @@ export default function DrawerLayout({ props }: Props) {
                     flexDirection={'row'}
                     justifyContent={'space-between'}
                   >
-                    <TouchableOpacity>
+                    <TouchableOpacity onPress={() => onNavigate(route)}>
                       <HStack space={[2, 3]} color={'#000000'} justifyContent={'flex-start'}>
                         <WithLocalSvg width={18} height={18} asset={svg} />
                         <Text fontWeight={'medium'}>{name}</Text>
