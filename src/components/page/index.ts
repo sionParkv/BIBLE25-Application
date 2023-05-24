@@ -1,2 +1,2 @@
 export * from './home/index';
-export * from './section/index';
+export * from './bible/index';

@@ -1,11 +1,11 @@
 import { DrawerContentComponentProps, DrawerContentScrollView } from '@react-navigation/drawer';
 import { Box, Button, FlatList, HStack, IconButton, StatusBar, Text } from 'native-base';
-import { useBaseStyle } from '../../hooks';
+import { useBaseStyle, useNativeNavigation } from '../../hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import { TouchableOpacity } from 'react-native';
+import { TouchableOpacity, Animated } from 'react-native';
 import { WithLocalSvg } from 'react-native-svg';
 import { navigationData, navigationDataType, upDownIcon } from '../../utils/nav';
-import { useReducer } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
 
 interface Props {
   props: DrawerContentComponentProps;
@@ -13,22 +13,47 @@ interface Props {
 
 export default function DrawerLayout({ props }: Props) {
   const { color } = useBaseStyle();
-  const { closeDrawer } = props.navigation;
+
+  const heightValue = useRef(new Animated.Value(0)).current;
+  const [heightAnimation, setHeightAnimation] = useState<any>(null);
+
+  const { closeDrawer, navigate } = props.navigation;
+
+  const onAnimation = (type: 'start' | 'stop') => {
+    return Animated.timing(heightValue, {
+      toValue: type === 'start' ? 100 : 0,
+      duration: 1000,
+      useNativeDriver: false,
+    });
+  };
 
   const [toggle, onToggle] = useReducer(
     (state: any, name: string) => {
+      /*  !state[name] ? onAnimation("start").start() : onAnimation("stop").reset();
+      setHeightAnimation(onAnimation()); */
       return { ...state, [name]: !state[name] };
     },
     navigationData.map(({ name }) => ({ [name]: false }))
   );
-
+  useEffect(() => {
+    return () => {
+      if (heightAnimation) {
+        heightAnimation.stop(); // Stop the animation when the component unmounts
+      }
+    };
+  }, []);
   const onClose = () => {
     closeDrawer();
+  };
+
+  const onNavigate = (route: string) => {
+    navigate('BibleScreen');
   };
 
   const ListComponent = (): JSX.Element => {
     return (
       <Box pt={['3', '3']}>
+        <></>
         {navigationData.map(({ name, svg, sub }) => (
           <Box key={name}>
             <Box
@@ -39,7 +64,7 @@ export default function DrawerLayout({ props }: Props) {
               flexDirection={'row'}
               justifyContent={'space-between'}
             >
-              <TouchableOpacity>
+              <TouchableOpacity onPress={() => onNavigate('BibleScreen')}>
                 <HStack space={[2, 3]} color={'#000000'} justifyContent={'flex-start'}>
                   <WithLocalSvg width={18} height={18} asset={svg} />
                   <Text fontWeight={'medium'}>{name}</Text>
@@ -54,22 +79,30 @@ export default function DrawerLayout({ props }: Props) {
             {sub &&
               toggle[name] &&
               sub.map(({ name, svg }) => (
-                <Box
-                  key={name}
-                  pl={['6', '4']}
-                  pr={['3', '5']}
-                  py="2"
-                  marginLeft={6}
-                  flexDirection={'row'}
-                  justifyContent={'space-between'}
+                <Animated.View
+                  style={[
+                    {
+                      height: heightValue,
+                    },
+                  ]}
                 >
-                  <TouchableOpacity>
-                    <HStack space={[2, 3]} color={'#000000'} justifyContent={'flex-start'}>
-                      <WithLocalSvg width={18} height={18} asset={svg} />
-                      <Text fontWeight={'medium'}>{name}</Text>
-                    </HStack>
-                  </TouchableOpacity>
-                </Box>
+                  <Box
+                    key={name}
+                    pl={['6', '4']}
+                    pr={['3', '5']}
+                    py="2"
+                    marginLeft={6}
+                    flexDirection={'row'}
+                    justifyContent={'space-between'}
+                  >
+                    <TouchableOpacity>
+                      <HStack space={[2, 3]} color={'#000000'} justifyContent={'flex-start'}>
+                        <WithLocalSvg width={18} height={18} asset={svg} />
+                        <Text fontWeight={'medium'}>{name}</Text>
+                      </HStack>
+                    </TouchableOpacity>
+                  </Box>
+                </Animated.View>
               ))}
           </Box>
         ))}
@@ -98,9 +131,7 @@ export default function DrawerLayout({ props }: Props) {
         </Text>
       </Box>
       <DrawerContentScrollView {...props} contentContainerStyle={{ paddingTop: 0 }}>
-        <Box pt={['3', '3']}>
-          <ListComponent />
-        </Box>
+        <ListComponent />
       </DrawerContentScrollView>
     </>
   );

@@ -1,6 +1,5 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import HeaderLayout from '../layout/header';
 import { route } from '../../utils';
@@ -11,7 +10,7 @@ export const Navigator = () => {
   return (
     <NavigationContainer>
       <Drawer.Navigator
-        initialRouteName="Home"
+        initialRouteName="HomeScreen"
         drawerContent={(props) => DrawerLayout({ props })}
         screenOptions={{ header: (props) => HeaderLayout({ props }), drawerType: 'front' }}
       >

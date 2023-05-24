@@ -11,7 +11,6 @@ interface Props {
 }
 
 export default function Header({ props }: Props) {
-  const [pageState, setPageState] = useState();
   const { color } = useBaseStyle();
   const { toggleDrawer } = props.navigation;
 
