@@ -147,52 +147,58 @@ export const navigationData: navigationDataType = [
 ];
 
 export const sectionNavigationData = [
-  {
-    name: '성경',
-    img: require('../assets/img/main_m_01.png'),
-  },
-  {
-    name: '찬송',
-    img: require('../assets/img/main_m_02.png'),
-  },
-  {
-    name: '성경일독',
-    img: require('../assets/img/main_m_03.png'),
-  },
-  {
-    name: '성경연구',
-    img: require('../assets/img/main_m_04.png'),
-  },
-  {
-    name: '말씀따라',
-    img: require('../assets/img/main_m_05.png'),
-  },
-  {
-    name: '칼럼',
-    img: require('../assets/img/main_m_06.png'),
-  },
-  {
-    name: '십자가',
-    img: require('../assets/img/main_m_07.png'),
-  },
-  {
-    name: '축복기도',
-    img: require('../assets/img/main_m_08.png'),
-  },
-  {
-    name: '오늘의책',
-    img: require('../assets/img/main_m_09.png'),
-  },
-  {
-    name: '이하루손편지',
-    img: require('../assets/img/main_m_10.png'),
-  },
-  {
-    name: '굿모닝하나님',
-    img: require('../assets/img/main_m_11.png'),
-  },
-  {
-    name: '성경통독',
-    img: require('../assets/img/main_m_12.png'),
-  },
+  [
+    {
+      name: '성경',
+      img: require('../assets/img/main_m_01.png'),
+    },
+    {
+      name: '찬송',
+      img: require('../assets/img/main_m_02.png'),
+    },
+    {
+      name: '성경일독',
+      img: require('../assets/img/main_m_03.png'),
+    },
+    {
+      name: '성경연구',
+      img: require('../assets/img/main_m_04.png'),
+    },
+  ],
+  [
+    {
+      name: '말씀따라',
+      img: require('../assets/img/main_m_05.png'),
+    },
+    {
+      name: '칼럼',
+      img: require('../assets/img/main_m_06.png'),
+    },
+    {
+      name: '십자가',
+      img: require('../assets/img/main_m_07.png'),
+    },
+    {
+      name: '축복기도',
+      img: require('../assets/img/main_m_08.png'),
+    },
+  ],
+  [
+    {
+      name: '오늘의책',
+      img: require('../assets/img/main_m_09.png'),
+    },
+    {
+      name: '이하루손편지',
+      img: require('../assets/img/main_m_10.png'),
+    },
+    {
+      name: '굿모닝하나님',
+      img: require('../assets/img/main_m_11.png'),
+    },
+    {
+      name: '성경통독',
+      img: require('../assets/img/main_m_12.png'),
+    },
+  ],
 ];

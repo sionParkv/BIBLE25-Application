@@ -5,9 +5,6 @@ import { color } from '../../utils';
 import { DrawerHeaderProps } from '@react-navigation/drawer';
 import { useBaseStyle } from '../../hooks/style/useBaseStyle';
 import SearchBar from '../section/search';
-import Advertisting from '../section/advertising';
-import Navigation from '../section/navigation';
-
 interface Props {
   props: DrawerHeaderProps;
 }
@@ -27,8 +24,6 @@ export default function Header({ props }: Props) {
         return (
           <Box>
             <SearchBar placeholder="성경종합 검색. 검색어를 입력하세요." buttonName="검색" />
-            <Advertisting />
-            <Navigation navigate={navigate} />
           </Box>
         );
 
