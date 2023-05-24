@@ -511,8 +511,8 @@ export type NativeStackDescriptorMap = {
 /**
  * @cpt4567 route params 추가 필요
  */
-export type paramList = { HomeScreen: {}; BibleScreen: {} };
+export type paramList = { [key: string]: {} };
 
-export type hookRouteProp = RouteProp<paramList, 'HomeScreen'>;
+export type hookRouteProp = RouteProp<paramList, string>;
 
-export type hookNavigationProp = NativeStackNavigationProp<paramList, 'HomeScreen'>;
+export type hookNavigationProp = NativeStackNavigationProp<paramList, string>;

@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { Box, Button, HStack, IconButton, Image, StatusBar, Text } from 'native-base';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { color } from '../../utils';
-import { DrawerHeaderProps, useDrawerProgress } from '@react-navigation/drawer';
-import Animated from 'react-native-reanimated';
+import { DrawerHeaderProps } from '@react-navigation/drawer';
 import { useBaseStyle } from '../../hooks/style/useBaseStyle';
+import SearchBar from '../section/search';
+import Advertisting from '../section/advertising';
+import Navigation from '../section/navigation';
 
 interface Props {
   props: DrawerHeaderProps;
@@ -12,10 +14,27 @@ interface Props {
 
 export default function Header({ props }: Props) {
   const { color } = useBaseStyle();
-  const { toggleDrawer } = props.navigation;
+  const { toggleDrawer, navigate } = props.navigation;
+  const { name } = props.route;
 
   const onToggle = () => {
     toggleDrawer();
+  };
+
+  const RouteComponent = () => {
+    switch (name) {
+      case 'HomeScreen':
+        return (
+          <Box>
+            <SearchBar placeholder="성경종합 검색. 검색어를 입력하세요." buttonName="검색" />
+            <Advertisting />
+            <Navigation navigate={navigate} />
+          </Box>
+        );
+
+      default:
+        return <></>;
+    }
   };
 
   return (
@@ -60,6 +79,8 @@ export default function Header({ props }: Props) {
           </Button>
         </HStack>
       </HStack>
+
+      <RouteComponent />
     </>
   );
 }
