@@ -3,6 +3,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useBaseStyle } from '../../../../hooks';
 import { useSelector } from 'react-redux';
 import { Pressable } from 'react-native';
+import ChapterListBtn from '../../../section/chapterListBtn';
 interface Props {
   toggleDrawer: () => void;
   goBack: () => void;
@@ -32,27 +33,7 @@ export default function SectionHeader({ toggleDrawer, goBack }: Props) {
           />
           <Text fontSize="18" marginLeft={2} fontFamily={'S-CoreDream-6Bold'}>
             {name}
-            <Box w="90%" alignItems="center">
-              <Menu
-                w="190"
-                trigger={(triggerProps) => {
-                  return (
-                    <Pressable accessibilityLabel="More options menu" {...triggerProps}>
-                      <HamburgerIcon />
-                    </Pressable>
-                  );
-                }}
-              >
-                <Menu.Item>Arial</Menu.Item>
-                <Menu.Item>Nunito Sans</Menu.Item>
-                <Menu.Item>Roboto</Menu.Item>
-                <Menu.Item>Poppins</Menu.Item>
-                <Menu.Item>SF Pro</Menu.Item>
-                <Menu.Item>Helvetica</Menu.Item>
-                <Menu.Item isDisabled>Sofia</Menu.Item>
-                <Menu.Item>Cookie</Menu.Item>
-              </Menu>
-            </Box>
+            <ChapterListBtn />
           </Text>
         </HStack>
         <HStack borderBottomStyle={'solid'}></HStack>
