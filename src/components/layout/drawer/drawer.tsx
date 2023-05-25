@@ -1,12 +1,13 @@
 import { DrawerContentComponentProps, DrawerContentScrollView } from '@react-navigation/drawer';
-import { Box, Button, FlatList, HStack, IconButton, StatusBar, Text } from 'native-base';
-import { useBaseStyle, useNativeNavigation } from '../../hooks';
+import { Box, HStack, IconButton, StatusBar, Text } from 'native-base';
+import { useBaseStyle } from '../../../hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { TouchableOpacity, Animated } from 'react-native';
 import { WithLocalSvg } from 'react-native-svg';
-import { navigationData, navigationDataType, upDownIcon } from '../../utils/nav';
+import { navigationData, upDownIcon } from '../../../utils/nav';
 import { useEffect, useReducer, useRef, useState } from 'react';
-
+import { useDispatch } from 'react-redux';
+import { menuSlice } from '../../../provider/redux/slice';
 interface Props {
   props: DrawerContentComponentProps;
 }
@@ -15,7 +16,10 @@ export default function DrawerLayout({ props }: Props) {
   const { color } = useBaseStyle();
 
   const heightValue = useRef(new Animated.Value(0)).current;
+
   const [heightAnimation, setHeightAnimation] = useState<any>(null);
+
+  const dispatch = useDispatch();
 
   const { closeDrawer, navigate } = props.navigation;
 
@@ -31,9 +35,14 @@ export default function DrawerLayout({ props }: Props) {
     closeDrawer();
   };
 
-  const onNavigate = (route: string) => {
-    console.log(route);
+  const onMenuDispatch = (name: string) => {
+    const params = name === '성경' ? { name: '창세기 1장' } : { name };
 
+    dispatch(menuSlice.actions.change(params));
+  };
+
+  const onMenuPress = (route: string, name: string) => {
+    onMenuDispatch(name);
     route !== 'Drow' && navigate(route);
   };
 
@@ -67,7 +76,7 @@ export default function DrawerLayout({ props }: Props) {
               flexDirection={'row'}
               justifyContent={'space-between'}
             >
-              <TouchableOpacity onPress={() => onNavigate(route)}>
+              <TouchableOpacity onPress={() => onMenuPress(route, name)}>
                 <HStack space={[2, 3]} color={'#000000'} justifyContent={'flex-start'}>
                   <WithLocalSvg width={18} height={18} asset={svg} />
                   <Text fontWeight={'medium'}>{name}</Text>
@@ -91,7 +100,7 @@ export default function DrawerLayout({ props }: Props) {
                     flexDirection={'row'}
                     justifyContent={'space-between'}
                   >
-                    <TouchableOpacity onPress={() => onNavigate(route)}>
+                    <TouchableOpacity onPress={() => onMenuPress(route, name)}>
                       <HStack space={[2, 3]} color={'#000000'} justifyContent={'flex-start'}>
                         <WithLocalSvg width={18} height={18} asset={svg} />
                         <Text fontWeight={'medium'}>{name}</Text>

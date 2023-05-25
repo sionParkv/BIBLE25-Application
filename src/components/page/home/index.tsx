@@ -3,7 +3,6 @@ import { Box, ScrollView, Stack } from 'native-base';
 import { WebView } from 'react-native-webview';
 import Advertisting from '../../section/advertising';
 import Navigation from '../../section/navigation';
-import { TouchableWithoutFeedback } from 'react-native';
 
 export default function HomeScreen() {
   return (
