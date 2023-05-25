@@ -177,6 +177,6 @@ export const opacity = {
 
 export const color = {
   bible: '#2AC1BC',
-  status: '#6F6F6F',
+  status: '#ECECEC',
   white: '#ffffff',
 };
