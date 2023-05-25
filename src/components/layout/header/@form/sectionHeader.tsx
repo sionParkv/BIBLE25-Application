@@ -2,7 +2,6 @@ import { Button, HStack, IconButton, Text, VStack } from 'native-base';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useBaseStyle } from '../../../../hooks';
 import { useSelector } from 'react-redux';
-import { Pressable } from 'react-native';
 import ChapterListBtn from '../../../section/chapterListBtn';
 import VerseListBtn from '../../../section/verseListBtn';
 interface Props {
