@@ -14,10 +14,8 @@ export default function VerseListBtn() {
         trigger={(triggerProps) => {
           return (
             <Box marginLeft={1}>
-              <Button bg={color.bible} size={4} {...triggerProps}>
-                <Text style={{ color: color.white }} fontSize={8}>
-                  ▼
-                </Text>
+              <Button bg={color.status} size={0} w={'65px'} h={4} {...triggerProps}>
+                <Text fontSize={10}>개혁개정 ▼</Text>
               </Button>
             </Box>
           );
