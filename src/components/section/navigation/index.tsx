@@ -9,25 +9,30 @@ type LayoutType = {
   index: number;
 };
 
-const Layout = ({ children, index }: LayoutType) => {
-  return (index & 3) !== 3 ? <>{children}</> : <VStack w={'100%'}>{children}</VStack>;
-};
-
 export default function Navigation({}: Props) {
   const { color } = useBaseStyle();
   const { navigation } = useNativeNavigation();
-  const onPress = () => {
-    navigation.navigate('BibleScreen', {});
+  const onPress = (rotue: string) => {
+    navigation.navigate(rotue, {});
   };
+
   return (
     <>
-      {sectionNavigationData.map((obj) => (
-        <HStack w={'100%'}>
-          {obj.map(({ img, name }) => (
-            <VStack w={'25%'}>
-              <TouchableOpacity>
-                <Box bg={color.white} alignItems={'center'}>
-                  <Image source={img} size={10} />
+      {sectionNavigationData.map((obj, index) => (
+        <HStack w={'100%'} key={index}>
+          {obj.map(({ img, name, route }) => (
+            <VStack w={'25%'} key={name}>
+              <TouchableOpacity onPress={() => onPress(route)}>
+                <Box
+                  bg={color.white}
+                  alignItems={'center'}
+                  borderBottomWidth={1}
+                  borderBottomStyle={'solid'}
+                  borderBottomColor={color.status}
+                  paddingTop={3}
+                  paddingBottom={3}
+                >
+                  <Image source={img} size={10} alt={'nav'} />
                   <Text>{name}</Text>
                 </Box>
               </TouchableOpacity>
