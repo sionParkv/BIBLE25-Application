@@ -66,6 +66,7 @@ export default function FooterLayout() {
       <HStack justifyContent={'space-around'}>
         {object.map(({ name, open_img, off_img, route }) => (
           <Pressable
+            key={name}
             style={{ width: `${100 / object.length}%`, marginTop: 10 }}
             onPress={() => onNavigate(route)}
           >
