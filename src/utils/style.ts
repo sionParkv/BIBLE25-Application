@@ -179,4 +179,8 @@ export const color = {
   bible: '#2AC1BC',
   status: '#ECECEC',
   white: '#ffffff',
+  black: '#000000',
+  gray1: '#6F6F6F',
+  gray2: '#9C9C9C',
+  gray3: '#929191',
 };

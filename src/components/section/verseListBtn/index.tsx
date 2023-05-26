@@ -7,7 +7,7 @@ export default function VerseListBtn() {
 
   const [trigger] = useState(false);
   return (
-    <VStack space={6} alignSelf="flex-start" w="100%">
+    <VStack space={6} alignSelf="flex-start" w="60%">
       <Menu
         w="100"
         shouldOverlapWithTrigger={trigger}

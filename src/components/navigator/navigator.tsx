@@ -2,10 +2,8 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-
-import HeaderLayout from '../layout/header/header';
-import { route } from '../../utils';
 import DrawerLayout from '../layout/drawer/drawer';
+import { route } from '../../utils';
 
 export const Navigator = () => {
   const Drawer = createDrawerNavigator();
@@ -13,9 +11,14 @@ export const Navigator = () => {
   return (
     <NavigationContainer>
       <Drawer.Navigator
-        initialRouteName="BibleScreen"
+        initialRouteName="HomeScreen"
         drawerContent={(props) => DrawerLayout({ props })}
-        screenOptions={{ header: (props) => HeaderLayout({ props }), drawerType: 'front' }}
+        screenOptions={{
+          header: () => {
+            return <></>;
+          },
+          drawerType: 'front',
+        }}
       >
         {route.map(({ name, component }) => (
           <Stack.Screen key={name} name={name} component={component} />
