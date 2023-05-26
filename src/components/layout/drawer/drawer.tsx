@@ -2,7 +2,7 @@ import { DrawerContentComponentProps, DrawerContentScrollView } from '@react-nav
 import { Box, HStack, IconButton, StatusBar, Text } from 'native-base';
 import { useBaseStyle } from '../../../hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import { TouchableOpacity, Animated } from 'react-native';
+import { Pressable, Animated } from 'react-native';
 import { WithLocalSvg } from 'react-native-svg';
 import { navigationData, upDownIcon } from '../../../utils/nav';
 import { useEffect, useReducer, useRef, useState } from 'react';
@@ -76,16 +76,16 @@ export default function DrawerLayout({ props }: Props) {
               flexDirection={'row'}
               justifyContent={'space-between'}
             >
-              <TouchableOpacity onPress={() => onMenuPress(route, name)}>
+              <Pressable onPress={() => onMenuPress(route, name)}>
                 <HStack space={[2, 3]} color={'#000000'} justifyContent={'flex-start'}>
                   <WithLocalSvg width={18} height={18} asset={svg} />
                   <Text fontWeight={'medium'}>{name}</Text>
                 </HStack>
-              </TouchableOpacity>
+              </Pressable>
               {sub && (
-                <TouchableOpacity onPress={() => onToggle(name)}>
+                <Pressable onPress={() => onToggle(name)}>
                   <WithLocalSvg width={18} height={18} asset={upDownIcon} />
-                </TouchableOpacity>
+                </Pressable>
               )}
             </Box>
             {sub &&
@@ -100,12 +100,12 @@ export default function DrawerLayout({ props }: Props) {
                     flexDirection={'row'}
                     justifyContent={'space-between'}
                   >
-                    <TouchableOpacity onPress={() => onMenuPress(route, name)}>
+                    <Pressable onPress={() => onMenuPress(route, name)}>
                       <HStack space={[2, 3]} color={'#000000'} justifyContent={'flex-start'}>
                         <WithLocalSvg width={18} height={18} asset={svg} />
                         <Text fontWeight={'medium'}>{name}</Text>
                       </HStack>
-                    </TouchableOpacity>
+                    </Pressable>
                   </Box>
                 </Animated.View>
               ))}

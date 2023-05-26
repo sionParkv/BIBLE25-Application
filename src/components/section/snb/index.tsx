@@ -1,7 +1,7 @@
 import { Box, HStack, Image, Text, VStack } from 'native-base';
 import { sectionNavigationData } from '../../../utils/nav';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
-import { TouchableOpacity } from 'react-native-gesture-handler';
+import { Pressable } from 'react-native';
 
 interface Props {}
 type LayoutType = {
@@ -22,7 +22,7 @@ export default function Navigation({}: Props) {
         <HStack w={'100%'} key={index}>
           {obj.map(({ img, name, route }) => (
             <VStack w={'25%'} key={name}>
-              <TouchableOpacity onPress={() => onPress(route)}>
+              <Pressable onPress={() => onPress(route)}>
                 <Box
                   bg={color.white}
                   alignItems={'center'}
@@ -35,7 +35,7 @@ export default function Navigation({}: Props) {
                   <Image source={img} size={10} alt={'nav'} />
                   <Text>{name}</Text>
                 </Box>
-              </TouchableOpacity>
+              </Pressable>
             </VStack>
           ))}
         </HStack>

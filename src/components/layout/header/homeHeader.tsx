@@ -1,19 +1,22 @@
-import { Box, Button, HStack, IconButton, Image, Text } from 'native-base';
+import { Box, Button, HStack, IconButton, Image, StatusBar, Text } from 'native-base';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import { useBaseStyle } from '../../../../hooks';
-import SearchBar from '../../../section/search';
-interface Props {
-  toggleDrawer: () => void;
-}
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
+import SearchBar from '../../section/search';
 
-export default function HomeHeader({ toggleDrawer }: Props) {
+export default function HomeHeaderLayout() {
+  const { navigation } = useNativeNavigation();
+
   const { color } = useBaseStyle();
+
   const onToggle = () => {
-    toggleDrawer();
+    navigation.toggleDrawer();
   };
 
   return (
     <>
+      <StatusBar barStyle="light-content" />
+      <Box safeAreaTop bg={color.status} />
+
       <HStack bg="white" px="2" py="1" justifyContent="space-between" alignItems="center" w="100%">
         <HStack alignItems="center">
           <IconButton
@@ -33,19 +36,19 @@ export default function HomeHeader({ toggleDrawer }: Props) {
         </HStack>
         <HStack borderBottomStyle={'solid'}>
           <Button bg={'none'} variant={'unstyled'} height={'auto'}>
-            <Image size={6} source={require('../../../../assets/img/mart_icon.png')} alt="1" />
+            <Image size={6} source={require('../../../assets/img/mart_icon.png')} alt="1" />
             <Text fontSize="10" textAlign={'center'}>
               마트
             </Text>
           </Button>
           <Button bg={'none'} variant={'unstyled'} height={'auto'}>
-            <Image size={6} source={require('../../../../assets/img/love_icon.png')} alt="2" />
+            <Image size={6} source={require('../../../assets/img/love_icon.png')} alt="2" />
             <Text fontSize="10" textAlign={'center'}>
               후원
             </Text>
           </Button>
           <Button bg={'none'} variant={'unstyled'} height={'auto'}>
-            <Image size={6} source={require('../../../../assets/img/like_icon.png')} alt="3" />
+            <Image size={6} source={require('../../../assets/img/like_icon.png')} alt="3" />
             <Text fontSize="10" textAlign={'center'}>
               추천
             </Text>
