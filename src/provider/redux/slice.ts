@@ -9,5 +9,10 @@ export const menuSlice = createSlice({
     change: (state, action) => {
       return { ...state, ...action.payload };
     },
+    reset: () => {
+      return {
+        option: { sound: false, vector: false, folder: false, setting: false, search: false },
+      };
+    },
   },
 });

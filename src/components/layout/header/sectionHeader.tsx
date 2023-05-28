@@ -6,6 +6,9 @@ import VerseListBtn from '../../section/verseListBtn';
 import BibleMenu from '../../section/bibleMenu';
 import Advertisting from '../../section/advertising';
 import SearchBar from '../../section/search';
+import { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import { menuSlice } from '../../../provider/redux/slice';
 
 interface Props {
   name: string;
@@ -30,7 +33,9 @@ export default function SectionHeaderLayout({
 }: Props) {
   const { color } = useBaseStyle();
 
-  const { navigation } = useNativeNavigation();
+  const { navigation, route } = useNativeNavigation();
+
+  const dispatch = useDispatch();
 
   const onToggle = () => {
     navigation.toggleDrawer();
@@ -40,9 +45,16 @@ export default function SectionHeaderLayout({
     navigation.goBack();
   };
 
+  useEffect(() => {
+    route.name !== 'PhotoDetailScreen' &&
+      route.name !== 'BibleScreen' &&
+      dispatch(menuSlice.actions.reset());
+  }, [route]);
+
   const SnbComponent = () => {
     if (list && onPress) {
       const width = 100 / list.length;
+
       return (
         <HStack alignItems="center">
           {list.map((name, index) => (
@@ -50,11 +62,31 @@ export default function SectionHeaderLayout({
               w={`${width}%`}
               borderRadius={'none'}
               fontWeight={900}
-              bg={index === mIndex ? color.bible : color.white}
+              bg={
+                bibleMenu?.option.vector
+                  ? index === list.length - 1
+                    ? color.orange
+                    : color.white
+                  : index === mIndex
+                  ? color.bible
+                  : color.white
+              }
               key={name}
               onPress={() => onPress(index)}
             >
-              <Text style={{ color: index === mIndex ? color.white : color.gray1 }}>{name}</Text>
+              <Text
+                style={{
+                  color: bibleMenu?.option.vector
+                    ? index === list.length - 1
+                      ? color.white
+                      : color.gray1
+                    : index === mIndex
+                    ? color.white
+                    : color.gray1,
+                }}
+              >
+                {name}
+              </Text>
             </Button>
           ))}
         </HStack>

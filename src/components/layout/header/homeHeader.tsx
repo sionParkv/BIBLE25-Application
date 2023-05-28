@@ -2,15 +2,23 @@ import { Box, Button, HStack, IconButton, Image, StatusBar, Text } from 'native-
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import SearchBar from '../../section/search';
+import { useDispatch } from 'react-redux';
+import { useEffect } from 'react';
+import { menuSlice } from '../../../provider/redux/slice';
 
 export default function HomeHeaderLayout() {
-  const { navigation } = useNativeNavigation();
+  const { navigation, route } = useNativeNavigation();
+  const dispatch = useDispatch();
 
   const { color } = useBaseStyle();
 
   const onToggle = () => {
     navigation.toggleDrawer();
   };
+
+  useEffect(() => {
+    route.name !== 'BibleScreen' && dispatch(menuSlice.actions.reset());
+  }, [route]);
 
   return (
     <>

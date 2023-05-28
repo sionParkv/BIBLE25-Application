@@ -8,6 +8,7 @@ import { route } from '../../utils';
 export const Navigator = () => {
   const Drawer = createDrawerNavigator();
   const Stack = createNativeStackNavigator();
+
   return (
     <NavigationContainer>
       <Drawer.Navigator

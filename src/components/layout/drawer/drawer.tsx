@@ -6,7 +6,6 @@ import { Pressable, Animated } from 'react-native';
 import { WithLocalSvg } from 'react-native-svg';
 import { navigationData, upDownIcon } from '../../../utils/nav';
 import { useEffect, useReducer, useRef, useState } from 'react';
-import { menuSlice } from '../../../provider/redux/slice';
 interface Props {
   props: DrawerContentComponentProps;
 }

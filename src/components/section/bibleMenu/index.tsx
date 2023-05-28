@@ -1,13 +1,13 @@
 import { Image, HStack, Pressable } from 'native-base';
 import { useDispatch, useSelector } from 'react-redux';
 import { menuSlice } from '../../../provider/redux/slice';
+import HighlightModal from '../../modal/highlight';
 
 export default function BibleMenu() {
   const states = useSelector((state) => state) as menuStateType;
   const datas = states.option as { [key: string]: boolean };
 
   const dispatch = useDispatch();
-  console.log(states.option);
 
   const onPress = (params: string) => {
     const change = { [params]: !datas[params] };

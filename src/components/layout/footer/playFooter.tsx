@@ -1,6 +1,5 @@
-import { Box, Button, HStack, IconButton, Slider, Text, VStack } from 'native-base';
+import { Box, Button, IconButton, Slider, Text, VStack } from 'native-base';
 import { useBaseStyle } from '../../../hooks';
-import AntDesignIcons from 'react-native-vector-icons/AntDesign';
 import FontAwesomeIcons from 'react-native-vector-icons/FontAwesome';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 
