@@ -1,47 +1,50 @@
 import { Box, Button, HStack, IconButton, StatusBar, Text, VStack } from 'native-base';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
-import { useSelector } from 'react-redux';
 import ChapterListBtn from '../../section/chapterListBtn';
 import VerseListBtn from '../../section/verseListBtn';
 import BibleMenu from '../../section/bibleMenu';
-import { useState } from 'react';
+import Advertisting from '../../section/advertising';
+import SearchBar from '../../section/search';
 
 interface Props {
   name: string;
-  snblist: Array<string>;
+  list: string[];
+  index: number;
+  bibleMenu?: menuStateType;
+  onPress: (index: number) => void;
 }
 
-export default function SectionHeaderLayout({ name, snblist }: Props) {
+export default function SectionHeaderLayout({
+  name,
+  list,
+  index: mIndex,
+  bibleMenu,
+  onPress,
+}: Props) {
   const { color } = useBaseStyle();
 
   const { navigation } = useNativeNavigation();
-
-  const [menuIndex, setMenuIndex] = useState<number>(0);
 
   const onToggle = () => {
     navigation.toggleDrawer();
   };
 
   const SnbComponent = () => {
-    const width = 100 / snblist.length;
-
-    const onPress = (index: number) => {
-      setMenuIndex(index);
-    };
+    const width = 100 / list.length;
 
     return (
       <HStack alignItems="center">
-        {snblist.map((name, index) => (
+        {list.map((name, index) => (
           <Button
             w={`${width}%`}
             borderRadius={'none'}
             fontWeight={900}
-            bg={index === menuIndex ? color.bible : color.white}
+            bg={index === mIndex ? color.bible : color.white}
             key={name}
             onPress={() => onPress(index)}
           >
-            <Text style={{ color: index === menuIndex ? color.white : color.gray1 }}>{name}</Text>
+            <Text style={{ color: index === mIndex ? color.white : color.gray1 }}>{name}</Text>
           </Button>
         ))}
       </HStack>
@@ -52,7 +55,17 @@ export default function SectionHeaderLayout({ name, snblist }: Props) {
     <>
       <StatusBar barStyle="light-content" />
       <Box safeAreaTop bg={color.status} />
-      <HStack bg="white" px="2" py="1" justifyContent="space-between" alignItems="center" w="100%">
+      <HStack
+        bg="white"
+        px="2"
+        py="1"
+        justifyContent="space-between"
+        alignItems="center"
+        w="100%"
+        borderBottomColor={color.status}
+        borderBottomWidth={1}
+        borderBottomStyle={bibleMenu?.option.search ? 'solid' : 'none'}
+      >
         <VStack>
           <HStack alignItems="center">
             <IconButton
@@ -64,16 +77,23 @@ export default function SectionHeaderLayout({ name, snblist }: Props) {
             />
             <Text fontSize="18" marginLeft={2} fontFamily={'S-CoreDream-6Bold'}>
               {name}
-              <ChapterListBtn />
             </Text>
+            {bibleMenu && <ChapterListBtn />}
           </HStack>
-          <HStack alignItems="center">
-            <VerseListBtn />
-            <BibleMenu />
-          </HStack>
+
+          {bibleMenu && (
+            <HStack alignItems="center">
+              <VerseListBtn />
+              <BibleMenu />
+            </HStack>
+          )}
         </VStack>
       </HStack>
+      {bibleMenu?.option.search && (
+        <SearchBar placeholder={'검색어를 입력하세요'} buttonName={'검색'} />
+      )}
       <SnbComponent />
+      <Advertisting />
     </>
   );
 }

@@ -3,12 +3,7 @@ import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 export const menuSlice = createSlice({
   name: 'menu',
   initialState: {
-    name: 'name',
-    chapterList: [],
-    verseList: [],
-    snbList: [],
-    snbIndex: 0,
-    option: { menubar: false, searchbtn: false, bookmarkbtn: false },
+    option: { sound: false, vector: false, folder: false, setting: false, search: false },
   },
   reducers: {
     change: (state, action) => {

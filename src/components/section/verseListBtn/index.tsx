@@ -13,7 +13,7 @@ export default function VerseListBtn() {
         shouldOverlapWithTrigger={trigger}
         trigger={(triggerProps) => {
           return (
-            <Box marginLeft={1}>
+            <Box marginLeft={8} marginTop={0.5}>
               <Button bg={color.status} size={0} w={'65px'} h={4} {...triggerProps}>
                 <Text fontSize={10}>개혁개정 ▼</Text>
               </Button>

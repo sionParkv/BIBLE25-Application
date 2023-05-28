@@ -183,4 +183,5 @@ export const color = {
   gray1: '#6F6F6F',
   gray2: '#9C9C9C',
   gray3: '#929191',
+  gray4: '#E1E1E1',
 };

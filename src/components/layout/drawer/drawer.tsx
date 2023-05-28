@@ -6,7 +6,6 @@ import { Pressable, Animated } from 'react-native';
 import { WithLocalSvg } from 'react-native-svg';
 import { navigationData, upDownIcon } from '../../../utils/nav';
 import { useEffect, useReducer, useRef, useState } from 'react';
-import { useDispatch } from 'react-redux';
 import { menuSlice } from '../../../provider/redux/slice';
 interface Props {
   props: DrawerContentComponentProps;
@@ -19,10 +18,8 @@ export default function DrawerLayout({ props }: Props) {
 
   const [heightAnimation, setHeightAnimation] = useState<any>(null);
 
-  const dispatch = useDispatch();
-
   const { closeDrawer, navigate } = props.navigation;
-
+  const { routes } = props.state;
   const onAnimation = (type: 'start' | 'stop') => {
     return Animated.timing(heightValue, {
       toValue: type === 'start' ? 30 : 0,
@@ -35,14 +32,14 @@ export default function DrawerLayout({ props }: Props) {
     closeDrawer();
   };
 
-  const onMenuDispatch = (name: string) => {
+  /*   const onMenuDispatch = (name: string) => {
     const params = name === '성경' ? { name: '창세기 1장' } : { name };
 
     dispatch(menuSlice.actions.change(params));
-  };
+  }; */
 
   const onMenuPress = (route: string, name: string) => {
-    onMenuDispatch(name);
+    /*  onMenuDispatch(name); */
     route !== 'Drow' && navigate(route);
   };
 
