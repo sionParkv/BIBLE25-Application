@@ -544,10 +544,8 @@ export type NativeStackDescriptor = Descriptor<
 export type NativeStackDescriptorMap = {
   [key: string]: NativeStackDescriptor;
 };
-/**
- * @cpt4567 route params 추가 필요
- */
-export type paramList = { [key: string]: {} };
+
+export type paramList = { [key: string]: any };
 
 export type hookRouteProp = RouteProp<paramList, string>;
 

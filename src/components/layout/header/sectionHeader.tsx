@@ -9,18 +9,24 @@ import SearchBar from '../../section/search';
 
 interface Props {
   name: string;
-  list: string[];
-  index: number;
+  type: 'drawer' | 'back';
+  darkmode: boolean;
+  list?: string[];
+  index?: number;
   bibleMenu?: menuStateType;
-  onPress: (index: number) => void;
+  onPress?: (index: number) => void;
+  advertise: boolean;
 }
 
 export default function SectionHeaderLayout({
   name,
   list,
+  type,
+  darkmode,
   index: mIndex,
   bibleMenu,
   onPress,
+  advertise,
 }: Props) {
   const { color } = useBaseStyle();
 
@@ -30,25 +36,32 @@ export default function SectionHeaderLayout({
     navigation.toggleDrawer();
   };
 
-  const SnbComponent = () => {
-    const width = 100 / list.length;
+  const onBack = () => {
+    navigation.goBack();
+  };
 
-    return (
-      <HStack alignItems="center">
-        {list.map((name, index) => (
-          <Button
-            w={`${width}%`}
-            borderRadius={'none'}
-            fontWeight={900}
-            bg={index === mIndex ? color.bible : color.white}
-            key={name}
-            onPress={() => onPress(index)}
-          >
-            <Text style={{ color: index === mIndex ? color.white : color.gray1 }}>{name}</Text>
-          </Button>
-        ))}
-      </HStack>
-    );
+  const SnbComponent = () => {
+    if (list && onPress) {
+      const width = 100 / list.length;
+      return (
+        <HStack alignItems="center">
+          {list.map((name, index) => (
+            <Button
+              w={`${width}%`}
+              borderRadius={'none'}
+              fontWeight={900}
+              bg={index === mIndex ? color.bible : color.white}
+              key={name}
+              onPress={() => onPress(index)}
+            >
+              <Text style={{ color: index === mIndex ? color.white : color.gray1 }}>{name}</Text>
+            </Button>
+          ))}
+        </HStack>
+      );
+    } else {
+      return <></>;
+    }
   };
 
   return (
@@ -56,26 +69,50 @@ export default function SectionHeaderLayout({
       <StatusBar barStyle="light-content" />
       <Box safeAreaTop bg={color.status} />
       <HStack
-        bg="white"
+        color={color.white}
+        bg={darkmode ? color.black : color.white}
         px="2"
         py="1"
         justifyContent="space-between"
         alignItems="center"
         w="100%"
-        borderBottomColor={color.status}
+        borderBottomColor={darkmode ? color.black : color.status}
         borderBottomWidth={1}
         borderBottomStyle={bibleMenu?.option.search ? 'solid' : 'none'}
       >
         <VStack>
           <HStack alignItems="center">
-            <IconButton
-              borderRadius="full"
-              size={'25px'}
-              bg={color.bible}
-              icon={<Icon name="menu" color="white" size={16} />}
-              onPress={onToggle}
-            />
-            <Text fontSize="18" marginLeft={2} fontFamily={'S-CoreDream-6Bold'}>
+            {type === 'drawer' && (
+              <IconButton
+                borderRadius="full"
+                size={'25px'}
+                bg={color.bible}
+                icon={<Icon name="menu" color="white" size={16} />}
+                onPress={onToggle}
+              />
+            )}
+            {type === 'back' && (
+              <IconButton
+                variant={darkmode ? 'darkBacklined' : 'darkBacklined'}
+                icon={
+                  <Icon
+                    name="arrow-back-ios"
+                    color={darkmode ? color.white : color.black}
+                    size={16}
+                  />
+                }
+                onPress={onBack}
+              />
+            )}
+
+            <Text
+              fontSize="18"
+              marginLeft={2}
+              style={{
+                color: darkmode ? color.white : color.black,
+              }}
+              fontFamily={'S-CoreDream-6Bold'}
+            >
               {name}
             </Text>
             {bibleMenu && <ChapterListBtn />}
@@ -93,7 +130,7 @@ export default function SectionHeaderLayout({
         <SearchBar placeholder={'검색어를 입력하세요'} buttonName={'검색'} />
       )}
       <SnbComponent />
-      <Advertisting />
+      {advertise && <Advertisting />}
     </>
   );
 }

@@ -12,6 +12,7 @@ export const Navigator = () => {
     <NavigationContainer>
       <Drawer.Navigator
         initialRouteName="HomeScreen"
+        backBehavior="history"
         drawerContent={(props) => DrawerLayout({ props })}
         screenOptions={{
           header: () => {

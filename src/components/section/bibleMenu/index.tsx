@@ -7,11 +7,12 @@ export default function BibleMenu() {
   const datas = states.option as { [key: string]: boolean };
 
   const dispatch = useDispatch();
+  console.log(states.option);
 
   const onPress = (params: string) => {
     const change = { [params]: !datas[params] };
 
-    const result = { ...change, datas };
+    const result = { ...datas, ...change };
 
     dispatch(menuSlice.actions.change({ option: result }));
   };

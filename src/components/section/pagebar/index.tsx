@@ -21,12 +21,14 @@ export default function PageBar() {
     >
       <IconButton icon={<AntDesignIcon name="caretleft" size={20} color={color.black} />} />
       <Button
+        marginTop={5}
         borderRadius="full"
         bg={color.gray4}
         fontSize={12}
         width={'100px'}
         height={'30px'}
         onPress={onPress}
+        padding={0}
       >
         <Text fontSize={'10px'}>{read ? '안읽음' : '읽음'}</Text>
       </Button>

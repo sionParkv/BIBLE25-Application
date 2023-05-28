@@ -15,8 +15,6 @@ import { useSelector } from 'react-redux';
 import PlayFooterLayout from '../../layout/footer/playFooter';
 
 export default function BibleScreen() {
-  const { navigation } = useNativeNavigation();
-
   const [menuIndex, setMenuIndex] = useState<number>(0);
   const states = useSelector((state) => state) as menuStateType;
   const { sound } = states.option;
@@ -34,19 +32,20 @@ export default function BibleScreen() {
       <SectionHeader
         {...{
           name: '창세기 1장',
+          type: 'drawer',
+          darkmode: false,
           list: Object.keys(object),
           index: menuIndex,
           bibleMenu: states,
           onPress: (index: number) => setMenuIndex(index),
+          advertise: true,
         }}
       />
       <ScrollView bg={color.white}>
-        <Box flexDirection={'row'} justifyContent={'center'}>
-          {object[Object.keys(object)[menuIndex]]}
-        </Box>
+        <Box>{object[Object.keys(object)[menuIndex]]}</Box>
       </ScrollView>
       <PageBar />
-      {sound ? <FooterLayout /> : <PlayFooterLayout />}
+      {sound ? <PlayFooterLayout /> : <FooterLayout />}
     </>
   );
 }
