@@ -9,7 +9,7 @@ interface Props {
   onClose: () => void;
 }
 
-export default function HighlightModal({ type, isOpen, onClose }: Props) {
+export default function highLightModal({ type, isOpen, onClose }: Props) {
   const [lightColor, setLightColor] = useState<string>('');
   const { color } = useBaseStyle();
 

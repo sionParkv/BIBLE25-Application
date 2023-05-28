@@ -2,7 +2,6 @@ import { Box, ScrollView, useDisclose } from 'native-base';
 import FooterLayout from '../../layout/footer/footer';
 import SectionHeader from '../../layout/header/sectionHeader';
 import { useState } from 'react';
-import { color } from '../../../utils';
 import BibleSubPage from './_side/bible';
 import StudySubPage from './_side/study';
 import CoreSubPage from './_side/core';
@@ -13,13 +12,15 @@ import PageBar from '../../section/pagebar';
 import { useDispatch, useSelector } from 'react-redux';
 import PlayFooterLayout from '../../layout/footer/playFooter';
 import { menuSlice } from '../../../provider/redux/slice';
-import HighlightModal from '../../modal/highlight';
+import HighLightModal from '../../modal/highlight';
+import { useBaseStyle } from '../../../hooks';
+import NoteModal from '../../modal/note';
 
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
   const [vectorType, setVectorType] = useState<'형광펜' | '북마크'>('형광펜');
   const { isOpen, onOpen, onClose } = useDisclose();
-
+  const { color } = useBaseStyle();
   const states = useSelector((state) => state) as menuStateType;
   const dispatch = useDispatch();
   const { sound, vector } = states.option;
@@ -55,8 +56,8 @@ export default function BibleScreen() {
 
   return (
     <>
-      <HighlightModal type={vectorType} isOpen={isOpen} onClose={onClose} />
-
+      <HighLightModal type={vectorType} isOpen={isOpen} onClose={onClose} />
+      <NoteModal pageName={'말씀 노트'} verseName={'창세기 1장'} />
       <SectionHeader
         {...{
           name: '창세기 1장',

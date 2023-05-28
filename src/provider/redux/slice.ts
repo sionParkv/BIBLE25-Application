@@ -3,7 +3,7 @@ import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 export const menuSlice = createSlice({
   name: 'menu',
   initialState: {
-    option: { sound: false, vector: false, folder: false, setting: false, search: false },
+    option: { sound: false, vector: false, note: false, setting: false, search: false },
   },
   reducers: {
     change: (state, action) => {
@@ -11,7 +11,7 @@ export const menuSlice = createSlice({
     },
     reset: () => {
       return {
-        option: { sound: false, vector: false, folder: false, setting: false, search: false },
+        option: { sound: false, vector: false, note: false, setting: false, search: false },
       };
     },
   },
