@@ -10,7 +10,7 @@ export default function HymnScreen() {
           name: '찬송가',
           type: 'drawer',
           darkmode: false,
-          advertise: true,
+          advertise: false,
         }}
       />
       <WebView source={{ uri: `${process.env.DEV_WIEW_BASE_URL}/hymn/list` ?? '' }} />
