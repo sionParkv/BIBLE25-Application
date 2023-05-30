@@ -21,7 +21,7 @@ export default function PageBar() {
     >
       <IconButton icon={<AntDesignIcon name="caretleft" size={20} color={color.black} />} />
       <Button
-        marginTop={5}
+        marginTop={1}
         borderRadius="full"
         bg={color.gray4}
         fontSize={12}

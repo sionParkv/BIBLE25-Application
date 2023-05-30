@@ -4,7 +4,6 @@ import { WebView } from 'react-native-webview';
 import Advertisting from '../../section/advertising';
 import Navigation from '../../section/snb';
 import HomeHeaderLayout from '../../layout/header/homeHeader';
-import { Text } from 'react-native-svg';
 import FooterLayout from '../../layout/footer/footer';
 
 export default function HomeScreen() {

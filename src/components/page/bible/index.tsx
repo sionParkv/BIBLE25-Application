@@ -1,6 +1,6 @@
 import { Box, ScrollView, useDisclose } from 'native-base';
 import FooterLayout from '../../layout/footer/footer';
-import SectionHeader from '../../layout/header/sectionHeader';
+import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import { useState } from 'react';
 import BibleSubPage from './_side/bible';
 import StudySubPage from './_side/study';
@@ -8,20 +8,20 @@ import CoreSubPage from './_side/core';
 import ContemplationSubPage from './_side/contem';
 import QaSubPage from './_side/qa';
 import PhotoSubPage from './_side/photo';
-import PageBar from '../../section/pagebar';
 import { useDispatch, useSelector } from 'react-redux';
 import PlayFooterLayout from '../../layout/footer/playFooter';
 import { menuSlice } from '../../../provider/redux/slice';
 import HighLightModal from '../../modal/highlight';
-import { useBaseStyle } from '../../../hooks';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import NoteModal from '../../modal/note';
 
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
   const [vectorType, setVectorType] = useState<'형광펜' | '북마크'>('형광펜');
+  const { navigation } = useNativeNavigation();
   const { isOpen, onOpen, onClose } = useDisclose();
   const { color } = useBaseStyle();
-  const states = useSelector((state) => state) as menuStateType;
+  const states = useSelector((state: combineType) => state.menu) as menuStateType;
   const dispatch = useDispatch();
   const { sound, vector } = states.option;
 
@@ -58,7 +58,7 @@ export default function BibleScreen() {
     <>
       <HighLightModal type={vectorType} isOpen={isOpen} onClose={onClose} />
       <NoteModal pageName={'말씀 노트'} verseName={'창세기 1장'} />
-      <SectionHeader
+      <SectionHeaderLayout
         {...{
           name: '창세기 1장',
           type: 'drawer',
@@ -75,7 +75,6 @@ export default function BibleScreen() {
       <ScrollView bg={color.white}>
         <Box>{menuObject[Object.keys(menuObject)[menuIndex]]}</Box>
       </ScrollView>
-      <PageBar />
       {sound ? <PlayFooterLayout /> : <FooterLayout />}
     </>
   );

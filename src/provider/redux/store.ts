@@ -1,7 +1,11 @@
-import { combineReducers } from 'redux';
-import { configureStore } from '@reduxjs/toolkit';
-import { menuSlice } from './slice';
+import { combineReducers, configureStore } from '@reduxjs/toolkit';
+import { indexSlice, menuSlice } from './slice';
+
+const rootReducer = combineReducers({
+  menu: menuSlice.reducer,
+  index: indexSlice.reducer,
+});
 
 export const store = configureStore({
-  reducer: menuSlice.reducer,
+  reducer: rootReducer,
 });
