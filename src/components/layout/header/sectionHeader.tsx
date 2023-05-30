@@ -1,79 +1,168 @@
 import { Box, Button, HStack, IconButton, StatusBar, Text, VStack } from 'native-base';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
-import { useSelector } from 'react-redux';
 import ChapterListBtn from '../../section/chapterListBtn';
 import VerseListBtn from '../../section/verseListBtn';
 import BibleMenu from '../../section/bibleMenu';
-import { useState } from 'react';
+import Advertisting from '../../section/advertising';
+import SearchBar from '../../section/search';
+import { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import { menuSlice } from '../../../provider/redux/slice';
 
 interface Props {
   name: string;
-  snblist: Array<string>;
+  type: 'drawer' | 'back';
+  darkmode: boolean;
+  list?: string[];
+  index?: number;
+  bibleMenu?: menuStateType;
+  onPress?: (index: number) => void;
+  advertise: boolean;
 }
 
-export default function SectionHeaderLayout({ name, snblist }: Props) {
+export default function SectionHeaderLayout({
+  name,
+  list,
+  type,
+  darkmode,
+  index: mIndex,
+  bibleMenu,
+  onPress,
+  advertise,
+}: Props) {
   const { color } = useBaseStyle();
 
-  const { navigation } = useNativeNavigation();
+  const { navigation, route } = useNativeNavigation();
 
-  const [menuIndex, setMenuIndex] = useState<number>(0);
+  const dispatch = useDispatch();
 
   const onToggle = () => {
     navigation.toggleDrawer();
   };
 
+  const onBack = () => {
+    navigation.goBack();
+  };
+
+  useEffect(() => {
+    route.name !== 'PhotoDetailScreen' &&
+      route.name !== 'BibleScreen' &&
+      dispatch(menuSlice.actions.reset());
+  }, [route]);
+
   const SnbComponent = () => {
-    const width = 100 / snblist.length;
+    if (list && onPress) {
+      const width = 100 / list.length;
 
-    const onPress = (index: number) => {
-      setMenuIndex(index);
-    };
-
-    return (
-      <HStack alignItems="center">
-        {snblist.map((name, index) => (
-          <Button
-            w={`${width}%`}
-            borderRadius={'none'}
-            fontWeight={900}
-            bg={index === menuIndex ? color.bible : color.white}
-            key={name}
-            onPress={() => onPress(index)}
-          >
-            <Text style={{ color: index === menuIndex ? color.white : color.gray1 }}>{name}</Text>
-          </Button>
-        ))}
-      </HStack>
-    );
+      return (
+        <HStack alignItems="center">
+          {list.map((name, index) => (
+            <Button
+              w={`${width}%`}
+              borderRadius={'none'}
+              fontWeight={900}
+              bg={
+                bibleMenu?.option.vector
+                  ? index === list.length - 1
+                    ? color.orange
+                    : color.white
+                  : index === mIndex
+                  ? color.bible
+                  : color.white
+              }
+              key={name}
+              onPress={() => onPress(index)}
+            >
+              <Text
+                style={{
+                  color: bibleMenu?.option.vector
+                    ? index === list.length - 1
+                      ? color.white
+                      : color.gray1
+                    : index === mIndex
+                    ? color.white
+                    : color.gray1,
+                }}
+              >
+                {name}
+              </Text>
+            </Button>
+          ))}
+        </HStack>
+      );
+    } else {
+      return <></>;
+    }
   };
 
   return (
     <>
       <StatusBar barStyle="light-content" />
       <Box safeAreaTop bg={color.status} />
-      <HStack bg="white" px="2" py="1" justifyContent="space-between" alignItems="center" w="100%">
+      <HStack
+        color={color.white}
+        bg={darkmode ? color.black : color.white}
+        px="2"
+        py="1"
+        justifyContent="space-between"
+        alignItems="center"
+        w="100%"
+        borderBottomColor={darkmode ? color.black : color.status}
+        borderBottomWidth={1}
+        borderBottomStyle={bibleMenu?.option.search ? 'solid' : 'none'}
+      >
         <VStack>
           <HStack alignItems="center">
-            <IconButton
-              borderRadius="full"
-              size={'25px'}
-              bg={color.bible}
-              icon={<Icon name="menu" color="white" size={16} />}
-              onPress={onToggle}
-            />
-            <Text fontSize="18" marginLeft={2} fontFamily={'S-CoreDream-6Bold'}>
+            {type === 'drawer' && (
+              <IconButton
+                borderRadius="full"
+                size={'25px'}
+                bg={color.bible}
+                icon={<Icon name="menu" color="white" size={16} />}
+                onPress={onToggle}
+              />
+            )}
+            {type === 'back' && (
+              <IconButton
+                variant={darkmode ? 'darkBacklined' : 'darkBacklined'}
+                icon={
+                  <Icon
+                    name="arrow-back-ios"
+                    color={darkmode ? color.white : color.black}
+                    size={16}
+                  />
+                }
+                onPress={onBack}
+              />
+            )}
+
+            <Text
+              fontSize="18"
+              marginLeft={2}
+              style={{
+                color: darkmode ? color.white : color.black,
+              }}
+              fontFamily={'S-CoreDream-6Bold'}
+            >
               {name}
-              <ChapterListBtn />
             </Text>
+            {bibleMenu && <ChapterListBtn />}
           </HStack>
-          <HStack alignItems="center">
-            <VerseListBtn />
-            <BibleMenu />
-          </HStack>
+
+          {bibleMenu && (
+            <HStack alignItems="center">
+              <VerseListBtn />
+              <BibleMenu />
+            </HStack>
+          )}
         </VStack>
       </HStack>
+      {bibleMenu?.option.search && (
+        <SearchBar placeholder={'검색어를 입력하세요'} buttonName={'검색'} />
+      )}
       <SnbComponent />
+      {advertise && <Advertisting />}
     </>
   );
 }

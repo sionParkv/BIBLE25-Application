@@ -1,13 +1,57 @@
 import React, { PropsWithChildren } from 'react';
 import { SafeAreaProvider, initialWindowMetrics } from 'react-native-safe-area-context';
-import { NativeBaseProvider } from 'native-base';
+import { NativeBaseProvider, extendTheme } from 'native-base';
+import { useBaseStyle } from '../../hooks';
 
 type FrameProviderProps = PropsWithChildren<{}>;
 
 export const FrameProvider = ({ children }: FrameProviderProps) => {
+  const { color } = useBaseStyle();
+
+  const theme = extendTheme({
+    components: {
+      Button: {
+        variants: {
+          bibleoutlined: {
+            borderRadius: 'full',
+            borderWidth: '2px',
+            borderColor: color.bible,
+            _hover: {
+              borderColor: color.white,
+            },
+            _pressed: {
+              borderColor: color.white,
+            },
+          },
+          darkBacklined: {
+            bg: color.black,
+            size: '25px',
+            fontColor: color.white,
+            _hover: {
+              borderColor: color.white,
+            },
+            _pressed: {
+              borderColor: color.white,
+            },
+          },
+          whiteBacklined: {
+            bg: color.white,
+            size: '25px',
+            fontColor: color.black,
+            _hover: {
+              borderColor: color.white,
+            },
+            _pressed: {
+              borderColor: color.white,
+            },
+          },
+        },
+      },
+    },
+  });
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
-      <NativeBaseProvider>{children}</NativeBaseProvider>
+      <NativeBaseProvider theme={theme}>{children}</NativeBaseProvider>
     </SafeAreaProvider>
   );
 };

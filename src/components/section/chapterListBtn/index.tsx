@@ -7,13 +7,13 @@ export default function ChapterListBtn() {
 
   const [trigger] = useState(false);
   return (
-    <VStack space={6} alignSelf="flex-start" w="100%">
+    <VStack space={6} alignSelf="flex-start">
       <Menu
         w="100"
         shouldOverlapWithTrigger={trigger}
         trigger={(triggerProps) => {
           return (
-            <Box marginLeft={1}>
+            <Box marginLeft={0.5} marginTop={1}>
               <Button bg={color.bible} size={4} {...triggerProps}>
                 <Text style={{ color: color.white }} fontSize={8}>
                   ▼
