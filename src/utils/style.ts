@@ -187,6 +187,7 @@ export const color = {
   gray5: '#CCCCCC',
   gray6: '#E7E7E7',
   gray7: '#878787',
+  gray8: '#7E7E7E',
   orange: '#F68B87',
   lightOrange: '#FF7575',
   lightYellow: '#DEE21C',

@@ -1,11 +1,13 @@
 import { Image, HStack, Pressable } from 'native-base';
 import { useDispatch, useSelector } from 'react-redux';
 import { menuSlice } from '../../../provider/redux/slice';
-import HighlightModal from '../../modal/highlight';
+import { useEffect } from 'react';
+import { useNativeNavigation } from '../../../hooks';
 
 export default function BibleMenu() {
-  const states = useSelector((state) => state) as menuStateType;
+  const states = useSelector((state: combineType) => state.menu) as menuStateType;
   const datas = states.option as { [key: string]: boolean };
+  const { navigation } = useNativeNavigation();
 
   const dispatch = useDispatch();
 
@@ -14,7 +16,9 @@ export default function BibleMenu() {
 
     const result = { ...datas, ...change };
 
-    dispatch(menuSlice.actions.change({ option: result }));
+    params === 'setting'
+      ? navigation.navigate('SettingScreen', {})
+      : dispatch(menuSlice.actions.change({ option: result }));
   };
 
   return (
@@ -48,10 +52,10 @@ export default function BibleMenu() {
       <Pressable
         style={{ marginRight: 15 }}
         onPress={() => {
-          onPress('settig');
+          onPress('setting');
         }}
       >
-        <Image size={5} source={require('../../../assets/img/setting.png')} alt="settig" />
+        <Image size={5} source={require('../../../assets/img/setting.png')} alt="setting" />
       </Pressable>
 
       <Pressable

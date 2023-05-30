@@ -1,5 +1,6 @@
 import { HStack, Text, VStack } from 'native-base';
 import { useBaseStyle } from '../../../../hooks';
+import PageBar from '../../../section/pagebar';
 const datas = [
   '태초에 하나님이 천지를 창조하시니라',
   '땅이 혼돈하고 공허하며 흑암이 깊음 위에 있고 하나님의 영은 수면 위에 운행하시니라',
@@ -24,6 +25,7 @@ export default function BibleSubPage() {
           <Text fontWeight={400}>{data}</Text>
         </HStack>
       ))}
+      <PageBar />
     </VStack>
   );
 }

@@ -107,7 +107,7 @@ export const navigationData: navigationDataType = [
   {
     name: '찬송',
     svg: m_07,
-    route: 'HomeScreen',
+    route: 'HymnScreen',
   },
   {
     name: '성경일독',
@@ -156,7 +156,7 @@ export const sectionNavigationData = [
     {
       name: '찬송',
       img: require('../assets/img/main_m_02.png'),
-      route: 'HomeScreen',
+      route: 'HymnScreen',
     },
     {
       name: '성경일독',

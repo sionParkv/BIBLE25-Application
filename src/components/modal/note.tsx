@@ -12,7 +12,7 @@ interface Props {
 
 export default function NoteModal({ pageName, verseName }: Props) {
   const { color } = useBaseStyle();
-  const states = useSelector((state) => state) as menuStateType;
+  const states = useSelector((state: combineType) => state.menu) as menuStateType;
   const dispatch = useDispatch();
   const { note } = states.option;
 
@@ -28,7 +28,6 @@ export default function NoteModal({ pageName, verseName }: Props) {
           <Text fontSize={'18px'} fontWeight={500}>
             {pageName}
           </Text>
-
           <Text>{verseName}</Text>
         </Modal.Header>
 

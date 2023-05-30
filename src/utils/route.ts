@@ -1,6 +1,9 @@
 import BibleScreen from '../components/page/bible';
+import ChapterScreen from '../components/page/chapter';
 import HomeScreen from '../components/page/home';
+import HymnScreen from '../components/page/hymn';
 import PhotoDetailScreen from '../components/page/photo';
+import SettingSrceen from '../components/page/setting';
 
 export const route = [
   {
@@ -14,5 +17,17 @@ export const route = [
   {
     name: 'PhotoDetailScreen',
     component: PhotoDetailScreen,
+  },
+  {
+    name: 'ChapterScreen',
+    component: ChapterScreen,
+  },
+  {
+    name: 'SettingScreen',
+    component: SettingSrceen,
+  },
+  {
+    name: 'HymnScreen',
+    component: HymnScreen,
   },
 ];

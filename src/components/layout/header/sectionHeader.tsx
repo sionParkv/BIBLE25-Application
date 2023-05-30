@@ -45,6 +45,10 @@ export default function SectionHeaderLayout({
     navigation.goBack();
   };
 
+  const onChapNavigate = () => {
+    navigation.navigate('ChapterScreen', {});
+  };
+
   useEffect(() => {
     route.name !== 'PhotoDetailScreen' &&
       route.name !== 'BibleScreen' &&
@@ -147,7 +151,7 @@ export default function SectionHeaderLayout({
             >
               {name}
             </Text>
-            {bibleMenu && <ChapterListBtn />}
+            {bibleMenu && <ChapterListBtn onPress={onChapNavigate} />}
           </HStack>
 
           {bibleMenu && (

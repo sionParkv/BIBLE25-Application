@@ -1,9 +1,9 @@
-import { PayloadAction, createSlice } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
 
 export const menuSlice = createSlice({
   name: 'menu',
   initialState: {
-    option: { sound: false, vector: false, note: false, setting: false, search: false },
+    option: { sound: false, vector: false, note: false, search: false },
   },
   reducers: {
     change: (state, action) => {
@@ -11,8 +11,21 @@ export const menuSlice = createSlice({
     },
     reset: () => {
       return {
-        option: { sound: false, vector: false, note: false, setting: false, search: false },
+        option: { sound: false, vector: false, note: false, search: false },
       };
+    },
+  },
+});
+
+export const indexSlice = createSlice({
+  name: 'index',
+  initialState: {
+    step: '',
+    varse: '',
+  },
+  reducers: {
+    change: (state, action) => {
+      return { ...state, ...action.payload };
     },
   },
 });
