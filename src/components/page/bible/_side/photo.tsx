@@ -15,15 +15,15 @@ export default function PhotoSubPage() {
 
   return (
     <VStack alignItems={'center'} textAlign={'left'}>
-      <WebView source={{ uri: `${process.env.DEV_WIEW_BASE_URL}/bible/study` ?? '' }} />
-
-      {/*  <Text fontWeight={700} fontSize={20} margin={3}>
+      {/*       <WebView source={{ uri: `${process.env.WEB_WIEW_BASE_URL}/bible/study` ?? '' }} />
+       */}
+      <Text fontWeight={700} fontSize={20} margin={3}>
         포토
       </Text>
       <Text marginLeft={3}>지구의 아름다운 모습</Text>
       <TouchableOpacity onPress={onPress}>
         <Image src={img} alt="photo" resizeMode="stretch" size={'2xl'} />
-      </TouchableOpacity> */}
+      </TouchableOpacity>
     </VStack>
   );
 }
