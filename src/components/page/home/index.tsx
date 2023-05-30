@@ -14,7 +14,7 @@ export default function HomeScreen() {
         <Box style={{ height: 3000 }}>
           <Advertisting />
           <Navigation />
-          <WebView source={{ uri: process.env.WEB_WIEW_BASE_URL ?? '' }} />
+          <WebView source={{ uri: process.env.DEV_WIEW_BASE_URL ?? '' }} />
         </Box>
       </ScrollView>
 

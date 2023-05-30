@@ -26,7 +26,7 @@ export default function FooterLayout() {
       name: '찬송',
       open_img: require(`../../../assets/img/navbar_m03_on.png`),
       off_img: require(`../../../assets/img/navbar_m03_off.png`),
-      route: 'otherScreen',
+      route: 'HymnScreen',
     },
     {
       name: '후원 상품',

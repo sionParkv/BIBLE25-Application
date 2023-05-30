@@ -22,10 +22,11 @@ export default function VerseSubPage() {
 
   return (
     <VStack h={'100%'} marginTop={4}>
-      {newArray.map((arr) => (
-        <HStack alignSelf={'center'}>
+      {newArray.map((arr, index) => (
+        <HStack alignSelf={'center'} key={index}>
           {arr.map((data) => (
             <Button
+              key={data}
               margin={1}
               size={17}
               width={7}

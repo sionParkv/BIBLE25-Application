@@ -1,6 +1,7 @@
 import { Image, Text, VStack } from 'native-base';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { useNativeNavigation } from '../../../../hooks';
+import WebView from 'react-native-webview';
 
 export default function PhotoSubPage() {
   const { navigation } = useNativeNavigation();
@@ -14,13 +15,15 @@ export default function PhotoSubPage() {
 
   return (
     <VStack alignItems={'center'} textAlign={'left'}>
-      <Text fontWeight={700} fontSize={20} margin={3}>
+      <WebView source={{ uri: `${process.env.DEV_WIEW_BASE_URL}/bible/study` ?? '' }} />
+
+      {/*  <Text fontWeight={700} fontSize={20} margin={3}>
         포토
       </Text>
       <Text marginLeft={3}>지구의 아름다운 모습</Text>
       <TouchableOpacity onPress={onPress}>
         <Image src={img} alt="photo" resizeMode="stretch" size={'2xl'} />
-      </TouchableOpacity>
+      </TouchableOpacity> */}
     </VStack>
   );
 }
