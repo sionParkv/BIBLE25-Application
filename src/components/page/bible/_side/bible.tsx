@@ -1,6 +1,7 @@
-import { HStack, Text, VStack } from 'native-base';
+import { Box, HStack, ScrollView, Text, VStack } from 'native-base';
 import { useBaseStyle } from '../../../../hooks';
 import PageBar from '../../../section/pagebar';
+import Advertisting from '../../../section/advertising';
 const datas = [
   '태초에 하나님이 천지를 창조하시니라',
   '땅이 혼돈하고 공허하며 흑암이 깊음 위에 있고 하나님의 영은 수면 위에 운행하시니라',
@@ -16,16 +17,23 @@ export default function BibleSubPage() {
   const { color } = useBaseStyle();
 
   return (
-    <VStack safeAreaTop={true}>
-      {datas.map((data, index) => (
-        <HStack margin={1} key={data}>
-          <Text style={{ color: color.bible }} marginRight={1} fontWeight={900}>
-            {index + 1}
-          </Text>
-          <Text fontWeight={400}>{data}</Text>
-        </HStack>
-      ))}
-      <PageBar />
-    </VStack>
+    <>
+      <Advertisting />
+      <ScrollView bg={color.white}>
+        <Box>
+          <VStack>
+            {datas.map((data, index) => (
+              <HStack margin={1} key={data}>
+                <Text style={{ color: color.bible }} marginRight={1} fontWeight={900}>
+                  {index + 1}
+                </Text>
+                <Text fontWeight={400}>{data}</Text>
+              </HStack>
+            ))}
+            <PageBar />
+          </VStack>
+        </Box>
+      </ScrollView>
+    </>
   );
 }

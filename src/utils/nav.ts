@@ -79,11 +79,11 @@ export const navigationData: navigationDataType = [
       },
     ],
   },
-  {
+  /*   {
     name: '기독교뉴스',
     svg: m_02,
     route: 'HomeScreen',
-  },
+  }, */
   {
     name: '성경연구',
     svg: m_03,
@@ -166,7 +166,7 @@ export const sectionNavigationData = [
     {
       name: '성경연구',
       img: require('../assets/img/main_m_04.png'),
-      route: 'HomeScreen',
+      route: 'BibleStudyScreen',
     },
   ],
   [

@@ -1,9 +1,8 @@
-import { Avatar, Box, FlatList, HStack, Heading, Spacer, Text, VStack } from 'native-base';
+import { Avatar, Box, HStack, Heading, Spacer, Text, VStack } from 'native-base';
 import { useBaseStyle } from '../../../../hooks';
+import BibleFlatList from '../../../section/flatList';
 
 export default function ChapterSubPage() {
-  const { color } = useBaseStyle();
-
   const data = [
     '창세기',
     '출애굽기',
@@ -23,27 +22,8 @@ export default function ChapterSubPage() {
   ];
 
   return (
-    <FlatList
-      data={data}
-      renderItem={({ item }) => (
-        <Box
-          borderBottomWidth="1"
-          _dark={{
-            borderColor: 'muted.50',
-          }}
-          borderColor={color.status}
-          pl={['0', '4']}
-          pr={['0', '5']}
-          py="2"
-        >
-          <HStack space={[2, 3]} justifyContent="space-between">
-            <Text fontSize="14px" fontWeight={600}>
-              {item}
-            </Text>
-          </HStack>
-        </Box>
-      )}
-      keyExtractor={(item) => item}
-    />
+    <Box>
+      <BibleFlatList datas={data} />
+    </Box>
   );
 }

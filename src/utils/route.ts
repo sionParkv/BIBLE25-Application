@@ -1,4 +1,5 @@
 import BibleScreen from '../components/page/bible';
+import BibleStudyScreen from '../components/page/biblestudy';
 import ChapterScreen from '../components/page/chapter';
 import HomeScreen from '../components/page/home';
 import HymnScreen from '../components/page/hymn';
@@ -29,5 +30,9 @@ export const route = [
   {
     name: 'HymnScreen',
     component: HymnScreen,
+  },
+  {
+    name: 'BibleStudyScreen',
+    component: BibleStudyScreen,
   },
 ];

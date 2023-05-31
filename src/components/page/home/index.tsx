@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Box, ScrollView, View } from 'native-base';
+import { Box, ScrollView } from 'native-base';
 import { WebView } from 'react-native-webview';
 import Advertisting from '../../section/advertising';
 import Navigation from '../../section/snb';
@@ -29,7 +29,7 @@ export default function HomeScreen() {
           {hide && <Navigation />}
           <WebView
             webRef={handleSetRef}
-            source={{ uri: process.env.DEV_WIEW_BASE_URL ?? '' }}
+            source={{ uri: process.env.WEB_WIEW_BASE_URL ?? '' }}
             onMessage={onMessage}
           />
         </Box>

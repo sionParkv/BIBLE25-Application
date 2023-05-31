@@ -7,7 +7,6 @@ import { route } from '../../utils';
 
 export const Navigator = () => {
   const Drawer = createDrawerNavigator();
-  const Stack = createNativeStackNavigator();
 
   return (
     <NavigationContainer>
@@ -20,10 +19,11 @@ export const Navigator = () => {
             return <></>;
           },
           drawerType: 'front',
+          swipeEnabled: false,
         }}
       >
         {route.map(({ name, component }) => (
-          <Stack.Screen key={name} name={name} component={component} />
+          <Drawer.Screen key={name} name={name} component={component} />
         ))}
       </Drawer.Navigator>
     </NavigationContainer>

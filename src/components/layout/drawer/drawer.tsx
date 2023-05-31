@@ -45,7 +45,7 @@ export default function DrawerLayout({ props }: Props) {
   const [toggle, onToggle] = useReducer(
     (state: any, name: string) => {
       !state[name] ? onAnimation('start').start() : onAnimation('stop').reset();
-      setHeightAnimation(!state[name] ? onAnimation('start') : onAnimation('stop'));
+      /* setHeightAnimation(!state[name] ? onAnimation('start') : onAnimation('stop')); */
       return { ...state, [name]: !state[name] };
     },
     navigationData.map(({ name }) => ({ [name]: false }))
@@ -87,23 +87,22 @@ export default function DrawerLayout({ props }: Props) {
             {sub &&
               toggle[name] &&
               sub.map(({ name, svg }) => (
-                <Animated.View key={name} style={[{ height: heightValue }]}>
-                  <Box
-                    pl={['6', '4']}
-                    pr={['3', '5']}
-                    py="2"
-                    marginLeft={6}
-                    flexDirection={'row'}
-                    justifyContent={'space-between'}
-                  >
-                    <Pressable onPress={() => onMenuPress(route, name)}>
-                      <HStack space={[2, 3]} color={'#000000'} justifyContent={'flex-start'}>
-                        <WithLocalSvg width={18} height={18} asset={svg} />
-                        <Text fontWeight={'medium'}>{name}</Text>
-                      </HStack>
-                    </Pressable>
-                  </Box>
-                </Animated.View>
+                <Box
+                  key={name}
+                  pl={['6', '4']}
+                  pr={['3', '5']}
+                  py="2"
+                  marginLeft={6}
+                  flexDirection={'row'}
+                  justifyContent={'space-between'}
+                >
+                  <Pressable onPress={() => onMenuPress(route, name)}>
+                    <HStack space={[2, 3]} color={'#000000'} justifyContent={'flex-start'}>
+                      <WithLocalSvg width={18} height={18} asset={svg} />
+                      <Text fontWeight={'medium'}>{name}</Text>
+                    </HStack>
+                  </Pressable>
+                </Box>
               ))}
           </Box>
         ))}

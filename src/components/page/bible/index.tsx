@@ -69,12 +69,10 @@ export default function BibleScreen() {
           onPress: vector
             ? (index: number) => Object.values(vectorObject)[index](index)
             : (index: number) => setMenuIndex(index),
-          advertise: true,
+          advertise: false,
         }}
       />
-      <ScrollView bg={color.white}>
-        <Box>{menuObject[Object.keys(menuObject)[menuIndex]]}</Box>
-      </ScrollView>
+      {menuObject[Object.keys(menuObject)[menuIndex]]}
       {sound ? <PlayFooterLayout /> : <FooterLayout />}
     </>
   );
