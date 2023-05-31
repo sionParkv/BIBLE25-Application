@@ -1,27 +1,30 @@
-import React, { useState } from 'react';
 import { Box, Button, HStack, IconButton, Image, StatusBar, Text } from 'native-base';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import { color } from '../../utils';
-import { DrawerHeaderProps, useDrawerProgress } from '@react-navigation/drawer';
-import Animated from 'react-native-reanimated';
-import { useBaseStyle } from '../../hooks/style/useBaseStyle';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
+import SearchBar from '../../section/search';
+import { useDispatch } from 'react-redux';
+import { useEffect } from 'react';
+import { menuSlice } from '../../../provider/redux/slice';
 
-interface Props {
-  props: DrawerHeaderProps;
-}
+export default function HomeHeaderLayout() {
+  const { navigation, route } = useNativeNavigation();
+  const dispatch = useDispatch();
 
-export default function Header({ props }: Props) {
   const { color } = useBaseStyle();
-  const { toggleDrawer } = props.navigation;
 
   const onToggle = () => {
-    toggleDrawer();
+    navigation.toggleDrawer();
   };
+
+  useEffect(() => {
+    route.name !== 'BibleScreen' && dispatch(menuSlice.actions.reset());
+  }, [route]);
 
   return (
     <>
       <StatusBar barStyle="light-content" />
       <Box safeAreaTop bg={color.status} />
+
       <HStack bg="white" px="2" py="1" justifyContent="space-between" alignItems="center" w="100%">
         <HStack alignItems="center">
           <IconButton
@@ -41,25 +44,28 @@ export default function Header({ props }: Props) {
         </HStack>
         <HStack borderBottomStyle={'solid'}>
           <Button bg={'none'} variant={'unstyled'} height={'auto'}>
-            <Image size={6} source={require('../../assets/img/mart_icon.png')} alt="1" />
+            <Image size={6} source={require('../../../assets/img/mart_icon.png')} alt="1" />
             <Text fontSize="10" textAlign={'center'}>
               마트
             </Text>
           </Button>
           <Button bg={'none'} variant={'unstyled'} height={'auto'}>
-            <Image size={6} source={require('../../assets/img/love_icon.png')} alt="2" />
+            <Image size={6} source={require('../../../assets/img/love_icon.png')} alt="2" />
             <Text fontSize="10" textAlign={'center'}>
               후원
             </Text>
           </Button>
           <Button bg={'none'} variant={'unstyled'} height={'auto'}>
-            <Image size={6} source={require('../../assets/img/like_icon.png')} alt="3" />
+            <Image size={6} source={require('../../../assets/img/like_icon.png')} alt="3" />
             <Text fontSize="10" textAlign={'center'}>
               추천
             </Text>
           </Button>
         </HStack>
       </HStack>
+      <Box>
+        <SearchBar placeholder="성경종합 검색. 검색어를 입력하세요." buttonName="검색" />
+      </Box>
     </>
   );
 }

@@ -107,7 +107,7 @@ export const navigationData: navigationDataType = [
   {
     name: '찬송',
     svg: m_07,
-    route: 'HomeScreen',
+    route: 'HymnScreen',
   },
   {
     name: '성경일독',
@@ -144,4 +144,73 @@ export const navigationData: navigationDataType = [
     svg: m_14,
     route: 'HomeScreen',
   },
+];
+
+export const sectionNavigationData = [
+  [
+    {
+      name: '성경',
+      img: require('../assets/img/main_m_01.png'),
+      route: 'BibleScreen',
+    },
+    {
+      name: '찬송',
+      img: require('../assets/img/main_m_02.png'),
+      route: 'HymnScreen',
+    },
+    {
+      name: '성경일독',
+      img: require('../assets/img/main_m_03.png'),
+      route: 'HomeScreen',
+    },
+    {
+      name: '성경연구',
+      img: require('../assets/img/main_m_04.png'),
+      route: 'HomeScreen',
+    },
+  ],
+  [
+    {
+      name: '말씀따라',
+      img: require('../assets/img/main_m_05.png'),
+      route: 'HomeScreen',
+    },
+    {
+      name: '칼럼',
+      img: require('../assets/img/main_m_06.png'),
+      route: 'HomeScreen',
+    },
+    {
+      name: '십자가',
+      img: require('../assets/img/main_m_07.png'),
+      route: 'HomeScreen',
+    },
+    {
+      name: '축복기도',
+      img: require('../assets/img/main_m_08.png'),
+      route: 'HomeScreen',
+    },
+  ],
+  [
+    {
+      name: '오늘의책',
+      img: require('../assets/img/main_m_09.png'),
+      route: 'HomeScreen',
+    },
+    {
+      name: '이하루손편지',
+      img: require('../assets/img/main_m_10.png'),
+      route: 'HomeScreen',
+    },
+    {
+      name: '굿모닝하나님',
+      img: require('../assets/img/main_m_11.png'),
+      route: 'HomeScreen',
+    },
+    {
+      name: '성경통독',
+      img: require('../assets/img/main_m_12.png'),
+      route: 'HomeScreen',
+    },
+  ],
 ];

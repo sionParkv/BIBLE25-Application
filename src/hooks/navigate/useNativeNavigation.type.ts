@@ -1,9 +1,11 @@
 /**
  * @url https://github.com/react-navigation/react-navigation/blob/main/packages/native-stack/src/types.tsx
  **/
+import { DrawerNavigationEventMap, DrawerNavigationOptions } from '@react-navigation/drawer';
 import type {
   DefaultNavigatorOptions,
   Descriptor,
+  DrawerNavigationState,
   NavigationHelpers,
   NavigationProp,
   ParamListBase,
@@ -12,6 +14,7 @@ import type {
   StackActionHelpers,
   StackNavigationState,
   StackRouterOptions,
+  TabActionHelpers,
 } from '@react-navigation/native';
 import type { ImageSourcePropType, StyleProp, TextStyle, ViewStyle } from 'react-native';
 import type {
@@ -30,6 +33,39 @@ export type NativeStackNavigationEventMap = {
    */
   transitionEnd: { data: { closing: boolean } };
 };
+
+export type DrawerNavigationHelpers = NavigationHelpers<ParamListBase, DrawerNavigationEventMap> &
+  DrawerActionHelpers<ParamListBase>;
+
+export type DrawerActionHelpers<ParamList extends ParamListBase> = TabActionHelpers<ParamList> & {
+  /**
+   * Open the drawer sidebar.
+   */
+  openDrawer(): void;
+
+  /**
+   * Close the drawer sidebar.
+   */
+  closeDrawer(): void;
+
+  /**
+   * Open the drawer sidebar if closed, or close if opened.
+   */
+  toggleDrawer(): void;
+};
+export type DrawerNavigationProp<
+  ParamList extends ParamListBase,
+  RouteName extends keyof ParamList = keyof ParamList,
+  NavigatorID extends string | undefined = undefined
+> = NavigationProp<
+  ParamList,
+  RouteName,
+  NavigatorID,
+  DrawerNavigationState<ParamList>,
+  DrawerNavigationOptions,
+  DrawerNavigationEventMap
+> &
+  DrawerActionHelpers<ParamList>;
 
 export type NativeStackNavigationProp<
   ParamList extends ParamListBase,
@@ -508,11 +544,10 @@ export type NativeStackDescriptor = Descriptor<
 export type NativeStackDescriptorMap = {
   [key: string]: NativeStackDescriptor;
 };
-/**
- * @cpt4567 route params 추가 필요
- */
-export type paramList = { HomeScreen: {}; BibleScreen: {} };
 
-export type hookRouteProp = RouteProp<paramList, 'HomeScreen'>;
+export type paramList = { [key: string]: any };
 
-export type hookNavigationProp = NativeStackNavigationProp<paramList, 'HomeScreen'>;
+export type hookRouteProp = RouteProp<paramList, string>;
+
+export type hookNavigationProp = NativeStackNavigationProp<paramList, string> &
+  DrawerNavigationProp<paramList, string>;

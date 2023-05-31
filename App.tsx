@@ -1,10 +1,13 @@
 import React from 'react';
 import { FrameProvider } from './src/provider/baseFrame/FrameProvider';
 import { Navigator } from './src/components/navigator';
+import ReduxProvider from './src/provider/redux/ReduxProvider';
 function App(): JSX.Element {
   return (
     <FrameProvider>
-      <Navigator />
+      <ReduxProvider>
+        <Navigator />
+      </ReduxProvider>
     </FrameProvider>
   );
 }
