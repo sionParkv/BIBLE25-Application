@@ -75,6 +75,7 @@ export default function SectionHeaderLayout({
                   ? color.bible
                   : color.white
               }
+              fontSize={13}
               key={name}
               onPress={() => onPress(index)}
             >
@@ -88,6 +89,7 @@ export default function SectionHeaderLayout({
                     ? color.white
                     : color.gray1,
                 }}
+                fontSize={13}
               >
                 {name}
               </Text>

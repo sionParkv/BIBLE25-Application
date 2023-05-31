@@ -29,7 +29,7 @@ export default function highLightModal({ type, isOpen, onClose }: Props) {
 
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
-      <Modal.Content maxWidth="300px">
+      <Modal.Content>
         <Modal.CloseButton />
         <Modal.Header borderBottomColor={'#F5F5F5'}>{type}</Modal.Header>
 
@@ -38,7 +38,7 @@ export default function highLightModal({ type, isOpen, onClose }: Props) {
             <Input placeholder="북마크 이름 입력" height={'35px'} marginBottom={1} />
           )}
 
-          <HStack>
+          <HStack alignSelf={'center'}>
             <IconButton
               {...style}
               bg={color.lightOrange}
@@ -89,7 +89,7 @@ export default function highLightModal({ type, isOpen, onClose }: Props) {
             />
           </HStack>
 
-          <HStack alignItems={'center'}>
+          <HStack alignSelf={'center'}>
             <IconButton
               {...style}
               bg={color.lightBlue}
