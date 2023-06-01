@@ -86,11 +86,11 @@ export const useSqlite = ({ db, sqlName, columns, dmlType, conditionType }: Prop
         const [key, value] = obj;
         switch (key) {
           case 'WHERE':
-            const valueObj = Object.entries(value);
+            const valueObj = Object.entries(value).map(([key, value]) => {
+              return `${key}=${value}`;
+            });
 
-            console.log(JSON.stringify(value).replaceAll(':', '=').replaceAll('"', ''));
-
-            return `${key} value`;
+            return `${key} ${String(valueObj).replaceAll(',', ' and ')}`;
 
           default:
             return '';
@@ -98,12 +98,10 @@ export const useSqlite = ({ db, sqlName, columns, dmlType, conditionType }: Prop
       }
     };
 
-    console.log(readCondition());
-
     const readSQL = () => {
       switch (dmlType) {
         case 'SELCT':
-          return `SELECT ${String(columns)} FROM ${sqlName} WHERE BOOK=1 and JANG=1`;
+          return `SELECT ${String(columns)} FROM ${sqlName} ${readCondition()}`;
         case 'INSERT':
           return '';
         case 'UPDATE':
