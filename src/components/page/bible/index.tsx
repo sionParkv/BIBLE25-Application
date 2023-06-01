@@ -14,13 +14,13 @@ import { menuSlice } from '../../../provider/redux/slice';
 import HighLightModal from '../../modal/highlight';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import NoteModal from '../../modal/note';
+import useSqlite from '../../../hooks/sql/useSqlite';
+import { MdeDB } from '../../../utils';
 
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
   const [vectorType, setVectorType] = useState<'형광펜' | '북마크'>('형광펜');
-  const { navigation } = useNativeNavigation();
   const { isOpen, onOpen, onClose } = useDisclose();
-  const { color } = useBaseStyle();
   const states = useSelector((state: combineType) => state.menu) as menuStateType;
   const dispatch = useDispatch();
   const { sound, vector } = states.option;
@@ -53,6 +53,16 @@ export default function BibleScreen() {
       dispatch(menuSlice.actions.reset());
     },
   };
+
+  const { data } = useSqlite({
+    db: MdeDB,
+    sqlName: 'mbe',
+    columns: ['ASV', 'BBE'],
+    dmlType: 'SELECT',
+    conditionType: { WHERE: { BOOK: 1, JANG: 1 } },
+  });
+
+  console.log(data);
 
   return (
     <>

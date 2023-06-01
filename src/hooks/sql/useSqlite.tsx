@@ -69,7 +69,7 @@ interface Props {
   db: SQLiteDatabase;
   sqlName: string;
   columns: Array<columnType>;
-  dmlType: 'SELCT' | 'INSERT' | 'UPDATE' | 'DELETE';
+  dmlType: 'SELECT' | 'INSERT' | 'UPDATE' | 'DELETE';
   conditionType: { WHERE?: { [key: string]: string | number } };
 }
 
@@ -100,7 +100,7 @@ export const useSqlite = ({ db, sqlName, columns, dmlType, conditionType }: Prop
 
     const readSQL = () => {
       switch (dmlType) {
-        case 'SELCT':
+        case 'SELECT':
           return `SELECT ${String(columns)} FROM ${sqlName} ${readCondition()}`;
         case 'INSERT':
           return '';
