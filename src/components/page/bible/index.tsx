@@ -1,4 +1,4 @@
-import { Box, ScrollView, useDisclose } from 'native-base';
+import { useDisclose } from 'native-base';
 import FooterLayout from '../../layout/footer/footer';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import { useState } from 'react';
@@ -12,10 +12,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import PlayFooterLayout from '../../layout/footer/playFooter';
 import { menuSlice } from '../../../provider/redux/slice';
 import HighLightModal from '../../modal/highlight';
-import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import NoteModal from '../../modal/note';
-import useSqlite from '../../../hooks/sql/useSqlite';
 import { MdeDB } from '../../../utils';
+import { useSqlite } from '../../../hooks';
 
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
