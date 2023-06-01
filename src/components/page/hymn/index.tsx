@@ -13,7 +13,7 @@ export default function HymnScreen() {
           advertise: false,
         }}
       />
-      <WebView source={{ uri: `${process.env.DEV_WIEW_BASE_URL}/hymn/list` ?? '' }} />
+      <WebView source={{ uri: `${process.env.WEB_WIEW_BASE_URL}/hymn/list` ?? '' }} />
       <FooterLayout />
     </>
   );

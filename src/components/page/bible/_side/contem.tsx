@@ -1,3 +1,9 @@
+import useWebview from '../../../../hooks/webview/useWebview';
+
 export default function ContemplationSubPage() {
-  return <></>;
+  const uri = `${process.env.WEB_WIEW_BASE_URL}/bible/mook`;
+
+  const { WebView } = useWebview({ uri });
+
+  return <>{WebView}</>;
 }

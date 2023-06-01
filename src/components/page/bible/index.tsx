@@ -1,4 +1,4 @@
-import { Box, ScrollView, useDisclose } from 'native-base';
+import { useDisclose } from 'native-base';
 import FooterLayout from '../../layout/footer/footer';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import { useState } from 'react';
@@ -12,15 +12,14 @@ import { useDispatch, useSelector } from 'react-redux';
 import PlayFooterLayout from '../../layout/footer/playFooter';
 import { menuSlice } from '../../../provider/redux/slice';
 import HighLightModal from '../../modal/highlight';
-import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import NoteModal from '../../modal/note';
+import { MdeDB } from '../../../utils';
+import { useSqlite } from '../../../hooks';
 
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
   const [vectorType, setVectorType] = useState<'형광펜' | '북마크'>('형광펜');
-  const { navigation } = useNativeNavigation();
   const { isOpen, onOpen, onClose } = useDisclose();
-  const { color } = useBaseStyle();
   const states = useSelector((state: combineType) => state.menu) as menuStateType;
   const dispatch = useDispatch();
   const { sound, vector } = states.option;
@@ -54,6 +53,16 @@ export default function BibleScreen() {
     },
   };
 
+  const { data } = useSqlite({
+    db: MdeDB,
+    sqlName: 'mbe',
+    columns: ['ASV', 'BBE'],
+    dmlType: 'SELECT',
+    conditionType: { WHERE: { BOOK: 1, JANG: 1 } },
+  });
+
+  console.log(data);
+
   return (
     <>
       <HighLightModal type={vectorType} isOpen={isOpen} onClose={onClose} />
@@ -69,12 +78,10 @@ export default function BibleScreen() {
           onPress: vector
             ? (index: number) => Object.values(vectorObject)[index](index)
             : (index: number) => setMenuIndex(index),
-          advertise: true,
+          advertise: false,
         }}
       />
-      <ScrollView bg={color.white}>
-        <Box>{menuObject[Object.keys(menuObject)[menuIndex]]}</Box>
-      </ScrollView>
+      {menuObject[Object.keys(menuObject)[menuIndex]]}
       {sound ? <PlayFooterLayout /> : <FooterLayout />}
     </>
   );

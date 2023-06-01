@@ -1,10 +1,15 @@
 import { Box, Button, Checkbox, HStack, Image, Slider, Text, VStack } from 'native-base';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import { useBaseStyle } from '../../../hooks';
+import { navigationData } from '../../../utils/nav';
+import { WithLocalSvg } from 'react-native-svg';
 
 export default function SettingScreen() {
   const { color } = useBaseStyle();
 
+  const findSvg = (name: string) => {
+    return navigationData.find((data) => data.name === name)?.svg as any;
+  };
   return (
     <Box bg={color.white} height={'100%'}>
       <SectionHeaderLayout
@@ -45,12 +50,13 @@ export default function SettingScreen() {
               bg={color.white}
               accessibilityLabel="set"
               step={10}
+              height={'30px'}
             >
               <Slider.Track>
                 <Slider.FilledTrack bg={color.bible} />
               </Slider.Track>
-              <Slider.Thumb borderWidth="0" bg="transparent" size={5}>
-                <Image size={5} alt="d" source={require('../../../assets/img/ellipse.png')} />
+              <Slider.Thumb borderWidth="0" bg="transparent" size={5} height={'20px'}>
+                <Button size={5} bg={color.white} borderRadius={'full'} borderWidth={1} />
               </Slider.Thumb>
             </Slider>
           </Box>
@@ -68,8 +74,8 @@ export default function SettingScreen() {
             </Text>
           </Box>
 
-          <Box w={'15%'} safeArea={true}>
-            <Button width={66} height={33} padding={0} bg={color.bible}>
+          <Box w={'15%'} height={'100%'} flex={1} justifyContent={'center'} alignSelf={'center'}>
+            <Button padding={0} w={20} h={10} bg={color.bible}>
               다른 글꼴
             </Button>
           </Box>
@@ -87,7 +93,7 @@ export default function SettingScreen() {
             </Text>
           </Box>
 
-          <Box w={'14%'} safeArea={true}>
+          <Box w={'14%'} h={'100%'} flex={1} justifyContent={'center'} alignSelf={'baseline'}>
             <Checkbox value="" colorScheme="green">
               {''}
             </Checkbox>
@@ -102,8 +108,8 @@ export default function SettingScreen() {
 
       <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
         <HStack>
-          <Box w={'15%'} safeArea={true}>
-            <Image width={66} height={33} padding={0} alt="" />
+          <Box w={'15%'} flexDirection={'row'} justifyContent={'center'} alignSelf={'center'}>
+            <WithLocalSvg width={22} height={22} asset={findSvg('북마크')} />
           </Box>
           <Box w={'75%'} bg={color.white}>
             <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
@@ -117,8 +123,8 @@ export default function SettingScreen() {
       </VStack>
       <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
         <HStack>
-          <Box w={'15%'} safeArea={true}>
-            <Image width={66} height={33} padding={0} alt="" />
+          <Box w={'15%'} flexDirection={'row'} justifyContent={'center'} alignSelf={'center'}>
+            <WithLocalSvg width={22} height={22} asset={findSvg('형광펜')} />
           </Box>
           <Box w={'75%'} bg={color.white}>
             <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
@@ -132,8 +138,8 @@ export default function SettingScreen() {
       </VStack>
       <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
         <HStack>
-          <Box w={'15%'} safeArea={true}>
-            <Image width={66} height={33} padding={0} alt="" />
+          <Box w={'15%'} flexDirection={'row'} justifyContent={'center'} alignSelf={'center'}>
+            <WithLocalSvg width={22} height={22} asset={findSvg('즐겨찾기')} />
           </Box>
           <Box w={'75%'} bg={color.white}>
             <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
@@ -147,8 +153,8 @@ export default function SettingScreen() {
       </VStack>
       <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
         <HStack>
-          <Box w={'15%'} safeArea={true}>
-            <Image width={66} height={33} padding={0} alt="" />
+          <Box w={'15%'} flexDirection={'row'} justifyContent={'center'} alignSelf={'center'}>
+            <WithLocalSvg width={22} height={22} asset={findSvg('말씀노트')} />
           </Box>
           <Box w={'75%'} bg={color.white}>
             <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
