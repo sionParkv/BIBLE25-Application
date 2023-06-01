@@ -1,7 +1,10 @@
 import WebView from 'react-native-webview';
+import useWebview from '../../../../hooks/webview/useWebview';
 
 export default function CoreSubPage() {
-  const url = `${process.env.WEB_WIEW_BASE_URL}/bible/qa`;
+  const uri = `${process.env.WEB_WIEW_BASE_URL}/bible/qa`;
 
-  return <WebView source={{ uri: url }} />;
+  const { WebView } = useWebview({ uri });
+
+  return <>{WebView}</>;
 }

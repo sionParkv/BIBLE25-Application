@@ -1,24 +1,21 @@
 import React, { useRef, useState } from 'react';
 import { Box, ScrollView } from 'native-base';
-import { WebView } from 'react-native-webview';
 import Advertisting from '../../section/advertising';
 import Navigation from '../../section/snb';
 import HomeHeaderLayout from '../../layout/header/homeHeader';
 import FooterLayout from '../../layout/footer/footer';
+import useWebview from '../../../hooks/webview/useWebview';
 
 export default function HomeScreen() {
   const [hide, setHide] = useState<boolean>(true);
-  let webRef = useRef<WebView>(null);
 
-  const handleSetRef = (_ref: any) => {
-    webRef = _ref;
+  const uri = process.env.WEB_WIEW_BASE_URL ?? '';
+
+  const onMessage = () => {
+    setHide((pre) => !pre);
   };
-  const onMessage = (e: any) => {
-    const event = JSON.parse(e.nativeEvent.data);
-    if (event) {
-      setHide((pre) => !pre);
-    }
-  };
+
+  const { WebView } = useWebview({ uri, onMessage });
 
   return (
     <>
@@ -27,11 +24,7 @@ export default function HomeScreen() {
         <Box style={{ height: 3000 }}>
           <Advertisting />
           {hide && <Navigation />}
-          <WebView
-            webRef={handleSetRef}
-            source={{ uri: process.env.WEB_WIEW_BASE_URL ?? '' }}
-            onMessage={onMessage}
-          />
+          {WebView}
         </Box>
       </ScrollView>
       <FooterLayout />

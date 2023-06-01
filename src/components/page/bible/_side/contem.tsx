@@ -1,7 +1,9 @@
-import WebView from 'react-native-webview';
+import useWebview from '../../../../hooks/webview/useWebview';
 
 export default function ContemplationSubPage() {
-  const url = `${process.env.WEB_WIEW_BASE_URL}/bible/contemplation`;
+  const uri = `${process.env.WEB_WIEW_BASE_URL}/bible/mook`;
 
-  return <WebView source={{ uri: url }} />;
+  const { WebView } = useWebview({ uri });
+
+  return <>{WebView}</>;
 }
