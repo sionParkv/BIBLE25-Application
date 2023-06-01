@@ -5,6 +5,7 @@ import Navigation from '../../section/snb';
 import HomeHeaderLayout from '../../layout/header/homeHeader';
 import FooterLayout from '../../layout/footer/footer';
 import useWebview from '../../../hooks/webview/useWebview';
+import useDBSql from '../../../dbsql/dbsql';
 
 export default function HomeScreen() {
   const [hide, setHide] = useState<boolean>(true);
@@ -16,6 +17,8 @@ export default function HomeScreen() {
   };
 
   const { WebView } = useWebview({ uri, onMessage });
+
+  const a: any = useDBSql();
 
   return (
     <>
