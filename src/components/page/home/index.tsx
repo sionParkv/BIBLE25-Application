@@ -5,7 +5,8 @@ import Navigation from '../../section/snb';
 import HomeHeaderLayout from '../../layout/header/homeHeader';
 import FooterLayout from '../../layout/footer/footer';
 import useWebview from '../../../hooks/webview/useWebview';
-import useDBSql from '../../../dbsql/dbsql';
+import useSqlite from '../../../hooks/sql/useSqlite';
+import { MdeDB } from '../../../utils';
 
 export default function HomeScreen() {
   const [hide, setHide] = useState<boolean>(true);
@@ -16,9 +17,15 @@ export default function HomeScreen() {
     setHide((pre) => !pre);
   };
 
-  const { WebView } = useWebview({ uri, onMessage });
+  const { data } = useSqlite({
+    db: MdeDB,
+    sqlName: 'mbe',
+    columns: ['ASV', 'BBE'],
+    dmlType: 'SELCT',
+    conditionType: { WHERE: { BOOK: 1, JANG: 1 } },
+  });
 
-  const a: any = useDBSql();
+  const { WebView } = useWebview({ uri, onMessage });
 
   return (
     <>
