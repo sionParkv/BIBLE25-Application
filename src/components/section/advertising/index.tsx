@@ -1,19 +1,66 @@
-import { Box, Image } from 'native-base';
+import { Box, Image, View, Pressable } from 'native-base';
+import { useCallback, useState } from 'react';
 import { Dimensions } from 'react-native';
+import Carousel from 'react-native-snap-carousel';
 
-export default function Advertisting() {
+interface Props {
+  data: AdvertistingDataType;
+  type: 'slider' | 'img';
+}
+
+export default function Advertisting({ data, type }: Props) {
   // 해당 파트는 Api로 대체
   const windowWidth = Dimensions.get('window').width;
-
+  const [index, setIndex] = useState(0);
+  const TypeCarousel = Carousel as any;
+  const renderItem = useCallback(
+    ({ item }: { item: { imagePath: string; targetPage: string } }) => {
+      return (
+        <Pressable>
+          <Image
+            w={windowWidth}
+            h={'80px'}
+            resizeMode="stretch"
+            source={{ uri: item.imagePath }}
+            alt={item.targetPage}
+          />
+        </Pressable>
+      );
+    },
+    []
+  );
   return (
     <Box alignItems="center">
-      <Image
-        w={windowWidth}
-        h={windowWidth / 5}
-        resizeMode="stretch"
-        alt="advertising"
-        source={require('../../../assets/img/banner01.jpg')}
-      />
+      {data && (
+        <>
+          {type === 'img' && (
+            <Image
+              w={windowWidth}
+              h={'80px'}
+              resizeMode="stretch"
+              alt="advertising"
+              source={{ uri: data[0].image }}
+            />
+          )}
+          {type === 'slider' && (
+            <TypeCarousel
+              slideStyle={{ width: windowWidth, height: 80 }}
+              data={data.map((data) => ({ imagePath: data.image, targetPage: data.link }))}
+              renderItem={renderItem}
+              sliderWidth={windowWidth}
+              itemWidth={windowWidth}
+              inactiveSlideOpacity={1}
+              inactiveSlideScale={1}
+              vertical={false}
+              loop
+              autoplay
+              onSnapToItem={setIndex}
+              lockScrollWhileSnapping
+              enableMomentum
+            />
+          )}
+        </>
+      )}
     </Box>
   );
 }

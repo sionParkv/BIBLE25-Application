@@ -1,23 +1,23 @@
 import axios from 'axios';
 
 export const baseAxios = axios.create({
-  baseURL: 'https://base.com',
+  baseURL: process.env.API_BASE_URL,
 });
 
 baseAxios.interceptors.request.use(
-  config => {
+  (config) => {
     return config;
   },
-  error => {
+  (error) => {
     return Promise.reject(error);
-  },
+  }
 );
 
 baseAxios.interceptors.response.use(
-  config => {
+  (config) => {
     return config;
   },
-  error => {
+  (error) => {
     return Promise.reject(error);
-  },
+  }
 );

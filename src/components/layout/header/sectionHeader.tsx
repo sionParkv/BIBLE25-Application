@@ -168,7 +168,7 @@ export default function SectionHeaderLayout({
         <SearchBar placeholder={'검색어를 입력하세요'} buttonName={'검색'} />
       )}
       <SnbComponent />
-      {advertise && <Advertisting />}
+      {/* {advertise && <Advertisting />} */}
     </>
   );
 }
