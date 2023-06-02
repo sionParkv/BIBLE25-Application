@@ -5,9 +5,13 @@ import Navigation from '../../section/snb';
 import HomeHeaderLayout from '../../layout/header/homeHeader';
 import FooterLayout from '../../layout/footer/footer';
 import useWebview from '../../../hooks/webview/useWebview';
+import { useSwrFetcher } from '../../../hooks';
+import { api } from '../../../api/define';
 
 export default function HomeScreen() {
   const [hide, setHide] = useState<boolean>(true);
+
+  const { data } = useSwrFetcher({ apiUrl: api.GET_MARKET_URL });
 
   const uri = process.env.WEB_WIEW_BASE_URL ?? '';
 
@@ -20,8 +24,9 @@ export default function HomeScreen() {
     <>
       <HomeHeaderLayout />
       <ScrollView>
-        <Box style={{ height: 3000 }}>
-          <Advertisting />
+        <Box style={{ height: 3400 }}>
+          <Advertisting data={data} type={'slider'} />
+
           {hide && <Navigation />}
           {WebView}
         </Box>
