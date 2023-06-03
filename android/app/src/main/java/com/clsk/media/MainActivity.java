@@ -1,4 +1,4 @@
-package com.bible_app_project;
+package com.clsk.media;
 
 import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;
@@ -13,7 +13,7 @@ public class MainActivity extends ReactActivity {
    */
   @Override
   protected String getMainComponentName() {
-    return "bible_app_project";
+    return "media";
   }
 
   /**
