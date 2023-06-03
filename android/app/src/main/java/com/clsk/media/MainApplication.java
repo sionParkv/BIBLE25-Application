@@ -1,4 +1,5 @@
-package com.bible_app_project;
+package com.clsk.media;
+
 
 import android.app.Application;
 import com.facebook.react.PackageList;
