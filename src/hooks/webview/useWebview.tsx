@@ -47,6 +47,7 @@ export const useWebview = ({
         source={{ uri }}
         onMessage={onReadMessage}
         onLoadProgress={onLoadProgress}
+        javaScriptEnabled={true}
       />
     ),
   };

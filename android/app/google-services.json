@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "148635280954",
+    "project_id": "bible-app-project",
+    "storage_bucket": "bible-app-project.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:148635280954:android:dca6b6ed6b95bec8b3f703",
+        "android_client_info": {
+          "package_name": "com.clsk.media"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "148635280954-terrd6q034n1fl2og1t8lac8gthlshi0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAgy2vBGwLGWsF9Wc1vJ1_vUTHwB-E26fo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "148635280954-terrd6q034n1fl2og1t8lac8gthlshi0.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
