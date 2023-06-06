@@ -1,4 +1,10 @@
 {
-  "name": "bible_app_project",
-  "displayName": "bible_app_project"
+  "android": {
+    "name": "media",
+    "displayName": "media"
+  },
+  "ios": {
+    "name": "bible25app",
+    "displayName": "bible25app"
+  }
 }
