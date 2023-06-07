@@ -1,10 +1,18 @@
-import { Box, ScrollView } from 'native-base';
+import { Box, ScrollView, StatusBar } from 'native-base';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import BibleFlatList from '../../section/flatList';
-import { useBaseStyle } from '../../../hooks';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
+import { useState } from 'react';
+import useWebview from '../../../hooks/webview/useWebview';
 
 export default function BibleStudyScreen() {
   const { color } = useBaseStyle();
+  const [pageStatus, setPageStatus] = useState({
+    uri: `${process.env.WEB_WIEW_BASE_URL}/lab`,
+    name: '성경 연구',
+  });
+  const { navigation, route } = useNativeNavigation();
+
   const data = [
     '매튜 헨리',
     '벵겔신약',
@@ -22,19 +30,27 @@ export default function BibleStudyScreen() {
     '그레이스 말씀동산',
     '7단계 성경연구',
   ];
+
+  const onMessage = (event: any) => {
+    event?.side && navigation.toggleDrawer();
+    /*  setPageStatus({ name: content, uri: url }); */
+  };
+
+  const { WebView } = useWebview({ uri: pageStatus.uri, onMessage });
+
   return (
     <>
-      <SectionHeaderLayout
+      <StatusBar barStyle="light-content" />
+      <Box safeAreaTop bg={color.status} />
+      {/* <SectionHeaderLayout
         {...{
-          name: '성경연구',
-          type: 'drawer',
+          name: pageStatus.name,
+          type: pageStatus.uri === 'http://192.168.0.107:3000/lab' ? 'drawer' : 'back',
           darkmode: false,
           advertise: false,
         }}
-      />
-      <ScrollView bg={color.white}>
-        <BibleFlatList datas={data} />
-      </ScrollView>
+      /> */}
+      {WebView}
     </>
   );
 }

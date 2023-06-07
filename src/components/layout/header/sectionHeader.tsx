@@ -4,7 +4,6 @@ import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import ChapterListBtn from '../../section/chapterListBtn';
 import VerseListBtn from '../../section/verseListBtn';
 import BibleMenu from '../../section/bibleMenu';
-import Advertisting from '../../section/advertising';
 import SearchBar from '../../section/search';
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
@@ -18,7 +17,6 @@ interface Props {
   index?: number;
   bibleMenu?: menuStateType;
   onPress?: (index: number) => void;
-  advertise: boolean;
 }
 
 export default function SectionHeaderLayout({
@@ -29,7 +27,6 @@ export default function SectionHeaderLayout({
   index: mIndex,
   bibleMenu,
   onPress,
-  advertise,
 }: Props) {
   const { color } = useBaseStyle();
 
@@ -119,7 +116,7 @@ export default function SectionHeaderLayout({
         borderBottomStyle={bibleMenu?.option.search ? 'solid' : 'none'}
       >
         <VStack>
-          <HStack alignItems="center">
+          <HStack alignItems="center" height={'40px'}>
             {type === 'drawer' && (
               <IconButton
                 borderRadius="full"
@@ -168,7 +165,6 @@ export default function SectionHeaderLayout({
         <SearchBar placeholder={'검색어를 입력하세요'} buttonName={'검색'} />
       )}
       <SnbComponent />
-      {/* {advertise && <Advertisting />} */}
     </>
   );
 }

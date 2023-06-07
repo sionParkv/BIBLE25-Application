@@ -5,7 +5,7 @@ import { WebViewProgressEvent } from 'react-native-webview/lib/WebViewTypes';
 interface Props {
   uri: string;
   onMessage?: (event?: any) => void;
-  onPostMessage?: () => string;
+  onPostMessage?: (event?: any) => any;
 }
 
 type returnType = {
@@ -20,10 +20,11 @@ export const useWebview = ({
   },
 }: Props): returnType => {
   let webRef = useRef<WebView>(null);
-
   const handleSetRef = (_ref: any) => {
     webRef = _ref;
   };
+
+  console.log();
 
   const onReadMessage = (e: WebViewMessageEvent) => {
     const event = JSON.parse(e.nativeEvent.data);
@@ -35,7 +36,8 @@ export const useWebview = ({
   const onLoadProgress = (e: WebViewProgressEvent) => {
     if (e.nativeEvent.progress === 1) {
       if (webRef.current) {
-        webRef.current.postMessage(onPostMessage());
+        webRef.current?.goBack();
+        webRef.current.postMessage(onPostMessage(e));
       }
     }
   };
