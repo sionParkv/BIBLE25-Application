@@ -2,7 +2,7 @@ import { Box, Image, View, Pressable } from 'native-base';
 import { useCallback, useState } from 'react';
 import { Dimensions } from 'react-native';
 import Carousel from 'react-native-snap-carousel';
-
+import { isEmpty } from 'lodash';
 interface Props {
   data: AdvertistingDataType;
   type: 'slider' | 'img';
@@ -13,6 +13,7 @@ export default function Advertisting({ data, type }: Props) {
   const windowWidth = Dimensions.get('window').width;
   const [index, setIndex] = useState(0);
   const TypeCarousel = Carousel as any;
+
   const renderItem = useCallback(
     ({ item }: { item: { imagePath: string; targetPage: string } }) => {
       return (
@@ -31,7 +32,7 @@ export default function Advertisting({ data, type }: Props) {
   );
   return (
     <Box alignItems="center">
-      {data && (
+      {!isEmpty(data) && (
         <>
           {type === 'img' && (
             <Image
@@ -39,7 +40,7 @@ export default function Advertisting({ data, type }: Props) {
               h={'80px'}
               resizeMode="stretch"
               alt="advertising"
-              source={{ uri: data[0].image }}
+              source={{ uri: data?.[0]?.image }}
             />
           )}
           {type === 'slider' && (

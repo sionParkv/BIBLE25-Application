@@ -1,22 +1,27 @@
-import React, { useEffect } from 'react';
+import React, { memo, useEffect } from 'react';
 import { FrameProvider } from './src/provider/baseFrame/FrameProvider';
 import { Navigator } from './src/components/navigator';
 import ReduxProvider from './src/provider/redux/ReduxProvider';
-import { FbBackgrdMsgHandler, FbDeviceHandler, FbGetFcmToken } from './src/utils/firebase';
-import messaging, { FirebaseMessagingTypes } from '@react-native-firebase/messaging';
-import { Alert } from 'react-native';
+import {
+  FbBackgrdMsgHandler,
+  FbDeviceHandler,
+  FbGetFcmToken,
+  iosHeadlessCheck,
+  requestUserPermission,
+} from './src/utils/firebase';
+import { PERMISSIONS, check } from 'react-native-permissions';
+import { Platform } from 'react-native';
 
-FbBackgrdMsgHandler();
-FbDeviceHandler();
+/* FbBackgrdMsgHandler(); */
 function App(): JSX.Element {
-  FbGetFcmToken();
-
   useEffect(() => {
-    const unsubscribe = messaging().onMessage(async (remoteMessage) => {
-      Alert.alert('A new FCM message arrived!', JSON.stringify(remoteMessage));
-    });
+    requestUserPermission();
+    FbDeviceHandler();
 
-    return unsubscribe;
+    async () => {
+      console.log(await FbGetFcmToken());
+      console.log(await iosHeadlessCheck());
+    };
   }, []);
 
   return (
