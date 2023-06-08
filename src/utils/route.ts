@@ -5,6 +5,7 @@ import HomeScreen from '../components/page/home';
 import HymnScreen from '../components/page/hymn';
 import PhotoDetailScreen from '../components/page/photo';
 import SettingSrceen from '../components/page/setting';
+import WordScreen from '../components/page/words';
 
 export const route = [
   {
@@ -34,5 +35,9 @@ export const route = [
   {
     name: 'BibleStudyScreen',
     component: BibleStudyScreen,
+  },
+  {
+    name: 'WordScreen',
+    component: WordScreen,
   },
 ];

@@ -8,6 +8,6 @@ type menuStateType = {
 };
 
 type indexStateType = {
-  step: string;
-  varse: string;
+  BOOK: string;
+  JANG: string;
 };

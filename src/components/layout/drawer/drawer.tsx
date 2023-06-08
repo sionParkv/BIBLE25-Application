@@ -6,6 +6,7 @@ import { Pressable, Animated } from 'react-native';
 import { WithLocalSvg } from 'react-native-svg';
 import { navigationData, upDownIcon } from '../../../utils/nav';
 import { useEffect, useReducer, useRef, useState } from 'react';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 interface Props {
   props: DrawerContentComponentProps;
 }
@@ -121,14 +122,16 @@ export default function DrawerLayout({ props }: Props) {
           icon={<Icon name="close" color={color.white} size={20} />}
           onPress={onClose}
         />
-        <Text
-          fontSize={'24px'}
-          marginTop={'30px'}
-          fontFamily={'S-CoreDream-6Bold'}
-          style={{ color: color.white, textAlignVertical: 'top' }}
-        >
-          바이블25
-        </Text>
+        <TouchableOpacity onPress={() => onMenuPress('HomeScreen', '')}>
+          <Text
+            fontSize={'24px'}
+            marginTop={'30px'}
+            fontFamily={'S-CoreDream-6Bold'}
+            style={{ color: color.white, textAlignVertical: 'top' }}
+          >
+            바이블 25
+          </Text>
+        </TouchableOpacity>
       </Box>
       <DrawerContentScrollView {...props} contentContainerStyle={{ paddingTop: 0 }}>
         <ListComponent />

@@ -2,7 +2,11 @@ import { Avatar, Box, HStack, Heading, Spacer, Text, VStack } from 'native-base'
 import { useBaseStyle } from '../../../../hooks';
 import BibleFlatList from '../../../section/flatList';
 
-export default function ChapterSubPage() {
+interface Props {
+  onPress: (index: number) => void;
+}
+
+export default function ChapterSubPage({ onPress }: Props) {
   const data = [
     '창세기',
     '출애굽기',
@@ -23,7 +27,7 @@ export default function ChapterSubPage() {
 
   return (
     <Box>
-      <BibleFlatList datas={data} />
+      <BibleFlatList datas={data} onPress={onPress} />
     </Box>
   );
 }

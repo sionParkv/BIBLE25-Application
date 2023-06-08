@@ -4,22 +4,24 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 
 interface Props {
   datas: string[];
+  onPress: (index: number) => void;
 }
 
-export default function BibleFlatList({ datas }: Props) {
+export default function BibleFlatList({ datas, onPress }: Props) {
   const { color } = useBaseStyle();
 
   return (
     <FlatList
       data={datas}
-      renderItem={({ item }) => (
-        <TouchableOpacity>
+      renderItem={({ item, index }) => (
+        <TouchableOpacity onPress={() => onPress(index + 1)}>
           <Box
             borderBottomWidth="1"
             _dark={{
               borderColor: 'muted.50',
             }}
             borderColor={color.status}
+            bg={color.white}
             pl={['0', '4']}
             pr={['0', '5']}
             py="2"

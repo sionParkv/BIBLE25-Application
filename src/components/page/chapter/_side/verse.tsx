@@ -1,8 +1,10 @@
-import { Avatar, Box, Button, FlatList, HStack, Heading, Spacer, Text, VStack } from 'native-base';
+import { Button, HStack, Text, VStack } from 'native-base';
 import { useBaseStyle } from '../../../../hooks';
 import { useState } from 'react';
-
-export default function VerseSubPage() {
+interface Props {
+  onPress: (index: number) => void;
+}
+export default function VerseSubPage({ onPress }: Props) {
   const { color } = useBaseStyle();
 
   const [checked, setChecked] = useState<number>(0);
@@ -15,10 +17,6 @@ export default function VerseSubPage() {
   for (let i = 0; i < divide; i++) {
     newArray.push(numbers.splice(0, 10));
   }
-
-  const onPress = (index: number) => {
-    setChecked(index);
-  };
 
   return (
     <VStack h={'100%'} marginTop={4}>
