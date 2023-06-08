@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import ChapterSubPage from './_side/chapter';
 import VerseSubPage from './_side/verse';
 import { Box } from 'native-base';
-import { useBaseStyle, useNativeNavigation } from '../../../hooks';
-import { useDispatch } from 'react-redux';
+import { useBaseStyle, useNativeNavigation, useSqlite } from '../../../hooks';
+import { useDispatch, useSelector } from 'react-redux';
 import { indexSlice } from '../../../provider/redux/slice';
+import { bookmark } from '../../../utils';
 
 export default function ChapterScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
@@ -13,7 +14,9 @@ export default function ChapterScreen() {
 
   const { color } = useBaseStyle();
 
-  const { navigation } = useNativeNavigation();
+  const { navigation, route } = useNativeNavigation();
+
+  const chapterState = useSelector((state: combineType) => state.index) as indexStateType;
 
   const dispatch = useDispatch();
 
@@ -22,15 +25,29 @@ export default function ChapterScreen() {
     setMenuIndex(1);
   };
 
+  useEffect(() => {
+    setMenuIndex(0);
+  }, [route]);
+
   const onPressJang = (index: number) => {
     dispatch(indexSlice.actions.change({ BOOK: selectBook, JANG: index }));
     navigation.navigate('BibleScreen', {});
     setMenuIndex(0);
   };
 
+  const { data: sqlData } = useSqlite({
+    db: bookmark,
+    sqlName: 'book_progress',
+    columns: ['jang'],
+    dmlType: 'SELECT',
+    conditionType: { WHERE: { book: selectBook } },
+  });
+
   const menuObject: { [key: string]: JSX.Element } = {
     ['성경']: <ChapterSubPage onPress={onPressBook} />,
-    ['장']: <VerseSubPage onPress={onPressJang} />,
+    ['장']: (
+      <VerseSubPage data={sqlData?.map((data: any) => data.jang) ?? []} onPress={onPressJang} />
+    ),
   };
 
   return (
