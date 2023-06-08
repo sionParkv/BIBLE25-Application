@@ -18,11 +18,11 @@ export const MdeDB = SQLite.openDatabase(
   errorLog
 );
 
-export const DB = SQLite.openDatabase(
+export const godtubeBibleDB = SQLite.openDatabase(
   {
-    name: 'mbe',
+    name: 'godtube_bible',
     location: 'default',
-    createFromLocation: '~www/other.sqlite',
+    createFromLocation: '~www/godtube_bible.db',
   },
   successLog,
   errorLog

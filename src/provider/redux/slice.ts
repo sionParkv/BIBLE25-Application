@@ -20,8 +20,8 @@ export const menuSlice = createSlice({
 export const indexSlice = createSlice({
   name: 'index',
   initialState: {
-    step: '',
-    varse: '',
+    BOOK: 1,
+    JANG: 1,
   },
   reducers: {
     change: (state, action) => {
