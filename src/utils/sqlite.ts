@@ -27,3 +27,13 @@ export const godtubeBibleDB = SQLite.openDatabase(
   successLog,
   errorLog
 );
+
+export const bookmark = SQLite.openDatabase(
+  {
+    name: 'bookmark',
+    location: 'default',
+    createFromLocation: '~www/bookmark.sqlite',
+  },
+  successLog,
+  errorLog
+);

@@ -22,7 +22,7 @@ export default function BibleSubPage() {
   const { data: sqlData } = useSqlite({
     db: godtubeBibleDB,
     sqlName: sqlNames,
-    columns: ['content', '_id'],
+    columns: ['content'],
     dmlType: 'SELECT',
     conditionType: { WHERE: chapterState },
   });
@@ -39,14 +39,16 @@ export default function BibleSubPage() {
           <VStack>
             {!!sqlData &&
               sqlNames.map((name) =>
-                sqlData[name].map(({ content, bname, _id }: { [key: string]: string | number }) => (
-                  <HStack margin={1} key={bname}>
-                    <Text style={{ color: color.bible }} marginRight={1} fontWeight={900}>
-                      {_id}
-                    </Text>
-                    <Text fontWeight={400}>{content}</Text>
-                  </HStack>
-                ))
+                sqlData[name].map(
+                  ({ content }: { [key: string]: string | number }, index: number) => (
+                    <HStack margin={1} key={`key_${index}`}>
+                      <Text style={{ color: color.bible }} marginRight={1} fontWeight={900}>
+                        {1 + index}
+                      </Text>
+                      <Text fontWeight={400}>{content}</Text>
+                    </HStack>
+                  )
+                )
               )}
 
             <PageBar onOffset={onOffsetReset} />

@@ -73,7 +73,7 @@ export const useSqlite = ({ db, sqlName, columns, dmlType, conditionType }: Prop
 
   useEffect(() => {
     typeEvent();
-  }, [conditionType]);
+  }, [conditionType.WHERE]);
   return { data };
 };
 

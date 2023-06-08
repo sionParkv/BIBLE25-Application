@@ -3,20 +3,34 @@ import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import ChapterSubPage from './_side/chapter';
 import VerseSubPage from './_side/verse';
 import { Box } from 'native-base';
-import { useBaseStyle } from '../../../hooks';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
+import { useDispatch } from 'react-redux';
+import { indexSlice } from '../../../provider/redux/slice';
 
 export default function ChapterScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
+  const [selectBook, setSelectBook] = useState<number>(0);
 
   const { color } = useBaseStyle();
 
-  const menuObject: { [key: string]: JSX.Element } = {
-    ['성경']: <ChapterSubPage />,
-    ['장']: <VerseSubPage />,
+  const { navigation } = useNativeNavigation();
+
+  const dispatch = useDispatch();
+
+  const onPressBook = (index: number) => {
+    setSelectBook(index);
+    setMenuIndex(1);
   };
 
-  const onPress = (index: number) => {
-    setMenuIndex(index);
+  const onPressJang = (index: number) => {
+    dispatch(indexSlice.actions.change({ BOOK: selectBook, JANG: index }));
+    navigation.navigate('BibleScreen', {});
+    setMenuIndex(0);
+  };
+
+  const menuObject: { [key: string]: JSX.Element } = {
+    ['성경']: <ChapterSubPage onPress={onPressBook} />,
+    ['장']: <VerseSubPage onPress={onPressJang} />,
   };
 
   return (
@@ -29,7 +43,7 @@ export default function ChapterScreen() {
           advertise: false,
           list: Object.keys(menuObject),
           index: menuIndex,
-          onPress: onPress,
+          onPress: () => {},
         }}
       />
       <Box
