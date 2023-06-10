@@ -24,8 +24,6 @@ export const useWebview = ({
     webRef = _ref;
   };
 
-  console.log();
-
   const onReadMessage = (e: WebViewMessageEvent) => {
     const event = JSON.parse(e.nativeEvent.data);
     if (event) {

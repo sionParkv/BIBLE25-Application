@@ -40,7 +40,7 @@ export const navigationData: navigationDataType = [
       {
         name: '말씀따라',
         svg: m_01_01,
-        route: 'HomeScreen',
+        route: 'WordScreen',
       },
       {
         name: '칼럼',
@@ -173,7 +173,7 @@ export const sectionNavigationData = [
     {
       name: '말씀따라',
       img: require('../assets/img/main_m_05.png'),
-      route: 'HomeScreen',
+      route: 'WordScreen',
     },
     {
       name: '칼럼',
