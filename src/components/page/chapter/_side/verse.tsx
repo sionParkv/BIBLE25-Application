@@ -2,6 +2,7 @@ import { Button, HStack, Text, VStack } from 'native-base';
 import { useBaseStyle } from '../../../../hooks';
 import { useState } from 'react';
 interface Props {
+  data: any[];
   onPress: (index: number) => void;
 }
 export default function VerseSubPage({ onPress }: Props) {
