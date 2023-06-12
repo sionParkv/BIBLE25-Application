@@ -39,7 +39,10 @@ export const useWebview = ({
       }
     }
   };
-
+  const handleWebViewError = (syntheticEvent: any) => {
+    const { nativeEvent } = syntheticEvent;
+    console.error('WebView error:', nativeEvent);
+  };
   return {
     WebView: (
       <WebView
@@ -48,6 +51,7 @@ export const useWebview = ({
         onMessage={onReadMessage}
         onLoadProgress={onLoadProgress}
         javaScriptEnabled={true}
+        onError={handleWebViewError}
       />
     ),
   };
