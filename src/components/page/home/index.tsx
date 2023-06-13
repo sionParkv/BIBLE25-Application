@@ -5,13 +5,13 @@ import Navigation from '../../section/snb';
 import HomeHeaderLayout from '../../layout/header/homeHeader';
 import FooterLayout from '../../layout/footer/footer';
 import useWebview from '../../../hooks/webview/useWebview';
-import { useSwrFetcher } from '../../../hooks';
+import { useSwrFetcher, useSwrMutate } from '../../../hooks';
 import { api } from '../../../api/define';
 
 export default function HomeScreen() {
   const [hide, setHide] = useState<boolean>(true);
 
-  const { data } = useSwrFetcher({ apiUrl: api.GET_MARKET_URL });
+  const { data } = useSwrMutate({ apiUrl: api.POST_MARKET_NATIVE_HOME, res: { page: 1 } });
 
   const uri = process.env.WEB_WIEW_BASE_URL ?? '';
 

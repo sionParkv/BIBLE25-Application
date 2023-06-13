@@ -1,3 +1,4 @@
 export const api = {
-  GET_MARKET_URL: 'market/native/home',
+  POST_MARKET_NATIVE_HOME: '/market/native',
+  POST_MARKET_NATIVE_BIBLE: '/market/bible',
 };

@@ -1,6 +1,5 @@
-import { useEffect, useState, memo } from 'react';
+import { useEffect, useState, memo, useMemo } from 'react';
 import { SQLiteDatabase } from 'react-native-sqlite-storage';
-import { isEmpty } from 'lodash';
 type columnType = '*' | '_id' | 'book' | 'jang' | 'jul' | 'bibletype' | 'content' | 'bname';
 interface Props {
   db: SQLiteDatabase;
@@ -11,9 +10,10 @@ interface Props {
 }
 
 export const useSqlite = ({ db, sqlName, columns, dmlType, conditionType }: Props) => {
-  const [data, setData] = useState<any>();
+  const [data, setData] = useState<any | any[]>(typeof sqlName === 'string' ? [] : null);
+  const [bindeSqlName, setBindSqlName] = useState<string | Array<string>>(sqlName);
 
-  const readCondition = () => {
+  const defineCondition = () => {
     for (const obj of Object.entries(conditionType)) {
       const [key, value] = obj;
       switch (key) {
@@ -21,19 +21,17 @@ export const useSqlite = ({ db, sqlName, columns, dmlType, conditionType }: Prop
           const valueObj = Object.entries(value).map(([key, value]) => {
             return `${key}=${value}`;
           });
-
-          return `${key} ${String(valueObj).replaceAll(',', ' and ')}`;
+          return `${key} ${String(valueObj).replaceAll(/,/g, ' and ')}`;
 
         default:
-          return '';
+          return;
       }
     }
   };
-
-  const readSQL = (name: string) => {
+  const defineSQL = (name: string) => {
     switch (dmlType) {
       case 'SELECT':
-        return `SELECT ${String(columns)} FROM ${name} ${readCondition()}`;
+        return `SELECT ${String(columns)} FROM ${name} `;
       case 'INSERT':
         return '';
       case 'UPDATE':
@@ -45,11 +43,13 @@ export const useSqlite = ({ db, sqlName, columns, dmlType, conditionType }: Prop
     }
   };
 
-  const typeEvent = () => {
-    if (typeof sqlName === 'string') {
+  useMemo(() => {
+    if (typeof bindeSqlName === 'string') {
       try {
         db.transaction((tx) => {
-          tx.executeSql(readSQL(typeof sqlName === 'string' ? sqlName : ''), [], (tx, results) => {
+          const sql = `${defineSQL(bindeSqlName)} ${defineCondition()}`;
+          console.log('loop1', sql);
+          tx.executeSql(sql, [], (tx, results) => {
             setData(results.rows.raw());
           });
         });
@@ -57,10 +57,12 @@ export const useSqlite = ({ db, sqlName, columns, dmlType, conditionType }: Prop
         console.log(e);
       }
     } else {
-      sqlName.map((name) => {
+      bindeSqlName.map((name) => {
         try {
           db.transaction((tx) => {
-            tx.executeSql(readSQL(name), [], (tx, results) => {
+            const sql = `${defineSQL(name)} ${defineCondition()}`;
+            console.log('loop2', sql);
+            tx.executeSql(sql, [], (tx, results) => {
               setData((pre: any) => ({ ...pre, [name]: results.rows.raw() }));
             });
           });
@@ -69,11 +71,8 @@ export const useSqlite = ({ db, sqlName, columns, dmlType, conditionType }: Prop
         }
       });
     }
-  };
+  }, [bindeSqlName, conditionType.WHERE]);
 
-  useEffect(() => {
-    typeEvent();
-  }, [conditionType.WHERE]);
   return { data };
 };
 

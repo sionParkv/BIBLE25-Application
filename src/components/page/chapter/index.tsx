@@ -16,12 +16,24 @@ export default function ChapterScreen() {
 
   const { navigation, route } = useNativeNavigation();
 
-  const chapterState = useSelector((state: combineType) => state.index) as indexStateType;
+  const { BOOK } = useSelector((state: combineType) => state.index) as indexStateType;
+
+  const [condition, setCondition] = useState<{ [key: string]: number | string }>({ book: 1 });
+
+  const { data } = useSqlite({
+    db: bookmark,
+    sqlName: 'book_progress',
+    columns: ['jang'],
+    dmlType: 'SELECT',
+    conditionType: { WHERE: condition },
+  });
 
   const dispatch = useDispatch();
 
   const onPressBook = (index: number) => {
     setSelectBook(index);
+    setCondition({ book: index });
+
     setMenuIndex(1);
   };
 
@@ -35,19 +47,9 @@ export default function ChapterScreen() {
     setMenuIndex(0);
   };
 
-  const { data: sqlData } = useSqlite({
-    db: bookmark,
-    sqlName: 'book_progress',
-    columns: ['jang'],
-    dmlType: 'SELECT',
-    conditionType: { WHERE: { book: selectBook } },
-  });
-
   const menuObject: { [key: string]: JSX.Element } = {
     ['성경']: <ChapterSubPage onPress={onPressBook} />,
-    ['장']: (
-      <VerseSubPage data={sqlData?.map((data: any) => data.jang) ?? []} onPress={onPressJang} />
-    ),
+    ['장']: <VerseSubPage data={data?.map((data: any) => data.jang) ?? []} onPress={onPressJang} />,
   };
 
   return (

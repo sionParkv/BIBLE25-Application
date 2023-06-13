@@ -1,7 +1,7 @@
 import { useDisclose } from 'native-base';
 import FooterLayout from '../../layout/footer/footer';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import BibleSubPage from './_side/bible';
 import StudySubPage from './_side/study';
 import CoreSubPage from './_side/core';

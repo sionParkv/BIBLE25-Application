@@ -2,21 +2,19 @@ import { Button, HStack, Text, VStack } from 'native-base';
 import { useBaseStyle } from '../../../../hooks';
 import { useState } from 'react';
 interface Props {
-  data: any[];
+  data: number[];
   onPress: (index: number) => void;
 }
-export default function VerseSubPage({ onPress }: Props) {
+export default function VerseSubPage({ data, onPress }: Props) {
   const { color } = useBaseStyle();
 
   const [checked, setChecked] = useState<number>(0);
 
-  const numbers = Array.from({ length: 40 }).map((_, index) => index + 1);
-
-  const divide = Math.floor(numbers.length / 10) + (Math.floor(numbers.length % 10) > 0 ? 1 : 0);
+  const divide = Math.floor(data.length / 10) + (Math.floor(data.length % 10) > 0 ? 1 : 0);
   const newArray = [];
 
   for (let i = 0; i < divide; i++) {
-    newArray.push(numbers.splice(0, 10));
+    newArray.push(data.splice(0, 10));
   }
 
   return (
