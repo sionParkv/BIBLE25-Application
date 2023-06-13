@@ -150,13 +150,13 @@ export default function SectionHeaderLayout({
             >
               {name}
             </Text>
-            {bibleMenu && <ChapterListBtn onPress={onChapNavigate} />}
+            {route.name === 'BibleScreen' && <ChapterListBtn onPress={onChapNavigate} />}
           </HStack>
 
-          {bibleMenu && (
-            <HStack alignItems="center">
-              <VerseListBtn />
-              <BibleMenu />
+          {(bibleMenu || route.name === 'BibleScreen') && (
+            <HStack alignItems="center" minH={'25px'}>
+              {route.name === 'BibleScreen' && <VerseListBtn />}
+              {bibleMenu && <BibleMenu />}
             </HStack>
           )}
         </VStack>

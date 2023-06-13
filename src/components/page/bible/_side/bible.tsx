@@ -1,12 +1,13 @@
 import { Box, HStack, Text, VStack } from 'native-base';
-import { useBaseStyle, useSqlite, useSwrFetcher, useSwrMutate } from '../../../../hooks';
+import { useBaseStyle, useNativeNavigation, useSqlite, useSwrMutate } from '../../../../hooks';
 import PageBar from '../../../section/pagebar';
 import Advertisting from '../../../section/advertising';
 import { api } from '../../../../api/define';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { godtubeBibleDB } from '../../../../utils';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ScrollView } from 'react-native-gesture-handler';
+import { indexSlice } from '../../../../provider/redux/slice';
 
 export default function BibleSubPage() {
   const { color } = useBaseStyle();
@@ -14,6 +15,8 @@ export default function BibleSubPage() {
   const [sqlNames, setSqlNames] = useState<string[]>(['bible_krv']);
 
   const chapterState = useSelector((state: combineType) => state.index) as indexStateType;
+
+  const { route } = useNativeNavigation();
 
   const { data: imgData, onMutate } = useSwrMutate({
     apiUrl: api.POST_MARKET_NATIVE_BIBLE,

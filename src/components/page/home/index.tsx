@@ -5,7 +5,7 @@ import Navigation from '../../section/snb';
 import HomeHeaderLayout from '../../layout/header/homeHeader';
 import FooterLayout from '../../layout/footer/footer';
 import useWebview from '../../../hooks/webview/useWebview';
-import { useNativeNavigation, useSwrFetcher, useSwrMutate } from '../../../hooks';
+import { useNativeNavigation, useSwrMutate } from '../../../hooks';
 import { api } from '../../../api/define';
 
 export default function HomeScreen() {
@@ -20,7 +20,7 @@ export default function HomeScreen() {
   const onMessage = (event: any) => {
     const { url } = event;
 
-    url && navigation.navigate('WordScreen', { data: { uri: url } });
+    url && navigation.navigate('WordScre1en', { data: { uri: url } });
   };
   const { WebView } = useWebview({ uri, onMessage });
 

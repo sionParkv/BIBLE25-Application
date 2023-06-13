@@ -11,7 +11,7 @@ export default function WordScreen() {
   useEffect(() => {
     const data = route.params as any;
     const uri = data.data?.uri;
-    uri && setUri(uri);
+    uri ? setUri(uri) : setUri(`${process.env.WEB_WIEW_BASE_URL}/malsumlist`);
   }, [route]);
 
   const onMessage = (event: any) => {

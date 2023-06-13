@@ -66,12 +66,12 @@ export default function BibleScreen() {
       <NoteModal pageName={'말씀 노트'} verseName={name} />
       <SectionHeaderLayout
         {...{
+          ...(Object.keys(menuObject)[menuIndex] === '성경' && { bibleMenu: states }),
           name: name,
           type: 'drawer',
           darkmode: false,
           list: vector ? Object.keys(vectorObject) : Object.keys(menuObject),
           index: menuIndex,
-          bibleMenu: states,
           onPress: vector
             ? (index: number) => Object.values(vectorObject)[index](index)
             : (index: number) => setMenuIndex(index),

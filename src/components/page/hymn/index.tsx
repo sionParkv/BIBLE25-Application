@@ -1,6 +1,5 @@
 import WebView from 'react-native-webview';
 import FooterLayout from '../../layout/footer/footer';
-import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import useWebview from '../../../hooks/webview/useWebview';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { Box, StatusBar } from 'native-base';
