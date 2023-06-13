@@ -1,7 +1,7 @@
 import { useDisclose } from 'native-base';
 import FooterLayout from '../../layout/footer/footer';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import BibleSubPage from './_side/bible';
 import StudySubPage from './_side/study';
 import CoreSubPage from './_side/core';
@@ -13,6 +13,7 @@ import PlayFooterLayout from '../../layout/footer/playFooter';
 import { menuSlice } from '../../../provider/redux/slice';
 import HighLightModal from '../../modal/highlight';
 import NoteModal from '../../modal/note';
+import { BibleStepNames } from '../../../utils/define';
 
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
@@ -22,6 +23,9 @@ export default function BibleScreen() {
   const { isOpen, onOpen, onClose } = useDisclose();
 
   const states = useSelector((state: combineType) => state.menu) as menuStateType;
+
+  const { BOOK, JANG } = useSelector((state: combineType) => state.index) as indexStateType;
+  const name = `${BibleStepNames[Number(BOOK) - 1]} ${JANG}장`;
 
   const dispatch = useDispatch();
 
@@ -59,15 +63,15 @@ export default function BibleScreen() {
   return (
     <>
       <HighLightModal type={vectorType} isOpen={isOpen} onClose={onClose} />
-      <NoteModal pageName={'말씀 노트'} verseName={'창세기 1장'} />
+      <NoteModal pageName={'말씀 노트'} verseName={name} />
       <SectionHeaderLayout
         {...{
-          name: '창세기 1장',
+          ...(Object.keys(menuObject)[menuIndex] === '성경' && { bibleMenu: states }),
+          name: name,
           type: 'drawer',
           darkmode: false,
           list: vector ? Object.keys(vectorObject) : Object.keys(menuObject),
           index: menuIndex,
-          bibleMenu: states,
           onPress: vector
             ? (index: number) => Object.values(vectorObject)[index](index)
             : (index: number) => setMenuIndex(index),

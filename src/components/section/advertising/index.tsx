@@ -4,7 +4,12 @@ import { Dimensions } from 'react-native';
 import Carousel from 'react-native-snap-carousel';
 import { isEmpty } from 'lodash';
 interface Props {
-  data: AdvertistingDataType;
+  data: AdvertistingDataType & {
+    id: number;
+    image: string;
+    link: string;
+    title: string;
+  };
   type: 'slider' | 'img';
 }
 
@@ -40,7 +45,7 @@ export default function Advertisting({ data, type }: Props) {
               h={'80px'}
               resizeMode="stretch"
               alt="advertising"
-              source={{ uri: data?.[0]?.image }}
+              source={{ uri: data.image }}
             />
           )}
           {type === 'slider' && (
@@ -56,8 +61,8 @@ export default function Advertisting({ data, type }: Props) {
               loop
               autoplay
               onSnapToItem={setIndex}
-              lockScrollWhileSnapping
-              enableMomentum
+              /* lockScrollWhileSnapping */
+              /* enableMomentum */
             />
           )}
         </>

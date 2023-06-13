@@ -42,14 +42,7 @@ export default function BibleStudyScreen() {
     <>
       <StatusBar barStyle="light-content" />
       <Box safeAreaTop bg={color.status} />
-      {/* <SectionHeaderLayout
-        {...{
-          name: pageStatus.name,
-          type: pageStatus.uri === 'http://192.168.0.107:3000/lab' ? 'drawer' : 'back',
-          darkmode: false,
-          advertise: false,
-        }}
-      /> */}
+
       {WebView}
     </>
   );

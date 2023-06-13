@@ -40,6 +40,9 @@ export default function DrawerLayout({ props }: Props) {
 
   const onMenuPress = (route: string, name: string) => {
     /*  onMenuDispatch(name); */
+
+    console.log(route, 'route');
+
     route !== 'Drow' && navigate(route);
   };
 
@@ -87,9 +90,9 @@ export default function DrawerLayout({ props }: Props) {
             </Box>
             {sub &&
               toggle[name] &&
-              sub.map(({ name, svg }) => (
+              sub.map(({ name: subName, route: subRoute, svg }) => (
                 <Box
-                  key={name}
+                  key={subName}
                   pl={['6', '4']}
                   pr={['3', '5']}
                   py="2"
@@ -97,10 +100,10 @@ export default function DrawerLayout({ props }: Props) {
                   flexDirection={'row'}
                   justifyContent={'space-between'}
                 >
-                  <Pressable onPress={() => onMenuPress(route, name)}>
+                  <Pressable onPress={() => onMenuPress(subRoute, subName)}>
                     <HStack space={[2, 3]} color={'#000000'} justifyContent={'flex-start'}>
                       <WithLocalSvg width={18} height={18} asset={svg} />
-                      <Text fontWeight={'medium'}>{name}</Text>
+                      <Text fontWeight={'medium'}>{subName}</Text>
                     </HStack>
                   </Pressable>
                 </Box>

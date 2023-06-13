@@ -5,18 +5,22 @@ import Navigation from '../../section/snb';
 import HomeHeaderLayout from '../../layout/header/homeHeader';
 import FooterLayout from '../../layout/footer/footer';
 import useWebview from '../../../hooks/webview/useWebview';
-import { useSwrFetcher } from '../../../hooks';
+import { useNativeNavigation, useSwrMutate } from '../../../hooks';
 import { api } from '../../../api/define';
 
 export default function HomeScreen() {
   const [hide, setHide] = useState<boolean>(true);
 
-  const { data } = useSwrFetcher({ apiUrl: api.GET_MARKET_URL });
+  const { data } = useSwrMutate({ apiUrl: api.POST_MARKET_NATIVE_HOME, res: { page: 1 } });
 
-  const uri = process.env.WEB_WIEW_BASE_URL ?? '';
+  const [uri, setUri] = useState<string>(process.env.WEB_WIEW_BASE_URL ?? '');
 
-  const onMessage = () => {
-    setHide((pre) => !pre);
+  const { navigation } = useNativeNavigation();
+
+  const onMessage = (event: any) => {
+    const { url } = event;
+
+    url && navigation.navigate('WordScre1en', { data: { uri: url } });
   };
   const { WebView } = useWebview({ uri, onMessage });
 

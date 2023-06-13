@@ -1,10 +1,10 @@
 import { Box, Button, HStack, IconButton, Text } from 'native-base';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import AntDesignIcon from 'react-native-vector-icons/AntDesign';
 import { useBaseStyle, useSqlite } from '../../../hooks';
 import { useDispatch, useSelector } from 'react-redux';
 import { indexSlice } from '../../../provider/redux/slice';
-import { bookmark } from '../../../utils';
+import { bookmark, godtubeBibleDB } from '../../../utils';
 
 interface Props {
   onOffset: () => void;
@@ -15,25 +15,31 @@ export default function PageBar({ onOffset }: Props) {
 
   const [read, setRead] = useState<boolean>(false);
 
-  const states = useSelector((state: combineType) => state.index) as indexStateType;
-
-  const { data: sqlData } = useSqlite({
-    db: bookmark,
-    sqlName: 'book_progress',
-    columns: ['jang'],
-    dmlType: 'SELECT',
-    conditionType: { WHERE: { book: states.BOOK } },
-  });
+  const { BOOK, JANG } = useSelector((state: combineType) => state.index) as indexStateType;
 
   const dispatch = useDispatch();
+
+  const sqlName = 'book_progress';
+
+  const [condition, setCondition] = useState<{ [key: string]: number | string }>({ book: 1 });
+
+  useEffect(() => {
+    BOOK && setCondition({ book: BOOK });
+  }, [BOOK]);
+
+  const { data } = useSqlite({
+    db: bookmark,
+    sqlName: sqlName,
+    columns: ['jang'],
+    dmlType: 'SELECT',
+    conditionType: { WHERE: condition },
+  });
 
   const onPress = () => {
     setRead((pre) => !pre);
   };
 
   const onPressforward = (number: number) => {
-    const { BOOK } = states;
-
     if (Number(BOOK) === 1 && number === 0) {
       return;
     } else if (Number(BOOK) !== 1 && number === 0) {
@@ -45,11 +51,10 @@ export default function PageBar({ onOffset }: Props) {
     }
   };
   const onPressNext = (number: number) => {
-    const { BOOK } = states;
-    if (number !== sqlData.length) {
+    if (number !== data?.length) {
       dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
       onOffset();
-    } else if (number === sqlData.length) {
+    } else if (number === data?.length) {
       dispatch(indexSlice.actions.change({ BOOK: BOOK + 1, JANG: 1 }));
       onOffset();
     } else {
@@ -64,7 +69,7 @@ export default function PageBar({ onOffset }: Props) {
       bg={color.white}
     >
       <IconButton
-        onPress={() => onPressforward(Number(states.JANG) - 1)}
+        onPress={() => onPressforward(Number(JANG) - 1)}
         icon={<AntDesignIcon name="caretleft" size={20} color={color.black} />}
       />
       <Button
@@ -80,7 +85,7 @@ export default function PageBar({ onOffset }: Props) {
         <Text fontSize={'10px'}>{read ? '안읽음' : '읽음'}</Text>
       </Button>
       <IconButton
-        onPress={() => onPressNext(Number(states.JANG) + 1)}
+        onPress={() => onPressNext(Number(JANG) + 1)}
         icon={<AntDesignIcon name="caretright" size={20} color={color.black} />}
       />
     </HStack>

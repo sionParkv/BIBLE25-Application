@@ -27,5 +27,11 @@ export const indexSlice = createSlice({
     change: (state, action) => {
       return { ...state, ...action.payload };
     },
+    reset: () => {
+      return {
+        BOOK: 1,
+        JANG: 1,
+      };
+    },
   },
 });
