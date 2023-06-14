@@ -1,5 +1,5 @@
 import { useEffect, useState, memo, useMemo } from 'react';
-import { SQLiteDatabase } from 'react-native-sqlite-storage';
+import { SQLiteDatabase, Transaction } from 'react-native-sqlite-storage';
 type columnType = '*' | '_id' | 'book' | 'jang' | 'jul' | 'bibletype' | 'content' | 'bname';
 interface Props {
   db: SQLiteDatabase;
@@ -7,10 +7,13 @@ interface Props {
   columns: Array<columnType>;
   dmlType: 'SELECT' | 'INSERT' | 'UPDATE' | 'DELETE';
   conditionType: { WHERE?: { [key: string]: string | number } };
+  instertData?: any[];
 }
 
-export const useSqlite = ({ db, sqlName, columns, dmlType, conditionType }: Props) => {
+export const useSqlite = ({ db, sqlName, columns, dmlType, conditionType, instertData }: Props) => {
   const [data, setData] = useState<any | any[]>(typeof sqlName === 'string' ? [] : null);
+  const [onEvent, setOnEvent] = useState<void>(() => {});
+
   const [bindeSqlName, setBindSqlName] = useState<string | Array<string>>(sqlName);
 
   const defineCondition = () => {
@@ -33,7 +36,37 @@ export const useSqlite = ({ db, sqlName, columns, dmlType, conditionType }: Prop
       case 'SELECT':
         return `SELECT ${String(columns)} FROM ${name} `;
       case 'INSERT':
+        return `INSERT INTO ${sqlName} (${String(columns)}) VALUES (${columns.map((_) => '?')})`;
+      case 'UPDATE':
         return '';
+      case 'DELETE':
+        return '';
+      default:
+        return '';
+    }
+  };
+
+  const successQuery = (name: string, tx: Transaction) => {
+    const success = () => {
+      console.log('Data inserted successfully with the current date.');
+    };
+    const error = (error: Transaction) => {
+      console.log('Error occurred while inserting data:', error);
+    };
+    switch (dmlType) {
+      case 'SELECT':
+        const selectSql = `${defineSQL(name)} ${defineCondition()}`;
+        tx.executeSql(selectSql, [], (tx, results) => {
+          setData(results.rows.raw());
+        });
+        break;
+
+      case 'INSERT':
+        const insertSql = `${defineSQL(name)}`;
+        console.log(insertSql);
+        setOnEvent(tx.executeSql(insertSql, instertData ?? [], success, error));
+        break;
+
       case 'UPDATE':
         return '';
       case 'DELETE':
@@ -47,11 +80,11 @@ export const useSqlite = ({ db, sqlName, columns, dmlType, conditionType }: Prop
     if (typeof bindeSqlName === 'string') {
       try {
         db.transaction((tx) => {
-          const sql = `${defineSQL(bindeSqlName)} ${defineCondition()}`;
-          console.log('loop1', sql);
+          successQuery(sqlName as string, tx);
+          /*   console.log('loop1', sql);
           tx.executeSql(sql, [], (tx, results) => {
             setData(results.rows.raw());
-          });
+          }); */
         });
       } catch (e) {
         console.log(e);
@@ -71,7 +104,7 @@ export const useSqlite = ({ db, sqlName, columns, dmlType, conditionType }: Prop
         }
       });
     }
-  }, [bindeSqlName, conditionType.WHERE]);
+  }, [bindeSqlName, conditionType.WHERE, instertData]);
 
   return { data };
 };

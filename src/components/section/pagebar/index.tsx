@@ -7,7 +7,7 @@ import { indexSlice } from '../../../provider/redux/slice';
 import { bookmark, godtubeBibleDB } from '../../../utils';
 
 interface Props {
-  onOffset: () => void;
+  onOffset: (index: number) => void;
 }
 
 export default function PageBar({ onOffset }: Props) {
@@ -39,24 +39,24 @@ export default function PageBar({ onOffset }: Props) {
     setRead((pre) => !pre);
   };
 
-  const onPressforward = (number: number) => {
+  const onPressforward = async (number: number) => {
     if (Number(BOOK) === 1 && number === 0) {
       return;
     } else if (Number(BOOK) !== 1 && number === 0) {
       dispatch(indexSlice.actions.change({ BOOK: Number(BOOK) - 1, JANG: 1 }));
-      onOffset();
+      onOffset(1);
     } else {
       dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
-      onOffset();
+      onOffset(number);
     }
   };
   const onPressNext = (number: number) => {
     if (number !== data?.length) {
       dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
-      onOffset();
+      onOffset(number);
     } else if (number === data?.length) {
       dispatch(indexSlice.actions.change({ BOOK: BOOK + 1, JANG: 1 }));
-      onOffset();
+      onOffset(1);
     } else {
     }
   };

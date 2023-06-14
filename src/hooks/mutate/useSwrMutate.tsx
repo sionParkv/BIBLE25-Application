@@ -7,18 +7,23 @@ interface Props {
 export const useSwrMutate = ({ apiUrl, res }: Props) => {
   const fetcher = async (url: string) => {
     const { data } = await baseAxios.post(url, res);
+    console.log(res);
     return data.data;
   };
-  const { data, error, isLoading, isValidating, mutate } = useSWR(apiUrl, fetcher);
+  const swr = useSWR(apiUrl, fetcher);
 
   /**
    * @function onMutate refresh를 위한 event
    */
-  const onMutate = async () => {
-    await mutate({});
+  const handleUpdateData = async (newRes: any) => {
+    try {
+      const res = await baseAxios.post(apiUrl, newRes);
+      swr.mutate(apiUrl, res.data);
+    } catch (error) {
+      console.error('Error updating data:', error);
+    }
   };
-
-  return { data, error, isLoading, isValidating, onMutate };
+  return { ...swr, handleUpdateData };
 };
 
 export default useSwrMutate;
