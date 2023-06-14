@@ -3,10 +3,11 @@ import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import ChapterSubPage from './_side/chapter';
 import VerseSubPage from './_side/verse';
 import { Box } from 'native-base';
-import { useBaseStyle, useNativeNavigation, useSqlite } from '../../../hooks';
+import { useBaseStyle, useNativeNavigation, useSqlite, useSwrMutate } from '../../../hooks';
 import { useDispatch, useSelector } from 'react-redux';
 import { indexSlice } from '../../../provider/redux/slice';
 import { bookmark } from '../../../utils';
+import { api } from '../../../api/define';
 
 export default function ChapterScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
@@ -44,7 +45,6 @@ export default function ChapterScreen() {
   const onPressJang = (index: number) => {
     dispatch(indexSlice.actions.change({ BOOK: selectBook, JANG: index }));
     navigation.navigate('BibleScreen', {});
-    setMenuIndex(0);
   };
 
   const menuObject: { [key: string]: JSX.Element } = {

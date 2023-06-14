@@ -1,5 +1,5 @@
 import { Box, Image, View, Pressable, Center, VStack, Skeleton } from 'native-base';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Dimensions } from 'react-native';
 import Carousel from 'react-native-snap-carousel';
 import { isEmpty } from 'lodash';
@@ -18,6 +18,7 @@ export default function Advertisting({ data, type }: Props) {
   const windowWidth = Dimensions.get('window').width;
   const [index, setIndex] = useState(0);
   const TypeCarousel = Carousel as any;
+
   const renderItem = useCallback(
     ({ item }: { item: { imagePath: string; targetPage: string } }) => {
       return (

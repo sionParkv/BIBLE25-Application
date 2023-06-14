@@ -18,11 +18,7 @@ export default function BibleSubPage() {
 
   const { route } = useNativeNavigation();
 
-  const {
-    data: imgData,
-    handleUpdateData,
-    isLoading,
-  } = useSwrMutate({
+  const { data: imgData, handleUpdateData } = useSwrMutate({
     apiUrl: api.POST_MARKET_NATIVE_BIBLE,
     res: { jang: chapterState.JANG },
   });
@@ -38,10 +34,12 @@ export default function BibleSubPage() {
   });
 
   const onOffsetReset = (index: number) => {
-    console.log(index);
     scrollRef.current && scrollRef.current.scrollTo({ y: 0, animated: false });
-    handleUpdateData({ jang: index });
   };
+
+  useEffect(() => {
+    handleUpdateData({ jang: chapterState.JANG });
+  }, [chapterState.JANG]);
 
   return (
     <>
