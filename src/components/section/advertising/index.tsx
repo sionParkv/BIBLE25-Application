@@ -1,4 +1,4 @@
-import { Box, Image, View, Pressable } from 'native-base';
+import { Box, Image, View, Pressable, Center, VStack, Skeleton } from 'native-base';
 import { useCallback, useState } from 'react';
 import { Dimensions } from 'react-native';
 import Carousel from 'react-native-snap-carousel';
@@ -18,7 +18,6 @@ export default function Advertisting({ data, type }: Props) {
   const windowWidth = Dimensions.get('window').width;
   const [index, setIndex] = useState(0);
   const TypeCarousel = Carousel as any;
-
   const renderItem = useCallback(
     ({ item }: { item: { imagePath: string; targetPage: string } }) => {
       return (
@@ -39,15 +38,18 @@ export default function Advertisting({ data, type }: Props) {
     <Box alignItems="center">
       {!isEmpty(data) && (
         <>
-          {type === 'img' && (
-            <Image
-              w={windowWidth}
-              h={'80px'}
-              resizeMode="stretch"
-              alt="advertising"
-              source={{ uri: data.image }}
-            />
-          )}
+          {type === 'img' &&
+            (!!data.image ? (
+              <Image
+                w={windowWidth}
+                h={'80px'}
+                resizeMode="stretch"
+                alt="advertising"
+                source={{ uri: data.image }}
+              />
+            ) : (
+              <Skeleton h={'80px'} startColor="coolGray.200" />
+            ))}
           {type === 'slider' && (
             <TypeCarousel
               slideStyle={{ width: windowWidth, height: 80 }}

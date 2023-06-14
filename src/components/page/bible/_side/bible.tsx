@@ -18,7 +18,11 @@ export default function BibleSubPage() {
 
   const { route } = useNativeNavigation();
 
-  const { data: imgData, onMutate } = useSwrMutate({
+  const {
+    data: imgData,
+    handleUpdateData,
+    isLoading,
+  } = useSwrMutate({
     apiUrl: api.POST_MARKET_NATIVE_BIBLE,
     res: { jang: chapterState.JANG },
   });
@@ -33,15 +37,17 @@ export default function BibleSubPage() {
     conditionType: { WHERE: chapterState },
   });
 
-  const onOffsetReset = () => {
+  const onOffsetReset = (index: number) => {
+    console.log(index);
     scrollRef.current && scrollRef.current.scrollTo({ y: 0, animated: false });
-    onMutate();
+    handleUpdateData({ jang: index });
   };
 
   return (
     <>
-      <Advertisting data={imgData} type="img" />
       <ScrollView style={{ backgroundColor: color.white }} scrollEventThrottle={1} ref={scrollRef}>
+        <Advertisting data={imgData} type="img" />
+
         <Box marginTop={4} marginLeft={3} w={'90%'}>
           <VStack>
             {!!sqlData &&
