@@ -2,7 +2,7 @@ import useSWR from 'swr';
 import { baseAxios } from '../../api';
 
 interface Props {
-  apiUrl: string;
+  apiUrl: string | Array<string>;
 }
 
 export const useSwrFetcher = ({ apiUrl }: Props) => {
@@ -11,9 +11,9 @@ export const useSwrFetcher = ({ apiUrl }: Props) => {
     return data.data;
   };
 
-  const { data, error, isLoading, isValidating } = useSWR(apiUrl, fetcher);
+  const swr = useSWR(apiUrl, fetcher);
 
-  return { data, error, isLoading, isValidating };
+  return swr;
 };
 
 export default useSwrFetcher;

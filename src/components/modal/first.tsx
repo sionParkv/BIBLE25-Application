@@ -1,46 +1,23 @@
-import {
-  Button,
-  FormControl,
-  HStack,
-  IconButton,
-  Input,
-  Modal,
-  Text,
-  TextArea,
-  View
-} from 'native-base';
-import EntypoIcon from 'react-native-vector-icons/Entypo';
-import { useBaseStyle } from '../../hooks';
+import { Modal, Text, View, useDisclose } from 'native-base';
+import { useBaseStyle, useSwrMutate } from '../../hooks';
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { menuSlice } from '../../provider/redux/slice';
 import { WebView } from 'react-native-webview';
 import { StyleSheet } from 'react-native';
+import { api } from '../../api/define';
 
-export default function FirstModal() {
-  const { color } = useBaseStyle();
-  const states = useSelector(
-    (state: combineType) => state.menu
-  ) as menuStateType;
-  const dispatch = useDispatch();
+interface Props {
+  data: any;
+}
+
+export default function FirstModal({ data }: Props) {
+  const states = useSelector((state: combineType) => state.menu) as menuStateType;
   const { note } = states.option;
-
-  const [modalIsVisible, setModalIsVisible] = useState(true);
-  // 모달 열기
-  function startAddGoalHandler() {
-    setModalIsVisible(true);
-  }
-  // 모달 닫기
-  function endAddGaolHandler() {
-    setModalIsVisible(false);
-  }
-
-  const onClose = () => {
-    endAddGaolHandler();
-  };
+  console.log(data);
+  const { isOpen, onOpen, onClose } = useDisclose(true);
 
   return (
-    <Modal isOpen={modalIsVisible} onClose={onClose}>
+    <Modal isOpen={isOpen} onClose={onClose}>
       <Modal.Content height={'100%'} width={'100%'}>
         <Modal.CloseButton />
         <Modal.Header borderBottomColor={'#F5F5F5'}>
@@ -51,8 +28,8 @@ export default function FirstModal() {
         <View style={styles.container}>
           <WebView
             source={{
-              uri: 'https://bible25-data.s3.ap-northeast-2.amazonaws.com/market/bible25-02.png'
-            }} // 원하는 웹사이트 주소 입력
+              uri: data?.[0]?.image,
+            }}
             style={styles.webview}
           />
         </View>
@@ -63,9 +40,9 @@ export default function FirstModal() {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1
+    flex: 1,
   },
   webview: {
-    flex: 1
-  }
+    flex: 1,
+  },
 });
