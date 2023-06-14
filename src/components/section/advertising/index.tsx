@@ -11,9 +11,10 @@ interface Props {
     title: string;
   };
   type: 'slider' | 'img';
+  isValidating: boolean;
 }
 
-export default function Advertisting({ data, type }: Props) {
+export default function Advertisting({ data, type, isValidating }: Props) {
   // 해당 파트는 Api로 대체
   const windowWidth = Dimensions.get('window').width;
   const [index, setIndex] = useState(0);
@@ -40,7 +41,7 @@ export default function Advertisting({ data, type }: Props) {
       {!isEmpty(data) && (
         <>
           {type === 'img' &&
-            (!!data.image ? (
+            (!isValidating ? (
               <Image
                 w={windowWidth}
                 h={'80px'}
