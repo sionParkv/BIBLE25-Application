@@ -7312,6 +7312,11 @@ react-native-scrolling@^1.0.2:
   dependencies:
     prop-types "^15.6.2"
 
+react-native-simple-modal@^9.0.1:
+  version "9.0.1"
+  resolved "https://registry.yarnpkg.com/react-native-simple-modal/-/react-native-simple-modal-9.0.1.tgz#a753e9493f4bfcd8b9bf7812faaa56336bf56bde"
+  integrity sha512-tAqIWFD2K1qZ71oQDEeyxC+3nwVEqwt/wnho7cbGzz1GB0HpxzC5qHbO5x39PUNgm3iX1DitUUQFhKYnxT3pTg==
+
 react-native-smart-gallery@^1.2.0:
   version "1.2.1"
   resolved "https://registry.npmjs.org/react-native-smart-gallery/-/react-native-smart-gallery-1.2.1.tgz"
@@ -7370,10 +7375,10 @@ react-native-vector-icons@^9.2.0:
     prop-types "^15.7.2"
     yargs "^16.1.1"
 
-react-native-webview@^12.0.2:
-  version "12.0.2"
-  resolved "https://registry.npmjs.org/react-native-webview/-/react-native-webview-12.0.2.tgz"
-  integrity sha512-vEnFOgVIYaUAQb437BOZdwTteUv3dkXkYOajalUkMDHNz91Zb35HaG6L49uUSFp4qYw46y/U3licKS1BOISDrg==
+react-native-webview@^13.2.1:
+  version "13.2.1"
+  resolved "https://registry.yarnpkg.com/react-native-webview/-/react-native-webview-13.2.1.tgz#e2974339adc76450a2be686cdea1042fd025c2f0"
+  integrity sha512-2U5XEBg8nUlGBsFkG1QgLUVN+CJJxNvZfprXlgPUFsU2UhYiVs7GM1sJez1YcnZ2TWKMCd6nVrLRsPNiLhjqVg==
   dependencies:
     escape-string-regexp "2.0.0"
     invariant "2.2.4"
