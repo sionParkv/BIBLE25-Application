@@ -5,9 +5,10 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import DrawerLayout from '../layout/drawer/drawer';
 import { route } from '../../utils';
 
-export const Navigator = () => {
-  const Drawer = createDrawerNavigator();
+const Drawer = createDrawerNavigator();
 
+export const Navigator = () => {
+  const Stack = createNativeStackNavigator();
   return (
     <NavigationContainer>
       <Drawer.Navigator
@@ -23,7 +24,7 @@ export const Navigator = () => {
         }}
       >
         {route.map(({ name, component }) => (
-          <Drawer.Screen key={name} name={name} component={component} />
+          <Stack.Screen key={name} name={name} component={component} />
         ))}
       </Drawer.Navigator>
     </NavigationContainer>
