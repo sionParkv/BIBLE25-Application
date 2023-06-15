@@ -13,7 +13,7 @@ import PlayFooterLayout from '../../layout/footer/playFooter';
 import { menuSlice } from '../../../provider/redux/slice';
 import HighLightModal from '../../modal/highlight';
 import NoteModal from '../../modal/note';
-import { BibleStepNames } from '../../../utils/define';
+import { BibleStep } from '../../../utils/define';
 
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
@@ -25,7 +25,7 @@ export default function BibleScreen() {
   const states = useSelector((state: combineType) => state.menu) as menuStateType;
 
   const { BOOK, JANG } = useSelector((state: combineType) => state.index) as indexStateType;
-  const name = `${BibleStepNames[Number(BOOK) - 1]} ${JANG}장`;
+  const name = `${BibleStep[Number(BOOK) - 1].name} ${JANG}장`;
 
   const dispatch = useDispatch();
 
