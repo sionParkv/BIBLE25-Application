@@ -2,17 +2,25 @@ import { useEffect, useState } from 'react';
 import { useNativeNavigation } from '../../../hooks';
 import useWebview from '../../../hooks/webview/useWebview';
 import FooterLayout from '../../layout/footer/footer';
+import { useIsFocused } from '@react-navigation/native';
 
 export default function WordScreen() {
-  const [uri, setUri] = useState<string>(`${process.env.WEB_WIEW_BASE_URL}/malsumlist`);
+  const [uri, setUri] = useState<string>(``);
 
   const { navigation, route } = useNativeNavigation();
 
+  const isFocused = useIsFocused();
+
   useEffect(() => {
     const data = route.params as any;
-    const uri = data?.data?.uri;
-    uri ? setUri(uri) : setUri(`${process.env.WEB_WIEW_BASE_URL}/malsumlist`);
-  }, [route]);
+    const routeUri = data?.data?.uri;
+
+    routeUri
+      ? setUri(routeUri)
+      : isFocused
+      ? setUri(`${process.env.WEB_WIEW_BASE_URL}/malsumlist`)
+      : setUri('');
+  }, [route, isFocused]);
 
   const onMessage = (event: any) => {
     const { side } = event;

@@ -7,7 +7,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { godtubeBibleDB } from '../../../../utils';
 import { useEffect, useRef, useState } from 'react';
 import { ScrollView } from 'react-native-gesture-handler';
-import { indexSlice } from '../../../../provider/redux/slice';
 
 export default function BibleSubPage() {
   const { color } = useBaseStyle();
