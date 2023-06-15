@@ -7,9 +7,7 @@ import { useBaseStyle, useNativeNavigation, useSqlite, useSwrMutate } from '../.
 import { useDispatch, useSelector } from 'react-redux';
 import { indexSlice } from '../../../provider/redux/slice';
 import { bookmark } from '../../../utils';
-import { api } from '../../../api/define';
 import { BibleStep } from '../../../utils/define';
-
 export default function ChapterScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
   const [selectBook, setSelectBook] = useState<number>(0);
@@ -29,8 +27,6 @@ export default function ChapterScreen() {
     dmlType: 'SELECT',
     conditionType: { WHERE: condition },
   });
-
-  console.log(BibleStep[condition.book as number].count);
 
   const dispatch = useDispatch();
 
@@ -53,11 +49,7 @@ export default function ChapterScreen() {
   const menuObject: { [key: string]: JSX.Element } = {
     ['성경']: <ChapterSubPage onPress={onPressBook} />,
     ['장']: (
-      <VerseSubPage
-        count={BibleStep[condition.book as number].count}
-        data={data?.map((data: any) => data.jang) ?? []}
-        onPress={onPressJang}
-      />
+      <VerseSubPage count={BibleStep[Math.abs(selectBook - 1)].count} onPress={onPressJang} />
     ),
   };
 
