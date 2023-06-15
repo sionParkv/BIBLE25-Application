@@ -5,9 +5,10 @@ import { useBaseStyle, useSqlite } from '../../../hooks';
 import { useDispatch, useSelector } from 'react-redux';
 import { indexSlice } from '../../../provider/redux/slice';
 import { bookmark, godtubeBibleDB } from '../../../utils';
+import { BibleStep } from '../../../utils/define';
 
 interface Props {
-  onOffset: (index: number) => void;
+  onOffset: () => void;
 }
 
 export default function PageBar({ onOffset }: Props) {
@@ -19,44 +20,36 @@ export default function PageBar({ onOffset }: Props) {
 
   const dispatch = useDispatch();
 
-  const sqlName = 'book_progress';
-
-  const [condition, setCondition] = useState<{ [key: string]: number | string }>({ book: 1 });
-
-  useEffect(() => {
-    BOOK && setCondition({ book: BOOK });
-  }, [BOOK]);
-
-  const { data } = useSqlite({
-    db: bookmark,
-    sqlName: sqlName,
-    columns: ['jang'],
-    dmlType: 'SELECT',
-    conditionType: { WHERE: condition },
-  });
-
   const onPress = () => {
     setRead((pre) => !pre);
   };
 
   const onPressforward = async (number: number) => {
+    console.log(number, 'index');
     if (Number(BOOK) === 1 && number === 0) {
       return;
-    } else if (Number(BOOK) !== 1 && number === 0) {
-      dispatch(indexSlice.actions.change({ BOOK: Number(BOOK) - 1, JANG: 1 }));
-      onOffset(1);
+    } else if (number === 0) {
+      dispatch(
+        indexSlice.actions.change({
+          BOOK: Number(BOOK) - 1,
+          JANG: BibleStep[Number(BOOK) - 2].count,
+        })
+      );
+      onOffset();
     } else {
       dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
-      onOffset(number);
+      onOffset();
     }
   };
   const onPressNext = (number: number) => {
-    if (number !== data?.length) {
+    console.log(number, BibleStep[Number(BOOK) - 1].count);
+
+    if (number < BibleStep[Number(BOOK) - 1].count) {
       dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
-      onOffset(number);
-    } else if (number === data?.length) {
+      onOffset();
+    } else if (number >= BibleStep[Number(BOOK) - 1].count) {
       dispatch(indexSlice.actions.change({ BOOK: BOOK + 1, JANG: 1 }));
-      onOffset(1);
+      onOffset();
     } else {
     }
   };

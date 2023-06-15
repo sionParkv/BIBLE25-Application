@@ -1,22 +1,15 @@
-import { Modal, Text, View, useDisclose } from 'native-base';
-import { useBaseStyle, useSwrMutate } from '../../hooks';
-import { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { WebView } from 'react-native-webview';
+import { Box, Image, Modal, Text, View, useDisclose } from 'native-base';
+import { useBaseStyle } from '../../hooks';
 import { StyleSheet } from 'react-native';
 import { isEmpty } from 'lodash';
-import { api } from '../../api/define';
 
 interface Props {
   data: any;
 }
 
 export default function FirstModal({ data }: Props) {
-  const states = useSelector((state: combineType) => state.menu) as menuStateType;
-  const { note } = states.option;
-  console.log(data);
+  const { opacity } = useBaseStyle();
 
-  console.log(data);
   const { isOpen, onClose } = useDisclose(true);
 
   return (
@@ -31,13 +24,15 @@ export default function FirstModal({ data }: Props) {
               </Text>
             </Modal.Header>
             <View style={styles.container}>
-              <WebView
+              <Image
                 source={{
                   uri: data?.[0]?.image,
                 }}
                 style={styles.webview}
+                alt={'alt'}
               />
             </View>
+            <Box bg={'#ffff'} height={'40px'} />
           </Modal.Content>
         </Modal>
       )}
