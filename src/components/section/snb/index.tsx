@@ -13,7 +13,9 @@ export default function Navigation({}: Props) {
   const { color } = useBaseStyle();
   const { navigation } = useNativeNavigation();
   const onPress = (rotue: string, sub: string | undefined) => {
-    sub ? navigation.navigate(rotue, { data: sub }) : navigation.navigate(rotue, {});
+    sub
+      ? navigation.reset({ routes: [{ name: rotue, params: { data: sub } }] })
+      : navigation.navigate(rotue, {});
   };
 
   return (
