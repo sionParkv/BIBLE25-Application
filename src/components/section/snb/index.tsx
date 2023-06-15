@@ -12,17 +12,17 @@ type LayoutType = {
 export default function Navigation({}: Props) {
   const { color } = useBaseStyle();
   const { navigation } = useNativeNavigation();
-  const onPress = (rotue: string) => {
-    navigation.navigate(rotue, {});
+  const onPress = (route: string, sub: string | undefined) => {
+    sub ? navigation.navigate(route, { data: sub }) : navigation.navigate(route, {});
   };
 
   return (
     <>
       {sectionNavigationData.map((obj, index) => (
         <HStack w={'100%'} key={index}>
-          {obj.map(({ img, name, route }) => (
+          {obj.map(({ img, name, route, sub }) => (
             <VStack w={'25%'} key={name}>
-              <Pressable onPress={() => onPress(route)}>
+              <Pressable onPress={() => onPress(route, sub)}>
                 <Box
                   bg={color.white}
                   alignItems={'center'}

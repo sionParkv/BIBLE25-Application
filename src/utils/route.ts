@@ -1,12 +1,12 @@
 import BibleScreen from '../components/page/bible';
 import BibleStudyScreen from '../components/page/biblestudy';
 import ChapterScreen from '../components/page/chapter';
-import GiveScreen from '../components/page/give';
 import HomeScreen from '../components/page/home';
 import HymnScreen from '../components/page/hymn';
 import PhotoDetailScreen from '../components/page/photo';
 import SettingSrceen from '../components/page/setting';
 import WordScreen from '../components/page/words';
+import CommonScreen from '../components/page/common';
 
 export const route = [
   {
@@ -42,7 +42,7 @@ export const route = [
     component: WordScreen,
   },
   {
-    name: 'GiveScreen',
-    component: GiveScreen,
+    name: 'CommonScreen',
+    component: CommonScreen,
   },
 ];

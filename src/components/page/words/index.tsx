@@ -16,7 +16,7 @@ export default function WordScreen() {
 
   const onMessage = (event: any) => {
     const { side } = event;
-    console.log(event);
+
     side && navigation.toggleDrawer();
   };
 

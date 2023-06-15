@@ -178,39 +178,46 @@ export const sectionNavigationData = [
     {
       name: '칼럼',
       img: require('../assets/img/main_m_06.png'),
-      route: 'HomeScreen',
+      route: 'CommonScreen',
+      sub: 'calumlist',
     },
     {
       name: '십자가',
       img: require('../assets/img/main_m_07.png'),
-      route: 'HomeScreen',
+      route: 'CommonScreen',
+      sub: 'crosslist',
     },
     {
       name: '축복기도',
       img: require('../assets/img/main_m_08.png'),
-      route: 'HomeScreen',
+      route: 'CommonScreen',
+      sub: 'kidolist',
     },
   ],
   [
     {
       name: '오늘의책',
       img: require('../assets/img/main_m_09.png'),
-      route: 'HomeScreen',
+      route: 'CommonScreen',
+      sub: 'booklist',
     },
     {
       name: '이하루손편지',
       img: require('../assets/img/main_m_10.png'),
-      route: 'HomeScreen',
+      route: 'CommonScreen',
+      sub: 'letterlist',
     },
     {
       name: '굿모닝하나님',
       img: require('../assets/img/main_m_11.png'),
-      route: 'HomeScreen',
+      route: 'CommonScreen',
+      sub: 'goodlist',
     },
     {
       name: '성경통독',
       img: require('../assets/img/main_m_12.png'),
-      route: 'HomeScreen',
+      route: 'CommonScreen',
+      sub: 'todaylist',
     },
   ],
 ];
