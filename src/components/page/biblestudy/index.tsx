@@ -21,7 +21,6 @@ export default function BibleStudyScreen() {
 
   const onMessage = (event: any) => {
     event?.side && navigation.toggleDrawer();
-    /*  setPageStatus({ name: content, uri: url }); */
   };
 
   const { WebView } = useWebview({ uri, onMessage });
