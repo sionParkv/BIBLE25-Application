@@ -15,7 +15,7 @@ export default function VerseListBtn() {
           return (
             <Box marginLeft={8} marginTop={0.5}>
               <Button bg={color.status} size={0} w={'65px'} h={4} {...triggerProps}>
-                <Text fontSize={10}>개혁개정 ▼</Text>
+                <Text fontSize={10}>개역개정 ▼</Text>
               </Button>
             </Box>
           );

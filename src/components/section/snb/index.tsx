@@ -12,10 +12,8 @@ type LayoutType = {
 export default function Navigation({}: Props) {
   const { color } = useBaseStyle();
   const { navigation } = useNativeNavigation();
-  const onPress = (rotue: string, sub: string | undefined) => {
-    sub
-      ? navigation.reset({ routes: [{ name: rotue, params: { data: sub } }] })
-      : navigation.navigate(rotue, {});
+  const onPress = (route: string, sub: string | undefined) => {
+    sub ? navigation.navigate(route, { data: sub }) : navigation.navigate(route, {});
   };
 
   return (
