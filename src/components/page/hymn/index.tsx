@@ -3,13 +3,21 @@ import FooterLayout from '../../layout/footer/footer';
 import useWebview from '../../../hooks/webview/useWebview';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { Box, StatusBar } from 'native-base';
+import { useIsFocused } from '@react-navigation/native';
+import { useEffect, useState } from 'react';
 
 export default function HymnScreen() {
-  const uri = `${process.env.WEB_WIEW_BASE_URL}/hymn/list`;
+  const [uri, setUri] = useState<string>('');
 
   const { color } = useBaseStyle();
 
   const { navigation } = useNativeNavigation();
+
+  const isFocused = useIsFocused();
+
+  useEffect(() => {
+    isFocused ? setUri(`${process.env.WEB_WIEW_BASE_URL}/hymn/list`) : setUri('');
+  }, [isFocused]);
 
   const onMessage = (event: any) => {
     const { side } = event;
