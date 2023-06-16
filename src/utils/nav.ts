@@ -87,7 +87,7 @@ export const navigationData: navigationDataType = [
   {
     name: '성경연구',
     svg: m_03,
-    route: 'HomeScreen',
+    route: 'BibleStudyScreen',
   },
   {
     name: '성경사전',
