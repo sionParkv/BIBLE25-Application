@@ -35,3 +35,23 @@ export const indexSlice = createSlice({
     },
   },
 });
+
+export const bibleTextSlice = createSlice({
+  name: 'bible',
+  initialState: { value: [] } as bibleTextType,
+  reducers: {
+    innerData: (state, action) => {
+      const { index, content } = action.payload;
+
+      const checked = state.value.find((data) => data.index === index);
+
+      const result = checked
+        ? state.value.filter((data) => data.index !== index)
+        : state.value.concat({ index, content });
+
+      console.log(result, action.payload);
+      return { ...{ value: result } };
+    },
+    reset: () => ({ value: [] }),
+  },
+});

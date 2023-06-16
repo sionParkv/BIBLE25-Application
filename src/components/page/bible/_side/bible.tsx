@@ -5,9 +5,10 @@ import Advertisting from '../../../section/advertising';
 import { api } from '../../../../api/define';
 import { useDispatch, useSelector } from 'react-redux';
 import { bookmark, godtubeBibleDB } from '../../../../utils';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ScrollView } from 'react-native-gesture-handler';
 import { StyleProp, TextStyle, TouchableOpacity } from 'react-native';
+import { bibleTextSlice } from '../../../../provider/redux/slice';
 
 export default function BibleSubPage() {
   const { color } = useBaseStyle();
@@ -16,9 +17,9 @@ export default function BibleSubPage() {
 
   const chapterState = useSelector((state: combineType) => state.index) as indexStateType;
 
-  const { route } = useNativeNavigation();
+  const textContent = useSelector((state: combineType) => state.bible) as bibleTextType;
 
-  const [textContent, setTextContent] = useState<{ index: number; content: string }[]>([]);
+  const dispatch = useDispatch();
 
   const {
     data: imgData,
@@ -47,34 +48,25 @@ export default function BibleSubPage() {
     conditionType: { WHERE: chapterState },
   });
 
-  const { data: insertObj } = useSqlite({
-    db: bookmark,
-    sqlName: 'book_mark',
-    columns: ['book', 'jang', 'jul', 'is_time', 'color', 'language', 'title'],
-    dmlType: 'INSERT',
-    conditionType: {},
-  });
-
   const onOffsetReset = () => {
     scrollRef.current && scrollRef.current.scrollTo({ y: 0, animated: false });
   };
 
   const onTextSelect = (index: number, content: string) => {
-    const checked = textContent.find((data) => data.index === index);
-
-    checked
-      ? setTextContent((pre) => pre.filter((data) => data.index !== index))
-      : setTextContent((pre) => pre.concat({ index, content }));
+    dispatch(bibleTextSlice.actions.innerData({ index, content }));
   };
 
   useEffect(() => {
     handleUpdateData({ jang: chapterState.JANG });
-    setTextContent([]);
+    dispatch(bibleTextSlice.actions.reset());
   }, [chapterState]);
 
+  console.log(textContent, 'sdfsdsdfsd');
+
   const onTextStyles = (index: number): StyleProp<TextStyle> => {
-    const check = textContent.find((data) => data.index === index);
-    if (check) {
+    const checked = textContent.value.find((data) => data.index === index);
+
+    if (checked) {
       return {
         color: '#B23C0A',
         fontWeight: '700',

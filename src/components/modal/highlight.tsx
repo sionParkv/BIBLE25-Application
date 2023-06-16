@@ -1,7 +1,8 @@
 import { Button, FormControl, HStack, IconButton, Input, Modal, Text } from 'native-base';
 import EntypoIcon from 'react-native-vector-icons/Entypo';
-import { useBaseStyle } from '../../hooks';
+import { useBaseStyle, useSqlite } from '../../hooks';
 import { useState } from 'react';
+import { bookmark } from '../../utils';
 
 interface Props {
   type: '형광펜' | '북마크';
@@ -16,6 +17,14 @@ export default function highLightModal({ type, isOpen, onClose }: Props) {
   const onPress = (color: string) => {
     setLightColor(color);
   };
+
+  const { data: insertObj } = useSqlite({
+    db: bookmark,
+    sqlName: 'book_mark',
+    columns: ['book', 'jang', 'jul', 'is_time', 'color', 'language', 'title'],
+    dmlType: 'INSERT',
+    conditionType: {},
+  });
 
   const style = {
     m: '8px',
