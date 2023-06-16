@@ -3,10 +3,9 @@ import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import ChapterSubPage from './_side/chapter';
 import VerseSubPage from './_side/verse';
 import { Box } from 'native-base';
-import { useBaseStyle, useNativeNavigation, useSqlite, useSwrMutate } from '../../../hooks';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { useDispatch, useSelector } from 'react-redux';
 import { indexSlice } from '../../../provider/redux/slice';
-import { bookmark } from '../../../utils';
 import { BibleStep } from '../../../utils/define';
 export default function ChapterScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
@@ -18,22 +17,10 @@ export default function ChapterScreen() {
 
   const { BOOK } = useSelector((state: combineType) => state.index) as indexStateType;
 
-  const [condition, setCondition] = useState<{ [key: string]: number | string }>({ book: 1 });
-
-  const { data } = useSqlite({
-    db: bookmark,
-    sqlName: 'book_progress',
-    columns: ['jang'],
-    dmlType: 'SELECT',
-    conditionType: { WHERE: condition },
-  });
-
   const dispatch = useDispatch();
 
   const onPressBook = (index: number) => {
     setSelectBook(index);
-    setCondition({ book: index });
-
     setMenuIndex(1);
   };
 

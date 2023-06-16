@@ -1,10 +1,10 @@
 import { Box, ScrollView, StatusBar } from 'native-base';
-import SectionHeaderLayout from '../../layout/header/sectionHeader';
-import BibleFlatList from '../../section/flatList';
+
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { useEffect, useState } from 'react';
 import useWebview from '../../../hooks/webview/useWebview';
 import { useIsFocused } from '@react-navigation/native';
+import FooterLayout from '../../layout/footer/footer';
 
 export default function BibleStudyScreen() {
   const { color } = useBaseStyle();
@@ -31,6 +31,7 @@ export default function BibleStudyScreen() {
       <Box safeAreaTop bg={color.status} />
 
       {WebView}
+      <FooterLayout />
     </>
   );
 }
