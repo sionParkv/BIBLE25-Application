@@ -175,7 +175,7 @@ export const opacity = {
   100: 1,
 };
 
-export const color = {
+export const color: { [key: string]: string } = {
   bible: '#2AC1BC',
   status: '#ECECEC',
   white: '#ffffff',

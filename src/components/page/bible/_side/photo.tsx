@@ -7,11 +7,13 @@ export default function PhotoSubPage() {
 
   const states = useSelector((state: combineType) => state.index) as indexStateType;
 
-  const uri = `${process.env.WEB_WIEW_BASE_URL}/bible/photo?book=${states.BOOK}&jang=${states.JANG}`;
+  const uri = `http:://192.168.0.110:3000/bible/photo?book=${states.BOOK}&jang=${states.JANG}`;
 
   const onMessage = (e: any) => {
     const { name, url } = e;
-    onPress({ name: name, img: url });
+
+    console.log(e);
+    /* onPress({ name: name, img: url }); */
   };
   const { WebView } = useWebview({ uri, onMessage });
 

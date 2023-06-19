@@ -12,43 +12,43 @@ type columnType =
   | 'is_time'
   | 'color'
   | 'language'
-  | 'title';
+  | 'title'
+  | 'bible'
+  | 'type';
 interface Props {
   db: SQLiteDatabase;
   sqlName: Array<string> | string;
   columns: Array<columnType>;
   dmlType: 'SELECT' | 'INSERT' | 'UPDATE' | 'DELETE';
   conditionType: { WHERE?: { [key: string]: string | number } };
-  insertData?: any[];
 }
 /**
  * @cpt4567 해당 훅은 리팩토링 필요 2 차
  */
-export const useSqlite = ({ db, sqlName, columns, dmlType, conditionType, insertData }: Props) => {
+export const useSqlite = ({ db, sqlName, columns, dmlType, conditionType }: Props) => {
   const [data, setData] = useState<any | any[]>(typeof sqlName === 'string' ? [] : null);
-  const [bindeSqlName, setBindSqlName] = useState<string | Array<string>>(sqlName);
-
+  const [trigger, setTrigger] = useState<number>(1);
   const defineCondition = () => {
-    for (const obj of Object.entries(conditionType)) {
-      const [key, value] = obj;
-      switch (key) {
-        case 'WHERE':
-          const valueObj = Object.entries(value).map(([key, value]) => {
-            return `${key}=${value}`;
-          });
-          return `${key} ${String(valueObj).replaceAll(/,/g, ' and ')}`;
+    if (conditionType.hasOwnProperty('WHERE')) {
+      const result = JSON.stringify(conditionType.WHERE)
+        .replaceAll('{', '')
+        .replaceAll('}', '')
+        .replaceAll('"', '')
+        .replaceAll(':', '=')
+        .replaceAll(/,/g, ' and ');
 
-        default:
-          return;
-      }
+      return `WHERE ${result}`;
+    } else {
+      return '';
     }
   };
+
   const defineSQL = (name: string) => {
     return {
       ['SELECT']: `SELECT ${String(columns)} FROM ${name} `,
       ['INSERT']: `INSERT INTO ${sqlName} (${String(columns)}) VALUES (${columns.map((_) => '?')})`,
-      ['UPDATE']: '',
-      ['DELETE']: '',
+      ['UPDATE']: `UPDATE ${sqlName} SET  ${String(columns)},`.replaceAll(',', ' = ? '),
+      ['DELETE']: `DELETE FROM ${name}`,
     }[dmlType];
   };
 
@@ -67,46 +67,48 @@ export const useSqlite = ({ db, sqlName, columns, dmlType, conditionType, insert
         setData({ sql: insertSql, objcet: { ...tx, successLog, errorLog } });
       },
       ['UPDATE']: () => {
-        const updateSql = `${defineSQL(name)}`;
+        const updateSql = `${defineSQL(name)} ${defineCondition()}`;
         setData({ sql: updateSql, objcet: { ...tx, successLog, errorLog } });
       },
       ['DELETE']: () => {
-        const deleteSql = `${defineSQL(name)}`;
+        const deleteSql = `${defineSQL(name)} ${defineCondition()}`;
         setData({ sql: deleteSql, objcet: { ...tx, successLog, errorLog } });
       },
     })[dmlType]();
   };
 
   function successLog() {
-    console.log('Data inserted successfully with the current date.');
+    console.log('Data successfully with the current date.');
   }
   function errorLog(error: Transaction) {
     console.log('Error occurred while inserting data:', error);
   }
 
   useMemo(() => {
-    if (typeof bindeSqlName === 'string') {
-      try {
-        db.transaction((tx) => {
-          successQuery(sqlName as string, tx);
-        });
-      } catch (e) {
-        console.log(e);
-      }
-    } else {
-      bindeSqlName.map((name) => {
+    const checked = typeof sqlName === 'string';
+    if (trigger)
+      if (checked) {
         try {
           db.transaction((tx) => {
-            successQuery(name, tx);
+            successQuery(sqlName as string, tx);
           });
         } catch (e) {
           console.log(e);
         }
-      });
-    }
-  }, [bindeSqlName, conditionType.WHERE, insertData]);
+      } else {
+        sqlName.map((name) => {
+          try {
+            db.transaction((tx) => {
+              successQuery(name, tx);
+            });
+          } catch (e) {
+            console.log(e);
+          }
+        });
+      }
+  }, [sqlName, /* conditionType.WHERE, */ trigger]);
 
-  return { data };
+  return { data, trigger, onTrigger: () => setTrigger((pre) => pre + 1) };
 };
 
 export default useSqlite;

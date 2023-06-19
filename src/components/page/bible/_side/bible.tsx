@@ -1,50 +1,32 @@
-import { Box, HStack, Text, VStack } from 'native-base';
-import { useBaseStyle, useNativeNavigation, useSqlite, useSwrMutate } from '../../../../hooks';
+import { Box, Button, HStack, Text, VStack } from 'native-base';
+import { useBaseStyle, useSqlite } from '../../../../hooks';
 import PageBar from '../../../section/pagebar';
-import Advertisting from '../../../section/advertising';
-import { api } from '../../../../api/define';
-import { useDispatch, useSelector } from 'react-redux';
-import { bookmark, godtubeBibleDB } from '../../../../utils';
-import { useEffect, useRef, useState } from 'react';
+
+import { useDispatch } from 'react-redux';
+import { bibleSetting, godtubeBibleDB } from '../../../../utils';
+import { memo, useEffect, useRef } from 'react';
 import { ScrollView } from 'react-native-gesture-handler';
 import { StyleProp, TextStyle, TouchableOpacity } from 'react-native';
 import { bibleTextSlice } from '../../../../provider/redux/slice';
+import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 
-export default function BibleSubPage() {
+function BibleSubPage({ sqlNames, textState, chapterState, markData, onTrigger, route }: any) {
   const { color } = useBaseStyle();
-
-  const [sqlNames, setSqlNames] = useState<string[]>(['bible_krv']);
-
-  const chapterState = useSelector((state: combineType) => state.index) as indexStateType;
-
-  const textContent = useSelector((state: combineType) => state.bible) as bibleTextType;
-
   const dispatch = useDispatch();
 
-  const {
-    data: imgData,
-    isValidating,
-    handleUpdateData,
-  } = useSwrMutate({
-    apiUrl: api.POST_MARKET_NATIVE_BIBLE,
-    res: { jang: chapterState.JANG },
-  });
-
   const scrollRef = useRef<ScrollView>(null);
-
-  const { data: sqlData } = useSqlite({
+  const { data: sqlData, onTrigger: onBibleTrigger } = useSqlite({
     db: godtubeBibleDB,
     sqlName: sqlNames,
     columns: ['content'],
     dmlType: 'SELECT',
     conditionType: { WHERE: chapterState },
   });
-
-  const { data: as } = useSqlite({
-    db: bookmark,
-    sqlName: 'book_mark',
+  const { data: deleteObj } = useSqlite({
+    db: bibleSetting,
+    sqlName: 'bible_setting',
     columns: ['*'],
-    dmlType: 'SELECT',
+    dmlType: 'DELETE',
     conditionType: { WHERE: chapterState },
   });
 
@@ -56,51 +38,76 @@ export default function BibleSubPage() {
     dispatch(bibleTextSlice.actions.innerData({ index, content }));
   };
 
-  useEffect(() => {
-    handleUpdateData({ jang: chapterState.JANG });
-    dispatch(bibleTextSlice.actions.reset());
-  }, [chapterState]);
-
-  console.log(textContent, 'sdfsdsdfsd');
-
   const onTextStyles = (index: number): StyleProp<TextStyle> => {
-    const checked = textContent.value.find((data) => data.index === index);
+    const checked = textState.value.find((data: any) => data.index === index + 1);
 
+    const find = markData.find((data: any) => data.jul === index && data.type === 2);
+    console.log(find);
     if (checked) {
       return {
         color: '#B23C0A',
         fontWeight: '700',
       };
+    } else if (find) {
+      return { backgroundColor: find.color };
+    }
+    return {};
+  };
+
+  console.log(markData);
+
+  const RenderBookmarkIcon = ({ index }: { index: number }) => {
+    const find = markData.find((data: any) => data.jul === index && data.type === 1);
+    console.log(find?.[index]);
+    if (find) {
+      return <FontAwesomeIcon name="bookmark" style={{ marginLeft: 2 }} color={find.color} />;
+    } else {
+      return <></>;
     }
   };
+
+  const Test = () => {
+    deleteObj.objcet.db.executeSql(deleteObj.sql, []);
+    dispatch(bibleTextSlice.actions.reset());
+    onTrigger();
+  };
+
+  useEffect(() => {
+    const { params } = route;
+    params.count && onTrigger();
+  }, [route]);
 
   return (
     <>
       <ScrollView style={{ backgroundColor: color.white }} scrollEventThrottle={1} ref={scrollRef}>
-        <Advertisting data={imgData} isValidating={isValidating} type="img" />
-
+        <Button onPress={Test}>asas</Button>
         <Box marginTop={4} marginLeft={3} w={'90%'}>
           <VStack>
             {!!sqlData &&
-              sqlNames?.map((name) =>
+              sqlNames?.map((name: any) =>
                 sqlData[name]?.map(
                   ({ content }: { [key: string]: string | number }, index: number) => (
-                    <TouchableOpacity onPress={() => onTextSelect(index, content as string)}>
-                      <HStack margin={1} key={`key_${index}`}>
+                    <TouchableOpacity onPress={() => onTextSelect(index + 1, content as string)}>
+                      <HStack margin={1} key={`key_${content}`}>
                         <Text style={{ color: color.bible }} marginRight={1} fontWeight={900}>
                           {1 + index}
                         </Text>
-                        <Text style={onTextStyles(index)}>{content}</Text>
+                        <Text style={onTextStyles(index)}>
+                          {content}
+                          <RenderBookmarkIcon index={index} />
+                        </Text>
                       </HStack>
                     </TouchableOpacity>
                   )
                 )
               )}
 
-            <PageBar onOffset={onOffsetReset} />
+            <PageBar onOffset={onOffsetReset} onTrigger={onBibleTrigger} />
           </VStack>
         </Box>
       </ScrollView>
     </>
   );
 }
+
+export default memo(BibleSubPage);

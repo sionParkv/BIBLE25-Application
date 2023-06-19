@@ -8,16 +8,6 @@ const errorLog = (error: SQLite.SQLError) => {
   console.log('db connect error', error);
 };
 
-export const MdeDB = SQLite.openDatabase(
-  {
-    name: 'mbe',
-    location: 'default',
-    createFromLocation: '~www/mbe.sqlite',
-  },
-  successLog,
-  errorLog
-);
-
 export const godtubeBibleDB = SQLite.openDatabase(
   {
     name: 'godtube_bible',
@@ -33,6 +23,16 @@ export const bookmark = SQLite.openDatabase(
     name: 'bookmark',
     location: 'default',
     createFromLocation: '~www/bookmark.sqlite',
+  },
+  successLog,
+  errorLog
+);
+
+export const bibleSetting = SQLite.openDatabase(
+  {
+    name: 'bible_setting',
+    location: 'default',
+    createFromLocation: '~www/bible_setting.db',
   },
   successLog,
   errorLog
