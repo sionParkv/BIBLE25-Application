@@ -47,7 +47,7 @@ export const useSqlite = ({ db, sqlName, columns, dmlType, conditionType }: Prop
     return {
       ['SELECT']: `SELECT ${String(columns)} FROM ${name} `,
       ['INSERT']: `INSERT INTO ${sqlName} (${String(columns)}) VALUES (${columns.map((_) => '?')})`,
-      ['UPDATE']: `UPDATE ${sqlName} SET  ${String(columns)},`.replaceAll(',', ' = ? '),
+      ['UPDATE']: `UPDATE ${sqlName} SET  ${String(columns)} = ? `.replaceAll(',', ' = ? ,'),
       ['DELETE']: `DELETE FROM ${name}`,
     }[dmlType];
   };
@@ -106,7 +106,7 @@ export const useSqlite = ({ db, sqlName, columns, dmlType, conditionType }: Prop
           }
         });
       }
-  }, [sqlName, /* conditionType.WHERE, */ trigger]);
+  }, [/*sqlName,  conditionType.WHERE, */ trigger]);
 
   return { data, trigger, onTrigger: () => setTrigger((pre) => pre + 1) };
 };

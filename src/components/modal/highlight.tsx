@@ -17,9 +17,16 @@ interface Props {
 export default function highLightModal({ type, isOpen, onClose, onTrigger }: Props) {
   const [lightColor, setLightColor] = useState<string>('');
 
-  const { BOOK, JANG } = useSelector((state: combineType) => state.index) as indexStateType;
+  const mapState = (state: combineType) => ({
+    chapterState: state.index as indexStateType,
+    textState: state.bible as bibleTextType,
+  });
 
-  const { value } = useSelector((state: combineType) => state.bible) as bibleTextType;
+  const { chapterState, textState } = useSelector(mapState);
+
+  const { BOOK, JANG } = chapterState;
+
+  const { value } = textState;
 
   const dispatch = useDispatch();
 
@@ -39,6 +46,22 @@ export default function highLightModal({ type, isOpen, onClose, onTrigger }: Pro
     conditionType: {},
   });
 
+  const { data: updateObj } = useSqlite({
+    db: bibleSetting,
+    sqlName: 'bible_setting',
+    columns: ['color', 'is_time'],
+    dmlType: 'UPDATE',
+    conditionType: { WHERE: chapterState },
+  });
+
+  const { data: markData, onTrigger: onSettingTrigger } = useSqlite({
+    db: bibleSetting,
+    sqlName: 'bible_setting',
+    columns: ['book', 'jang', 'jul', 'bible', 'title', 'is_time', 'color', 'type'],
+    dmlType: 'SELECT',
+    conditionType: { WHERE: chapterState },
+  });
+
   const style = {
     m: '8px',
     borderRadius: 'full',
@@ -52,43 +75,65 @@ export default function highLightModal({ type, isOpen, onClose, onTrigger }: Pro
    * @cpt4567
    * @onSavePress 해당로직 리팩토링 필요
    */
+  console.log(markData);
+
   const onSavePress = () => {
     const onReset = () => {
       setText('');
       setLightColor('');
       dispatch(bibleTextSlice.actions.reset());
       onTrigger();
+      onSettingTrigger();
       onClose();
     };
 
     try {
       if (type === '형광펜') {
-        value.forEach(({ index }) =>
-          insertObj.objcet.db.executeSql(insertObj.sql, [
-            BOOK,
-            JANG,
-            index,
-            BibleStep[Number(BOOK) - 1].name,
-            text,
-            `${new Date()}`,
-            color[lightColor],
-            1,
-          ])
-        );
+        value.forEach(({ index }) => {
+          const find = markData.find((data: any) => data.jul === index && data.type === 1);
+          find
+            ? updateObj.objcet.db.executeSql(`${updateObj.sql} and JUL=${index} and type = 1`, [
+                color[lightColor],
+                `${new Date()}`,
+              ])
+            : insertObj.objcet.db.executeSql(insertObj.sql, [
+                BOOK,
+                JANG,
+                index,
+                BibleStep[Number(BOOK) - 1].name,
+                text,
+                `${new Date()}`,
+                color[lightColor],
+                1,
+              ]);
+        });
         onReset();
       } else {
-        value.forEach(({ index, content }) =>
-          insertObj.objcet.db.executeSql(insertObj.sql, [
-            BOOK,
-            JANG,
-            index,
-            BibleStep[Number(BOOK) - 1].name,
-            content,
-            `${new Date()}`,
-            color[lightColor],
-            2,
-          ])
-        );
+        value.forEach(({ index, content }) => {
+          const find = markData.find((data: any) => data.jul === index && data.type === 2);
+
+          find
+            ? insertObj.objcet.db.executeSql(`${updateObj.sql} and JUL=${index} and type = 2`, [
+                BOOK,
+                JANG,
+                index,
+                BibleStep[Number(BOOK) - 1].name,
+                content,
+                `${new Date()}`,
+                color[lightColor],
+                2,
+              ])
+            : insertObj.objcet.db.executeSql(insertObj.sql, [
+                BOOK,
+                JANG,
+                index,
+                BibleStep[Number(BOOK) - 1].name,
+                content,
+                `${new Date()}`,
+                color[lightColor],
+                2,
+              ]);
+        });
         onReset();
       }
     } catch (error) {

@@ -42,7 +42,7 @@ function BibleSubPage({ sqlNames, textState, chapterState, markData, onTrigger, 
     const checked = textState.value.find((data: any) => data.index === index + 1);
 
     const find = markData.find((data: any) => data.jul === index && data.type === 2);
-    console.log(find);
+
     if (checked) {
       return {
         color: '#B23C0A',
@@ -54,11 +54,8 @@ function BibleSubPage({ sqlNames, textState, chapterState, markData, onTrigger, 
     return {};
   };
 
-  console.log(markData);
-
   const RenderBookmarkIcon = ({ index }: { index: number }) => {
-    const find = markData.find((data: any) => data.jul === index && data.type === 1);
-    console.log(find?.[index]);
+    const find = markData.find((data: any) => data.jul === index + 1 && data.type === 1);
     if (find) {
       return <FontAwesomeIcon name="bookmark" style={{ marginLeft: 2 }} color={find.color} />;
     } else {
@@ -74,7 +71,11 @@ function BibleSubPage({ sqlNames, textState, chapterState, markData, onTrigger, 
 
   useEffect(() => {
     const { params } = route;
-    params.count && onTrigger();
+    params.count &&
+      (() => {
+        onTrigger();
+        onBibleTrigger();
+      })();
   }, [route]);
 
   return (
@@ -102,7 +103,13 @@ function BibleSubPage({ sqlNames, textState, chapterState, markData, onTrigger, 
                 )
               )}
 
-            <PageBar onOffset={onOffsetReset} onTrigger={onBibleTrigger} />
+            <PageBar
+              onOffset={onOffsetReset}
+              onTrigger={() => {
+                onTrigger();
+                onBibleTrigger();
+              }}
+            />
           </VStack>
         </Box>
       </ScrollView>
