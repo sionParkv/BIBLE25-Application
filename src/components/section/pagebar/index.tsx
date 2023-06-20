@@ -9,10 +9,9 @@ import { BibleStep } from '../../../utils/define';
 
 interface Props {
   onOffset: () => void;
-  onTrigger: () => void;
 }
 
-export default function PageBar({ onOffset, onTrigger }: Props) {
+export default function PageBar({ onOffset }: Props) {
   const { color } = useBaseStyle();
 
   const [read, setRead] = useState<boolean>(false);
@@ -37,12 +36,10 @@ export default function PageBar({ onOffset, onTrigger }: Props) {
       );
       dispatch(bibleTextSlice.actions.reset());
       onOffset();
-      onTrigger();
     } else {
       dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
       dispatch(bibleTextSlice.actions.reset());
       onOffset();
-      onTrigger();
     }
   };
   const onPressNext = (number: number) => {
@@ -50,12 +47,10 @@ export default function PageBar({ onOffset, onTrigger }: Props) {
       dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
       dispatch(bibleTextSlice.actions.reset());
       onOffset();
-      onTrigger();
     } else if (number >= BibleStep[Number(BOOK) - 1].count) {
       dispatch(indexSlice.actions.change({ BOOK: BOOK + 1, JANG: 1 }));
       dispatch(bibleTextSlice.actions.reset());
       onOffset();
-      onTrigger();
     } else {
     }
   };

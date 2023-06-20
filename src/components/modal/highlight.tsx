@@ -1,7 +1,7 @@
 import { Button, FormControl, HStack, IconButton, Input, Modal, Text } from 'native-base';
 import EntypoIcon from 'react-native-vector-icons/Entypo';
 import { useBaseStyle, useSqlite } from '../../hooks';
-import { useCallback, useRef, useState } from 'react';
+import { memo, useCallback, useRef, useState } from 'react';
 import { bibleSetting, bookmark } from '../../utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { bibleTextSlice } from '../../provider/redux/slice';
@@ -9,12 +9,13 @@ import { BibleStep } from '../../utils/define';
 
 interface Props {
   type: '형광펜' | '북마크';
+  markData: any[];
   isOpen: boolean;
   onClose: () => void;
   onTrigger: () => void;
 }
 
-export default function highLightModal({ type, isOpen, onClose, onTrigger }: Props) {
+function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
   const [lightColor, setLightColor] = useState<string>('');
 
   const mapState = (state: combineType) => ({
@@ -54,11 +55,11 @@ export default function highLightModal({ type, isOpen, onClose, onTrigger }: Pro
     conditionType: { WHERE: chapterState },
   });
 
-  const { data: markData, onTrigger: onSettingTrigger } = useSqlite({
+  const { data: updateBookObj } = useSqlite({
     db: bibleSetting,
     sqlName: 'bible_setting',
-    columns: ['book', 'jang', 'jul', 'bible', 'title', 'is_time', 'color', 'type'],
-    dmlType: 'SELECT',
+    columns: ['color', 'is_time', 'title'],
+    dmlType: 'UPDATE',
     conditionType: { WHERE: chapterState },
   });
 
@@ -75,7 +76,6 @@ export default function highLightModal({ type, isOpen, onClose, onTrigger }: Pro
    * @cpt4567
    * @onSavePress 해당로직 리팩토링 필요
    */
-  console.log(markData);
 
   const onSavePress = () => {
     const onReset = () => {
@@ -83,7 +83,6 @@ export default function highLightModal({ type, isOpen, onClose, onTrigger }: Pro
       setLightColor('');
       dispatch(bibleTextSlice.actions.reset());
       onTrigger();
-      onSettingTrigger();
       onClose();
     };
 
@@ -111,18 +110,11 @@ export default function highLightModal({ type, isOpen, onClose, onTrigger }: Pro
       } else {
         value.forEach(({ index, content }) => {
           const find = markData.find((data: any) => data.jul === index && data.type === 2);
-
           find
-            ? insertObj.objcet.db.executeSql(`${updateObj.sql} and JUL=${index} and type = 2`, [
-                BOOK,
-                JANG,
-                index,
-                BibleStep[Number(BOOK) - 1].name,
-                content,
-                `${new Date()}`,
-                color[lightColor],
-                2,
-              ])
+            ? updateBookObj.objcet.db.executeSql(
+                `${updateBookObj.sql} and JUL=${index} and type = 2`,
+                [color[lightColor], `${new Date()}`, text]
+              )
             : insertObj.objcet.db.executeSql(insertObj.sql, [
                 BOOK,
                 JANG,
@@ -289,3 +281,4 @@ export default function highLightModal({ type, isOpen, onClose, onTrigger }: Pro
     </Modal>
   );
 }
+export default memo(highLightModal);

@@ -31,7 +31,7 @@ export default function ChapterScreen() {
 
   const onPressJang = (index: number) => {
     dispatch(indexSlice.actions.change({ BOOK: selectBook, JANG: index }));
-    navigation.navigate('BibleScreen', { count: 1 });
+    navigation.navigate('BibleScreen', {});
     dispatch(bibleTextSlice.actions.reset());
   };
 

@@ -17,6 +17,15 @@ export const godtubeBibleDB = SQLite.openDatabase(
   successLog,
   errorLog
 );
+export const godtubeBiblenewDB = SQLite.openDatabase(
+  {
+    name: 'godtube_biblenew',
+    location: 'default',
+    createFromLocation: '~www/godtube_biblenew.db',
+  },
+  successLog,
+  errorLog
+);
 
 export const bookmark = SQLite.openDatabase(
   {
@@ -37,3 +46,34 @@ export const bibleSetting = SQLite.openDatabase(
   successLog,
   errorLog
 );
+
+export const defineSQL = (
+  columns: string | string[],
+  dmlType: 'SELECT' | 'INSERT' | 'UPDATE' | 'DELETE',
+  name: string,
+  conditionType: { WHERE?: { [key: string]: string | number } }
+) => {
+  const defineCondition = () => {
+    if (conditionType.hasOwnProperty('WHERE')) {
+      const result = JSON.stringify(conditionType.WHERE)
+        .replaceAll('{', '')
+        .replaceAll('}', '')
+        .replaceAll('"', '')
+        .replaceAll(':', '=')
+        .replaceAll(/,/g, ' and ');
+
+      return `WHERE ${result}`;
+    } else {
+      return '';
+    }
+  };
+
+  return {
+    ['SELECT']: `SELECT ${String(columns)} FROM ${name} ${defineCondition()}`,
+    ['INSERT']: `INSERT INTO ${name} (${String(columns)}) VALUES (${
+      typeof columns === 'object' ? columns.map((_) => '?') : ''
+    })`,
+    ['UPDATE']: `UPDATE ${name} SET  ${String(columns)} = ? `.replaceAll(',', ' = ? ,'),
+    ['DELETE']: `DELETE FROM ${name}`,
+  }[dmlType];
+};

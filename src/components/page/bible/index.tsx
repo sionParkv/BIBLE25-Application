@@ -17,7 +17,7 @@ import { BibleStep } from '../../../utils/define';
 import { useNativeNavigation, useSqlite, useSwrMutate } from '../../../hooks';
 import { api } from '../../../api/define';
 import Advertisting from '../../section/advertising';
-import { bibleSetting } from '../../../utils';
+import { bibleSetting, defineSQL } from '../../../utils';
 import useAlert from '../../../hooks/modal/useAlert';
 import { isEmpty } from 'lodash';
 
@@ -26,11 +26,11 @@ export default function BibleScreen() {
 
   const [vectorType, setVectorType] = useState<'형광펜' | '북마크'>('형광펜');
 
+  const [markData, setSetMarkData] = useState<any[]>([]);
+
   const { isOpen, onOpen, onClose } = useDisclose();
 
-  const [sqlNames, setSqlNames] = useState<string[]>(['bible_krv']);
-
-  const { route } = useNativeNavigation();
+  const [tigger, setTrigger] = useState<number>(1);
 
   const mapState = (state: combineType) => ({
     menuState: state.menu as menuStateType,
@@ -62,18 +62,21 @@ export default function BibleScreen() {
 
   const dispatch = useDispatch();
 
-  const { data: markData, onTrigger } = useSqlite({
-    db: bibleSetting,
-    sqlName: 'bible_setting',
-    columns: ['color', 'jul', 'type'],
-    dmlType: 'SELECT',
-    conditionType: { WHERE: chapterState },
-  });
+  useEffect(() => {
+    const selectSql = `${defineSQL(['color', 'type', 'jul', 'type'], 'SELECT', 'bible_setting', {
+      WHERE: chapterState,
+    })}`;
+
+    tigger &&
+      bibleSetting.transaction((tx) => {
+        tx.executeSql(selectSql, [], (_, results) => {
+          setSetMarkData(results.rows.raw());
+        });
+      });
+  }, [chapterState, tigger]);
 
   const menuObject: { [key: string]: JSX.Element } = {
-    ['성경']: (
-      <BibleSubPage {...{ sqlNames, textState, chapterState, markData, onTrigger, route }} />
-    ),
+    ['성경']: <BibleSubPage {...{ chapterState, textState, markData }} />,
     ['스터디']: <StudySubPage />,
     ['핵심']: <CoreSubPage />,
     ['묵상']: <ContemplationSubPage />,
@@ -103,7 +106,13 @@ export default function BibleScreen() {
 
   return (
     <>
-      <HighLightModal type={vectorType} isOpen={isOpen} onClose={onClose} onTrigger={onTrigger} />
+      <HighLightModal
+        type={vectorType}
+        markData={markData}
+        isOpen={isOpen}
+        onClose={onClose}
+        onTrigger={() => setTrigger((pre) => pre + 1)}
+      />
       <NoteModal pageName={'말씀 노트'} verseName={name} />
       {Alert}
       <SectionHeaderLayout
