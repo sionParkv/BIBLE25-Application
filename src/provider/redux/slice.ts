@@ -49,7 +49,6 @@ export const bibleTextSlice = createSlice({
         ? state.value.filter((data) => data.index !== index)
         : state.value.concat({ index, content });
 
-      console.log(result, action.payload);
       return { ...{ value: result } };
     },
     reset: () => ({ value: [] }),

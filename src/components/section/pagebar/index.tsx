@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import AntDesignIcon from 'react-native-vector-icons/AntDesign';
 import { useBaseStyle, useSqlite } from '../../../hooks';
 import { useDispatch, useSelector } from 'react-redux';
-import { indexSlice } from '../../../provider/redux/slice';
+import { bibleTextSlice, indexSlice } from '../../../provider/redux/slice';
 import { bookmark, godtubeBibleDB } from '../../../utils';
 import { BibleStep } from '../../../utils/define';
 
@@ -25,7 +25,6 @@ export default function PageBar({ onOffset }: Props) {
   };
 
   const onPressforward = async (number: number) => {
-    console.log(number, 'index');
     if (Number(BOOK) === 1 && number === 0) {
       return;
     } else if (number === 0) {
@@ -35,20 +34,22 @@ export default function PageBar({ onOffset }: Props) {
           JANG: BibleStep[Number(BOOK) - 2].count,
         })
       );
+      dispatch(bibleTextSlice.actions.reset());
       onOffset();
     } else {
       dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
+      dispatch(bibleTextSlice.actions.reset());
       onOffset();
     }
   };
   const onPressNext = (number: number) => {
-    console.log(number, BibleStep[Number(BOOK) - 1].count);
-
     if (number < BibleStep[Number(BOOK) - 1].count) {
       dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
+      dispatch(bibleTextSlice.actions.reset());
       onOffset();
     } else if (number >= BibleStep[Number(BOOK) - 1].count) {
       dispatch(indexSlice.actions.change({ BOOK: BOOK + 1, JANG: 1 }));
+      dispatch(bibleTextSlice.actions.reset());
       onOffset();
     } else {
     }

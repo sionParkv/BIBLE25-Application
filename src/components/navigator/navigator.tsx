@@ -24,7 +24,7 @@ export const Navigator = () => {
         }}
       >
         {route.map(({ name, component }) => (
-          <Stack.Screen key={name} name={name} component={component} />
+          <Drawer.Screen key={name} name={name} component={component} />
         ))}
       </Drawer.Navigator>
     </NavigationContainer>

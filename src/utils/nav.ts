@@ -28,7 +28,7 @@ export type navigationDataType = {
   name: string;
   svg: ImageSourcePropType;
   route: string;
-  sub?: { name: string; svg: ImageSourcePropType; route: string }[];
+  sub?: { name: string; svg: ImageSourcePropType; route: string; sub?: string }[];
 }[];
 export const upDownIcon = up_down;
 export const navigationData: navigationDataType = [
@@ -45,37 +45,44 @@ export const navigationData: navigationDataType = [
       {
         name: '칼럼',
         svg: m_01_02,
-        route: 'HomeScreen',
+        route: 'CommonScreen',
+        sub: 'calumlist',
       },
       {
         name: '십자가',
         svg: m_01_03,
-        route: 'HomeScreen',
+        route: 'CommonScreen',
+        sub: 'crosslist',
       },
       {
         name: '오늘의책',
         svg: m_01_04,
-        route: 'HomeScreen',
+        route: 'CommonScreen',
+        sub: 'booklist',
       },
       {
         name: '오늘하루',
         svg: m_01_05,
-        route: 'HomeScreen',
+        route: 'CommonScreen',
+        sub: 'todaylist',
       },
       {
         name: '축복기도문',
         svg: m_01_06,
-        route: 'HomeScreen',
+        route: 'CommonScreen',
+        sub: 'kidolist',
       },
       {
         name: '말씀',
         svg: m_01_07,
-        route: 'HomeScreen',
+        route: 'CommonScreen',
+        sub: 'todaylist',
       },
       {
         name: '손편지',
         svg: m_01_08,
-        route: 'HomeScreen',
+        route: 'CommonScreen',
+        sub: 'letterlist',
       },
     ],
   },

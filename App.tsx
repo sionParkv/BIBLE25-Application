@@ -18,10 +18,10 @@ function App(): JSX.Element {
     requestUserPermission();
     FbDeviceHandler();
 
-    async () => {
-      console.log(await FbGetFcmToken());
-      console.log(await iosHeadlessCheck());
-    };
+    (async () => {
+      /* console.log(await FbGetFcmToken(), 'sedfsdfsd'); */
+      /* console.log(await iosHeadlessCheck()); */
+    })();
   }, []);
 
   return (

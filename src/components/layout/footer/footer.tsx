@@ -1,6 +1,7 @@
 import { Box, Center, HStack, Image, Pressable, Text } from 'native-base';
 import React, { useState } from 'react';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
+import { Linking } from 'react-native';
 
 export default function FooterLayout() {
   const { color } = useBaseStyle();
@@ -32,18 +33,19 @@ export default function FooterLayout() {
       name: '후원 상품',
       open_img: require(`../../../assets/img/navbar_m04_on.png`),
       off_img: require(`../../../assets/img/navbar_m04_off.png`),
-      route: 'otherScreen',
+      url: 'https://kpuri.co.kr',
     },
     {
       name: '후원 마트',
       open_img: require(`../../../assets/img/navbar_m05_on.png`),
       off_img: require(`../../../assets/img/navbar_m05_off.png`),
-      route: 'otherScreen',
+      url: 'https://www.by1004.co.kr',
     },
   ];
 
-  const onNavigate = (route: string) => {
-    navigation.navigate(route, {});
+  const onNavigate = (route: string | undefined, url: string | undefined) => {
+    route && navigation.navigate(route, {});
+    url && Linking.openURL(url);
   };
 
   return (
@@ -64,11 +66,11 @@ export default function FooterLayout() {
       alignSelf="center"
     >
       <HStack justifyContent={'space-around'}>
-        {object.map(({ name, open_img, off_img, route }) => (
+        {object.map(({ name, open_img, off_img, route, url }) => (
           <Pressable
             key={name}
             style={{ width: `${100 / object.length}%`, marginTop: 10 }}
-            onPress={() => onNavigate(route)}
+            onPress={() => onNavigate(route, url)}
           >
             <Center>
               <Image

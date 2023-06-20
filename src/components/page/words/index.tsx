@@ -3,12 +3,13 @@ import { useNativeNavigation } from '../../../hooks';
 import useWebview from '../../../hooks/webview/useWebview';
 import FooterLayout from '../../layout/footer/footer';
 import { useIsFocused } from '@react-navigation/native';
+import SectionHeaderLayout from '../../layout/header/sectionHeader';
 
 export default function WordScreen() {
   const [uri, setUri] = useState<string>(``);
 
   const { navigation, route } = useNativeNavigation();
-
+  const [back, setBack] = useState<boolean>(false);
   const isFocused = useIsFocused();
 
   useEffect(() => {
@@ -16,15 +17,19 @@ export default function WordScreen() {
     const routeUri = data?.data?.uri;
 
     routeUri
-      ? setUri(routeUri)
+      ? isFocused
+        ? setUri(routeUri)
+        : setUri('')
       : isFocused
       ? setUri(`${process.env.WEB_WIEW_BASE_URL}/malsumlist`)
       : setUri('');
+
+    setBack(data?.data?.back ? data?.data?.back : false);
   }, [route, isFocused]);
 
   const onMessage = (event: any) => {
-    const { side } = event;
-
+    const { side, name } = event;
+    name && name === 'main' && navigation.navigate('HomeScreen', {});
     side && navigation.toggleDrawer();
   };
 
@@ -32,8 +37,18 @@ export default function WordScreen() {
 
   return (
     <>
+      {back && (
+        <SectionHeaderLayout
+          {...{
+            name: '',
+            type: 'back',
+            darkmode: false,
+            advertise: false,
+          }}
+        />
+      )}
       {WebView}
-      <FooterLayout />
+      {!back && <FooterLayout />}
     </>
   );
 }

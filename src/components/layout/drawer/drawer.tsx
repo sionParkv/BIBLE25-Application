@@ -32,24 +32,13 @@ export default function DrawerLayout({ props }: Props) {
     closeDrawer();
   };
 
-  /*   const onMenuDispatch = (name: string) => {
-    const params = name === '성경' ? { name: '창세기 1장' } : { name };
-
-    dispatch(menuSlice.actions.change(params));
-  }; */
-
-  const onMenuPress = (route: string, name: string) => {
-    /*  onMenuDispatch(name); */
-
-    console.log(route, 'route');
-
-    route !== 'Drow' && navigate(route);
+  const onMenuPress = (route: string, name: string, sub?: string) => {
+    route !== 'Drow' && sub ? navigate(route, { data: sub }) : navigate(route);
   };
 
   const [toggle, onToggle] = useReducer(
     (state: any, name: string) => {
       !state[name] ? onAnimation('start').start() : onAnimation('stop').reset();
-      /* setHeightAnimation(!state[name] ? onAnimation('start') : onAnimation('stop')); */
       return { ...state, [name]: !state[name] };
     },
     navigationData.map(({ name }) => ({ [name]: false }))
@@ -90,7 +79,7 @@ export default function DrawerLayout({ props }: Props) {
             </Box>
             {sub &&
               toggle[name] &&
-              sub.map(({ name: subName, route: subRoute, svg }) => (
+              sub.map(({ name: subName, route: subRoute, svg, sub }) => (
                 <Box
                   key={subName}
                   pl={['6', '4']}
@@ -100,7 +89,7 @@ export default function DrawerLayout({ props }: Props) {
                   flexDirection={'row'}
                   justifyContent={'space-between'}
                 >
-                  <Pressable onPress={() => onMenuPress(subRoute, subName)}>
+                  <Pressable onPress={() => onMenuPress(subRoute, subName, sub)}>
                     <HStack space={[2, 3]} color={'#000000'} justifyContent={'flex-start'}>
                       <WithLocalSvg width={18} height={18} asset={svg} />
                       <Text fontWeight={'medium'}>{subName}</Text>

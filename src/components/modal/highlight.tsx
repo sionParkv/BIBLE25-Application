@@ -1,29 +1,66 @@
 import { Button, FormControl, HStack, IconButton, Input, Modal, Text } from 'native-base';
 import EntypoIcon from 'react-native-vector-icons/Entypo';
 import { useBaseStyle, useSqlite } from '../../hooks';
-import { useState } from 'react';
-import { bookmark } from '../../utils';
+import { memo, useCallback, useRef, useState } from 'react';
+import { bibleSetting, bookmark } from '../../utils';
+import { useDispatch, useSelector } from 'react-redux';
+import { bibleTextSlice } from '../../provider/redux/slice';
+import { BibleStep } from '../../utils/define';
 
 interface Props {
   type: '형광펜' | '북마크';
+  markData: any[];
   isOpen: boolean;
   onClose: () => void;
+  onTrigger: () => void;
 }
 
-export default function highLightModal({ type, isOpen, onClose }: Props) {
+function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
   const [lightColor, setLightColor] = useState<string>('');
+
+  const mapState = (state: combineType) => ({
+    chapterState: state.index as indexStateType,
+    textState: state.bible as bibleTextType,
+  });
+
+  const { chapterState, textState } = useSelector(mapState);
+
+  const { BOOK, JANG } = chapterState;
+
+  const { value } = textState;
+
+  const dispatch = useDispatch();
+
   const { color } = useBaseStyle();
+
+  const [text, setText] = useState<string>('');
 
   const onPress = (color: string) => {
     setLightColor(color);
   };
 
   const { data: insertObj } = useSqlite({
-    db: bookmark,
-    sqlName: 'book_mark',
-    columns: ['book', 'jang', 'jul', 'is_time', 'color', 'language', 'title'],
+    db: bibleSetting,
+    sqlName: 'bible_setting',
+    columns: ['book', 'jang', 'jul', 'bible', 'title', 'is_time', 'color', 'type'],
     dmlType: 'INSERT',
     conditionType: {},
+  });
+
+  const { data: updateObj } = useSqlite({
+    db: bibleSetting,
+    sqlName: 'bible_setting',
+    columns: ['color', 'is_time'],
+    dmlType: 'UPDATE',
+    conditionType: { WHERE: chapterState },
+  });
+
+  const { data: updateBookObj } = useSqlite({
+    db: bibleSetting,
+    sqlName: 'bible_setting',
+    columns: ['color', 'is_time', 'title'],
+    dmlType: 'UPDATE',
+    conditionType: { WHERE: chapterState },
   });
 
   const style = {
@@ -35,25 +72,96 @@ export default function highLightModal({ type, isOpen, onClose }: Props) {
     h: 30,
     marginRight: 6,
   };
+  /**
+   * @cpt4567
+   * @onSavePress 해당로직 리팩토링 필요
+   */
 
+  const onSavePress = () => {
+    const onReset = () => {
+      setText('');
+      setLightColor('');
+      dispatch(bibleTextSlice.actions.reset());
+      onTrigger();
+      onClose();
+    };
+
+    try {
+      if (type === '형광펜') {
+        value.forEach(({ index }) => {
+          const find = markData.find((data: any) => data.jul === index && data.type === 1);
+          find
+            ? updateObj.objcet.db.executeSql(`${updateObj.sql} and JUL=${index} and type = 1`, [
+                color[lightColor],
+                `${new Date()}`,
+              ])
+            : insertObj.objcet.db.executeSql(insertObj.sql, [
+                BOOK,
+                JANG,
+                index,
+                BibleStep[Number(BOOK) - 1].name,
+                text,
+                `${new Date()}`,
+                color[lightColor],
+                1,
+              ]);
+        });
+        onReset();
+      } else {
+        value.forEach(({ index, content }) => {
+          const find = markData.find((data: any) => data.jul === index && data.type === 2);
+          find
+            ? updateBookObj.objcet.db.executeSql(
+                `${updateBookObj.sql} and JUL=${index} and type = 2`,
+                [color[lightColor], `${new Date()}`, text]
+              )
+            : insertObj.objcet.db.executeSql(insertObj.sql, [
+                BOOK,
+                JANG,
+                index,
+                BibleStep[Number(BOOK) - 1].name,
+                content,
+                `${new Date()}`,
+                color[lightColor],
+                2,
+              ]);
+        });
+        onReset();
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
-    <Modal isOpen={isOpen} onClose={onClose}>
+    <Modal
+      isOpen={isOpen}
+      onClose={() => {
+        onClose();
+        setLightColor('');
+      }}
+    >
       <Modal.Content>
         <Modal.CloseButton />
         <Modal.Header borderBottomColor={'#F5F5F5'}>{type}</Modal.Header>
 
         <Modal.Body borderBottomColor={'#F5F5F5'}>
           {type === '북마크' && (
-            <Input placeholder="북마크 이름 입력" height={'35px'} marginBottom={1} />
+            <Input
+              placeholder="북마크 이름 입력"
+              height={'35px'}
+              marginBottom={1}
+              value={text}
+              onChangeText={(event) => setText(event)}
+            />
           )}
 
           <HStack alignSelf={'center'}>
             <IconButton
               {...style}
               bg={color.lightOrange}
-              onPress={() => onPress('orange')}
+              onPress={() => onPress('lightOrange')}
               icon={
-                lightColor === 'orange' ? (
+                lightColor === 'lightOrange' ? (
                   <EntypoIcon color={color.white} name={'check'} size={15} />
                 ) : (
                   <></>
@@ -63,9 +171,9 @@ export default function highLightModal({ type, isOpen, onClose }: Props) {
             <IconButton
               {...style}
               bg={color.lightYellow}
-              onPress={() => onPress('yellow')}
+              onPress={() => onPress('lightYellow')}
               icon={
-                lightColor === 'yellow' ? (
+                lightColor === 'lightYellow' ? (
                   <EntypoIcon color={color.white} name={'check'} size={15} />
                 ) : (
                   <></>
@@ -75,9 +183,9 @@ export default function highLightModal({ type, isOpen, onClose }: Props) {
             <IconButton
               {...style}
               bg={color.lightGreen}
-              onPress={() => onPress('green')}
+              onPress={() => onPress('lightGreen')}
               icon={
-                lightColor === 'green' ? (
+                lightColor === 'lightGreen' ? (
                   <EntypoIcon color={color.white} name={'check'} size={15} />
                 ) : (
                   <></>
@@ -87,9 +195,9 @@ export default function highLightModal({ type, isOpen, onClose }: Props) {
             <IconButton
               {...style}
               bg={color.lightSkyBlue}
-              onPress={() => onPress('skyblue')}
+              onPress={() => onPress('lightSkyBlue')}
               icon={
-                lightColor === 'skyblue' ? (
+                lightColor === 'lightSkyBlue' ? (
                   <EntypoIcon color={color.white} name={'check'} size={15} />
                 ) : (
                   <></>
@@ -102,9 +210,9 @@ export default function highLightModal({ type, isOpen, onClose }: Props) {
             <IconButton
               {...style}
               bg={color.lightBlue}
-              onPress={() => onPress('blue')}
+              onPress={() => onPress('lightBlue')}
               icon={
-                lightColor === 'blue' ? (
+                lightColor === 'lightBlue' ? (
                   <EntypoIcon color={color.white} name={'check'} size={15} />
                 ) : (
                   <></>
@@ -114,9 +222,9 @@ export default function highLightModal({ type, isOpen, onClose }: Props) {
             <IconButton
               {...style}
               bg={color.lightPurple}
-              onPress={() => onPress('purple')}
+              onPress={() => onPress('lightPurple')}
               icon={
-                lightColor === 'purple' ? (
+                lightColor === 'lightPurple' ? (
                   <EntypoIcon color={color.white} name={'check'} size={15} />
                 ) : (
                   <></>
@@ -126,9 +234,9 @@ export default function highLightModal({ type, isOpen, onClose }: Props) {
             <IconButton
               {...style}
               bg={color.lightPink}
-              onPress={() => onPress('pink')}
+              onPress={() => onPress('lightPink')}
               icon={
-                lightColor === 'pink' ? (
+                lightColor === 'lightPink' ? (
                   <EntypoIcon color={color.white} name={'check'} size={15} />
                 ) : (
                   <></>
@@ -151,7 +259,7 @@ export default function highLightModal({ type, isOpen, onClose }: Props) {
         </Modal.Body>
 
         <Modal.Footer borderTopColor={'#F5F5F5'} alignSelf={'baseline'}>
-          <Button bg={color.bible} width={'70px'} height={'40px'} onPress={onClose}>
+          <Button bg={color.bible} width={'70px'} height={'40px'} onPress={onSavePress}>
             저장
           </Button>
           <Button
@@ -161,7 +269,10 @@ export default function highLightModal({ type, isOpen, onClose }: Props) {
             width={'70px'}
             height={'40px'}
             marginLeft={2}
-            onPress={onClose}
+            onPress={() => {
+              onClose();
+              setLightColor('');
+            }}
           >
             <Text style={{ color: color.gray7 }}>취소</Text>
           </Button>
@@ -170,3 +281,4 @@ export default function highLightModal({ type, isOpen, onClose }: Props) {
     </Modal>
   );
 }
+export default memo(highLightModal);

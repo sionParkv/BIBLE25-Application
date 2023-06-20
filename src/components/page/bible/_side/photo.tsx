@@ -11,6 +11,7 @@ export default function PhotoSubPage() {
 
   const onMessage = (e: any) => {
     const { name, url } = e;
+
     onPress({ name: name, img: url });
   };
   const { WebView } = useWebview({ uri, onMessage });
