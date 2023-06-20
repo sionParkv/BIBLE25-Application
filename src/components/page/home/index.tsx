@@ -22,8 +22,6 @@ export default function HomeScreen() {
   const { navigation } = useNativeNavigation();
 
   const onMessage = (event: any) => {
-    console.log(event);
-
     if (event?.key === 'billBoard') {
       navigation.navigate('WordScreen', { data: { uri: event?.url, back: true } });
     } else {

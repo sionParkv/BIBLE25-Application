@@ -5,7 +5,7 @@ import SearchBar from '../../section/search';
 import { useDispatch } from 'react-redux';
 import { useEffect } from 'react';
 import { menuSlice } from '../../../provider/redux/slice';
-import { Linking } from 'react-native';
+import { Linking, Share } from 'react-native';
 import { marketUrl } from '../../../utils/define';
 
 export default function HomeHeaderLayout() {
@@ -21,6 +21,12 @@ export default function HomeHeaderLayout() {
   useEffect(() => {
     route.name !== 'BibleScreen' && dispatch(menuSlice.actions.reset());
   }, [route]);
+
+  const onShare = () => {
+    Share.share({
+      message: 'https://play.google.com/store/apps/details?id=com.clsk.media&hl=ko-KR',
+    });
+  };
 
   return (
     <>
@@ -68,12 +74,7 @@ export default function HomeHeaderLayout() {
               후원
             </Text>
           </Button>
-          <Button
-            bg={'none'}
-            variant={'unstyled'}
-            height={'auto'}
-            onPress={() => Linking.openURL(marketUrl['후원상품'])}
-          >
+          <Button bg={'none'} variant={'unstyled'} height={'auto'} onPress={onShare}>
             <Image size={6} source={require('../../../assets/img/like_icon.png')} alt="3" />
             <Text fontSize="10" textAlign={'center'}>
               추천

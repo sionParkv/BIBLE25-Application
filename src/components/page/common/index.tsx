@@ -14,7 +14,7 @@ export default function CommonScreen() {
   useEffect(() => {
     const routeUri = `${process.env.WEB_WIEW_BASE_URL}/${SUB_URL?.data}`;
     isFocused ? setUri(routeUri) : setUri('');
-  }, [isFocused]);
+  }, [isFocused, SUB_URL]);
 
   const onMessage = (event: any) => {
     const { side } = event;
