@@ -8,6 +8,7 @@ import useWebview from '../../../hooks/webview/useWebview';
 import { useNativeNavigation, useSwrMutate } from '../../../hooks';
 import { api } from '../../../api/define';
 import FirstModal from '../../modal/first';
+import { Linking } from 'react-native';
 
 export default function HomeScreen() {
   const [hide, setHide] = useState<boolean>(true);
@@ -21,9 +22,17 @@ export default function HomeScreen() {
   const { navigation } = useNativeNavigation();
 
   const onMessage = (event: any) => {
-    const { url } = event;
+    console.log(event);
 
-    url && navigation.navigate('WordScre1en', { data: { uri: url } });
+    if (event?.key === 'billBoard') {
+      navigation.navigate('WordScreen', { data: { uri: event?.url, back: true } });
+    } else {
+      if (event?.name === '광고') {
+        Linking.openURL(event?.link ?? '');
+      } else {
+        navigation.navigate('WordScreen', { data: { uri: event?.url } });
+      }
+    }
   };
   const { WebView } = useWebview({ uri, onMessage });
 

@@ -5,6 +5,8 @@ import SearchBar from '../../section/search';
 import { useDispatch } from 'react-redux';
 import { useEffect } from 'react';
 import { menuSlice } from '../../../provider/redux/slice';
+import { Linking } from 'react-native';
+import { marketUrl } from '../../../utils/define';
 
 export default function HomeHeaderLayout() {
   const { navigation, route } = useNativeNavigation();
@@ -42,20 +44,36 @@ export default function HomeHeaderLayout() {
             바이블 25
           </Text>
         </HStack>
+
         <HStack borderBottomStyle={'solid'}>
-          <Button bg={'none'} variant={'unstyled'} height={'auto'}>
+          <Button
+            bg={'none'}
+            variant={'unstyled'}
+            height={'auto'}
+            onPress={() => Linking.openURL(marketUrl['마트'])}
+          >
             <Image size={6} source={require('../../../assets/img/mart_icon.png')} alt="1" />
             <Text fontSize="10" textAlign={'center'}>
               마트
             </Text>
           </Button>
-          <Button bg={'none'} variant={'unstyled'} height={'auto'}>
+          <Button
+            bg={'none'}
+            variant={'unstyled'}
+            height={'auto'}
+            onPress={() => Linking.openURL(marketUrl['후원마트'])}
+          >
             <Image size={6} source={require('../../../assets/img/love_icon.png')} alt="2" />
             <Text fontSize="10" textAlign={'center'}>
               후원
             </Text>
           </Button>
-          <Button bg={'none'} variant={'unstyled'} height={'auto'}>
+          <Button
+            bg={'none'}
+            variant={'unstyled'}
+            height={'auto'}
+            onPress={() => Linking.openURL(marketUrl['후원상품'])}
+          >
             <Image size={6} source={require('../../../assets/img/like_icon.png')} alt="3" />
             <Text fontSize="10" textAlign={'center'}>
               추천

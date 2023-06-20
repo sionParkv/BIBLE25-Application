@@ -1,3 +1,9 @@
+export const marketUrl = {
+  ['마트']: 'https://kpuri.co.kr/',
+  ['후원마트']: 'https://kpuri.co.kr/',
+  ['후원상품']: 'https://www.by1004.co.kr/',
+};
+
 export const BibleStep = [
   { name: '창세기 ', count: 50 },
   { name: '출애굽기 ', count: 40 },

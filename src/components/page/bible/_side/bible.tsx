@@ -31,13 +31,13 @@ function BibleSubPage({ chapterState, textState, markData }: any) {
     });
   }, [chapterState]);
 
-  const { data: deleteObj } = useSqlite({
+  /* const { data: deleteObj } = useSqlite({
     db: bibleSetting,
     sqlName: 'bible_setting',
     columns: ['*'],
     dmlType: 'DELETE',
     conditionType: { WHERE: chapterState },
-  });
+  }); */
 
   const onOffsetReset = () => {
     scrollRef.current && scrollRef.current.scrollTo({ y: 0, animated: false });
@@ -46,20 +46,23 @@ function BibleSubPage({ chapterState, textState, markData }: any) {
   const onTextSelect = (index: number, content: string) => {
     dispatch(bibleTextSlice.actions.innerData({ index, content }));
   };
-  const onTextStyles = (index: number): StyleProp<TextStyle> => {
+  const onTextStyles = (index: number): any => {
     const checked = textState.value.find((data: any) => data.index === index + 1);
-
-    const find = markData.find((data: any) => data.jul - 1 === index && data.type === 2);
-
     if (checked) {
       return {
         color: '#B23C0A',
         fontWeight: '700',
       };
-    } else if (find) {
-      return { backgroundColor: find.color };
     }
     return {};
+  };
+  const onTextBgStyles = (index: number): any => {
+    const find = markData.find((data: any) => data.jul - 1 === index && data.type === 2);
+    if (find) {
+      return { backgroundColor: find.color };
+    } else {
+      return {};
+    }
   };
 
   const RenderBookmarkIcon = ({ index }: { index: number }) => {
@@ -71,16 +74,16 @@ function BibleSubPage({ chapterState, textState, markData }: any) {
     }
   };
 
-  const Test = () => {
+  /*   const Test = () => {
     deleteObj.objcet.db.executeSql(deleteObj.sql, []);
     dispatch(bibleTextSlice.actions.reset());
-  };
+  }; */
 
   return (
     <>
       <ScrollView style={{ backgroundColor: color.white }} scrollEventThrottle={1} ref={scrollRef}>
         <Box marginTop={4} marginLeft={3} w={'90%'}>
-          <Button onPress={Test}>as</Button>
+          {/*  <Button onPress={Test}>as</Button> */}
 
           <VStack>
             {!isEmpty(data) &&
@@ -93,7 +96,7 @@ function BibleSubPage({ chapterState, textState, markData }: any) {
                     <Text style={{ color: color.bible }} marginRight={1} fontWeight={900}>
                       {1 + index}
                     </Text>
-                    <Text style={onTextStyles(index)}>
+                    <Text style={{ ...onTextStyles(index), ...onTextBgStyles(index) }}>
                       {content}
                       <RenderBookmarkIcon index={index} />
                     </Text>
