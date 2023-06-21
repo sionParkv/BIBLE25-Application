@@ -1,18 +1,19 @@
 import { Box, HStack, Text, FlatList } from 'native-base';
 import { useBaseStyle } from '../../../hooks';
 import { TouchableOpacity } from 'react-native-gesture-handler';
+import { memo } from 'react';
 
 interface Props {
   datas: string[];
   onPress: (index: number) => void;
 }
-
-export default function BibleFlatList({ datas, onPress }: Props) {
+function BibleFlatList({ datas, onPress }: Props) {
   const { color } = useBaseStyle();
 
   return (
     <FlatList
       data={datas}
+      disableVirtualization={false}
       renderItem={({ item, index }) => (
         <TouchableOpacity onPress={() => onPress(index + 1)}>
           <Box
@@ -38,3 +39,4 @@ export default function BibleFlatList({ datas, onPress }: Props) {
     />
   );
 }
+export default memo(BibleFlatList);

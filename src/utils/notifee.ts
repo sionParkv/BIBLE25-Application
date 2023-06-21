@@ -17,20 +17,6 @@ export async function DisplayNotifee(notification: { title: string; body: string
 }
 
 export async function SetBadgeNotifee() {
-  /*   const storage = await AsyncStorage.getItem('user');
-
-  if (storage) {
-    const result = JSON.parse(storage);
-
-    const { id } = result;
-    // 임시 고정 -> 수정 필요
-    const getBadge = await axios.post(
-      'http://www.givemeprice.co.kr/api/v1/member/badge',
-      { id },
-    );
-
-    const { badgeCnt } = getBadge.data; */
-
   notifee.setBadgeCount(1);
 }
 

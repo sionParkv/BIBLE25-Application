@@ -17,11 +17,6 @@ function App(): JSX.Element {
     /* 임시 로직 정리 필요 */
     requestUserPermission();
     FbDeviceHandler();
-
-    (async () => {
-      /* console.log(await FbGetFcmToken(), 'sedfsdfsd'); */
-      /* console.log(await iosHeadlessCheck()); */
-    })();
   }, []);
 
   return (

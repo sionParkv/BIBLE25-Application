@@ -2,7 +2,7 @@ import { Button, FormControl, HStack, IconButton, Input, Modal, Text } from 'nat
 import EntypoIcon from 'react-native-vector-icons/Entypo';
 import { useBaseStyle, useSqlite } from '../../hooks';
 import { memo, useCallback, useRef, useState } from 'react';
-import { bibleSetting, bookmark } from '../../utils';
+import { bibleSetting, bookmark, defineSQL } from '../../utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { bibleTextSlice } from '../../provider/redux/slice';
 import { BibleStep } from '../../utils/define';
@@ -38,22 +38,6 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
   const onPress = (color: string) => {
     setLightColor(color);
   };
-
-  const { data: insertObj } = useSqlite({
-    db: bibleSetting,
-    sqlName: 'bible_setting',
-    columns: ['book', 'jang', 'jul', 'bible', 'title', 'is_time', 'color', 'type'],
-    dmlType: 'INSERT',
-    conditionType: {},
-  });
-
-  const { data: updateObj } = useSqlite({
-    db: bibleSetting,
-    sqlName: 'bible_setting',
-    columns: ['color', 'is_time'],
-    dmlType: 'UPDATE',
-    conditionType: { WHERE: chapterState },
-  });
 
   const { data: updateBookObj } = useSqlite({
     db: bibleSetting,
@@ -91,40 +75,69 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
         value.forEach(({ index }) => {
           const find = markData.find((data: any) => data.jul === index && data.type === 1);
           find
-            ? updateObj.objcet.db.executeSql(`${updateObj.sql} and JUL=${index} and type = 1`, [
-                color[lightColor],
-                `${new Date()}`,
-              ])
-            : insertObj.objcet.db.executeSql(insertObj.sql, [
-                BOOK,
-                JANG,
-                index,
-                BibleStep[Number(BOOK) - 1].name,
-                text,
-                `${new Date()}`,
-                color[lightColor],
-                1,
-              ]);
+            ? bibleSetting.transaction((tx) => {
+                const updateSql = `${defineSQL(['color', 'is_time'], 'UPDATE', 'bible_setting', {
+                  WHERE: chapterState,
+                })} and JUL=${index} and type = 1`;
+
+                tx.executeSql(updateSql, [color[lightColor], `${new Date()}`]);
+              })
+            : bibleSetting.transaction((tx) => {
+                const insertSql = defineSQL(
+                  ['book', 'jang', 'jul', 'bible', 'title', 'is_time', 'color', 'type'],
+                  'INSERT',
+                  'bible_setting',
+                  {}
+                );
+
+                tx.executeSql(insertSql, [
+                  BOOK,
+                  JANG,
+                  index,
+                  BibleStep[Number(BOOK) - 1].name,
+                  text,
+                  `${new Date()}`,
+                  color[lightColor],
+                  1,
+                ]);
+              });
         });
         onReset();
       } else {
         value.forEach(({ index, content }) => {
           const find = markData.find((data: any) => data.jul === index && data.type === 2);
+
           find
-            ? updateBookObj.objcet.db.executeSql(
-                `${updateBookObj.sql} and JUL=${index} and type = 2`,
-                [color[lightColor], `${new Date()}`, text]
-              )
-            : insertObj.objcet.db.executeSql(insertObj.sql, [
-                BOOK,
-                JANG,
-                index,
-                BibleStep[Number(BOOK) - 1].name,
-                content,
-                `${new Date()}`,
-                color[lightColor],
-                2,
-              ]);
+            ? bibleSetting.transaction((tx) => {
+                const updateSql = `${defineSQL(
+                  ['color', 'is_time', 'title'],
+                  'UPDATE',
+                  'bible_setting',
+                  {
+                    WHERE: chapterState,
+                  }
+                )} and JUL=${index} and type = 2`;
+                tx.executeSql(updateSql, [color[lightColor], `${new Date()}`, text]);
+              })
+            : bibleSetting.transaction((tx) => {
+                const insertSql = defineSQL(
+                  ['book', 'jang', 'jul', 'bible', 'title', 'is_time', 'color', 'type'],
+                  'INSERT',
+                  'bible_setting',
+                  {}
+                );
+
+                tx.executeSql(insertSql, [
+                  BOOK,
+                  JANG,
+                  index,
+                  BibleStep[Number(BOOK) - 1].name,
+                  content,
+                  `${new Date()}`,
+                  color[lightColor],
+                  2,
+                ]);
+              });
         });
         onReset();
       }

@@ -14,7 +14,7 @@ import { menuSlice } from '../../../provider/redux/slice';
 import HighLightModal from '../../modal/highlight';
 import NoteModal from '../../modal/note';
 import { BibleStep } from '../../../utils/define';
-import { useNativeNavigation, useSqlite, useSwrMutate } from '../../../hooks';
+import { useSwrMutate } from '../../../hooks';
 import { api } from '../../../api/define';
 import Advertisting from '../../section/advertising';
 import { bibleSetting, defineSQL } from '../../../utils';
@@ -113,7 +113,9 @@ export default function BibleScreen() {
         onClose={onClose}
         onTrigger={() => setTrigger((pre) => pre + 1)}
       />
-      <NoteModal pageName={'말씀 노트'} verseName={name} />
+      <NoteModal
+        {...{ pageName: '말씀 노트', menuState, textState, verseName: name, chapterState }}
+      />
       {Alert}
       <SectionHeaderLayout
         {...{
