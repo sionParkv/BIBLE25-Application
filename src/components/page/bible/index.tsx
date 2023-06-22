@@ -14,12 +14,13 @@ import { menuSlice } from '../../../provider/redux/slice';
 import HighLightModal from '../../modal/highlight';
 import NoteModal from '../../modal/note';
 import { BibleStep } from '../../../utils/define';
-import { useSwrMutate } from '../../../hooks';
+import { useSwrFetcher, useSwrMutate } from '../../../hooks';
 import { api } from '../../../api/define';
 import Advertisting from '../../section/advertising';
 import { bibleSetting, defineSQL } from '../../../utils';
 import useAlert from '../../../hooks/modal/useAlert';
 import { isEmpty } from 'lodash';
+import Sound from 'react-native-sound';
 
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
@@ -46,6 +47,16 @@ export default function BibleScreen() {
   const { BOOK, JANG } = chapterState;
 
   const name = `${BibleStep[Number(BOOK) - 1].name} ${JANG}장`;
+
+  const { data } = useSwrFetcher({
+    apiUrl: api.GET_BIBLE_AUDIO.replace('{book}', BOOK).replace('{jang}', JANG),
+  });
+
+  const music = new Sound(data?.name ?? '', '', (error) => {
+    if (error) {
+      console.log('play failed');
+    }
+  });
 
   const {
     data: imgData,
@@ -134,7 +145,7 @@ export default function BibleScreen() {
       {menuIndex === 0 && <Advertisting data={imgData} isValidating={isValidating} type="img" />}
 
       {menuObject[Object.keys(menuObject)[menuIndex]]}
-      {sound ? <PlayFooterLayout /> : <FooterLayout />}
+      {sound ? <PlayFooterLayout {...{ music }} /> : <FooterLayout />}
     </>
   );
 }

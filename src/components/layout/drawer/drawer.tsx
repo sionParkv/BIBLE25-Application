@@ -5,12 +5,11 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Pressable, Animated } from 'react-native';
 import { WithLocalSvg } from 'react-native-svg';
 import { navigationData, upDownIcon } from '../../../utils/nav';
-import { useEffect, useReducer, useRef, useState } from 'react';
+import { memo, useEffect, useReducer, useRef, useState } from 'react';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 interface Props {
   props: DrawerContentComponentProps;
 }
-
 export default function DrawerLayout({ props }: Props) {
   const { color } = useBaseStyle();
 
