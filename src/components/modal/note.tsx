@@ -1,23 +1,63 @@
-import { Button, FormControl, HStack, IconButton, Input, Modal, Text, TextArea } from 'native-base';
+import { Button, Modal, Text, TextArea } from 'native-base';
 import EntypoIcon from 'react-native-vector-icons/Entypo';
-import { useBaseStyle } from '../../hooks';
-import { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { menuSlice } from '../../provider/redux/slice';
+import { useBaseStyle, useSqlite } from '../../hooks';
+import { memo, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { bibleTextSlice, menuSlice } from '../../provider/redux/slice';
+import { bibleSetting, defineSQL } from '../../utils';
 
 interface Props {
   pageName: string;
   verseName: string;
+  textState: bibleTextType;
+  menuState: menuStateType;
+  chapterState: indexStateType;
 }
+export default memo(NoteModal);
 
-export default function NoteModal({ pageName, verseName }: Props) {
+function NoteModal({ pageName, verseName, textState, menuState, chapterState }: Props) {
   const { color } = useBaseStyle();
-  const states = useSelector((state: combineType) => state.menu) as menuStateType;
+  const { BOOK, JANG } = chapterState;
+  const [text, setText] = useState<string>('');
+
   const dispatch = useDispatch();
-  const { note } = states.option;
+  const { note } = menuState.option;
 
   const onClose = () => {
-    dispatch(menuSlice.actions.change({ option: { ...states.option, ...{ note: !note } } }));
+    setText('');
+    dispatch(menuSlice.actions.change({ option: { ...menuState.option, ...{ note: !note } } }));
+  };
+
+  const { data: insertObj } = useSqlite({
+    db: bibleSetting,
+    sqlName: 'bible_setting',
+    columns: ['book', 'jang', 'bible', 'title', 'is_time', 'type'],
+    dmlType: 'INSERT',
+    conditionType: {},
+  });
+
+  const onSave = () => {
+    bibleSetting.transaction((tx) => {
+      const insertSql = defineSQL(
+        ['book', 'jang', 'bible', 'title', 'is_time', 'type'],
+        'INSERT',
+        'bible_setting',
+        {}
+      );
+
+      tx.executeSql(insertSql, [
+        BOOK,
+        JANG,
+        `${textState.value.map((_, index) => index + 1)}`,
+        text,
+        `${new Date()}`,
+        3,
+      ]);
+    });
+
+    dispatch(bibleTextSlice.actions.reset());
+
+    onClose();
   };
 
   return (
@@ -39,11 +79,13 @@ export default function NoteModal({ pageName, verseName }: Props) {
             w="100%"
             h="100%"
             minH={200}
+            value={text}
+            onChangeText={(event) => setText(event)}
           />
         </Modal.Body>
 
         <Modal.Footer borderTopColor={'#F5F5F5'} alignSelf={'baseline'}>
-          <Button bg={color.bible} width={'70px'} height={'40px'} onPress={onClose}>
+          <Button bg={color.bible} width={'70px'} height={'40px'} onPress={onSave}>
             저장
           </Button>
           <Button

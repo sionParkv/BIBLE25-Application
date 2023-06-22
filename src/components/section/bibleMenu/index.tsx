@@ -1,13 +1,25 @@
 import { Image, HStack, Pressable } from 'native-base';
 import { useDispatch, useSelector } from 'react-redux';
 import { menuSlice } from '../../../provider/redux/slice';
-import { useEffect } from 'react';
 import { useNativeNavigation } from '../../../hooks';
+import useAlert from '../../../hooks/modal/useAlert';
+import { isEmpty } from 'lodash';
 
 export default function BibleMenu() {
-  const states = useSelector((state: combineType) => state.menu) as menuStateType;
-  const datas = states.option as { [key: string]: boolean };
+  const stateMap = (state: combineType) => {
+    return {
+      menuState: state.menu as menuStateType,
+      bibleTextState: state.bible as bibleTextType,
+    };
+  };
+
+  const { menuState, bibleTextState } = useSelector(stateMap);
+
+  const datas = menuState.option as { [key: string]: boolean };
+
   const { navigation } = useNativeNavigation();
+
+  const { Alert, onOpen } = useAlert({ title: '항목을 선택해주세요.' });
 
   const dispatch = useDispatch();
 
@@ -18,54 +30,61 @@ export default function BibleMenu() {
 
     params === 'setting'
       ? navigation.navigate('SettingScreen', {})
+      : params === 'note'
+      ? isEmpty(bibleTextState.value)
+        ? onOpen()
+        : dispatch(menuSlice.actions.change({ option: result }))
       : dispatch(menuSlice.actions.change({ option: result }));
   };
 
   return (
-    <HStack w={'30%'} marginBottom={1}>
-      <Pressable
-        style={{ marginRight: 15 }}
-        onPress={() => {
-          onPress('sound');
-        }}
-      >
-        <Image size={5} source={require('../../../assets/img/sound.png')} alt="sound" />
-      </Pressable>
+    <>
+      {Alert}
+      <HStack w={'30%'} marginBottom={1}>
+        <Pressable
+          style={{ marginRight: 15 }}
+          onPress={() => {
+            onPress('sound');
+          }}
+        >
+          <Image size={5} source={require('../../../assets/img/sound.png')} alt="sound" />
+        </Pressable>
 
-      <Pressable
-        style={{ marginRight: 15 }}
-        onPress={() => {
-          onPress('vector');
-        }}
-      >
-        <Image size={5} source={require('../../../assets/img/vector.png')} alt="vector" />
-      </Pressable>
+        <Pressable
+          style={{ marginRight: 15 }}
+          onPress={() => {
+            onPress('vector');
+          }}
+        >
+          <Image size={5} source={require('../../../assets/img/vector.png')} alt="vector" />
+        </Pressable>
 
-      <Pressable
-        style={{ marginRight: 15 }}
-        onPress={() => {
-          onPress('note');
-        }}
-      >
-        <Image size={5} source={require('../../../assets/img/note.png')} alt="note" />
-      </Pressable>
-      <Pressable
-        style={{ marginRight: 15 }}
-        onPress={() => {
-          onPress('setting');
-        }}
-      >
-        <Image size={5} source={require('../../../assets/img/setting.png')} alt="setting" />
-      </Pressable>
+        <Pressable
+          style={{ marginRight: 15 }}
+          onPress={() => {
+            onPress('note');
+          }}
+        >
+          <Image size={5} source={require('../../../assets/img/note.png')} alt="note" />
+        </Pressable>
+        <Pressable
+          style={{ marginRight: 15 }}
+          onPress={() => {
+            onPress('setting');
+          }}
+        >
+          <Image size={5} source={require('../../../assets/img/setting.png')} alt="setting" />
+        </Pressable>
 
-      <Pressable
-        style={{ marginRight: 15 }}
-        onPress={() => {
-          onPress('search');
-        }}
-      >
-        <Image size={5} source={require('../../../assets/img/search.png')} alt="search" />
-      </Pressable>
-    </HStack>
+        <Pressable
+          style={{ marginRight: 15 }}
+          onPress={() => {
+            onPress('search');
+          }}
+        >
+          <Image size={5} source={require('../../../assets/img/search.png')} alt="search" />
+        </Pressable>
+      </HStack>
+    </>
   );
 }

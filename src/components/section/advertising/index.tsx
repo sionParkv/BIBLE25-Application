@@ -1,6 +1,6 @@
 import { Box, Image, View, Pressable, Center, VStack, Skeleton } from 'native-base';
-import { useCallback, useEffect, useState } from 'react';
-import { Dimensions } from 'react-native';
+import { memo, useCallback, useEffect, useState } from 'react';
+import { Dimensions, Linking, Touchable, TouchableOpacity } from 'react-native';
 import Carousel from 'react-native-snap-carousel';
 import { isEmpty } from 'lodash';
 interface Props {
@@ -23,7 +23,7 @@ export default function Advertisting({ data, type, isValidating }: Props) {
   const renderItem = useCallback(
     ({ item }: { item: { imagePath: string; targetPage: string } }) => {
       return (
-        <Pressable>
+        <Pressable onPress={() => Linking.openURL(item.targetPage)}>
           <Image
             w={windowWidth}
             h={'80px'}
@@ -42,13 +42,15 @@ export default function Advertisting({ data, type, isValidating }: Props) {
         <>
           {type === 'img' &&
             (!isValidating ? (
-              <Image
-                w={windowWidth}
-                h={'80px'}
-                resizeMode="stretch"
-                alt="advertising"
-                source={{ uri: data.image }}
-              />
+              <TouchableOpacity onPress={() => Linking.openURL(data.link)}>
+                <Image
+                  w={windowWidth}
+                  h={'80px'}
+                  resizeMode="stretch"
+                  alt="advertising"
+                  source={{ uri: data.image }}
+                />
+              </TouchableOpacity>
             ) : (
               <Skeleton h={'80px'} startColor="coolGray.200" />
             ))}
@@ -65,8 +67,6 @@ export default function Advertisting({ data, type, isValidating }: Props) {
               loop
               autoplay
               onSnapToItem={setIndex}
-              /* lockScrollWhileSnapping */
-              /* enableMomentum */
             />
           )}
         </>
@@ -74,3 +74,5 @@ export default function Advertisting({ data, type, isValidating }: Props) {
     </Box>
   );
 }
+/* export default memo(Advertisting);
+ */

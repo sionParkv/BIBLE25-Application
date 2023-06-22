@@ -72,8 +72,9 @@ export const defineSQL = (
     ['SELECT']: `SELECT ${String(columns)} FROM ${name} ${defineCondition()}`,
     ['INSERT']: `INSERT INTO ${name} (${String(columns)}) VALUES (${
       typeof columns === 'object' ? columns.map((_) => '?') : ''
-    })`,
-    ['UPDATE']: `UPDATE ${name} SET  ${String(columns)} = ? `.replaceAll(',', ' = ? ,'),
+    }) ${defineCondition()}`,
+    ['UPDATE']:
+      `UPDATE ${name} SET  ${String(columns)} = ? `.replaceAll(',', ' = ? ,') + defineCondition(),
     ['DELETE']: `DELETE FROM ${name}`,
   }[dmlType];
 };

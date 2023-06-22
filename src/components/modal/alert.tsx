@@ -22,7 +22,7 @@ const Alert = ({ open, title, content, onSave, onClose }: Props): JSX.Element =>
         )}
         <Modal.Footer borderTopWidth={0}>
           <Button.Group space={2}>
-            <Button variant="ghost" colorScheme="blueGray" onPress={onSave}>
+            <Button variant="ghost" colorScheme="blueGray" onPress={onClose}>
               Cancel
             </Button>
             <>{onSave !== undefined && <Button onPress={onSave}>Save</Button>}</>

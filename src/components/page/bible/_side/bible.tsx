@@ -1,4 +1,4 @@
-import { Box, Button, HStack, Text, VStack } from 'native-base';
+import { Box, Button, HStack, Text, VStack, View } from 'native-base';
 import { useBaseStyle, useSqlite } from '../../../../hooks';
 import PageBar from '../../../section/pagebar';
 
@@ -9,6 +9,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 import { StyleProp, TextStyle, TouchableOpacity } from 'react-native';
 import { bibleTextSlice } from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
+import Sound from 'react-native-sound';
 import { isEmpty } from 'lodash';
 
 function BibleSubPage({ chapterState, textState, markData }: any) {
@@ -20,7 +21,7 @@ function BibleSubPage({ chapterState, textState, markData }: any) {
   const [data, setData] = useState<{ content: string }[]>([]);
 
   useEffect(() => {
-    const dataSelectSql = `${defineSQL(['content', 'jul'], 'SELECT', 'bible_krv', {
+    const dataSelectSql = `${defineSQL(['content', 'jul'], 'SELECT', 'bible_nkrv', {
       WHERE: chapterState,
     })}`;
 
@@ -31,7 +32,7 @@ function BibleSubPage({ chapterState, textState, markData }: any) {
     });
   }, [chapterState]);
 
-  /* const { data: deleteObj } = useSqlite({
+  /*   const { data: deleteObj } = useSqlite({
     db: bibleSetting,
     sqlName: 'bible_setting',
     columns: ['*'],
@@ -73,17 +74,16 @@ function BibleSubPage({ chapterState, textState, markData }: any) {
       return <></>;
     }
   };
-
   /*   const Test = () => {
     deleteObj.objcet.db.executeSql(deleteObj.sql, []);
     dispatch(bibleTextSlice.actions.reset());
-  }; */
-
+  };
+ */
   return (
     <>
       <ScrollView style={{ backgroundColor: color.white }} scrollEventThrottle={1} ref={scrollRef}>
         <Box marginTop={4} marginLeft={3} w={'90%'}>
-          {/*  <Button onPress={Test}>as</Button> */}
+          {/*    <Button onPress={Test}>as</Button> */}
 
           <VStack>
             {!isEmpty(data) &&
@@ -96,10 +96,18 @@ function BibleSubPage({ chapterState, textState, markData }: any) {
                     <Text style={{ color: color.bible }} marginRight={1} fontWeight={900}>
                       {1 + index}
                     </Text>
-                    <Text style={{ ...onTextStyles(index), ...onTextBgStyles(index) }}>
-                      {content}
-                      <RenderBookmarkIcon index={index} />
+
+                    <Text
+                      style={{
+                        ...onTextStyles(index),
+                        ...onTextBgStyles(index),
+                        display: 'flex',
+                      }}
+                    >
+                      {String(content).trim()}
                     </Text>
+
+                    <RenderBookmarkIcon index={index} />
                   </HStack>
                 </TouchableOpacity>
               ))}

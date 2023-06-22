@@ -2,7 +2,9 @@ import messaging, { FirebaseMessagingTypes } from '@react-native-firebase/messag
 
 import { DisplayNotifee, SetBadgeNotifee } from './notifee';
 import { Alert, Platform } from 'react-native';
-import { PERMISSIONS, RESULTS, check, request } from 'react-native-permissions';
+import { PERMISSIONS, check, request } from 'react-native-permissions';
+import { baseAxios } from '../api';
+import { api } from '../api/define';
 
 const MessageParams = (remoteMessage: FirebaseMessagingTypes.RemoteMessage) => {
   const { notification } = remoteMessage;
@@ -19,8 +21,19 @@ export async function requestUserPermission() {
   const androidReqPermission = async () => {
     const platformPermissions = PERMISSIONS.ANDROID.POST_NOTIFICATIONS;
 
+    const result = await check(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
+
+    const token = await FbGetFcmToken();
     try {
-      await request(platformPermissions);
+      result === 'denied' &&
+        request(platformPermissions)
+          .then(() => {
+            baseAxios.post(api.POST_APP_PUSH_FCM_TOKEN, { deviceId: token });
+            console.log('허용');
+          })
+          .catch(() => {
+            console.log('거부');
+          });
     } catch (err) {
       Alert.alert('permission err');
       console.warn(err);
@@ -58,14 +71,14 @@ export const FbGetFcmToken = async () => {
 
 export const FbBackgrdMsgHandler = () => {
   messaging().setBackgroundMessageHandler(async (remoteMessage) => {
-    DisplayNotifee(MessageParams(remoteMessage));
-    SetBadgeNotifee();
+    /* await */ DisplayNotifee(MessageParams(remoteMessage));
+    await SetBadgeNotifee();
   });
 };
 
 export const FbDeviceHandler = messaging().onMessage(async (remoteMessage) => {
-  DisplayNotifee(MessageParams(remoteMessage));
-  SetBadgeNotifee();
+  /* await */ DisplayNotifee(MessageParams(remoteMessage));
+  await SetBadgeNotifee();
 });
 
 export const iosHeadlessCheck = async () => {
