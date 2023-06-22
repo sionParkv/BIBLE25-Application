@@ -5,7 +5,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Pressable, Animated } from 'react-native';
 import { WithLocalSvg } from 'react-native-svg';
 import { navigationData, upDownIcon } from '../../../utils/nav';
-import { memo, useEffect, useReducer, useRef, useState } from 'react';
+import { useReducer, useRef } from 'react';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 interface Props {
   props: DrawerContentComponentProps;
@@ -15,17 +15,8 @@ export default function DrawerLayout({ props }: Props) {
 
   const heightValue = useRef(new Animated.Value(0)).current;
 
-  const [heightAnimation, setHeightAnimation] = useState<any>(null);
-
   const { closeDrawer, navigate } = props.navigation;
   const { routes } = props.state;
-  const onAnimation = (type: 'start' | 'stop') => {
-    return Animated.timing(heightValue, {
-      toValue: type === 'start' ? 30 : 0,
-      duration: 500,
-      useNativeDriver: false,
-    });
-  };
 
   const onClose = () => {
     closeDrawer();
@@ -37,19 +28,10 @@ export default function DrawerLayout({ props }: Props) {
 
   const [toggle, onToggle] = useReducer(
     (state: any, name: string) => {
-      !state[name] ? onAnimation('start').start() : onAnimation('stop').reset();
       return { ...state, [name]: !state[name] };
     },
     navigationData.map(({ name }) => ({ [name]: false }))
   );
-
-  useEffect(() => {
-    return () => {
-      if (heightAnimation) {
-        heightAnimation.stop();
-      }
-    };
-  }, []);
 
   const ListComponent = (): JSX.Element => {
     return (

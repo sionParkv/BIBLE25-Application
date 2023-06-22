@@ -1,11 +1,11 @@
 import { Button, HStack, Text, VStack } from 'native-base';
 import { useBaseStyle } from '../../../../hooks';
-import { useState } from 'react';
+import { memo, useState } from 'react';
 interface Props {
   count: number;
   onPress: (index: number) => void;
 }
-export default function VerseSubPage({ count, onPress }: Props) {
+function VerseSubPage({ count, onPress }: Props) {
   const { color } = useBaseStyle();
 
   const [checked, setChecked] = useState<number>(0);
@@ -46,3 +46,4 @@ export default function VerseSubPage({ count, onPress }: Props) {
     </VStack>
   );
 }
+export default memo(VerseSubPage);

@@ -55,10 +55,22 @@ export const navigationData: navigationDataType = [
         sub: 'crosslist',
       },
       {
+        name: '축복기도문',
+        svg: m_01_07,
+        route: 'CommonScreen',
+        sub: 'kidolist',
+      },
+      {
         name: '오늘의책',
         svg: m_01_04,
         route: 'CommonScreen',
         sub: 'booklist',
+      },
+      {
+        name: '이하루 손편지',
+        svg: m_01_08,
+        route: 'CommonScreen',
+        sub: 'letterlist',
       },
       {
         name: '오늘하루',
@@ -67,22 +79,17 @@ export const navigationData: navigationDataType = [
         sub: 'todaylist',
       },
       {
-        name: '축복기도문',
-        svg: m_01_06,
-        route: 'CommonScreen',
-        sub: 'kidolist',
-      },
-      {
-        name: '말씀',
+        name: '굿모닝 하나님',
         svg: m_01_07,
         route: 'CommonScreen',
-        sub: 'todaylist',
+        sub: 'goodlist',
       },
+      // NOTE:: 통톡
       {
-        name: '손편지',
-        svg: m_01_08,
+        name: '오늘의 말씀',
+        svg: m_01_06,
         route: 'CommonScreen',
-        sub: 'letterlist',
+        sub: 'todaylist',
       },
     ],
   },
@@ -96,7 +103,7 @@ export const navigationData: navigationDataType = [
     svg: m_03,
     route: 'BibleStudyScreen',
   },
-  {
+  /*   {
     name: '성경사전',
     svg: m_04,
     route: 'HomeScreen',
@@ -105,7 +112,7 @@ export const navigationData: navigationDataType = [
     name: '포토성경사전',
     svg: m_05,
     route: 'HomeScreen',
-  },
+  }, */
   {
     name: '성경',
     svg: m_06,

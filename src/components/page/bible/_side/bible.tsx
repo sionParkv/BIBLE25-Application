@@ -9,7 +9,6 @@ import { ScrollView } from 'react-native-gesture-handler';
 import { StyleProp, TextStyle, TouchableOpacity } from 'react-native';
 import { bibleTextSlice } from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
-import Sound from 'react-native-sound';
 import { isEmpty } from 'lodash';
 
 function BibleSubPage({ chapterState, textState, markData }: any) {

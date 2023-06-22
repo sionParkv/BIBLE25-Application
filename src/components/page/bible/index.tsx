@@ -20,7 +20,6 @@ import Advertisting from '../../section/advertising';
 import { bibleSetting, defineSQL } from '../../../utils';
 import useAlert from '../../../hooks/modal/useAlert';
 import { isEmpty } from 'lodash';
-import Sound from 'react-native-sound';
 
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
@@ -48,16 +47,6 @@ export default function BibleScreen() {
 
   const name = `${BibleStep[Number(BOOK) - 1].name} ${JANG}장`;
 
-  const { data } = useSwrFetcher({
-    apiUrl: api.GET_BIBLE_AUDIO.replace('{book}', BOOK).replace('{jang}', JANG),
-  });
-
-  const music = new Sound(data?.name ?? '', '', (error) => {
-    if (error) {
-      console.log('play failed');
-    }
-  });
-
   const {
     data: imgData,
     isValidating,
@@ -73,7 +62,7 @@ export default function BibleScreen() {
 
   const dispatch = useDispatch();
 
-  useEffect(() => {
+  useMemo(() => {
     const selectSql = `${defineSQL(['color', 'type', 'jul', 'type'], 'SELECT', 'bible_setting', {
       WHERE: chapterState,
     })}`;
@@ -145,7 +134,7 @@ export default function BibleScreen() {
       {menuIndex === 0 && <Advertisting data={imgData} isValidating={isValidating} type="img" />}
 
       {menuObject[Object.keys(menuObject)[menuIndex]]}
-      {sound ? <PlayFooterLayout {...{ music }} /> : <FooterLayout />}
+      {sound ? <PlayFooterLayout {...{ chapterState }} /> : <FooterLayout />}
     </>
   );
 }

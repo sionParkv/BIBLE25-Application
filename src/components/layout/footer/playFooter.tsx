@@ -1,41 +1,130 @@
-import { Box, Button, IconButton, Slider, Text, VStack } from 'native-base';
+import { Box, Button, Slider, Text, VStack } from 'native-base';
 import { useBaseStyle, useSwrFetcher } from '../../../hooks';
 import FontAwesomeIcons from 'react-native-vector-icons/FontAwesome';
 import { TouchableOpacity } from 'react-native-gesture-handler';
+import { memo, useEffect, useMemo, useState } from 'react';
 import Sound from 'react-native-sound';
 import { api } from '../../../api/define';
-import { memo, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { indexSlice } from '../../../provider/redux/slice';
+import { BibleStep } from '../../../utils/define';
 
 interface Props {
-  music: Sound;
+  chapterState: indexStateType;
 }
 
-function PlayFooterLayout({ music }: Props) {
+function PlayFooterLayout({ chapterState }: Props) {
   const { color } = useBaseStyle();
 
-  const [playState, setPlayState] = useState<'play-circle' | 'pause-circle'>('play-circle');
+  const [sound, setSound] = useState<Sound | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [totalDuration, setTotalDuration] = useState(0);
 
-  const onPlay = () => {
-    playState === 'play-circle'
-      ? (() => {
-          setPlayState('pause-circle');
-          music.play();
-        })()
-      : (() => {
-          music.pause();
-          setPlayState('play-circle');
-        })();
+  const { BOOK, JANG } = chapterState;
+
+  const { data } = useSwrFetcher({
+    apiUrl: api.GET_BIBLE_AUDIO.replace('{book}', BOOK).replace('{jang}', JANG),
+  });
+
+  const dispatch = useDispatch();
+
+  useMemo(() => {
+    Sound.setCategory('Playback');
+    const audio = new Sound(data?.name ?? '', Sound.MAIN_BUNDLE, (error) => {
+      if (error) {
+        console.log('Error loading sound: ', error);
+      } else {
+        setSound(audio);
+        console.log(audio.getDuration());
+        setTotalDuration(audio.getDuration());
+      }
+    });
+    return () => {
+      if (sound) {
+        sound.release();
+        setSound(null);
+      }
+    };
+  }, [data]);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (sound && isPlaying) {
+        sound.getCurrentTime((seconds: any) => {
+          setCurrentTime(seconds);
+        });
+      }
+    }, 1000);
+
+    return () => {
+      clearInterval(interval);
+    };
+  }, [sound, isPlaying]);
+
+  const onPlayPausePressed = () => {
+    if (isPlaying) {
+      sound?.pause();
+    } else {
+      sound?.play((success: any) => {
+        if (success) {
+          setIsPlaying(true);
+          setCurrentTime(totalDuration);
+        }
+      });
+    }
+    setIsPlaying(!isPlaying);
   };
 
+  const onSliderValueChanged = (value: any) => {
+    setCurrentTime(value);
+    sound?.setCurrentTime(value);
+  };
+
+  const onReset = () => {
+    sound?.stop();
+    setCurrentTime(0);
+    setTotalDuration(0);
+    setIsPlaying(false);
+  };
+
+  const onPressforward = async (number: number) => {
+    if (Number(BOOK) === 1 && number === 0) {
+      onReset();
+    } else if (number === 0) {
+      dispatch(
+        indexSlice.actions.change({
+          BOOK: Number(BOOK) - 1,
+          JANG: BibleStep[Number(BOOK) - 2].count,
+        })
+      );
+      onReset();
+    } else {
+      dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
+      onReset();
+    }
+  };
+  const onPressNext = (number: number) => {
+    if (number < BibleStep[Number(BOOK) - 1].count) {
+      dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
+      onReset();
+    } else if (number >= BibleStep[Number(BOOK) - 1].count) {
+      dispatch(indexSlice.actions.change({ BOOK: BOOK + 1, JANG: 1 }));
+      onReset();
+    } else {
+      onReset();
+    }
+  };
   return (
     <Box bg="white" width="100%" height={85} alignSelf="center">
       <VStack>
         <Slider
           w="100%"
-          defaultValue={2}
+          value={currentTime}
           minValue={0}
-          maxValue={100}
+          maxValue={totalDuration}
           accessibilityLabel="sound"
+          onChange={onSliderValueChanged}
           step={1}
         >
           <Slider.Track>
@@ -55,19 +144,22 @@ function PlayFooterLayout({ music }: Props) {
               1 배속
             </Text>
           </Button>
-          <TouchableOpacity style={{ marginTop: 10 }}>
+          <TouchableOpacity
+            style={{ marginTop: 10 }}
+            onPress={() => onPressforward(Number(JANG) - 1)}
+          >
             <FontAwesomeIcons name="step-backward" size={30} color={color.bible} />
           </TouchableOpacity>
 
-          <FontAwesomeIcons
-            onPress={onPlay}
-            name={playState}
-            style={{ marginTop: 5 }}
-            size={40}
-            color={color.bible}
-          />
-
-          <TouchableOpacity style={{ marginTop: 10 }}>
+          <TouchableOpacity onPress={onPlayPausePressed}>
+            <FontAwesomeIcons
+              name={isPlaying ? 'pause-circle' : 'play-circle'}
+              style={{ marginTop: 5 }}
+              size={40}
+              color={color.bible}
+            />
+          </TouchableOpacity>
+          <TouchableOpacity style={{ marginTop: 10 }} onPress={() => onPressNext(Number(JANG) + 1)}>
             <FontAwesomeIcons name="step-forward" size={30} color={color.bible} />
           </TouchableOpacity>
           <Button

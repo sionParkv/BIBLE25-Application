@@ -20,7 +20,6 @@ export default function HomeScreen() {
   const [uri, setUri] = useState<string>(process.env.WEB_WIEW_BASE_URL ?? '');
 
   const { navigation } = useNativeNavigation();
-
   const onMessage = (event: any) => {
     if (event?.key === 'billBoard') {
       navigation.navigate('WordScreen', { data: { uri: event?.url, back: true } });
