@@ -32,7 +32,7 @@ export default function HomeHeaderLayout() {
   };
 
   const onSearch = (data: string, setInputValue: Dispatch<SetStateAction<string>>) => {
-    navigation.navigate('CommonScreen', { data: `search?keybord=${data}` });
+    navigation.navigate('CommonScreen', { data: `search/${data}` });
     setInputValue('');
   };
 
