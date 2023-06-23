@@ -17,7 +17,7 @@ export const godtubeBibleDB = SQLite.openDatabase(
   successLog,
   errorLog
 );
-export const godtubeBiblenewDB = SQLite.openDatabase(
+/* export const godtubeBiblenewDB = SQLite.openDatabase(
   {
     name: 'godtube_biblenew',
     location: 'default',
@@ -26,8 +26,8 @@ export const godtubeBiblenewDB = SQLite.openDatabase(
   successLog,
   errorLog
 );
-
-export const bookmark = SQLite.openDatabase(
+ */
+/* export const bookmark = SQLite.openDatabase(
   {
     name: 'bookmark',
     location: 'default',
@@ -35,7 +35,7 @@ export const bookmark = SQLite.openDatabase(
   },
   successLog,
   errorLog
-);
+); */
 
 export const bibleSetting = SQLite.openDatabase(
   {

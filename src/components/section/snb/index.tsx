@@ -4,10 +4,6 @@ import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { Pressable } from 'react-native';
 
 interface Props {}
-type LayoutType = {
-  children: React.ReactNode;
-  index: number;
-};
 
 export default function Navigation({}: Props) {
   const { color } = useBaseStyle();

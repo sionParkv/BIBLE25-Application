@@ -10,6 +10,8 @@ import m_01_05 from '../assets/svg/m_01_05.svg';
 import m_01_06 from '../assets/svg/m_01_06.svg';
 import m_01_07 from '../assets/svg/m_01_07.svg';
 import m_01_08 from '../assets/svg/m_01_08.svg';
+import m_01_09 from '../assets/svg/m_01_09.svg';
+
 import m_02 from '../assets/svg/m_02.svg';
 import m_03 from '../assets/svg/m_03.svg';
 import m_04 from '../assets/svg/m_04.svg';
@@ -80,7 +82,7 @@ export const navigationData: navigationDataType = [
       },
       {
         name: '굿모닝 하나님',
-        svg: m_01_07,
+        svg: m_01_09,
         route: 'CommonScreen',
         sub: 'goodlist',
       },

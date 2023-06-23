@@ -20,8 +20,8 @@ export default function HymnScreen() {
   }, [isFocused]);
 
   const onMessage = (event: any) => {
-    const { side } = event;
-
+    const { side, name } = event;
+    name && name === '성경' && navigation.navigate('BibleScreen', {});
     side && navigation.toggleDrawer();
   };
 
