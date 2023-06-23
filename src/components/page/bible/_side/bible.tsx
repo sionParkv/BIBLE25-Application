@@ -1,35 +1,35 @@
-import { Box, Button, HStack, Text, VStack, View } from 'native-base';
+import { Box, Center, HStack, Skeleton, Spinner, Text, VStack } from 'native-base';
 import { useBaseStyle, useNativeNavigation, useSqlite } from '../../../../hooks';
 import PageBar from '../../../section/pagebar';
 
 import { useDispatch, useSelector } from 'react-redux';
-import { bibleSetting, defineSQL, godtubeBibleDB } from '../../../../utils';
+import { bibleSetting, defineSQL, fetchSql, godtubeBibleDB } from '../../../../utils';
 import { memo, useEffect, useRef, useState } from 'react';
 import { ScrollView } from 'react-native-gesture-handler';
 import { StyleProp, TextStyle, TouchableOpacity } from 'react-native';
 import { bibleTextSlice } from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
-import { isEmpty } from 'lodash';
 
 function BibleSubPage({ chapterState, markData }: any) {
   const { color } = useBaseStyle();
   const dispatch = useDispatch();
   const [sqlNames, setSqlNames] = useState<string[]>(['bible_krv']);
 
-  console.log(chapterState, markData);
+  const { BOOK, JANG } = chapterState;
+
   const [data, setData] = useState<{ content: string }[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const textState = useSelector((state: combineType) => state.bible) as bibleTextType;
 
   useEffect(() => {
     const dataSelectSql = `${defineSQL(['content', 'jul'], 'SELECT', 'bible_nkrv', {
-      WHERE: chapterState,
+      WHERE: { BOOK: '?', JANG: '?' },
     })}`;
-
-    godtubeBibleDB.transaction((tx) => {
-      tx.executeSql(dataSelectSql, [], (_, results) => {
-        setData(results.rows.raw());
-      });
+    setIsLoading(false);
+    fetchSql(godtubeBibleDB, dataSelectSql, [BOOK, JANG]).then((res: any) => {
+      setData(res);
+      setIsLoading(true);
     });
   }, [chapterState]);
 
@@ -68,14 +68,37 @@ function BibleSubPage({ chapterState, markData }: any) {
     dispatch(bibleTextSlice.actions.reset());
   };
  */
+  const Example = () => {
+    return (
+      <Center w="100%">
+        <VStack
+          w="100%"
+          space={8}
+          overflow="hidden"
+          rounded="md"
+          _dark={{
+            borderColor: 'coolGray.500',
+          }}
+          _light={{
+            borderColor: 'coolGray.200',
+          }}
+        >
+          <Spinner size="lg" color={color.bible} />
+        </VStack>
+      </Center>
+    );
+  };
+
   return (
     <>
       <Box marginTop={4} marginLeft={3} w={'90%'}>
         <VStack>
-          {!isEmpty(data) &&
+          {!isLoading ? (
+            <Example />
+          ) : (
             data.map(({ content }: { [key: string]: string | number }, index: number) => (
               <TouchableOpacity
-                key={`key_${index}`}
+                key={content}
                 onPress={() => onTextSelect(index + 1, content as string)}
               >
                 <HStack margin={1}>
@@ -96,7 +119,8 @@ function BibleSubPage({ chapterState, markData }: any) {
                   <RenderBookmarkIcon index={index} />
                 </HStack>
               </TouchableOpacity>
-            ))}
+            ))
+          )}
 
           <PageBar />
         </VStack>

@@ -7,11 +7,7 @@ import { bibleTextSlice, indexSlice } from '../../../provider/redux/slice';
 import { godtubeBibleDB } from '../../../utils';
 import { BibleStep } from '../../../utils/define';
 
-/* interface Props {
-  onOffset: () => void;
-} */
-
-export default function PageBar(/* { onOffset }: Props */) {
+export default function PageBar() {
   const { color } = useBaseStyle();
 
   const [read, setRead] = useState<boolean>(false);

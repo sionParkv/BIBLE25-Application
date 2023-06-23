@@ -17,7 +17,7 @@ import { BibleStep } from '../../../utils/define';
 import { useBaseStyle, useSwrMutate } from '../../../hooks';
 import { api } from '../../../api/define';
 import Advertisting from '../../section/advertising';
-import { bibleSetting, defineSQL } from '../../../utils';
+import { bibleSetting, defineSQL, fetchSql } from '../../../utils';
 import useAlert from '../../../hooks/modal/useAlert';
 import { isEmpty } from 'lodash';
 import { ScrollView } from 'react-native';
@@ -70,18 +70,14 @@ export default function BibleScreen() {
   };
   useMemo(() => {
     const selectSql = `${defineSQL(['color', 'type', 'jul', 'type'], 'SELECT', 'bible_setting', {
-      WHERE: chapterState,
+      WHERE: { book: '?', jang: '?' },
     })}`;
 
     tigger &&
-      (() => {
-        bibleSetting.transaction((tx) => {
-          tx.executeSql(selectSql, [], (_, results) => {
-            setSetMarkData(results.rows.raw());
-          });
-        });
+      fetchSql(bibleSetting, selectSql, [BOOK, JANG]).then((res: any) => {
+        setSetMarkData(res);
         onOffsetReset();
-      })();
+      });
   }, [chapterState, tigger]);
 
   const menuObject: { [key: string]: JSX.Element } = {

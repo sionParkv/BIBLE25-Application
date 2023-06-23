@@ -20,6 +20,8 @@ function PlayFooterLayout({ chapterState }: Props) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [totalDuration, setTotalDuration] = useState(0);
+  const [speed, setSpeed] = useState(1);
+
   const [isloading, setIsLoading] = useState<boolean>(false);
 
   const { navigation } = useNativeNavigation();
@@ -85,6 +87,8 @@ function PlayFooterLayout({ chapterState }: Props) {
   };
 
   const onReset = () => {
+    sound?.setSpeed(1);
+    setSpeed(1);
     sound?.stop();
     setCurrentTime(0);
     setTotalDuration(0);
@@ -120,6 +124,15 @@ function PlayFooterLayout({ chapterState }: Props) {
       onReset();
     }
   };
+
+  const onAudioUp = () => {
+    setSpeed((pre) => {
+      const up = pre * 2;
+      up !== 8 ? sound?.setSpeed(up) : sound?.setSpeed(1);
+      return up !== 8 ? up : 1;
+    });
+  };
+
   return (
     <Box bg="white" width="100%" height={85} alignSelf="center">
       {isloading && (
@@ -145,9 +158,10 @@ function PlayFooterLayout({ chapterState }: Props) {
               width={'50'}
               textAlign={'center'}
               height={7}
+              onPress={onAudioUp}
             >
               <Text color={color.bible} fontSize={12} fontWeight={700}>
-                1 배속
+                {speed * 2} 배속
               </Text>
             </Button>
             <TouchableOpacity
