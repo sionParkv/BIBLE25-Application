@@ -3,7 +3,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import SearchBar from '../../section/search';
 import { useDispatch } from 'react-redux';
-import { useEffect } from 'react';
+import { Dispatch, SetStateAction, useEffect } from 'react';
 import { menuSlice } from '../../../provider/redux/slice';
 import { Linking, Share } from 'react-native';
 import { marketUrl } from '../../../utils/define';
@@ -19,13 +19,21 @@ export default function HomeHeaderLayout() {
   };
 
   useEffect(() => {
-    route.name !== 'BibleScreen' && dispatch(menuSlice.actions.reset());
+    route.name !== 'BibleScreen' &&
+      (() => {
+        dispatch(menuSlice.actions.reset());
+      })();
   }, [route]);
 
   const onShare = () => {
     Share.share({
       message: 'https://play.google.com/store/apps/details?id=com.clsk.media&hl=ko-KR',
     });
+  };
+
+  const onSearch = (data: string, setInputValue: Dispatch<SetStateAction<string>>) => {
+    navigation.navigate('CommonScreen', { data: `search?keybord=${data}` });
+    setInputValue('');
   };
 
   return (
@@ -83,7 +91,11 @@ export default function HomeHeaderLayout() {
         </HStack>
       </HStack>
       <Box>
-        <SearchBar placeholder="성경종합 검색. 검색어를 입력하세요." buttonName="검색" />
+        <SearchBar
+          placeholder="성경종합 검색. 검색어를 입력하세요."
+          buttonName="검색"
+          onPress={onSearch}
+        />
       </Box>
     </>
   );

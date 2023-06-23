@@ -1,14 +1,16 @@
 import { Box, Button, HStack, Input } from 'native-base';
-import { useBaseStyle } from '../../../hooks';
-import { Text } from 'react-native-svg';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 
 interface Props {
   placeholder: string;
   buttonName: string;
+  onPress: (data: string, setInputValue: Dispatch<SetStateAction<string>>) => void;
 }
 
-export default function SearchBar({ placeholder, buttonName }: Props) {
+export default function SearchBar({ placeholder, buttonName, onPress }: Props) {
   const { color } = useBaseStyle();
+  const [inputValue, setInputValue] = useState('');
 
   return (
     <HStack minH={'42'}>
@@ -19,9 +21,17 @@ export default function SearchBar({ placeholder, buttonName }: Props) {
         borderColor={color.status}
         bg={color.white}
         w="85%"
+        value={inputValue}
         size={13}
+        onChangeText={(pre) => setInputValue(pre)}
       />
-      <Button w="15%" borderRadius={'none'} fontWeight={900} bg={color.bible}>
+      <Button
+        w="15%"
+        borderRadius={'none'}
+        fontWeight={900}
+        bg={color.bible}
+        onPress={() => onPress(inputValue, setInputValue)}
+      >
         {buttonName}
       </Button>
     </HStack>

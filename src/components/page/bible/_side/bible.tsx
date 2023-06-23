@@ -5,8 +5,7 @@ import PageBar from '../../../section/pagebar';
 import { useDispatch, useSelector } from 'react-redux';
 import { bibleSetting, defineSQL, fetchSql, godtubeBibleDB } from '../../../../utils';
 import { memo, useEffect, useRef, useState } from 'react';
-import { ScrollView } from 'react-native-gesture-handler';
-import { StyleProp, TextStyle, TouchableOpacity } from 'react-native';
+import { TouchableOpacity } from 'react-native';
 import { bibleTextSlice } from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 
@@ -36,6 +35,7 @@ function BibleSubPage({ chapterState, markData }: any) {
   const onTextSelect = (index: number, content: string) => {
     dispatch(bibleTextSlice.actions.innerData({ index, content }));
   };
+
   const onTextStyles = (index: number): any => {
     const checked = textState.value.find((data: any) => data.index === index + 1);
     if (checked) {
@@ -46,6 +46,7 @@ function BibleSubPage({ chapterState, markData }: any) {
     }
     return {};
   };
+
   const onTextBgStyles = (index: number): any => {
     const find = markData.find((data: any) => data.jul - 1 === index && data.type === 2);
     if (find) {
@@ -63,11 +64,7 @@ function BibleSubPage({ chapterState, markData }: any) {
       return <></>;
     }
   };
-  /*   const Test = () => {
-    deleteObj.objcet.db.executeSql(deleteObj.sql, []);
-    dispatch(bibleTextSlice.actions.reset());
-  };
- */
+
   const Example = () => {
     return (
       <Center w="100%">

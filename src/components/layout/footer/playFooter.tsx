@@ -106,19 +106,15 @@ function PlayFooterLayout({ chapterState }: Props) {
           JANG: BibleStep[Number(BOOK) - 2].count,
         })
       );
-      onReset();
     } else {
       dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
-      onReset();
     }
   };
   const onPressNext = (number: number) => {
     if (number < BibleStep[Number(BOOK) - 1].count) {
       dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
-      onReset();
     } else if (number >= BibleStep[Number(BOOK) - 1].count) {
       dispatch(indexSlice.actions.change({ BOOK: BOOK + 1, JANG: 1 }));
-      onReset();
     } else {
       mutate(api.GET_BIBLE_AUDIO.replace('{book}', BOOK).replace('{jang}', JANG));
       onReset();
@@ -126,12 +122,18 @@ function PlayFooterLayout({ chapterState }: Props) {
   };
 
   const onAudioUp = () => {
-    setSpeed((pre) => {
-      const up = pre * 2;
-      up !== 8 ? sound?.setSpeed(up) : sound?.setSpeed(1);
-      return up !== 8 ? up : 1;
-    });
+    isPlaying &&
+      setSpeed((pre) => {
+        const up = pre * 2;
+        up !== 8 ? sound?.setSpeed(up) : sound?.setSpeed(1);
+        return up !== 8 ? up : 1;
+      });
   };
+
+  useMemo(() => {
+    const checked = BOOK && JANG;
+    checked && onReset();
+  }, [BOOK, JANG]);
 
   return (
     <Box bg="white" width="100%" height={85} alignSelf="center">

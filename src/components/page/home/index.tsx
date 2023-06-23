@@ -37,7 +37,7 @@ export default function HomeScreen() {
     <>
       <HomeHeaderLayout />
       <ScrollView>
-        <Box style={{ height: 3550 }}>
+        <Box style={{ height: 3670 }}>
           <Advertisting data={data?.[0]?.data?.data} type={'slider'} isValidating={false} />
           {hide && <Navigation />}
           {WebView}
