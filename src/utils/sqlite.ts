@@ -60,7 +60,12 @@ export const defineSQL = (
   }[dmlType];
 };
 
-export function fetchSql(db: SQLite.SQLiteDatabase, sql: string, machingData: any[]) {
+export function fetchSql(
+  db: SQLite.SQLiteDatabase,
+  sql: string,
+  machingData: any[],
+  item?: number
+) {
   return new Promise((resolve: any, reject) => {
     db.transaction(
       (tx) => {
@@ -68,7 +73,11 @@ export function fetchSql(db: SQLite.SQLiteDatabase, sql: string, machingData: an
         tx.executeSql(sql, machingData, (tx, results) => {
           const { rows } = results;
 
-          resolve(rows.raw());
+          if (item !== undefined) {
+            resolve(rows.item(item));
+          } else {
+            resolve(rows.raw());
+          }
         });
       },
       (error) => {

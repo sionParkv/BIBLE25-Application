@@ -15,7 +15,6 @@ function BibleSubPage({ chapterState, markData }: any) {
   const [sqlNames, setSqlNames] = useState<string[]>(['bible_krv']);
 
   const { BOOK, JANG } = chapterState;
-
   const [data, setData] = useState<{ content: string }[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 

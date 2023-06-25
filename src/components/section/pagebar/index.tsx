@@ -4,7 +4,7 @@ import AntDesignIcon from 'react-native-vector-icons/AntDesign';
 import { useBaseStyle, useSqlite } from '../../../hooks';
 import { useDispatch, useSelector } from 'react-redux';
 import { bibleTextSlice, indexSlice } from '../../../provider/redux/slice';
-import { godtubeBibleDB } from '../../../utils';
+import { bibleSetting, defineSQL, fetchSql, godtubeBibleDB } from '../../../utils';
 import { BibleStep } from '../../../utils/define';
 
 export default function PageBar() {
@@ -19,6 +19,41 @@ export default function PageBar() {
   const onPress = () => {
     setRead((pre) => !pre);
   };
+  useEffect(() => {
+    const settingSelectSql = `${defineSQL(['read'], 'SELECT', 'reading_table', {
+      WHERE: { BOOK: '?', JANG: '?' },
+    })}`;
+    /*     const create = fetchSql(
+      bibleSetting,
+      'CREATE TABLE reading_table ( book INTEGER, jang INTEGER, read TEXT )',
+      []
+    ); */
+    /*    create.catch(() => {
+      fetchSql(bibleSetting, settingSelectSql, [BOOK, JANG]).then((res: any) => {
+        console.log(res);
+      });
+    }); */
+    fetchSql(bibleSetting, settingSelectSql, [BOOK, JANG], 0).then((res: any) => {
+      res !== undefined ? setRead(JSON.parse(res.read)) : setRead(false);
+      console.log(BOOK, JANG);
+    });
+
+    return () => {};
+  }, [BOOK, JANG]);
+
+  const onReadPress = () => {
+    const settingInserttSql = `${defineSQL(
+      ['book', 'jang', 'read'],
+      'INSERT',
+      'reading_table',
+      {}
+    )}`;
+    console.log(settingInserttSql);
+    fetchSql(bibleSetting, settingInserttSql, [BOOK, JANG, String(!read)]).then((res: any) => {
+      console.log(res);
+    });
+  };
+  console.log();
 
   const onPressforward = async (number: number) => {
     if (Number(BOOK) === 1 && number === 0) {
@@ -65,10 +100,10 @@ export default function PageBar() {
         fontSize={12}
         width={'70px'}
         height={'30px'}
-        onPress={onPress}
+        onPress={onReadPress}
         padding={0}
       >
-        <Text fontSize={'10px'}>{read ? '안읽음' : '읽음'}</Text>
+        <Text fontSize={'10px'}>{read ? '읽음' : '안읽음'}</Text>
       </Button>
       <IconButton
         onPress={() => onPressNext(Number(JANG) + 1)}

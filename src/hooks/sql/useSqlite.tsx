@@ -23,7 +23,7 @@ interface Props {
   conditionType: { WHERE?: { [key: string]: string | number } };
 }
 /**
- * @cpt4567 해당 훅은 리팩토링 필요 2 차
+ * @cpt4567 호출 상의 문제로 해당 훅은 사용 x
  */
 export const useSqlite = ({ db, sqlName, columns, dmlType, conditionType }: Props) => {
   const [data, setData] = useState<any | any[]>(typeof sqlName === 'string' ? [] : null);

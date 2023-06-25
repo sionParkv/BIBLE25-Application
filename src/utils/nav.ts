@@ -74,12 +74,12 @@ export const navigationData: navigationDataType = [
         route: 'CommonScreen',
         sub: 'letterlist',
       },
-      {
+      /*    {
         name: '오늘하루',
         svg: m_01_05,
         route: 'CommonScreen',
         sub: 'todaylist',
-      },
+      }, */
       {
         name: '굿모닝 하나님',
         svg: m_01_09,
