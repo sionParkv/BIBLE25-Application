@@ -39,14 +39,6 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
     setLightColor(color);
   };
 
-  const { data: updateBookObj } = useSqlite({
-    db: bibleSetting,
-    sqlName: 'bible_setting',
-    columns: ['color', 'is_time', 'title'],
-    dmlType: 'UPDATE',
-    conditionType: { WHERE: chapterState },
-  });
-
   const style = {
     m: '8px',
     borderRadius: 'full',

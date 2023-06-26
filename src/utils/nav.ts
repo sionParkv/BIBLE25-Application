@@ -128,7 +128,7 @@ export const navigationData: navigationDataType = [
   {
     name: '성경일독',
     svg: m_08,
-    route: 'HomeScreen',
+    route: 'ReadingBibleScreen',
   },
   {
     name: '말씀노트',
@@ -177,7 +177,7 @@ export const sectionNavigationData = [
     {
       name: '성경일독',
       img: require('../assets/img/main_m_03.png'),
-      route: 'HomeScreen',
+      route: 'ReadingBibleScreen',
     },
     {
       name: '성경연구',

@@ -163,7 +163,7 @@ function SectionHeaderLayout({
         </VStack>
       </HStack>
       {bibleMenu?.option.search && (
-        <SearchBar placeholder={'검색어를 입력하세요'} buttonName={'검색'} />
+        <SearchBar placeholder={'검색어를 입력하세요'} buttonName={'검색'} onPress={() => {}} />
       )}
       <SnbComponent />
     </>

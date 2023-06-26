@@ -29,6 +29,7 @@ export default function BibleScreen() {
   const scrollRef = useRef<ScrollView>(null);
 
   const [vectorType, setVectorType] = useState<'형광펜' | '북마크'>('형광펜');
+
   const [markData, setSetMarkData] = useState<any[]>([]);
 
   const { isOpen, onOpen, onClose } = useDisclose();
