@@ -4,7 +4,7 @@ import ChapterSubPage from './_side/chapter';
 import VerseSubPage from './_side/verse';
 import { Box } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { bibleTextSlice, indexSlice } from '../../../provider/redux/slice';
 import { BibleStep } from '../../../utils/define';
 
@@ -15,8 +15,6 @@ export default function ChapterScreen() {
   const { color } = useBaseStyle();
 
   const { navigation, route } = useNativeNavigation();
-
-  const { BOOK } = useSelector((state: combineType) => state.index) as indexStateType;
 
   const dispatch = useDispatch();
 

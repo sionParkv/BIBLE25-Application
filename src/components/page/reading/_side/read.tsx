@@ -1,10 +1,12 @@
-import { Center, HStack, ScrollView, Text } from 'native-base';
+import { Button, Center, HStack, ScrollView, Text } from 'native-base';
 
 import { memo, useEffect, useState } from 'react';
 import { isEmpty } from 'lodash';
-import { useBaseStyle } from '../../../../hooks';
+import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
 import { BibleStep, countBible } from '../../../../utils/define';
 import { bibleSetting, defineSQL, fetchSql } from '../../../../utils';
+import { useDispatch } from 'react-redux';
+import { indexSlice } from '../../../../provider/redux/slice';
 
 interface Props {
   testament: '전체' | '구약' | '신약';
@@ -12,6 +14,10 @@ interface Props {
 function ReadingSidePage({ testament }: Props) {
   const { color } = useBaseStyle();
   const [readState, setReadState] = useState<any[]>([]);
+
+  const { navigation } = useNativeNavigation();
+
+  const dispatch = useDispatch();
 
   const biblelist = BibleStep.map((pre, index) => ({ index: index + 1, ...pre }));
 
@@ -49,6 +55,11 @@ function ReadingSidePage({ testament }: Props) {
     }
   };
 
+  const onNavigate = (book: number, jang: number) => {
+    dispatch(indexSlice.actions.change({ BOOK: book, JANG: jang }));
+    navigation.navigate('BibleScreen', {});
+  };
+
   return (
     <>
       {filterList.map(({ name, index }) => (
@@ -65,22 +76,27 @@ function ReadingSidePage({ testament }: Props) {
           {countBible[name].map((arr: any[], rootIdx: number) => (
             <HStack alignSelf={'flex-start'} key={rootIdx}>
               {arr.map((data: any) => (
-                <Text
+                <Button
                   key={data}
+                  padding={0}
                   margin={'5px'}
-                  {...onReadStyle(index, data)}
-                  textAlign={'center'}
-                  width={7}
-                  h={7}
                   borderRadius={'full'}
-                  fontWeight={'600'}
+                  onPress={() => onNavigate(index, data)}
+                  {...onReadStyle(index, data)}
                 >
-                  {data}
-                </Text>
+                  <Text
+                    textAlign={'center'}
+                    width={7}
+                    h={7}
+                    borderRadius={'full'}
+                    fontWeight={'600'}
+                  >
+                    {data}
+                  </Text>
+                </Button>
               ))}
             </HStack>
           ))}
-          {/*  <NumberList name={name} count={count} /> */}
         </Center>
       ))}
     </>
