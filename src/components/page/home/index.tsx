@@ -20,7 +20,6 @@ export default function HomeScreen() {
   const [uri, setUri] = useState<string>(process.env.WEB_WIEW_BASE_URL ?? '');
 
   const { navigation } = useNativeNavigation();
-
   const onMessage = (event: any) => {
     if (event?.key === 'billBoard') {
       navigation.navigate('WordScreen', { data: { uri: event?.url, back: true } });
@@ -38,7 +37,7 @@ export default function HomeScreen() {
     <>
       <HomeHeaderLayout />
       <ScrollView>
-        <Box style={{ height: 3550 }}>
+        <Box style={{ height: 3670 }}>
           <Advertisting data={data?.[0]?.data?.data} type={'slider'} isValidating={false} />
           {hide && <Navigation />}
           {WebView}

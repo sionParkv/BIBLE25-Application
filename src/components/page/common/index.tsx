@@ -3,6 +3,7 @@ import { useNativeNavigation } from '../../../hooks';
 import useWebview from '../../../hooks/webview/useWebview';
 import FooterLayout from '../../layout/footer/footer';
 import { useIsFocused } from '@react-navigation/native';
+import HomeHeaderLayout from '../../layout/header/homeHeader';
 
 export default function CommonScreen() {
   const { navigation, route } = useNativeNavigation();
@@ -28,6 +29,7 @@ export default function CommonScreen() {
 
   return (
     <>
+      {String(SUB_URL?.data).includes('search') && <HomeHeaderLayout />}
       {WebView}
       <FooterLayout />
     </>

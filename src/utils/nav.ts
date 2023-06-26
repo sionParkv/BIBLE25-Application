@@ -10,6 +10,8 @@ import m_01_05 from '../assets/svg/m_01_05.svg';
 import m_01_06 from '../assets/svg/m_01_06.svg';
 import m_01_07 from '../assets/svg/m_01_07.svg';
 import m_01_08 from '../assets/svg/m_01_08.svg';
+import m_01_09 from '../assets/svg/m_01_09.svg';
+
 import m_02 from '../assets/svg/m_02.svg';
 import m_03 from '../assets/svg/m_03.svg';
 import m_04 from '../assets/svg/m_04.svg';
@@ -55,34 +57,41 @@ export const navigationData: navigationDataType = [
         sub: 'crosslist',
       },
       {
+        name: '축복기도문',
+        svg: m_01_07,
+        route: 'CommonScreen',
+        sub: 'kidolist',
+      },
+      {
         name: '오늘의책',
         svg: m_01_04,
         route: 'CommonScreen',
         sub: 'booklist',
       },
       {
+        name: '이하루 손편지',
+        svg: m_01_08,
+        route: 'CommonScreen',
+        sub: 'letterlist',
+      },
+      /*    {
         name: '오늘하루',
         svg: m_01_05,
         route: 'CommonScreen',
         sub: 'todaylist',
-      },
+      }, */
       {
-        name: '축복기도문',
+        name: '굿모닝 하나님',
+        svg: m_01_09,
+        route: 'CommonScreen',
+        sub: 'goodlist',
+      },
+      // NOTE:: 통톡
+      {
+        name: '오늘의 말씀',
         svg: m_01_06,
         route: 'CommonScreen',
-        sub: 'kidolist',
-      },
-      {
-        name: '말씀',
-        svg: m_01_07,
-        route: 'CommonScreen',
         sub: 'todaylist',
-      },
-      {
-        name: '손편지',
-        svg: m_01_08,
-        route: 'CommonScreen',
-        sub: 'letterlist',
       },
     ],
   },
@@ -96,7 +105,7 @@ export const navigationData: navigationDataType = [
     svg: m_03,
     route: 'BibleStudyScreen',
   },
-  {
+  /*   {
     name: '성경사전',
     svg: m_04,
     route: 'HomeScreen',
@@ -105,7 +114,7 @@ export const navigationData: navigationDataType = [
     name: '포토성경사전',
     svg: m_05,
     route: 'HomeScreen',
-  },
+  }, */
   {
     name: '성경',
     svg: m_06,
@@ -119,7 +128,7 @@ export const navigationData: navigationDataType = [
   {
     name: '성경일독',
     svg: m_08,
-    route: 'HomeScreen',
+    route: 'ReadingBibleScreen',
   },
   {
     name: '말씀노트',
@@ -168,7 +177,7 @@ export const sectionNavigationData = [
     {
       name: '성경일독',
       img: require('../assets/img/main_m_03.png'),
-      route: 'HomeScreen',
+      route: 'ReadingBibleScreen',
     },
     {
       name: '성경연구',

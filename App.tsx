@@ -2,13 +2,7 @@ import React, { useEffect } from 'react';
 import { FrameProvider } from './src/provider/baseFrame/FrameProvider';
 import { Navigator } from './src/components/navigator';
 import ReduxProvider from './src/provider/redux/ReduxProvider';
-import {
-  FbBackgrdMsgHandler,
-  FbDeviceHandler,
-  FbGetFcmToken,
-  iosHeadlessCheck,
-  requestUserPermission,
-} from './src/utils/firebase';
+import { FbBackgrdMsgHandler, FbDeviceHandler, requestUserPermission } from './src/utils/firebase';
 
 FbBackgrdMsgHandler();
 

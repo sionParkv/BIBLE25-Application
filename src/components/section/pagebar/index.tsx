@@ -4,14 +4,10 @@ import AntDesignIcon from 'react-native-vector-icons/AntDesign';
 import { useBaseStyle, useSqlite } from '../../../hooks';
 import { useDispatch, useSelector } from 'react-redux';
 import { bibleTextSlice, indexSlice } from '../../../provider/redux/slice';
-import { bookmark, godtubeBibleDB } from '../../../utils';
+import { bibleSetting, defineSQL, fetchSql } from '../../../utils';
 import { BibleStep } from '../../../utils/define';
 
-interface Props {
-  onOffset: () => void;
-}
-
-export default function PageBar({ onOffset }: Props) {
+export default function PageBar() {
   const { color } = useBaseStyle();
 
   const [read, setRead] = useState<boolean>(false);
@@ -20,8 +16,51 @@ export default function PageBar({ onOffset }: Props) {
 
   const dispatch = useDispatch();
 
-  const onPress = () => {
-    setRead((pre) => !pre);
+  useEffect(() => {
+    const settingSelectSql = `${defineSQL(['read'], 'SELECT', 'reading_table', {
+      WHERE: { BOOK: '?', JANG: '?' },
+    })}`;
+
+    /*     const create = fetchSql(
+      bibleSetting,
+      'CREATE TABLE reading_table ( book INTEGER, jang INTEGER, read TEXT )',
+      []
+    ); */
+    /*    create.catch(() => {
+      fetchSql(bibleSetting, settingSelectSql, [BOOK, JANG]).then((res: any) => {
+        console.log(res);
+      });
+    }); */
+
+    fetchSql(bibleSetting, settingSelectSql, [BOOK, JANG], 0).then((res: any) => {
+      res !== undefined ? setRead(JSON.parse(res.read)) : setRead(false);
+    });
+
+    return () => {};
+  }, [BOOK, JANG]);
+
+  const onReadPress = async () => {
+    const settingSelectSql = `${defineSQL(['read'], 'SELECT', 'reading_table', {
+      WHERE: { BOOK: '?', JANG: '?' },
+    })}`;
+
+    const settingInserttSql = `${defineSQL(
+      ['book', 'jang', 'read'],
+      'INSERT',
+      'reading_table',
+      {}
+    )}`;
+
+    const settingUpdatetSql = `${defineSQL(['read'], 'UPDATE', 'reading_table', {
+      WHERE: { BOOK, JANG },
+    })}`;
+
+    const result = await fetchSql(bibleSetting, settingSelectSql, [BOOK, JANG], 0);
+
+    result
+      ? await fetchSql(bibleSetting, settingUpdatetSql, [String(!read)])
+      : await fetchSql(bibleSetting, settingInserttSql, [BOOK, JANG, String(!read)]);
+    setRead(!read);
   };
 
   const onPressforward = async (number: number) => {
@@ -35,22 +74,18 @@ export default function PageBar({ onOffset }: Props) {
         })
       );
       dispatch(bibleTextSlice.actions.reset());
-      onOffset();
     } else {
       dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
       dispatch(bibleTextSlice.actions.reset());
-      onOffset();
     }
   };
   const onPressNext = (number: number) => {
     if (number < BibleStep[Number(BOOK) - 1].count) {
       dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
       dispatch(bibleTextSlice.actions.reset());
-      onOffset();
     } else if (number >= BibleStep[Number(BOOK) - 1].count) {
       dispatch(indexSlice.actions.change({ BOOK: BOOK + 1, JANG: 1 }));
       dispatch(bibleTextSlice.actions.reset());
-      onOffset();
     } else {
     }
   };
@@ -73,10 +108,10 @@ export default function PageBar({ onOffset }: Props) {
         fontSize={12}
         width={'70px'}
         height={'30px'}
-        onPress={onPress}
+        onPress={onReadPress}
         padding={0}
       >
-        <Text fontSize={'10px'}>{read ? '안읽음' : '읽음'}</Text>
+        <Text fontSize={'10px'}>{read ? '읽음' : '안읽음'}</Text>
       </Button>
       <IconButton
         onPress={() => onPressNext(Number(JANG) + 1)}

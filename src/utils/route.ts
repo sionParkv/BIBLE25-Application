@@ -7,6 +7,7 @@ import PhotoDetailScreen from '../components/page/photo';
 import SettingSrceen from '../components/page/setting';
 import WordScreen from '../components/page/words';
 import CommonScreen from '../components/page/common';
+import ReadingBibleScreen from '../components/page/reading';
 
 export const route = [
   {
@@ -44,5 +45,9 @@ export const route = [
   {
     name: 'CommonScreen',
     component: CommonScreen,
+  },
+  {
+    name: 'ReadingBibleScreen',
+    component: ReadingBibleScreen,
   },
 ];

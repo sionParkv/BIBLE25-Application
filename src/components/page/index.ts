@@ -6,3 +6,4 @@ export * from './setting/index';
 export * from './hymn/index';
 export * from './biblestudy/index';
 export * from './words/index';
+export * from './reading/index';

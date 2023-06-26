@@ -17,25 +17,6 @@ export const godtubeBibleDB = SQLite.openDatabase(
   successLog,
   errorLog
 );
-export const godtubeBiblenewDB = SQLite.openDatabase(
-  {
-    name: 'godtube_biblenew',
-    location: 'default',
-    createFromLocation: '~www/godtube_biblenew.db',
-  },
-  successLog,
-  errorLog
-);
-
-export const bookmark = SQLite.openDatabase(
-  {
-    name: 'bookmark',
-    location: 'default',
-    createFromLocation: '~www/bookmark.sqlite',
-  },
-  successLog,
-  errorLog
-);
 
 export const bibleSetting = SQLite.openDatabase(
   {
@@ -78,3 +59,30 @@ export const defineSQL = (
     ['DELETE']: `DELETE FROM ${name}`,
   }[dmlType];
 };
+
+export function fetchSql(
+  db: SQLite.SQLiteDatabase,
+  sql: string,
+  machingData: any[],
+  item?: number
+) {
+  return new Promise((resolve: any, reject) => {
+    db.transaction(
+      (tx) => {
+        // Apply query optimization techniques
+        tx.executeSql(sql, machingData, (tx, results) => {
+          const { rows } = results;
+
+          if (item !== undefined) {
+            resolve(rows.item(item));
+          } else {
+            resolve(rows.raw());
+          }
+        });
+      },
+      (error) => {
+        reject(error);
+      }
+    );
+  });
+}

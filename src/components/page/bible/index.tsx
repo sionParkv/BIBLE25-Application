@@ -1,7 +1,7 @@
 import { useDisclose } from 'native-base';
 import FooterLayout from '../../layout/footer/footer';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import BibleSubPage from './_side/bible';
 import StudySubPage from './_side/study';
 import CoreSubPage from './_side/core';
@@ -14,15 +14,19 @@ import { menuSlice } from '../../../provider/redux/slice';
 import HighLightModal from '../../modal/highlight';
 import NoteModal from '../../modal/note';
 import { BibleStep } from '../../../utils/define';
-import { useSwrMutate } from '../../../hooks';
+import { useBaseStyle, useSwrMutate } from '../../../hooks';
 import { api } from '../../../api/define';
 import Advertisting from '../../section/advertising';
-import { bibleSetting, defineSQL } from '../../../utils';
+import { bibleSetting, defineSQL, fetchSql } from '../../../utils';
 import useAlert from '../../../hooks/modal/useAlert';
 import { isEmpty } from 'lodash';
+import { ScrollView } from 'react-native';
 
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
+  const { color } = useBaseStyle();
+
+  const scrollRef = useRef<ScrollView>(null);
 
   const [vectorType, setVectorType] = useState<'형광펜' | '북마크'>('형광펜');
 
@@ -62,21 +66,28 @@ export default function BibleScreen() {
 
   const dispatch = useDispatch();
 
-  useEffect(() => {
+  const onOffsetReset = () => {
+    scrollRef.current && scrollRef.current.scrollTo({ y: 0, animated: false });
+  };
+  useMemo(() => {
     const selectSql = `${defineSQL(['color', 'type', 'jul', 'type'], 'SELECT', 'bible_setting', {
-      WHERE: chapterState,
+      WHERE: { book: '?', jang: '?' },
     })}`;
 
     tigger &&
-      bibleSetting.transaction((tx) => {
-        tx.executeSql(selectSql, [], (_, results) => {
-          setSetMarkData(results.rows.raw());
-        });
+      fetchSql(bibleSetting, selectSql, [BOOK, JANG]).then((res: any) => {
+        setSetMarkData(res);
+        onOffsetReset();
       });
   }, [chapterState, tigger]);
 
   const menuObject: { [key: string]: JSX.Element } = {
-    ['성경']: <BibleSubPage {...{ chapterState, textState, markData }} />,
+    ['성경']: (
+      <ScrollView style={{ backgroundColor: color.white }} scrollEventThrottle={1} ref={scrollRef}>
+        <Advertisting data={imgData} isValidating={isValidating} type="img" />
+        <BibleSubPage {...{ chapterState, markData }} />
+      </ScrollView>
+    ),
     ['스터디']: <StudySubPage />,
     ['핵심']: <CoreSubPage />,
     ['묵상']: <ContemplationSubPage />,
@@ -106,6 +117,7 @@ export default function BibleScreen() {
 
   return (
     <>
+      {Alert}
       <HighLightModal
         type={vectorType}
         markData={markData}
@@ -116,7 +128,6 @@ export default function BibleScreen() {
       <NoteModal
         {...{ pageName: '말씀 노트', menuState, textState, verseName: name, chapterState }}
       />
-      {Alert}
       <SectionHeaderLayout
         {...{
           ...(Object.keys(menuObject)[menuIndex] === '성경' && { bibleMenu: menuState }),
@@ -131,10 +142,9 @@ export default function BibleScreen() {
           advertise: false,
         }}
       />
-      {menuIndex === 0 && <Advertisting data={imgData} isValidating={isValidating} type="img" />}
 
       {menuObject[Object.keys(menuObject)[menuIndex]]}
-      {sound ? <PlayFooterLayout /> : <FooterLayout />}
+      {sound ? <PlayFooterLayout {...{ chapterState }} /> : <FooterLayout />}
     </>
   );
 }

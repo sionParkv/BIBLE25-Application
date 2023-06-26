@@ -2,7 +2,7 @@ import { Button, FormControl, HStack, IconButton, Input, Modal, Text } from 'nat
 import EntypoIcon from 'react-native-vector-icons/Entypo';
 import { useBaseStyle, useSqlite } from '../../hooks';
 import { memo, useCallback, useRef, useState } from 'react';
-import { bibleSetting, bookmark, defineSQL } from '../../utils';
+import { bibleSetting, defineSQL } from '../../utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { bibleTextSlice } from '../../provider/redux/slice';
 import { BibleStep } from '../../utils/define';
@@ -39,14 +39,6 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
     setLightColor(color);
   };
 
-  const { data: updateBookObj } = useSqlite({
-    db: bibleSetting,
-    sqlName: 'bible_setting',
-    columns: ['color', 'is_time', 'title'],
-    dmlType: 'UPDATE',
-    conditionType: { WHERE: chapterState },
-  });
-
   const style = {
     m: '8px',
     borderRadius: 'full',
@@ -79,7 +71,7 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
                 const updateSql = `${defineSQL(['color', 'is_time'], 'UPDATE', 'bible_setting', {
                   WHERE: chapterState,
                 })} and JUL=${index} and type = 1`;
-
+                console.log(updateSql);
                 tx.executeSql(updateSql, [color[lightColor], `${new Date()}`]);
               })
             : bibleSetting.transaction((tx) => {

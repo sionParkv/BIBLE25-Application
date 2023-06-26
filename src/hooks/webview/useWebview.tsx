@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import WebView, { WebViewMessageEvent } from 'react-native-webview';
 import { WebViewProgressEvent } from 'react-native-webview/lib/WebViewTypes';
 
@@ -8,18 +8,17 @@ interface Props {
   onPostMessage?: (event?: any) => any;
 }
 
-type returnType = {
-  WebView: JSX.Element;
-};
-
 export const useWebview = ({
   uri,
   onMessage,
   onPostMessage = () => {
     return '';
   },
-}: Props): returnType => {
+}: Props) => {
   let webRef = useRef<WebView>(null);
+
+  const [currentUrl, setCurrentUrl] = useState<string>('');
+
   const handleSetRef = (_ref: any) => {
     webRef = _ref;
   };
@@ -43,6 +42,12 @@ export const useWebview = ({
     const { nativeEvent } = syntheticEvent;
     console.error('WebView error:', nativeEvent);
   };
+
+  const handleNavigationStateChange = (navState: any) => {
+    const { url } = navState;
+    setCurrentUrl(url);
+  };
+
   return {
     WebView: (
       <WebView
@@ -52,8 +57,10 @@ export const useWebview = ({
         onLoadProgress={onLoadProgress}
         javaScriptEnabled={true}
         onError={handleWebViewError}
+        onNavigationStateChange={handleNavigationStateChange}
       />
     ),
+    currentUrl,
   };
 };
 

@@ -20,19 +20,19 @@ export default function HymnScreen() {
   }, [isFocused]);
 
   const onMessage = (event: any) => {
-    const { side } = event;
-
+    const { side, name } = event;
+    name && name === '성경' && navigation.navigate('BibleScreen', {});
     side && navigation.toggleDrawer();
   };
 
-  const { WebView } = useWebview({ uri, onMessage });
+  const { WebView, currentUrl } = useWebview({ uri, onMessage });
 
   return (
     <>
       <StatusBar barStyle="light-content" />
       <Box safeAreaTop bg={color.status} />
       {WebView}
-      <FooterLayout />
+      {isNaN(Number(currentUrl.split('/')?.[4])) && <FooterLayout />}
     </>
   );
 }

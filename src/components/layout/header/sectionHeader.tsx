@@ -5,7 +5,7 @@ import ChapterListBtn from '../../section/chapterListBtn';
 import VerseListBtn from '../../section/verseListBtn';
 import BibleMenu from '../../section/bibleMenu';
 import SearchBar from '../../section/search';
-import { useEffect } from 'react';
+import { memo, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { menuSlice } from '../../../provider/redux/slice';
 
@@ -18,8 +18,9 @@ interface Props {
   bibleMenu?: menuStateType;
   onPress?: (index: number) => void;
 }
+export default memo(SectionHeaderLayout);
 
-export default function SectionHeaderLayout({
+function SectionHeaderLayout({
   name,
   list,
   type,
@@ -162,7 +163,7 @@ export default function SectionHeaderLayout({
         </VStack>
       </HStack>
       {bibleMenu?.option.search && (
-        <SearchBar placeholder={'검색어를 입력하세요'} buttonName={'검색'} />
+        <SearchBar placeholder={'검색어를 입력하세요'} buttonName={'검색'} onPress={() => {}} />
       )}
       <SnbComponent />
     </>
