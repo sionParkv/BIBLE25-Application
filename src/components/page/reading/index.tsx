@@ -11,15 +11,10 @@ export default function ReadingBibleScreen() {
   const [testament, setTestament] = useState<'전체' | '구약' | '신약'>('전체');
   const [menuIndex, setMenuIndex] = useState<number>(0);
 
-  const {
-    data: imgData,
-    isValidating,
-    handleUpdateData,
-  } = useSwrMutate({
+  const { data: imgData, isValidating } = useSwrMutate({
     apiUrl: api.POST_MARKET_NATIVE_HOME,
     res: { page: 301 },
   });
-  console.log(imgData?.[0]?.image);
   const HandleTestamentChange = (bible: '전체' | '구약' | '신약') => {
     setTestament(bible);
   };

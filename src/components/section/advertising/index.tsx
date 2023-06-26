@@ -1,8 +1,9 @@
-import { Box, Image, View, Pressable, Center, VStack, Skeleton } from 'native-base';
-import { memo, useCallback, useEffect, useState } from 'react';
+import { Box, Image, View, Pressable, Center, VStack, Skeleton, Button, Text } from 'native-base';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { Dimensions, Linking, Touchable, TouchableOpacity } from 'react-native';
-import Carousel from 'react-native-snap-carousel';
 import { isEmpty } from 'lodash';
+import type { ICarouselInstance } from 'react-native-reanimated-carousel';
+import Carousel from 'react-native-reanimated-carousel';
 interface Props {
   data: AdvertistingDataType & {
     id: number;
@@ -14,16 +15,14 @@ interface Props {
   isValidating: boolean;
 }
 
-export default function Advertisting({ data, type, isValidating }: Props) {
+function Advertisting({ data, type, isValidating }: Props) {
   // 해당 파트는 Api로 대체
   const windowWidth = Dimensions.get('window').width;
-  const [index, setIndex] = useState(0);
-  const TypeCarousel = Carousel as any;
 
   const renderItem = useCallback(
     ({ item }: { item: { imagePath: string; targetPage: string } }) => {
       return (
-        <Pressable onPress={() => Linking.openURL(item.targetPage)}>
+        <Pressable key={item.imagePath} onPress={() => Linking.openURL(item.targetPage)}>
           <Image
             w={windowWidth}
             h={'80px'}
@@ -36,6 +35,7 @@ export default function Advertisting({ data, type, isValidating }: Props) {
     },
     []
   );
+
   return (
     <Box alignItems="center">
       {!isEmpty(data) && (
@@ -55,24 +55,21 @@ export default function Advertisting({ data, type, isValidating }: Props) {
               <Skeleton h={'80px'} startColor="coolGray.200" />
             ))}
           {type === 'slider' && (
-            <TypeCarousel
-              slideStyle={{ width: windowWidth, height: 80 }}
-              data={data.map((data) => ({ imagePath: data.image, targetPage: data.link }))}
-              renderItem={renderItem}
-              sliderWidth={windowWidth}
-              itemWidth={windowWidth}
-              inactiveSlideOpacity={1}
-              inactiveSlideScale={1}
-              vertical={false}
-              loop
-              autoplay
-              onSnapToItem={setIndex}
-            />
+            <>
+              <Carousel
+                loop
+                width={windowWidth}
+                height={80}
+                autoPlay={true}
+                data={data?.map((data) => ({ imagePath: data.image, targetPage: data.link }))}
+                scrollAnimationDuration={1000}
+                renderItem={renderItem}
+              />
+            </>
           )}
         </>
       )}
     </Box>
   );
 }
-/* export default memo(Advertisting);
- */
+export default memo(Advertisting);

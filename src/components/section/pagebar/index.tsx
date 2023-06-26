@@ -21,12 +21,12 @@ export default function PageBar() {
       WHERE: { BOOK: '?', JANG: '?' },
     })}`;
 
-    /*     const create = fetchSql(
+    /* const create = fetchSql(
       bibleSetting,
       'CREATE TABLE reading_table ( book INTEGER, jang INTEGER, read TEXT )',
       []
-    ); */
-    /*    create.catch(() => {
+    );
+    create.catch(() => {
       fetchSql(bibleSetting, settingSelectSql, [BOOK, JANG]).then((res: any) => {
         console.log(res);
       });
