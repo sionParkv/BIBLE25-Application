@@ -2,21 +2,24 @@ import { Box, Image, Modal, Text, View, useDisclose } from 'native-base';
 import { useBaseStyle } from '../../hooks';
 import { StyleSheet } from 'react-native';
 import { isEmpty } from 'lodash';
+import { useDispatch, useSelector } from 'react-redux';
 
 interface Props {
   data: any;
+  isOpen: boolean;
+  onClose: () => void;
 }
 
-export default function FirstModal({ data }: Props) {
+export default function FirstModal({ data, isOpen, onClose }: Props) {
   const { opacity } = useBaseStyle();
 
-  const { isOpen, onClose } = useDisclose(true);
+  const dispatch = useDispatch();
 
   return (
     <>
       {!isEmpty(data) && (
-        <Modal isOpen={isOpen} onClose={onClose}>
-          <Modal.Content height={'100%'} width={'100%'}>
+        <Modal isOpen={isOpen} onClose={onClose} zIndex={20}>
+          <Modal.Content height={'100%'} width={'100%'} zIndex={20}>
             <Modal.CloseButton />
             <Modal.Header borderBottomColor={'#F5F5F5'}>
               <Text fontSize={'18px'} fontWeight={500}>
