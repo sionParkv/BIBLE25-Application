@@ -74,7 +74,7 @@ function SectionHeaderLayout({
                   : color.white
               }
               fontSize={13}
-              key={name}
+              key={index * 13}
               onPress={() => onPress(index)}
             >
               <Text
