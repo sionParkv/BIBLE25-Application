@@ -104,14 +104,16 @@ export default function PageBar() {
       <Button
         alignSelf={'center'}
         borderRadius="full"
-        bg={color.gray4}
+        bg={read ? color.bible : color.gray4}
         fontSize={12}
-        width={'70px'}
+        width={read ? '120px' : '70px'}
         height={'30px'}
         onPress={onReadPress}
         padding={0}
       >
-        <Text fontSize={'10px'}>{read ? '읽음' : '안읽음'}</Text>
+        <Text color={read ? color.white : color.black} fontSize={'10px'}>
+          {read ? '읽음으로 체크' : '안읽음'}
+        </Text>
       </Button>
       <IconButton
         onPress={() => onPressNext(Number(JANG) + 1)}

@@ -1,10 +1,10 @@
 import { Box, Center, HStack, Skeleton, Spinner, Text, VStack } from 'native-base';
 import { useBaseStyle, useNativeNavigation, useSqlite } from '../../../../hooks';
 import PageBar from '../../../section/pagebar';
-
+import Advertisting from '../../../section/advertising';
 import { useDispatch, useSelector } from 'react-redux';
-import { BibleNewDB, bibleSetting, defineSQL, fetchSql, godtubeBibleDB } from '../../../../utils';
-import { memo, useEffect, useRef, useState } from 'react';
+import { BibleNewDB, defineSQL, fetchSql } from '../../../../utils';
+import { memo, useEffect, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import { bibleTextSlice } from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
@@ -17,8 +17,12 @@ function BibleSubPage({ chapterState, markData }: any) {
   const { BOOK, JANG } = chapterState;
   const [data, setData] = useState<{ content: string }[]>([]);
 
-  const textState = useSelector((state: combineType) => state.bible) as bibleTextType;
+  const mapState = (state: combineType) => ({
+    advertState: state.advert as advertType,
+    textState: state.bible as bibleTextType,
+  });
 
+  const { advertState, textState } = useSelector(mapState);
   useEffect(() => {
     const dataSelectSql = `${defineSQL(['content', 'jul'], 'SELECT', `bible_${BOOK}`, {
       WHERE: { type: '?', JANG: '?' },
@@ -60,9 +64,11 @@ function BibleSubPage({ chapterState, markData }: any) {
       return <></>;
     }
   };
-
+  console.log(advertState[JANG - 1]);
   return (
     <>
+      {/*       <Advertisting data={advertState[JANG - 1]} isValidating={true} type="img" />
+       */}
       <Box marginTop={4} marginLeft={3} w={'90%'}>
         <VStack>
           {data.map(({ content }: { [key: string]: string | number }, index: number) => (

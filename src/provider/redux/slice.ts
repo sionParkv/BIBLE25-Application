@@ -54,3 +54,12 @@ export const bibleTextSlice = createSlice({
     reset: () => ({ value: [] }),
   },
 });
+export const advertSlice = createSlice({
+  name: 'bible',
+  initialState: [] as advertType,
+  reducers: {
+    in: (_, action) => {
+      return action.payload;
+    },
+  },
+});
