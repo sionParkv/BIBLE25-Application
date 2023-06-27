@@ -3,7 +3,7 @@ import { Button, Center, HStack, ScrollView, Text } from 'native-base';
 import { memo, useEffect, useState } from 'react';
 import { isEmpty } from 'lodash';
 import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
-import { BibleStep, countBible } from '../../../../utils/define';
+import { BibleStep } from '../../../../utils/define';
 import { bibleSetting, defineSQL, fetchSql } from '../../../../utils';
 import { useDispatch } from 'react-redux';
 import { indexSlice } from '../../../../provider/redux/slice';
@@ -75,30 +75,6 @@ function ReadingSidePage({ testament }: Props) {
             {name}
           </Text>
           <NumberList name={name} count={count} />
-          {/*   {countBible[name].map((arr: any[], rootIdx: number) => (
-            <HStack alignSelf={'flex-start'} key={rootIdx}>
-              {arr.map((data: any) => (
-                <Button
-                  key={data}
-                  padding={0}
-                  margin={'5px'}
-                  borderRadius={'full'}
-                  onPress={() => onNavigate(index, data)}
-                  {...onReadStyle(index, data)}
-                >
-                  <Text
-                    textAlign={'center'}
-                    width={7}
-                    h={7}
-                    borderRadius={'full'}
-                    fontWeight={'600'}
-                  >
-                    {data}
-                  </Text>
-                </Button>
-              ))}
-            </HStack>
-          ))} */}
         </Center>
       ))}
     </>
