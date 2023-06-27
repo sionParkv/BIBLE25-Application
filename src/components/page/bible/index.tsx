@@ -14,7 +14,7 @@ import { menuSlice } from '../../../provider/redux/slice';
 import HighLightModal from '../../modal/highlight';
 import NoteModal from '../../modal/note';
 import { BibleStep } from '../../../utils/define';
-import { useBaseStyle, useSwrMutate } from '../../../hooks';
+import { useBaseStyle } from '../../../hooks';
 
 import { bibleSetting, defineSQL, fetchSql } from '../../../utils';
 import useAlert from '../../../hooks/modal/useAlert';
