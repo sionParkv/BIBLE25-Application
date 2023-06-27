@@ -74,12 +74,6 @@ export const navigationData: navigationDataType = [
         route: 'CommonScreen',
         sub: 'letterlist',
       },
-      /*    {
-        name: '오늘하루',
-        svg: m_01_05,
-        route: 'CommonScreen',
-        sub: 'todaylist',
-      }, */
       {
         name: '굿모닝 하나님',
         svg: m_01_09,
@@ -95,26 +89,11 @@ export const navigationData: navigationDataType = [
       },
     ],
   },
-  /*   {
-    name: '기독교뉴스',
-    svg: m_02,
-    route: 'HomeScreen',
-  }, */
   {
     name: '성경연구',
     svg: m_03,
     route: 'BibleStudyScreen',
   },
-  /*   {
-    name: '성경사전',
-    svg: m_04,
-    route: 'HomeScreen',
-  },
-  {
-    name: '포토성경사전',
-    svg: m_05,
-    route: 'HomeScreen',
-  }, */
   {
     name: '성경',
     svg: m_06,
