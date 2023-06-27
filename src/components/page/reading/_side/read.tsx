@@ -7,6 +7,7 @@ import { BibleStep, countBible } from '../../../../utils/define';
 import { bibleSetting, defineSQL, fetchSql } from '../../../../utils';
 import { useDispatch } from 'react-redux';
 import { indexSlice } from '../../../../provider/redux/slice';
+import NumberList from '../../../section/numberList';
 
 interface Props {
   testament: '전체' | '구약' | '신약';
@@ -62,7 +63,7 @@ function ReadingSidePage({ testament }: Props) {
 
   return (
     <>
-      {filterList.map(({ name, index }) => (
+      {filterList.map(({ name, count, index }) => (
         <Center
           key={name}
           bg={color.white}
@@ -73,7 +74,8 @@ function ReadingSidePage({ testament }: Props) {
           <Text fontSize={'18px'} fontWeight={'bold'} marginTop={5} marginBottom={5}>
             {name}
           </Text>
-          {countBible[name].map((arr: any[], rootIdx: number) => (
+          <NumberList name={name} count={count} />
+          {/*   {countBible[name].map((arr: any[], rootIdx: number) => (
             <HStack alignSelf={'flex-start'} key={rootIdx}>
               {arr.map((data: any) => (
                 <Button
@@ -96,7 +98,7 @@ function ReadingSidePage({ testament }: Props) {
                 </Button>
               ))}
             </HStack>
-          ))}
+          ))} */}
         </Center>
       ))}
     </>
