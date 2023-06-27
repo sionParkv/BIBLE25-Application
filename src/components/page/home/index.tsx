@@ -10,7 +10,11 @@ import { api } from '../../../api/define';
 import FirstModal from '../../modal/first';
 import { Linking } from 'react-native';
 import SplashScreen from 'react-native-splash-screen';
-import { bibleSetting, fetchSql } from '../../../utils';
+import { createSqls } from '../../../utils';
+import { useDispatch, useSelector } from 'react-redux';
+import { baseAxios } from '../../../api';
+import { advertSlice } from '../../../provider/redux/slice';
+import { isEmpty } from 'lodash';
 
 export default function HomeScreen() {
   const [hide, setHide] = useState<boolean>(true);
@@ -19,33 +23,32 @@ export default function HomeScreen() {
     apiUrl: [api.POST_MARKET_NATIVE_HOME, api.POST_MARKET_NATIVE_HOME],
     res: [{ page: 1 }, { page: 2 }],
   });
-  const [uri, setUri] = useState<string>(process.env.WEB_WIEW_BASE_URL ?? '');
+
+  const [uri] = useState<string>(process.env.WEB_WIEW_BASE_URL ?? '');
 
   const { navigation } = useNativeNavigation();
 
   const { isOpen, onOpen, onClose } = useDisclose();
 
-  useEffect(() => {
-    const creates = [
-      fetchSql(
-        bibleSetting,
-        'CREATE TABLE reading_table ( book INTEGER, jang INTEGER, read TEXT )',
-        []
-      ),
-      fetchSql(
-        bibleSetting,
-        'CREATE TABLE "bible_setting" ( "_id" integer PRIMARY KEY AUTOINCREMENT, "book" integer, "jang" integer, "jul" INTEGER , bible varchar(256) , title varchar(150), "is_time" Long, "color" varchar(6) ,"type" INTEGER)',
-        []
-      ),
-    ];
+  const advertState = useSelector((state: combineType) => state.advert) as advertType;
 
-    Promise.all(creates)
-      .then(() => console.log('setting 테이블 생성'))
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    Promise.all(createSqls)
+      .then((res) => console.log(res, 'setting 테이블 생성'))
       .catch(() => console.log('테이블이 이미 생성됨'))
       .finally(() => {
         onOpen();
         SplashScreen.hide();
       });
+
+    if (isEmpty(advertState)) {
+      (async () => {
+        const result = await baseAxios.get(api.GET_MARKET_NATIVE_BIBLE);
+        dispatch(advertSlice.actions.in(result.data.data));
+      })();
+    }
 
     return () => {};
   }, []);

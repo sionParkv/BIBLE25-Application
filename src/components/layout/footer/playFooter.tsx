@@ -8,6 +8,7 @@ import { api } from '../../../api/define';
 import { useDispatch } from 'react-redux';
 import { indexSlice } from '../../../provider/redux/slice';
 import { BibleStep } from '../../../utils/define';
+import { useIsFocused } from '@react-navigation/native';
 
 interface Props {
   chapterState: indexStateType;
@@ -33,6 +34,8 @@ function PlayFooterLayout({ chapterState }: Props) {
   });
 
   const dispatch = useDispatch();
+
+  const isFocused = useIsFocused();
 
   useMemo(() => {
     Sound.setCategory('Playback');
@@ -133,7 +136,8 @@ function PlayFooterLayout({ chapterState }: Props) {
   useMemo(() => {
     const checked = BOOK && JANG;
     checked && onReset();
-  }, [BOOK, JANG]);
+    !isFocused && onReset();
+  }, [BOOK, JANG, isFocused]);
 
   return (
     <Box bg="white" width="100%" height={85} alignSelf="center">

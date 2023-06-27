@@ -15,8 +15,7 @@ import HighLightModal from '../../modal/highlight';
 import NoteModal from '../../modal/note';
 import { BibleStep } from '../../../utils/define';
 import { useBaseStyle, useSwrMutate } from '../../../hooks';
-import { api } from '../../../api/define';
-import Advertisting from '../../section/advertising';
+
 import { bibleSetting, defineSQL, fetchSql } from '../../../utils';
 import useAlert from '../../../hooks/modal/useAlert';
 import { isEmpty } from 'lodash';
@@ -51,19 +50,6 @@ export default function BibleScreen() {
 
   const name = `${BibleStep[Number(BOOK) - 1].name} ${JANG}장`;
 
-  const {
-    data: imgData,
-    isValidating,
-    handleUpdateData,
-  } = useSwrMutate({
-    apiUrl: api.POST_MARKET_NATIVE_BIBLE,
-    res: { jang: chapterState.JANG },
-  });
-
-  useMemo(() => {
-    handleUpdateData({ jang: chapterState.JANG });
-  }, [chapterState]);
-
   const dispatch = useDispatch();
 
   const onOffsetReset = () => {
@@ -84,7 +70,6 @@ export default function BibleScreen() {
   const menuObject: { [key: string]: JSX.Element } = {
     ['성경']: (
       <ScrollView style={{ backgroundColor: color.white }} scrollEventThrottle={1} ref={scrollRef}>
-        <Advertisting data={imgData} isValidating={isValidating} type="img" />
         <BibleSubPage {...{ chapterState, markData }} />
       </ScrollView>
     ),

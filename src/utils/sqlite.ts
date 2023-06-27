@@ -38,6 +38,19 @@ export const bibleSetting = SQLite.openDatabase(
   errorLog
 );
 
+export const createSqls = [
+  fetchSql(
+    bibleSetting,
+    'CREATE TABLE reading_table ( book INTEGER, jang INTEGER, read TEXT )',
+    []
+  ),
+  fetchSql(
+    bibleSetting,
+    'CREATE TABLE "bible_setting" ( "_id" integer PRIMARY KEY AUTOINCREMENT, "book" integer, "jang" integer, "jul" INTEGER , bible varchar(256) , title varchar(150), "is_time" Long, "color" varchar(6) ,"type" INTEGER)',
+    []
+  ),
+];
+
 export const defineSQL = (
   columns: string | string[],
   dmlType: 'SELECT' | 'INSERT' | 'UPDATE' | 'DELETE',

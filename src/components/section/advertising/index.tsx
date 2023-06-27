@@ -19,22 +19,19 @@ function Advertisting({ data, type, isValidating }: Props) {
   // 해당 파트는 Api로 대체
   const windowWidth = Dimensions.get('window').width;
 
-  const renderItem = useCallback(
-    ({ item }: { item: { imagePath: string; targetPage: string } }) => {
-      return (
-        <Pressable key={item.imagePath} onPress={() => Linking.openURL(item.targetPage)}>
-          <Image
-            w={windowWidth}
-            h={'80px'}
-            resizeMode="stretch"
-            source={{ uri: item.imagePath }}
-            alt={item.targetPage}
-          />
-        </Pressable>
-      );
-    },
-    []
-  );
+  const renderItem = useCallback(({ item }: { item: { image: string; link: string } }) => {
+    return (
+      <Pressable key={item.image} onPress={() => Linking.openURL(item.link)}>
+        <Image
+          w={windowWidth}
+          h={'80px'}
+          resizeMode="stretch"
+          source={{ uri: item.image }}
+          alt={item.link}
+        />
+      </Pressable>
+    );
+  }, []);
 
   return (
     <Box alignItems="center">
@@ -61,8 +58,9 @@ function Advertisting({ data, type, isValidating }: Props) {
                 width={windowWidth}
                 height={80}
                 autoPlay={true}
-                data={data?.map((data) => ({ imagePath: data.image, targetPage: data.link }))}
-                scrollAnimationDuration={1000}
+                autoPlayInterval={5000}
+                data={data}
+                scrollAnimationDuration={490}
                 renderItem={renderItem}
               />
             </>
