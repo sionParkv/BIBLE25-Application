@@ -1,16 +1,16 @@
-import { Button, Center, HStack, ScrollView, Text } from 'native-base';
+import { Button, Center, FlatList, Flex, HStack, ScrollView, Text } from 'native-base';
 
 import { memo, useEffect, useState } from 'react';
 import { isEmpty } from 'lodash';
 import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
-import { BibleStep, countBible } from '../../../../utils/define';
+import { BibleStep, bibleCount } from '../../../../utils/define';
 import { bibleSetting, defineSQL, fetchSql } from '../../../../utils';
 import { useDispatch } from 'react-redux';
 import { indexSlice } from '../../../../provider/redux/slice';
 import NumberList from '../../../section/numberList';
 
 interface Props {
-  testament: '전체' | '구약' | '신약';
+  testament: '구약' | '신약';
 }
 function ReadingSidePage({ testament }: Props) {
   const { color } = useBaseStyle();
@@ -20,14 +20,8 @@ function ReadingSidePage({ testament }: Props) {
 
   const dispatch = useDispatch();
 
-  const biblelist = BibleStep.map((pre, index) => ({ index: index + 1, ...pre }));
-
-  const filterList =
-    testament === '전체'
-      ? biblelist
-      : testament === '구약'
-      ? biblelist.slice(0, 39)
-      : biblelist.slice(39, BibleStep.length);
+  const biblelist =
+    testament === '구약' ? BibleStep.slice(0, 39) : BibleStep.slice(39, BibleStep.length);
 
   useEffect(() => {
     const settingSelectSql = `${defineSQL(['*'], 'SELECT', 'reading_table', {})}`;
@@ -61,47 +55,39 @@ function ReadingSidePage({ testament }: Props) {
     navigation.navigate('BibleScreen', {});
   };
 
+  const renderButton = (data: number) => (
+    <Button
+      key={data}
+      margin={1}
+      size={17}
+      width={7}
+      h={7}
+      borderRadius={'full'}
+      bg={color.white}
+      _pressed={{}}
+    >
+      <Text>{data}</Text>
+    </Button>
+  );
+
   return (
-    <>
-      {filterList.map(({ name, count, index }) => (
+    <FlatList
+      data={biblelist}
+      keyExtractor={(item) => item.name}
+      renderItem={({ item }) => (
         <Center
-          key={name}
           bg={color.white}
           borderBottomColor={color.status}
-          borderBottomWidth={'1'}
+          borderBottomWidth={1}
           paddingBottom={3}
         >
           <Text fontSize={'18px'} fontWeight={'bold'} marginTop={5} marginBottom={5}>
-            {name}
+            {item.name}
           </Text>
-          <NumberList name={name} count={count} />
-          {/*   {countBible[name].map((arr: any[], rootIdx: number) => (
-            <HStack alignSelf={'flex-start'} key={rootIdx}>
-              {arr.map((data: any) => (
-                <Button
-                  key={data}
-                  padding={0}
-                  margin={'5px'}
-                  borderRadius={'full'}
-                  onPress={() => onNavigate(index, data)}
-                  {...onReadStyle(index, data)}
-                >
-                  <Text
-                    textAlign={'center'}
-                    width={7}
-                    h={7}
-                    borderRadius={'full'}
-                    fontWeight={'600'}
-                  >
-                    {data}
-                  </Text>
-                </Button>
-              ))}
-            </HStack>
-          ))} */}
+          <NumberList count={item.count} />
         </Center>
-      ))}
-    </>
+      )}
+    />
   );
 }
 

@@ -1,6 +1,6 @@
 import { memo, useState } from 'react';
 import { useBaseStyle } from '../../../hooks';
-import { Button, Center, Flex, HStack, ScrollView, Text, VStack } from 'native-base';
+import { Button, Center, Flex, HStack, ScrollView, Text, VStack, View } from 'native-base';
 
 interface Props {
   name?: string;
@@ -10,10 +10,10 @@ interface Props {
 function NumberList({ name, count, onPress }: Props) {
   const { color } = useBaseStyle();
 
-  // const [checked, setChecked] = useState<number>(0);
+  const [checked, setChecked] = useState<number>(0);
 
   return (
-    <ScrollView>
+    <View>
       <Flex
         flexDirection={'row'}
         flexWrap={'wrap'}
@@ -25,7 +25,7 @@ function NumberList({ name, count, onPress }: Props) {
         {Array.from({ length: count }).map((_, index) => {
           return (
             <Button
-              key={index * 12}
+              key={index}
               margin={1}
               size={17}
               width={7}
@@ -40,7 +40,7 @@ function NumberList({ name, count, onPress }: Props) {
           );
         })}
       </Flex>
-    </ScrollView>
+    </View>
   );
 }
 

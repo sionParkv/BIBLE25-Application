@@ -8,14 +8,14 @@ import { useSwrMutate } from '../../../hooks';
 import { api } from '../../../api/define';
 
 export default function ReadingBibleScreen() {
-  const [testament, setTestament] = useState<'전체' | '구약' | '신약'>('전체');
+  const [testament, setTestament] = useState<'구약' | '신약'>('구약');
   const [menuIndex, setMenuIndex] = useState<number>(0);
 
   const { data: imgData, isValidating } = useSwrMutate({
     apiUrl: api.POST_MARKET_NATIVE_HOME,
     res: { page: 301 },
   });
-  const HandleTestamentChange = (bible: '전체' | '구약' | '신약') => {
+  const HandleTestamentChange = (bible: '구약' | '신약') => {
     setTestament(bible);
   };
 

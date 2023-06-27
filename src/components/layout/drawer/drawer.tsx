@@ -22,6 +22,7 @@ export default function DrawerLayout({ props }: Props) {
   };
 
   const onMenuPress = (route: string, name: string, sub?: string) => {
+    console.log(route);
     route !== 'Drow' && sub ? navigate(route, { data: sub }) : navigate(route);
   };
 
@@ -64,9 +65,12 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
   return (
     <Box pt={['3', '3']}>
       {navigationData.map(({ name, svg, sub, route }: any) => (
-
         <Box key={name}>
-          <Pressable onPress={() => { sub && setActive(pre => !pre); onMenuPress(route, name) }}>
+          <Pressable
+            onPress={() => {
+              sub ? setActive((pre) => !pre) : onMenuPress(route, name);
+            }}
+          >
             <Box
               pl={['0', '4']}
               pr={['3', '5']}
@@ -82,8 +86,7 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
               {sub && <WithLocalSvg width={18} height={18} asset={upDownIcon} />}
             </Box>
           </Pressable>
-          {
-            active &&
+          {active &&
             sub?.map(({ name: subName, route: subRoute, svg, sub }: any) => (
               <Box
                 key={subName}

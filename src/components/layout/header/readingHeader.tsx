@@ -18,7 +18,7 @@ interface Props {
   list: string[];
   menuIndex: number;
   onMenuChange: (index: number) => void;
-  onBibleChange: (bible: '전체' | '구약' | '신약') => void;
+  onBibleChange: (bible: '구약' | '신약') => void;
 }
 function ReadingHeaderLayout({ list, menuIndex, onMenuChange, onBibleChange }: Props) {
   const { color } = useBaseStyle();
@@ -76,7 +76,6 @@ function ReadingHeaderLayout({ list, menuIndex, onMenuChange, onBibleChange }: P
               );
             }}
           >
-            <Menu.Item onPress={() => onBibleChange('전체')}>전체</Menu.Item>
             <Menu.Item onPress={() => onBibleChange('구약')}>구약</Menu.Item>
             <Menu.Item onPress={() => onBibleChange('신약')}>신약</Menu.Item>
           </Menu>

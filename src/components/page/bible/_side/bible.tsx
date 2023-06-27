@@ -27,7 +27,7 @@ function BibleSubPage({ chapterState, markData }: any) {
     const dataSelectSql = `${defineSQL(['content', 'jul'], 'SELECT', `bible_${BOOK}`, {
       WHERE: { type: '?', JANG: '?' },
     })}`;
-    fetchSql(BibleNewDB, dataSelectSql, [sqlNames, JANG]).then((res: any) => {
+    fetchSql(BibleNewDB, dataSelectSql, [String(sqlNames), JANG]).then((res: any) => {
       setData(res);
     });
   }, [chapterState]);
@@ -64,11 +64,10 @@ function BibleSubPage({ chapterState, markData }: any) {
       return <></>;
     }
   };
-  console.log(advertState[JANG - 1]);
   return (
     <>
-      {/*       <Advertisting data={advertState[JANG - 1]} isValidating={true} type="img" />
-       */}
+      <Advertisting data={advertState[JANG - 1] as any} isValidating={false} type="img" />
+
       <Box marginTop={4} marginLeft={3} w={'90%'}>
         <VStack>
           {data.map(({ content }: { [key: string]: string | number }, index: number) => (
