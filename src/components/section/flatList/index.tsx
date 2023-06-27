@@ -3,7 +3,7 @@ import { useBaseStyle } from '../../../hooks';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 
 interface Props {
-  datas: string[];
+  datas: { name: string; count: number }[];
   onPress: (index: number) => void;
 }
 export default function BibleFlatList({ datas, onPress }: Props) {
@@ -12,7 +12,7 @@ export default function BibleFlatList({ datas, onPress }: Props) {
   return (
     <ScrollView>
       {datas.map((data, index) => (
-        <TouchableOpacity key={data} onPress={() => onPress(index + 1)}>
+        <TouchableOpacity key={index * 11} onPress={() => onPress(index + 1)}>
           <Box
             borderBottomWidth="1"
             _dark={{
@@ -26,7 +26,7 @@ export default function BibleFlatList({ datas, onPress }: Props) {
           >
             <HStack space={[2, 3]} justifyContent="space-between">
               <Text fontSize="14px" marginLeft={2} fontWeight={600}>
-                {data}
+                {data.name}
               </Text>
             </HStack>
           </Box>

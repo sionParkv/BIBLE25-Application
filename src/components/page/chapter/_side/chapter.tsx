@@ -10,7 +10,7 @@ interface Props {
 export default function ChapterSubPage({ onPress }: Props) {
   return (
     <Box>
-      <BibleFlatList datas={BibleStep.map((d) => d.name)} onPress={onPress} />
+      <BibleFlatList datas={BibleStep} onPress={onPress} />
     </Box>
   );
 }
