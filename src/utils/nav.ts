@@ -30,6 +30,7 @@ export type navigationDataType = {
   name: string;
   svg: ImageSourcePropType;
   route: string;
+  menu?: '말씀노트' | '북마크' | '형광펜' | '즐겨찾기';
   sub?: { name: string; svg: ImageSourcePropType; route: string; sub?: string }[];
 }[];
 export const upDownIcon = up_down;
@@ -112,22 +113,22 @@ export const navigationData: navigationDataType = [
   {
     name: '말씀노트',
     svg: m_09,
-    route: 'HomeScreen',
+    route: 'MenuListScreen',
   },
   {
     name: '북마크',
     svg: m_10,
-    route: 'HomeScreen',
+    route: 'MenuListScreen',
   },
   {
     name: '형광펜',
     svg: m_11,
-    route: 'HomeScreen',
+    route: 'MenuListScreen',
   },
   {
     name: '즐겨찾기',
     svg: m_12,
-    route: 'HomeScreen',
+    route: 'MenuListScreen',
   },
   {
     name: '환경설정',
