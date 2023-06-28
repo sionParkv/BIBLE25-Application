@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import WebView, { WebViewMessageEvent } from 'react-native-webview';
 import { WebViewProgressEvent } from 'react-native-webview/lib/WebViewTypes';
+import useNativeNavigation from '../navigate/useNativeNavigation';
 
 interface Props {
   uri: string;
@@ -16,6 +17,8 @@ export const useWebview = ({
   },
 }: Props) => {
   let webRef = useRef<WebView>(null);
+
+  const { route } = useNativeNavigation();
 
   const [currentUrl, setCurrentUrl] = useState<string>('');
 
@@ -58,7 +61,7 @@ export const useWebview = ({
         javaScriptEnabled={true}
         onError={handleWebViewError}
         onNavigationStateChange={handleNavigationStateChange}
-        scrollEnabled={false} // Disable scrolling
+        scrollEnabled={route.name === 'HomeScreen' ? false : true}
       />
     ),
     currentUrl,
