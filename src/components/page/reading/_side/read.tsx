@@ -1,4 +1,4 @@
-import { Button, Center, FlatList, Flex, HStack, ScrollView, Text } from 'native-base';
+import { Button, Center, FlatList, Flex, HStack, ScrollView, Text, View } from 'native-base';
 
 import { memo, useEffect, useState } from 'react';
 import { isEmpty } from 'lodash';
@@ -30,7 +30,7 @@ function ReadingSidePage({ testament }: Props) {
       setReadState(res);
     });
 
-    return () => {};
+    return () => { };
   }, []);
 
   const onReadStyle = (book: number, jang: number) => {
@@ -71,24 +71,79 @@ function ReadingSidePage({ testament }: Props) {
   );
 
   return (
-    <FlatList
-      data={biblelist}
-      keyExtractor={(item) => item.name}
-      renderItem={({ item }) => (
-        <Center
-          bg={color.white}
-          borderBottomColor={color.status}
-          borderBottomWidth={1}
-          paddingBottom={3}
-        >
-          <Text fontSize={'18px'} fontWeight={'bold'} marginTop={5} marginBottom={5}>
-            {item.name}
-          </Text>
-          <NumberList count={item.count} />
-        </Center>
-      )}
-    />
+    <>
+      <LaLaLa title={'창세기'} count={50} />
+      <LaLaLa title={'창세기'} count={40} />
+      <LaLaLa title={'창세기'} count={30} />
+      <LaLaLa title={'창세기'} count={20} />
+      <LaLaLa title={'창세기'} count={10} />
+      <LaLaLa title={'창세기'} count={5} />
+      <LaLaLa title={'창세기'} count={30} />
+      <LaLaLa title={'창세기'} count={40} />
+      <LaLaLa title={'창세기'} count={10} />
+      <LaLaLa title={'창세기'} count={20} />
+      <LaLaLa title={'창세기'} count={50} />
+      <LaLaLa title={'창세기'} count={70} />
+      <LaLaLa title={'창세기'} count={150} />
+      <LaLaLa title={'창세기'} count={30} />
+      <LaLaLa title={'창세기'} count={80} />
+      <LaLaLa title={'창세기'} count={10} />
+      <LaLaLa title={'창세기'} count={3} />
+    </>
   );
 }
 
 export default memo(ReadingSidePage);
+
+const IlldocJangList = ({ count }: any) => {
+
+  return (
+    <View>
+      <Flex
+        flexDirection={'row'}
+        flexWrap={'wrap'}
+        margin={4}
+        h={'100%'}
+        marginTop={4}
+        height={'auto'}
+      >
+        {Array.from({ length: count }, (_, index) => {
+          return (
+            <Button
+              key={index}
+              margin={1}
+              size={17}
+              width={7}
+              h={7}
+              borderRadius={'full'}
+              bg={'#ffffff'}
+            >
+              <Text>{index + 1}</Text>
+            </Button>
+          )
+        }
+        )}
+      </Flex>
+    </View>
+  )
+}
+
+const LaLaLa = ({ title, count }: any) => {
+  const { color } = useBaseStyle();
+
+  return (
+
+    <Center
+      bg={'#fff'}
+      borderBottomColor={color.status}
+      borderBottomWidth={1}
+      paddingBottom={3}
+    >
+      <Text fontSize={'18px'} fontWeight={'bold'} marginTop={5} marginBottom={5}>
+        {title}
+      </Text>
+      <IlldocJangList count={count} />
+    </Center>
+
+  )
+}

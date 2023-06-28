@@ -4,13 +4,13 @@ import BibleFlatList from '../../../section/flatList';
 import { BibleStep } from '../../../../utils/define';
 
 interface Props {
-  onPress: (index: number) => void;
+  onPress: (index: number, active: number) => void;
 }
 
 export default function ChapterSubPage({ onPress }: Props) {
   return (
     <Box>
-      <BibleFlatList datas={BibleStep} onPress={onPress} />
+      {/* <BibleFlatList datas={BibleStep} onPress={onPress} /> */}
     </Box>
   );
 }
