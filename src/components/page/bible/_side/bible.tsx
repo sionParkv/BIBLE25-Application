@@ -36,6 +36,8 @@ function BibleSubPage({ chapterState, markData }: any) {
     dispatch(bibleTextSlice.actions.innerData({ index, content }));
   };
 
+  console.log(data);
+
   const onTextStyles = (index: number): any => {
     const checked = textState.value.find((data: any) => data.index === index + 1);
     if (checked) {

@@ -6,6 +6,7 @@ import SettingSidePage from './_side/setting';
 import Advertisting from '../../section/advertising';
 import { useSwrMutate } from '../../../hooks';
 import { api } from '../../../api/define';
+import FooterLayout from '../../layout/footer/footer';
 
 export default function ReadingBibleScreen() {
   const [testament, setTestament] = useState<'구약' | '신약'>('구약');
@@ -15,6 +16,7 @@ export default function ReadingBibleScreen() {
     apiUrl: api.POST_MARKET_NATIVE_HOME,
     res: { page: 301 },
   });
+
   const HandleTestamentChange = (bible: '구약' | '신약') => {
     setTestament(bible);
   };
@@ -39,6 +41,7 @@ export default function ReadingBibleScreen() {
         {menuIndex === 0 && <ReadingSidePage testament={testament} />}
         {menuIndex === 2 && <SettingSidePage />}
       </ScrollView>
+      <FooterLayout />
     </>
   );
 }

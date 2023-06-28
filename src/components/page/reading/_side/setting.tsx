@@ -1,5 +1,5 @@
 import { Box, Button, Center, HStack, Progress, Text, VStack, useDisclose } from 'native-base';
-import { useBaseStyle } from '../../../../hooks';
+import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
 import Calender from '../../../section/calendar';
 import { useState } from 'react';
 import dayjs, { Dayjs } from 'dayjs';
@@ -9,6 +9,8 @@ export default function SettingSidePage({}: Props) {
   const { color } = useBaseStyle();
   const { isOpen, onOpen, onClose } = useDisclose();
 
+  const { navigation } = useNativeNavigation();
+
   const [conclusion, setConclusion] = useState<string>();
 
   const [calendarState, setCalenderState] = useState<{ start: string; end: string }>({
@@ -17,6 +19,10 @@ export default function SettingSidePage({}: Props) {
   });
 
   const onDateChange = (date: string) => {};
+
+  const onNavigate = () => {
+    navigation.navigate('ProgressScreen', {});
+  };
 
   return (
     <>
@@ -187,7 +193,7 @@ export default function SettingSidePage({}: Props) {
           </HStack>
         </VStack>
         <Center>
-          <Button w={'80%'} h={10} bg={color.bible} marginBottom={2}>
+          <Button w={'80%'} h={10} bg={color.bible} marginBottom={2} onPress={onNavigate}>
             진도현황
           </Button>
           <Button

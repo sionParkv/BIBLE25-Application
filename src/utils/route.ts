@@ -8,6 +8,9 @@ import SettingSrceen from '../components/page/setting';
 import WordScreen from '../components/page/words';
 import CommonScreen from '../components/page/common';
 import ReadingBibleScreen from '../components/page/reading';
+import ProgressScreen from '../components/page/progs';
+import MenuListScreen from '../components/page/menulist';
+import MenuDetailScreen from '../components/page/menudetail';
 
 export const route = [
   {
@@ -49,5 +52,17 @@ export const route = [
   {
     name: 'ReadingBibleScreen',
     component: ReadingBibleScreen,
+  },
+  {
+    name: 'ProgressScreen',
+    component: ProgressScreen,
+  },
+  {
+    name: 'MenuListScreen',
+    component: MenuListScreen,
+  },
+  {
+    name: 'MenuDetailScreen',
+    component: MenuDetailScreen,
   },
 ];
