@@ -1,16 +1,26 @@
 import { memo, useState } from 'react';
-import { useBaseStyle } from '../../../hooks';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { Button, Center, Flex, HStack, ScrollView, Text, VStack, View } from 'native-base';
+import { useDispatch } from 'react-redux';
+import { bibleTextSlice, indexSlice } from '../../../provider/redux/slice';
 
 interface Props {
-  name?: string;
   count: number;
-  onPress?: (index: number) => void;
+  bookNumber: number;
+  setActive: React.Dispatch<React.SetStateAction<number>>
 }
-function NumberList({ name, count, onPress }: Props) {
+function NumberList({ count, bookNumber, setActive }: Props) {
   const { color } = useBaseStyle();
+  const dispatch = useDispatch()
 
-  const [checked, setChecked] = useState<number>(0);
+  const { navigation, route } = useNativeNavigation();
+
+  const onPressJang = (index: number) => {
+    dispatch(indexSlice.actions.change({ BOOK: bookNumber, JANG: index }));
+    navigation.navigate('BibleScreen', {});
+    setActive(0)
+    dispatch(bibleTextSlice.actions.reset());
+  };
 
   return (
     <View>
@@ -33,7 +43,7 @@ function NumberList({ name, count, onPress }: Props) {
               borderRadius={'full'}
               bg={color.white}
               _pressed={{}}
-              onPress={onPress ? () => onPress(index + 1) : () => {}}
+              onPress={() => onPressJang(index + 1)}
             >
               <Text>{index + 1}</Text>
             </Button>
