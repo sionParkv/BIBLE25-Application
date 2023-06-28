@@ -4,8 +4,9 @@ import { memo, useState } from 'react';
 import NumberList from '../../../section/numberList';
 interface Props {
   count: number;
-  onPress: (index: number) => void;
+  bookNumber: number;
+  setActive: React.Dispatch<React.SetStateAction<number>>;
 }
-export default function VerseSubPage({ count, onPress }: Props) {
-  return <NumberList count={count} onPress={onPress} />;
+export default function VerseSubPage({ count, bookNumber, setActive }: Props) {
+  return <NumberList count={count} bookNumber={bookNumber} setActive={setActive} />;
 }
