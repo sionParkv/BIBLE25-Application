@@ -3,6 +3,32 @@ export const marketUrl = {
   ['후원마트']: 'https://kpuri.co.kr/',
   ['후원상품']: 'https://www.by1004.co.kr/',
 };
+export function groupObjectsByTwoCriteria(
+  objects: any,
+  criterion1: string,
+  criterion2: string,
+  criterion3: string
+) {
+  return objects.reduce((result: any, obj: any) => {
+    const value1 = obj[criterion1];
+    const value2 = obj[criterion2];
+    const value3 = obj[criterion3];
+
+    // Create a unique key based on the two criteria values
+    const key = value1 + '-' + value2 + '-' + value3;
+
+    // Check if the key already exists in the result
+    if (result.hasOwnProperty(key)) {
+      // Add the object to the existing group
+      result[key].push(obj);
+    } else {
+      // Create a new group with the key and the object
+      result[key] = [obj];
+    }
+
+    return result;
+  }, {});
+}
 
 export const BibleStep = [
   { count: 50, index: 1, name: '창세기' },

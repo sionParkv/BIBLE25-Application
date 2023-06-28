@@ -28,14 +28,6 @@ function NoteModal({ pageName, verseName, textState, menuState, chapterState }: 
     dispatch(menuSlice.actions.change({ option: { ...menuState.option, ...{ note: !note } } }));
   };
 
-  const { data: insertObj } = useSqlite({
-    db: bibleSetting,
-    sqlName: 'bible_setting',
-    columns: ['book', 'jang', 'bible', 'title', 'is_time', 'type'],
-    dmlType: 'INSERT',
-    conditionType: {},
-  });
-
   const onSave = () => {
     bibleSetting.transaction((tx) => {
       const insertSql = defineSQL(
