@@ -18,11 +18,11 @@ function BibleSubPage({ chapterState, markData }: any) {
   const [data, setData] = useState<{ content: string }[]>([]);
 
   const mapState = (state: combineType) => ({
-    advertState: state.advert as advertType,
+    /* advertState: state.advert as advertType, */
     textState: state.bible as bibleTextType,
   });
 
-  const { advertState, textState } = useSelector(mapState);
+  const { /*  advertState, */ textState } = useSelector(mapState);
   useEffect(() => {
     const dataSelectSql = `${defineSQL(['content', 'jul'], 'SELECT', `bible_${BOOK}`, {
       WHERE: { type: '?', JANG: '?' },
@@ -68,7 +68,7 @@ function BibleSubPage({ chapterState, markData }: any) {
   };
   return (
     <>
-      <Advertisting data={advertState[JANG - 1] as any} isValidating={false} type="img" />
+      {/*  <Advertisting data={advertState[JANG - 1] as any} isValidating={false} type="img" /> */}
 
       <Box marginTop={4} marginLeft={3} w={'90%'}>
         <VStack>
