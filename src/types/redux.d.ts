@@ -14,7 +14,7 @@ type indexStateType = {
   JANG: string;
 };
 
-type bibleTextType = { value: { index: number; content: string }[] };
+type bibleTextType = { value: { jul: number; content: string }[] };
 
 type advertType = {
   id: number;
