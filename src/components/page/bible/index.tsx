@@ -26,23 +26,23 @@ export default function BibleScreen() {
   const { color } = useBaseStyle();
 
   const scrollRef = useRef<ScrollView>(null);
-
   const [vectorType, setVectorType] = useState<'형광펜' | '북마크'>('형광펜');
-
   const [markData, setSetMarkData] = useState<any[]>([]);
-
   const { isOpen, onOpen, onClose } = useDisclose();
 
+  //형광펜 등 사용자 정보 변경시 다시 리플레쉬
   const [tigger, setTrigger] = useState<number>(1);
 
   const mapState = (state: combineType) => ({
     menuState: state.menu as menuStateType,
     chapterState: state.index as indexStateType,
-    textState: state.bible as bibleTextType,
+    textState: state.bible as bibleTextType
   });
   const { menuState, chapterState, textState } = useSelector(mapState);
 
-  const { Alert, onOpen: onWarringOpen } = useAlert({ title: '항목을 선택해주세요.' });
+  const { Alert, onOpen: onWarringOpen } = useAlert({
+    title: '항목을 선택해주세요.'
+  });
 
   const { sound, vector } = menuState.option;
 
@@ -56,12 +56,11 @@ export default function BibleScreen() {
     scrollRef.current && scrollRef.current.scrollTo({ y: 0, animated: false });
   };
   useMemo(() => {
-    const selectSql = `${defineSQL(['color', 'type', 'jul', 'type'], 'SELECT', 'bible_setting', {
-      WHERE: { book: '?', jang: '?' },
-    })}`;
+    const selectSql = `SELECT type, color, jul FROM 'bible_setting'
+      WHERE book = ${BOOK} and jang = ${JANG}`;
 
     tigger &&
-      fetchSql(bibleSetting, selectSql, [BOOK, JANG]).then((res: any) => {
+      fetchSql(bibleSetting, selectSql, []).then((res: any) => {
         setSetMarkData(res);
         onOffsetReset();
       });
@@ -69,15 +68,19 @@ export default function BibleScreen() {
 
   const menuObject: { [key: string]: JSX.Element } = {
     ['성경']: (
-      <ScrollView style={{ backgroundColor: color.white }} scrollEventThrottle={1} ref={scrollRef}>
-        <BibleSubPage {...{ chapterState, markData }} />
+      <ScrollView
+        style={{ backgroundColor: color.white }}
+        scrollEventThrottle={1}
+        ref={scrollRef}
+      >
+        <BibleSubPage {...{ BOOK, JANG, markData }} />
       </ScrollView>
     ),
     ['스터디']: <StudySubPage />,
     ['핵심']: <CoreSubPage />,
     ['묵상']: <ContemplationSubPage />,
     ['QA']: <QaSubPage />,
-    ['포토']: <PhotoSubPage />,
+    ['포토']: <PhotoSubPage />
   };
 
   const vectorObject: { [key: string]: (index: number) => void } = {
@@ -97,7 +100,7 @@ export default function BibleScreen() {
     },
     ['취소']: () => {
       dispatch(menuSlice.actions.reset());
-    },
+    }
   };
 
   return (
@@ -111,11 +114,19 @@ export default function BibleScreen() {
         onTrigger={() => setTrigger((pre) => pre + 1)}
       />
       <NoteModal
-        {...{ pageName: '말씀 노트', menuState, textState, verseName: name, chapterState }}
+        {...{
+          pageName: '말씀 노트',
+          menuState,
+          textState,
+          verseName: name,
+          chapterState
+        }}
       />
       <SectionHeaderLayout
         {...{
-          ...(Object.keys(menuObject)[menuIndex] === '성경' && { bibleMenu: menuState }),
+          ...(Object.keys(menuObject)[menuIndex] === '성경' && {
+            bibleMenu: menuState
+          }),
           name: name,
           type: 'drawer',
           darkmode: false,
@@ -124,7 +135,7 @@ export default function BibleScreen() {
           onPress: vector
             ? (index: number) => Object.values(vectorObject)[index](index)
             : (index: number) => setMenuIndex(index),
-          advertise: false,
+          advertise: false
         }}
       />
 

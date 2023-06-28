@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 export const menuSlice = createSlice({
   name: 'menu',
   initialState: {
-    option: { sound: false, vector: false, note: false, search: false },
+    option: { sound: false, vector: false, note: false, search: false }
   },
   reducers: {
     change: (state, action) => {
@@ -11,17 +11,17 @@ export const menuSlice = createSlice({
     },
     reset: () => {
       return {
-        option: { sound: false, vector: false, note: false, search: false },
+        option: { sound: false, vector: false, note: false, search: false }
       };
-    },
-  },
+    }
+  }
 });
 
 export const indexSlice = createSlice({
   name: 'index',
   initialState: {
     BOOK: 1,
-    JANG: 1,
+    JANG: 1
   },
   reducers: {
     change: (state, action) => {
@@ -30,10 +30,10 @@ export const indexSlice = createSlice({
     reset: () => {
       return {
         BOOK: 1,
-        JANG: 1,
+        JANG: 1
       };
-    },
-  },
+    }
+  }
 });
 
 export const bibleTextSlice = createSlice({
@@ -41,18 +41,18 @@ export const bibleTextSlice = createSlice({
   initialState: { value: [] } as bibleTextType,
   reducers: {
     innerData: (state, action) => {
-      const { index, content } = action.payload;
+      const { jul, content } = action.payload;
 
-      const checked = state.value.find((data) => data.index === index);
+      const checked = state.value.find((data) => data.jul === jul);
 
       const result = checked
-        ? state.value.filter((data) => data.index !== index)
-        : state.value.concat({ index, content });
+        ? state.value.filter((data) => data.jul !== jul)
+        : state.value.concat({ jul, content });
 
       return { ...{ value: result } };
     },
-    reset: () => ({ value: [] }),
-  },
+    reset: () => ({ value: [] })
+  }
 });
 export const advertSlice = createSlice({
   name: 'bible',
@@ -60,6 +60,6 @@ export const advertSlice = createSlice({
   reducers: {
     in: (_, action) => {
       return action.payload;
-    },
-  },
+    }
+  }
 });
