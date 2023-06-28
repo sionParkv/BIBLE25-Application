@@ -64,13 +64,13 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
 
     try {
       if (type === '형광펜') {
-        value.forEach(({ index }) => {
-          const find = markData.find((data: any) => data.jul === index && data.type === 1);
+        value.forEach(({ jul }) => {
+          const find = markData.find((data: any) => data.jul === jul && data.type === 1);
           find
             ? bibleSetting.transaction((tx) => {
                 const updateSql = `${defineSQL(['color', 'is_time'], 'UPDATE', 'bible_setting', {
                   WHERE: chapterState,
-                })} and JUL=${index} and type = 1`;
+                })} and JUL=${jul} and type = 1`;
                 console.log(updateSql);
                 tx.executeSql(updateSql, [color[lightColor], `${new Date()}`]);
               })
@@ -85,7 +85,7 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
                 tx.executeSql(insertSql, [
                   BOOK,
                   JANG,
-                  index,
+                  jul,
                   BibleStep[Number(BOOK) - 1].name,
                   text,
                   `${new Date()}`,
@@ -96,8 +96,8 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
         });
         onReset();
       } else {
-        value.forEach(({ index, content }) => {
-          const find = markData.find((data: any) => data.jul === index && data.type === 2);
+        value.forEach(({ jul, content }) => {
+          const find = markData.find((data: any) => data.jul === jul && data.type === 2);
 
           find
             ? bibleSetting.transaction((tx) => {
@@ -108,7 +108,7 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
                   {
                     WHERE: chapterState,
                   }
-                )} and JUL=${index} and type = 2`;
+                )} and JUL=${jul} and type = 2`;
                 tx.executeSql(updateSql, [color[lightColor], `${new Date()}`, text]);
               })
             : bibleSetting.transaction((tx) => {
@@ -122,7 +122,7 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
                 tx.executeSql(insertSql, [
                   BOOK,
                   JANG,
-                  index,
+                  jul,
                   BibleStep[Number(BOOK) - 1].name,
                   content,
                   `${new Date()}`,
