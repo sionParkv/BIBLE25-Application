@@ -58,6 +58,7 @@ export const useWebview = ({
         javaScriptEnabled={true}
         onError={handleWebViewError}
         onNavigationStateChange={handleNavigationStateChange}
+        scrollEnabled={false} // Disable scrolling
       />
     ),
     currentUrl,
