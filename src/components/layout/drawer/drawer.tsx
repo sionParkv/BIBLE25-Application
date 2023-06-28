@@ -5,7 +5,7 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Pressable, Animated } from 'react-native';
 import { WithLocalSvg } from 'react-native-svg';
 import { navigationData, upDownIcon } from '../../../utils/nav';
-import { useReducer, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 interface Props {
   props: DrawerContentComponentProps;
@@ -13,17 +13,14 @@ interface Props {
 export default function DrawerLayout({ props }: Props) {
   const { color } = useBaseStyle();
 
-  const heightValue = useRef(new Animated.Value(0)).current;
-
   const { closeDrawer, navigate } = props.navigation;
 
   const onClose = () => {
     closeDrawer();
   };
 
-  const onMenuPress = (route: string, name: string, sub?: string) => {
-    console.log(route);
-    route !== 'Drow' && sub ? navigate(route, { data: sub }) : navigate(route);
+  const onMenuPress = (route: string) => {
+    navigate(route);
   };
 
   return (
@@ -37,7 +34,7 @@ export default function DrawerLayout({ props }: Props) {
           icon={<Icon name="close" color={color.white} size={20} />}
           onPress={onClose}
         />
-        <TouchableOpacity onPress={() => onMenuPress('HomeScreen', '')}>
+        <TouchableOpacity onPress={() => onMenuPress('HomeScreen')}>
           <Text
             fontSize={'24px'}
             marginTop={'30px'}
@@ -59,12 +56,18 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
   const [active, setActive] = useState(false);
 
   const onMenuPress = (route: string, name: string, sub?: string) => {
-    route !== 'Drow' && sub ? navigate(route, { data: sub }) : navigate(route);
+    if (name === '북마크' || name === '형광펜' || name === '즐겨찾기' || name === '말씀노트') {
+      navigate(route, { name });
+    } else if (sub) {
+      navigate(route, { data: sub });
+    } else {
+      navigate(route);
+    }
   };
 
   return (
     <Box pt={['3', '3']}>
-      {navigationData.map(({ name, svg, sub, route }: any) => (
+      {navigationData.map(({ name, svg, sub, route, menu }: any) => (
         <Box key={name}>
           <Pressable
             onPress={() => {
