@@ -1,7 +1,9 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import WebView, { WebViewMessageEvent } from 'react-native-webview';
 import { WebViewProgressEvent } from 'react-native-webview/lib/WebViewTypes';
 import useNativeNavigation from '../navigate/useNativeNavigation';
+import NetInfo from '@react-native-community/netinfo';
+import { ScrollView } from 'native-base';
 
 interface Props {
   uri: string;
@@ -22,8 +24,14 @@ export const useWebview = ({
 
   const [currentUrl, setCurrentUrl] = useState<string>('');
 
+  const [isNetWork, setIsNetWork] = useState<boolean>(true);
+
   const handleSetRef = (_ref: any) => {
     webRef = _ref;
+  };
+  const checkNetworkStatus = async () => {
+    const netInfo = await NetInfo.fetch();
+    setIsNetWork(netInfo.isConnected ?? true);
   };
 
   const onReadMessage = (e: WebViewMessageEvent) => {
@@ -51,20 +59,32 @@ export const useWebview = ({
     setCurrentUrl(url);
   };
 
+  useEffect(() => {
+    checkNetworkStatus();
+    return () => {};
+  }, []);
+
   return {
     WebView: (
-      <WebView
-        webRef={handleSetRef}
-        source={{ uri }}
-        onMessage={onReadMessage}
-        onLoadProgress={onLoadProgress}
-        // javaScriptEnabled={true}
-        onError={handleWebViewError}
-        onNavigationStateChange={handleNavigationStateChange}
-        scrollEnabled={route.name === 'HomeScreen' ? false : true}
-      />
+      <>
+        {isNetWork ? (
+          <WebView
+            webRef={handleSetRef}
+            source={{ uri }}
+            onMessage={onReadMessage}
+            onLoadProgress={onLoadProgress}
+            javaScriptEnabled={true}
+            onError={handleWebViewError}
+            onNavigationStateChange={handleNavigationStateChange}
+            scrollEnabled={route.name === 'HomeScreen' ? false : true}
+          />
+        ) : (
+          <ScrollView />
+        )}
+      </>
     ),
     currentUrl,
+    isNetWork,
   };
 };
 

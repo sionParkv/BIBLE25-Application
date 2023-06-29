@@ -1,6 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Box, ScrollView, useDisclose } from 'native-base';
-import Advertisting from '../../section/advertising';
+import React, { useEffect, useState } from 'react';
+import { useDisclose } from 'native-base';
 import Navigation from '../../section/snb';
 import HomeHeaderLayout from '../../layout/header/homeHeader';
 import FooterLayout from '../../layout/footer/footer';
@@ -17,8 +16,6 @@ import { advertSlice } from '../../../provider/redux/slice';
 import { isEmpty } from 'lodash';
 
 export default function HomeScreen() {
-  const [hide, setHide] = useState<boolean>(true);
-
   const { data } = useSwrMutate({
     apiUrl: [api.POST_MARKET_NATIVE_HOME, api.POST_MARKET_NATIVE_HOME],
     res: [{ page: 1 }, { page: 2 }],
@@ -56,27 +53,32 @@ export default function HomeScreen() {
   const onMessage = (event: any) => {
     if (event?.key === 'billBoard') {
       navigation.navigate('WordScreen', { data: { uri: event?.url, back: true } });
+    } else if (event?.iconUrl) {
+      navigation.navigate('CommonScreen', { data: event?.iconUrl });
     } else {
-      if (event?.name === '광고') {
+      if (event?.name === 'billboard') {
         Linking.openURL(event?.link ?? '');
+      } else if (event?.name === '성경') {
+        navigation.navigate('BibleScreen', {});
+      } else if (event?.name === '찬송') {
+        navigation.navigate('HymnScreen', {});
+      } else if (event?.name === '성경일독') {
+        navigation.navigate('ReadingBibleScreen', {});
       } else {
         navigation.navigate('WordScreen', { data: { uri: event?.url } });
       }
     }
   };
 
-  const { WebView } = useWebview({ uri, onMessage });
+  const { WebView, isNetWork } = useWebview({ uri, onMessage });
 
   return (
     <>
       <HomeHeaderLayout />
-      {/*  <ScrollView>
-        <Box style={{ height: 3670 }}>
-          <Advertisting data={data?.[0]?.data?.data} type={'slider'} isValidating={false} />
-          {hide && <Navigation />} */}
+
+      {!isNetWork && <Navigation />}
       {WebView}
-      {/*     </Box>
-      </ScrollView> */}
+
       <FirstModal data={data?.[1]?.data?.data} isOpen={isOpen} onClose={onClose} />
       <FooterLayout />
     </>
