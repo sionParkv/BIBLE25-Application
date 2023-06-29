@@ -3,6 +3,7 @@ type combineType = {
   index: indexStateType;
   bible: bibleTextType;
   advert: advertType;
+  biblefont: fontStateType;
 };
 
 type menuStateType = {
@@ -22,3 +23,8 @@ type advertType = {
   image: string;
   link: string;
 }[];
+
+type fontStateType = {
+  name: string;
+  size: string;
+};

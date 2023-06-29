@@ -1,4 +1,7 @@
-import { DrawerContentComponentProps, DrawerContentScrollView } from '@react-navigation/drawer';
+import {
+  DrawerContentComponentProps,
+  DrawerContentScrollView
+} from '@react-navigation/drawer';
 import { Box, HStack, IconButton, StatusBar, Text } from 'native-base';
 import { useBaseStyle } from '../../../hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
@@ -48,7 +51,10 @@ export default function DrawerLayout({ props }: Props) {
           </Text>
         </TouchableOpacity>
       </Box>
-      <DrawerContentScrollView {...props} contentContainerStyle={{ paddingTop: 0 }}>
+      <DrawerContentScrollView
+        {...props}
+        contentContainerStyle={{ paddingTop: 0 }}
+      >
         <ListComponent navigationData={navigationData} navigate={navigate} />
       </DrawerContentScrollView>
     </>
@@ -79,11 +85,17 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
               flexDirection={'row'}
               justifyContent={'space-between'}
             >
-              <HStack space={[2, 3]} color={'#000000'} justifyContent={'flex-start'}>
+              <HStack
+                space={[2, 3]}
+                color={'#000000'}
+                justifyContent={'flex-start'}
+              >
                 <WithLocalSvg width={18} height={18} asset={svg} />
                 <Text fontWeight={'medium'}>{name}</Text>
               </HStack>
-              {sub && <WithLocalSvg width={18} height={18} asset={upDownIcon} />}
+              {sub && (
+                <WithLocalSvg width={18} height={18} asset={upDownIcon} />
+              )}
             </Box>
           </Pressable>
           {active &&
@@ -98,7 +110,11 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
                 justifyContent={'space-between'}
               >
                 <Pressable onPress={() => onMenuPress(subRoute, subName, sub)}>
-                  <HStack space={[2, 3]} color={'#000000'} justifyContent={'flex-start'}>
+                  <HStack
+                    space={[2, 3]}
+                    color={'#000000'}
+                    justifyContent={'flex-start'}
+                  >
                     <WithLocalSvg width={18} height={18} asset={svg} />
                     <Text fontWeight={'medium'}>{subName}</Text>
                   </HStack>
