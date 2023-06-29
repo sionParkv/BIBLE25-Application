@@ -20,6 +20,7 @@ import { bibleSetting, defineSQL, fetchSql } from '../../../utils';
 import useAlert from '../../../hooks/modal/useAlert';
 import { isEmpty } from 'lodash';
 import { ScrollView } from 'react-native';
+import { BIBLE_MESSAGE } from './_constant/messge';
 
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
@@ -36,12 +37,12 @@ export default function BibleScreen() {
   const mapState = (state: combineType) => ({
     menuState: state.menu as menuStateType,
     chapterState: state.index as indexStateType,
-    textState: state.bible as bibleTextType,
+    textState: state.bible as bibleTextType
   });
   const { menuState, chapterState, textState } = useSelector(mapState);
 
   const { Alert, onOpen: onWarringOpen } = useAlert({
-    title: '항목을 선택해주세요.',
+    title: BIBLE_MESSAGE[0].kor
   });
 
   const { sound, vector } = menuState.option;
@@ -68,7 +69,11 @@ export default function BibleScreen() {
 
   const menuObject: { [key: string]: JSX.Element } = {
     ['성경']: (
-      <ScrollView style={{ backgroundColor: color.white }} scrollEventThrottle={1} ref={scrollRef}>
+      <ScrollView
+        style={{ backgroundColor: color.white }}
+        scrollEventThrottle={1}
+        ref={scrollRef}
+      >
         <BibleSubPage {...{ BOOK, JANG, markData }} />
       </ScrollView>
     ),
@@ -76,7 +81,7 @@ export default function BibleScreen() {
     ['핵심']: <CoreSubPage />,
     ['묵상']: <ContemplationSubPage />,
     ['QA']: <QaSubPage />,
-    ['포토']: <PhotoSubPage />,
+    ['포토']: <PhotoSubPage />
   };
 
   const vectorObject: { [key: string]: (index: number) => void } = {
@@ -96,7 +101,7 @@ export default function BibleScreen() {
     },
     ['취소']: () => {
       dispatch(menuSlice.actions.reset());
-    },
+    }
   };
 
   return (
@@ -115,13 +120,13 @@ export default function BibleScreen() {
           menuState,
           textState,
           verseName: name,
-          chapterState,
+          chapterState
         }}
       />
       <SectionHeaderLayout
         {...{
           ...(Object.keys(menuObject)[menuIndex] === '성경' && {
-            bibleMenu: menuState,
+            bibleMenu: menuState
           }),
           name: name,
           type: 'drawer',
@@ -131,7 +136,7 @@ export default function BibleScreen() {
           onPress: vector
             ? (index: number) => Object.values(vectorObject)[index](index)
             : (index: number) => setMenuIndex(index),
-          advertise: false,
+          advertise: false
         }}
       />
 
