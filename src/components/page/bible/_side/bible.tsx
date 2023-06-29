@@ -33,8 +33,6 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
       .map((val) => (val = "'" + val + "'"))
       .join(',')})  and jang =${JANG} order by jul ASC`;
 
-    console.log(dataSelectSql);
-
     fetchSql(BibleNewDB, dataSelectSql, []).then((res: any) => {
       setData(res);
     });
