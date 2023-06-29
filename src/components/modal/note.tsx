@@ -5,6 +5,7 @@ import { memo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { bibleTextSlice, menuSlice } from '../../provider/redux/slice';
 import { bibleSetting, defineSQL } from '../../utils';
+import { Toast } from 'react-native-toast-message/lib/src/Toast';
 
 interface Props {
   pageName: string;
@@ -28,24 +29,43 @@ function NoteModal({ pageName, verseName, textState, menuState, chapterState }: 
     dispatch(menuSlice.actions.change({ option: { ...menuState.option, ...{ note: !note } } }));
   };
 
-  const onSave = () => {
-    bibleSetting.transaction((tx) => {
-      const insertSql = defineSQL(
-        ['book', 'jang', 'bible', 'title', 'is_time', 'type'],
-        'INSERT',
-        'bible_setting',
-        {}
-      );
-
-      tx.executeSql(insertSql, [
-        BOOK,
-        JANG,
-        `${textState.value.map((_, index) => index + 1)}`,
-        text,
-        `${new Date()}`,
-        3,
-      ]);
+  const sucMessage = () => {
+    Toast.show({
+      type: 'success',
+      text1: '성공했습니다.',
     });
+  };
+
+  const errMessage = () => {
+    Toast.show({
+      type: 'error',
+      text1: '실패했습니다.',
+    });
+  };
+
+  const onSave = () => {
+    try {
+      bibleSetting.transaction((tx) => {
+        const insertSql = defineSQL(
+          ['book', 'jang', 'bible', 'title', 'is_time', 'type'],
+          'INSERT',
+          'bible_setting',
+          {}
+        );
+
+        tx.executeSql(insertSql, [
+          BOOK,
+          JANG,
+          `${textState.value.map((_, index) => index + 1)}`,
+          text,
+          `${new Date()}`,
+          3,
+        ]);
+      });
+      sucMessage();
+    } catch (error) {
+      errMessage();
+    }
 
     dispatch(bibleTextSlice.actions.reset());
 

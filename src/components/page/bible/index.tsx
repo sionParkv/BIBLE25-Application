@@ -14,7 +14,7 @@ import { menuSlice } from '../../../provider/redux/slice';
 import HighLightModal from '../../modal/highlight';
 import NoteModal from '../../modal/note';
 import { BibleStep } from '../../../utils/define';
-import { useBaseStyle } from '../../../hooks';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 
 import { bibleSetting, defineSQL, fetchSql } from '../../../utils';
 import useAlert from '../../../hooks/modal/useAlert';
@@ -40,6 +40,8 @@ export default function BibleScreen() {
   });
   const { menuState, chapterState, textState } = useSelector(mapState);
 
+  const { route } = useNativeNavigation();
+
   const { Alert, onOpen: onWarringOpen } = useAlert({
     title: '항목을 선택해주세요.',
   });
@@ -55,6 +57,11 @@ export default function BibleScreen() {
   const onOffsetReset = () => {
     scrollRef.current && scrollRef.current.scrollTo({ y: 0, animated: false });
   };
+
+  useEffect(() => {
+    setTrigger((pre) => pre + 1);
+  }, [route]);
+
   useMemo(() => {
     const selectSql = `SELECT type, color, jul FROM 'bible_setting'
       WHERE book = ${BOOK} and jang = ${JANG}`;

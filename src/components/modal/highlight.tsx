@@ -6,6 +6,7 @@ import { bibleSetting, defineSQL } from '../../utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { bibleTextSlice } from '../../provider/redux/slice';
 import { BibleStep } from '../../utils/define';
+import { Toast } from 'react-native-toast-message/lib/src/Toast';
 
 interface Props {
   type: '형광펜' | '북마크';
@@ -64,14 +65,13 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
 
     try {
       if (type === '형광펜') {
-        value.forEach(({ jul }) => {
+        value.forEach(({ jul, content }) => {
           const find = markData.find((data: any) => data.jul === jul && data.type === 1);
           find
             ? bibleSetting.transaction((tx) => {
                 const updateSql = `${defineSQL(['color', 'is_time'], 'UPDATE', 'bible_setting', {
                   WHERE: chapterState,
                 })} and JUL=${jul} and type = 1`;
-                console.log(updateSql);
                 tx.executeSql(updateSql, [color[lightColor], `${new Date()}`]);
               })
             : bibleSetting.transaction((tx) => {
@@ -87,7 +87,7 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
                   JANG,
                   jul,
                   BibleStep[Number(BOOK) - 1].name,
-                  text,
+                  content,
                   `${new Date()}`,
                   color[lightColor],
                   1,
