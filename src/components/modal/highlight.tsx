@@ -1,12 +1,13 @@
-import { Button, FormControl, HStack, IconButton, Input, Modal, Text } from 'native-base';
+import { Button, HStack, IconButton, Input, KeyboardAvoidingView, Modal, Text } from 'native-base';
 import EntypoIcon from 'react-native-vector-icons/Entypo';
-import { useBaseStyle, useSqlite } from '../../hooks';
-import { memo, useCallback, useRef, useState } from 'react';
+import { useBaseStyle } from '../../hooks';
+import { memo, useEffect, useState } from 'react';
 import { bibleSetting, defineSQL } from '../../utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { bibleTextSlice } from '../../provider/redux/slice';
 import { BibleStep } from '../../utils/define';
-import { Toast } from 'react-native-toast-message/lib/src/Toast';
+import { Platform } from 'react-native';
+import { NativeModules } from 'react-native';
 
 interface Props {
   type: '형광펜' | '북마크';
@@ -15,6 +16,7 @@ interface Props {
   onClose: () => void;
   onTrigger: () => void;
 }
+const { StatusBarManager } = NativeModules;
 
 function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
   const [lightColor, setLightColor] = useState<string>('');
@@ -35,6 +37,16 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
   const { color } = useBaseStyle();
 
   const [text, setText] = useState<string>('');
+
+  const [statusBarHeight, setStatusBarHeight] = useState(0);
+
+  useEffect(() => {
+    Platform.OS == 'ios'
+      ? StatusBarManager.getHeight((statusBarFrameData: any) => {
+          setStatusBarHeight(statusBarFrameData.height);
+        })
+      : null;
+  }, []);
 
   const onPress = (color: string) => {
     setLightColor(color);
@@ -145,144 +157,146 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
         setLightColor('');
       }}
     >
-      <Modal.Content>
-        <Modal.CloseButton />
-        <Modal.Header borderBottomColor={'#F5F5F5'}>{type}</Modal.Header>
+      <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={statusBarHeight + 44}>
+        <Modal.Content>
+          <Modal.CloseButton />
+          <Modal.Header borderBottomColor={'#F5F5F5'}>{type}</Modal.Header>
 
-        <Modal.Body borderBottomColor={'#F5F5F5'}>
-          {type === '북마크' && (
-            <Input
-              placeholder="북마크 이름 입력"
-              height={'35px'}
-              marginBottom={1}
-              value={text}
-              onChangeText={(event) => setText(event)}
-            />
-          )}
+          <Modal.Body borderBottomColor={'#F5F5F5'} margin={0}>
+            {type === '북마크' && (
+              <Input
+                placeholder="북마크 이름 입력"
+                height={'35px'}
+                marginBottom={1}
+                value={text}
+                onChangeText={(event) => setText(event)}
+              />
+            )}
 
-          <HStack alignSelf={'center'}>
-            <IconButton
-              {...style}
-              bg={color.lightOrange}
-              onPress={() => onPress('lightOrange')}
-              icon={
-                lightColor === 'lightOrange' ? (
-                  <EntypoIcon color={color.white} name={'check'} size={15} />
-                ) : (
-                  <></>
-                )
-              }
-            />
-            <IconButton
-              {...style}
-              bg={color.lightYellow}
-              onPress={() => onPress('lightYellow')}
-              icon={
-                lightColor === 'lightYellow' ? (
-                  <EntypoIcon color={color.white} name={'check'} size={15} />
-                ) : (
-                  <></>
-                )
-              }
-            />
-            <IconButton
-              {...style}
-              bg={color.lightGreen}
-              onPress={() => onPress('lightGreen')}
-              icon={
-                lightColor === 'lightGreen' ? (
-                  <EntypoIcon color={color.white} name={'check'} size={15} />
-                ) : (
-                  <></>
-                )
-              }
-            />
-            <IconButton
-              {...style}
-              bg={color.lightSkyBlue}
-              onPress={() => onPress('lightSkyBlue')}
-              icon={
-                lightColor === 'lightSkyBlue' ? (
-                  <EntypoIcon color={color.white} name={'check'} size={15} />
-                ) : (
-                  <></>
-                )
-              }
-            />
-          </HStack>
+            <HStack alignSelf={'center'}>
+              <IconButton
+                {...style}
+                bg={color.lightOrange}
+                onPress={() => onPress('lightOrange')}
+                icon={
+                  lightColor === 'lightOrange' ? (
+                    <EntypoIcon color={color.white} name={'check'} size={15} />
+                  ) : (
+                    <></>
+                  )
+                }
+              />
+              <IconButton
+                {...style}
+                bg={color.lightYellow}
+                onPress={() => onPress('lightYellow')}
+                icon={
+                  lightColor === 'lightYellow' ? (
+                    <EntypoIcon color={color.white} name={'check'} size={15} />
+                  ) : (
+                    <></>
+                  )
+                }
+              />
+              <IconButton
+                {...style}
+                bg={color.lightGreen}
+                onPress={() => onPress('lightGreen')}
+                icon={
+                  lightColor === 'lightGreen' ? (
+                    <EntypoIcon color={color.white} name={'check'} size={15} />
+                  ) : (
+                    <></>
+                  )
+                }
+              />
+              <IconButton
+                {...style}
+                bg={color.lightSkyBlue}
+                onPress={() => onPress('lightSkyBlue')}
+                icon={
+                  lightColor === 'lightSkyBlue' ? (
+                    <EntypoIcon color={color.white} name={'check'} size={15} />
+                  ) : (
+                    <></>
+                  )
+                }
+              />
+            </HStack>
 
-          <HStack alignSelf={'center'}>
-            <IconButton
-              {...style}
-              bg={color.lightBlue}
-              onPress={() => onPress('lightBlue')}
-              icon={
-                lightColor === 'lightBlue' ? (
-                  <EntypoIcon color={color.white} name={'check'} size={15} />
-                ) : (
-                  <></>
-                )
-              }
-            />
-            <IconButton
-              {...style}
-              bg={color.lightPurple}
-              onPress={() => onPress('lightPurple')}
-              icon={
-                lightColor === 'lightPurple' ? (
-                  <EntypoIcon color={color.white} name={'check'} size={15} />
-                ) : (
-                  <></>
-                )
-              }
-            />
-            <IconButton
-              {...style}
-              bg={color.lightPink}
-              onPress={() => onPress('lightPink')}
-              icon={
-                lightColor === 'lightPink' ? (
-                  <EntypoIcon color={color.white} name={'check'} size={15} />
-                ) : (
-                  <></>
-                )
-              }
-            />
-            <IconButton
-              {...style}
-              bg={'none'}
-              onPress={() => onPress('')}
-              icon={<EntypoIcon color={color.gray5} name={'block'} size={30} />}
-              _hover={{
-                bg: color.white,
+            <HStack alignSelf={'center'}>
+              <IconButton
+                {...style}
+                bg={color.lightBlue}
+                onPress={() => onPress('lightBlue')}
+                icon={
+                  lightColor === 'lightBlue' ? (
+                    <EntypoIcon color={color.white} name={'check'} size={15} />
+                  ) : (
+                    <></>
+                  )
+                }
+              />
+              <IconButton
+                {...style}
+                bg={color.lightPurple}
+                onPress={() => onPress('lightPurple')}
+                icon={
+                  lightColor === 'lightPurple' ? (
+                    <EntypoIcon color={color.white} name={'check'} size={15} />
+                  ) : (
+                    <></>
+                  )
+                }
+              />
+              <IconButton
+                {...style}
+                bg={color.lightPink}
+                onPress={() => onPress('lightPink')}
+                icon={
+                  lightColor === 'lightPink' ? (
+                    <EntypoIcon color={color.white} name={'check'} size={15} />
+                  ) : (
+                    <></>
+                  )
+                }
+              />
+              <IconButton
+                {...style}
+                bg={'none'}
+                onPress={() => onPress('')}
+                icon={<EntypoIcon color={color.gray5} name={'block'} size={30} />}
+                _hover={{
+                  bg: color.white,
+                }}
+                _pressed={{
+                  bg: color.white,
+                }}
+              />
+            </HStack>
+          </Modal.Body>
+
+          <Modal.Footer borderTopColor={'#F5F5F5'} alignSelf={'baseline'}>
+            <Button bg={color.bible} width={'70px'} height={'40px'} onPress={onSavePress}>
+              저장
+            </Button>
+            <Button
+              bg={color.white}
+              borderColor={color.gray6}
+              borderWidth={1}
+              width={'70px'}
+              height={'40px'}
+              marginLeft={2}
+              onPress={() => {
+                onClose();
+                setLightColor('');
               }}
-              _pressed={{
-                bg: color.white,
-              }}
-            />
-          </HStack>
-        </Modal.Body>
-
-        <Modal.Footer borderTopColor={'#F5F5F5'} alignSelf={'baseline'}>
-          <Button bg={color.bible} width={'70px'} height={'40px'} onPress={onSavePress}>
-            저장
-          </Button>
-          <Button
-            bg={color.white}
-            borderColor={color.gray6}
-            borderWidth={1}
-            width={'70px'}
-            height={'40px'}
-            marginLeft={2}
-            onPress={() => {
-              onClose();
-              setLightColor('');
-            }}
-          >
-            <Text style={{ color: color.gray7 }}>취소</Text>
-          </Button>
-        </Modal.Footer>
-      </Modal.Content>
+            >
+              <Text style={{ color: color.gray7 }}>취소</Text>
+            </Button>
+          </Modal.Footer>
+        </Modal.Content>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
