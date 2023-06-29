@@ -4,12 +4,13 @@ import { menuSlice } from '../../../provider/redux/slice';
 import { useNativeNavigation } from '../../../hooks';
 import useAlert from '../../../hooks/modal/useAlert';
 import { isEmpty } from 'lodash';
+import { BIBLE_MESSAGE } from '../../page/bible/_constant/messge';
 
 export default function BibleMenu() {
   const stateMap = (state: combineType) => {
     return {
       menuState: state.menu as menuStateType,
-      bibleTextState: state.bible as bibleTextType,
+      bibleTextState: state.bible as bibleTextType
     };
   };
 
@@ -19,7 +20,7 @@ export default function BibleMenu() {
 
   const { navigation } = useNativeNavigation();
 
-  const { Alert, onOpen } = useAlert({ title: '항목을 선택해주세요.' });
+  const { Alert, onOpen } = useAlert({ title: BIBLE_MESSAGE[0].kor });
 
   const dispatch = useDispatch();
 
@@ -47,7 +48,11 @@ export default function BibleMenu() {
             onPress('sound');
           }}
         >
-          <Image size={5} source={require('../../../assets/img/sound.png')} alt="sound" />
+          <Image
+            size={5}
+            source={require('../../../assets/img/sound.png')}
+            alt="sound"
+          />
         </Pressable>
 
         <Pressable
@@ -56,7 +61,11 @@ export default function BibleMenu() {
             onPress('vector');
           }}
         >
-          <Image size={5} source={require('../../../assets/img/vector.png')} alt="vector" />
+          <Image
+            size={5}
+            source={require('../../../assets/img/vector.png')}
+            alt="vector"
+          />
         </Pressable>
 
         <Pressable
@@ -65,7 +74,11 @@ export default function BibleMenu() {
             onPress('note');
           }}
         >
-          <Image size={5} source={require('../../../assets/img/note.png')} alt="note" />
+          <Image
+            size={5}
+            source={require('../../../assets/img/note.png')}
+            alt="note"
+          />
         </Pressable>
         <Pressable
           style={{ marginRight: 15 }}
@@ -73,7 +86,11 @@ export default function BibleMenu() {
             onPress('setting');
           }}
         >
-          <Image size={5} source={require('../../../assets/img/setting.png')} alt="setting" />
+          <Image
+            size={5}
+            source={require('../../../assets/img/setting.png')}
+            alt="setting"
+          />
         </Pressable>
 
         <Pressable
@@ -82,7 +99,11 @@ export default function BibleMenu() {
             onPress('search');
           }}
         >
-          <Image size={5} source={require('../../../assets/img/search.png')} alt="search" />
+          <Image
+            size={5}
+            source={require('../../../assets/img/search.png')}
+            alt="search"
+          />
         </Pressable>
       </HStack>
     </>
