@@ -106,13 +106,15 @@ export default function PageBar() {
         borderRadius="full"
         bg={read ? color.bible : color.gray4}
         fontSize={12}
-        width={read ? '120px' : '70px'}
+        _pressed={{}}
+        _hover={{}}
+        width={'120px'}
         height={'30px'}
         onPress={onReadPress}
         padding={0}
       >
         <Text color={read ? color.white : color.black} fontSize={'10px'}>
-          {read ? '읽음' : '안읽음'}
+          {read ? '안읽음 체크' : '읽었음 체크'}
         </Text>
       </Button>
       <IconButton

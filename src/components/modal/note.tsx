@@ -1,11 +1,13 @@
-import { Button, Modal, Text, TextArea } from 'native-base';
+import { Button, KeyboardAvoidingView, Modal, Text, TextArea } from 'native-base';
 import EntypoIcon from 'react-native-vector-icons/Entypo';
 import { useBaseStyle, useSqlite } from '../../hooks';
-import { memo, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { bibleTextSlice, menuSlice } from '../../provider/redux/slice';
 import { bibleSetting, defineSQL } from '../../utils';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
+import { Platform } from 'react-native';
+import { NativeModules } from 'react-native';
 
 interface Props {
   pageName: string;
@@ -15,11 +17,13 @@ interface Props {
   chapterState: indexStateType;
 }
 export default memo(NoteModal);
+const { StatusBarManager } = NativeModules;
 
 function NoteModal({ pageName, verseName, textState, menuState, chapterState }: Props) {
   const { color } = useBaseStyle();
   const { BOOK, JANG } = chapterState;
   const [text, setText] = useState<string>('');
+  const [statusBarHeight, setStatusBarHeight] = useState(0);
 
   const dispatch = useDispatch();
   const { note } = menuState.option;
@@ -28,6 +32,14 @@ function NoteModal({ pageName, verseName, textState, menuState, chapterState }: 
     setText('');
     dispatch(menuSlice.actions.change({ option: { ...menuState.option, ...{ note: !note } } }));
   };
+
+  useEffect(() => {
+    Platform.OS == 'ios'
+      ? StatusBarManager.getHeight((statusBarFrameData: any) => {
+          setStatusBarHeight(statusBarFrameData.height);
+        })
+      : null;
+  }, []);
 
   const sucMessage = () => {
     Toast.show({
@@ -74,45 +86,47 @@ function NoteModal({ pageName, verseName, textState, menuState, chapterState }: 
 
   return (
     <Modal isOpen={note} onClose={onClose}>
-      <Modal.Content maxWidth="300px">
-        <Modal.CloseButton />
-        <Modal.Header borderBottomColor={'#F5F5F5'}>
-          <Text fontSize={'18px'} fontWeight={500}>
-            {pageName}
-          </Text>
-          <Text>{verseName}</Text>
-        </Modal.Header>
+      <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={statusBarHeight + 44}>
+        <Modal.Content maxWidth="300px">
+          <Modal.CloseButton />
+          <Modal.Header borderBottomColor={'#F5F5F5'}>
+            <Text fontSize={'18px'} fontWeight={500}>
+              {pageName}
+            </Text>
+            <Text>{verseName}</Text>
+          </Modal.Header>
 
-        <Modal.Body borderBottomColor={'#F5F5F5'} padding={0}>
-          <TextArea
-            autoCompleteType={'off'}
-            placeholder="내용입력"
-            borderWidth={0}
-            w="100%"
-            h="100%"
-            minH={200}
-            value={text}
-            onChangeText={(event) => setText(event)}
-          />
-        </Modal.Body>
+          <Modal.Body borderBottomColor={'#F5F5F5'} padding={0} w={'400px'}>
+            <TextArea
+              autoCompleteType={'off'}
+              placeholder="내용입력"
+              borderWidth={0}
+              w="100%"
+              h="100%"
+              minH={200}
+              value={text}
+              onChangeText={(event) => setText(event)}
+            />
+          </Modal.Body>
 
-        <Modal.Footer borderTopColor={'#F5F5F5'} alignSelf={'baseline'}>
-          <Button bg={color.bible} width={'70px'} height={'40px'} onPress={onSave}>
-            저장
-          </Button>
-          <Button
-            bg={color.white}
-            borderColor={color.gray6}
-            borderWidth={1}
-            width={'70px'}
-            height={'40px'}
-            marginLeft={2}
-            onPress={onClose}
-          >
-            <Text style={{ color: color.gray7 }}>취소</Text>
-          </Button>
-        </Modal.Footer>
-      </Modal.Content>
+          <Modal.Footer borderTopColor={'#F5F5F5'} alignSelf={'baseline'}>
+            <Button bg={color.bible} width={'70px'} height={'40px'} onPress={onSave}>
+              저장
+            </Button>
+            <Button
+              bg={color.white}
+              borderColor={color.gray6}
+              borderWidth={1}
+              width={'70px'}
+              height={'40px'}
+              marginLeft={2}
+              onPress={onClose}
+            >
+              <Text style={{ color: color.gray7 }}>취소</Text>
+            </Button>
+          </Modal.Footer>
+        </Modal.Content>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
