@@ -112,7 +112,7 @@ export default function PageBar() {
         padding={0}
       >
         <Text color={read ? color.white : color.black} fontSize={'10px'}>
-          {read ? '읽음으로 체크' : '안읽음'}
+          {read ? '읽음' : '안읽음'}
         </Text>
       </Button>
       <IconButton
