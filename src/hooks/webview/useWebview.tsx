@@ -58,7 +58,7 @@ export const useWebview = ({
         source={{ uri }}
         onMessage={onReadMessage}
         onLoadProgress={onLoadProgress}
-        javaScriptEnabled={true}
+        // javaScriptEnabled={true}
         onError={handleWebViewError}
         onNavigationStateChange={handleNavigationStateChange}
         scrollEnabled={route.name === 'HomeScreen' ? false : true}
