@@ -11,6 +11,7 @@ import ReadingBibleScreen from '../components/page/reading';
 import ProgressScreen from '../components/page/progs';
 import MenuListScreen from '../components/page/menulist';
 import MenuDetailScreen from '../components/page/menudetail';
+import PreferencesScreen from '../components/page/prefer';
 
 export const route = [
   {
@@ -64,5 +65,9 @@ export const route = [
   {
     name: 'MenuDetailScreen',
     component: MenuDetailScreen,
+  },
+  {
+    name: 'PreferencesScreen',
+    component: PreferencesScreen,
   },
 ];
