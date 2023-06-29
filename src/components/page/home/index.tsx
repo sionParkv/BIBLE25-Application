@@ -70,13 +70,13 @@ export default function HomeScreen() {
   return (
     <>
       <HomeHeaderLayout />
-      <ScrollView>
+      {/*  <ScrollView>
         <Box style={{ height: 3670 }}>
           <Advertisting data={data?.[0]?.data?.data} type={'slider'} isValidating={false} />
-          {hide && <Navigation />}
-          {WebView}
-        </Box>
-      </ScrollView>
+          {hide && <Navigation />} */}
+      {WebView}
+      {/*     </Box>
+      </ScrollView> */}
       <FirstModal data={data?.[1]?.data?.data} isOpen={isOpen} onClose={onClose} />
       <FooterLayout />
     </>

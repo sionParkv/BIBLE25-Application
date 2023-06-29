@@ -124,7 +124,7 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
                   JANG,
                   jul,
                   BibleStep[Number(BOOK) - 1].name,
-                  content,
+                  text,
                   `${new Date()}`,
                   color[lightColor],
                   2,
