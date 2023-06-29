@@ -23,9 +23,10 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
   const mapState = (state: combineType) => ({
     /* advertState: state.advert as advertType, */
     textState: state.bible as bibleTextType,
+    fontState: state.biblefont as fontStateType,
   });
 
-  const { /*  advertState, */ textState } = useSelector(mapState);
+  const { /*  advertState, */ textState, fontState } = useSelector(mapState);
 
   useEffect(() => {
     const dataSelectSql = `SELECT content, jul FROM bible_${BOOK} WHERE type in(${sqlNames
@@ -89,6 +90,8 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
                 </Text>
 
                 <Text
+                  fontFamily={fontState.name}
+                  fontSize={fontState.size}
                   style={{
                     ...onTextStyles(jul),
                     ...onTextBgStyles(jul),

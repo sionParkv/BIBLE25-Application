@@ -63,3 +63,16 @@ export const advertSlice = createSlice({
     },
   },
 });
+
+export const fontSlice = createSlice({
+  name: 'biblefont',
+  initialState: { name: 'S-CoreDream-6Bold', size: '16px' },
+  reducers: {
+    changeFont: (state, action) => {
+      state.name = action.payload;
+    },
+    changeSize: (state, action) => {
+      state.size = action.payload;
+    }
+  }
+});
