@@ -1,23 +1,59 @@
-import { Box, Button, Checkbox, HStack, Image, Slider, Text, VStack } from 'native-base';
+import {
+  Box,
+  Button,
+  Checkbox,
+  HStack,
+  Slider,
+  Text,
+  VStack
+} from 'native-base';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
-import { useBaseStyle } from '../../../hooks';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { navigationData } from '../../../utils/nav';
 import { WithLocalSvg } from 'react-native-svg';
+import { useDispatch, useSelector } from 'react-redux';
+import { fontSlice } from '../../../provider/redux/slice';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 
 export default function SettingScreen() {
   const { color } = useBaseStyle();
+  const dispatch = useDispatch();
+  const { navigation } = useNativeNavigation();
+
+  const mapState = (state: combineType) => ({
+    fontState: state.biblefont as fontStateType
+  });
+
+  const { fontState } = useSelector(mapState);
+
+  const setCheckBoxData = (value: any) => {
+    let backgroundColor = 'white';
+    let fontColor = 'black';
+
+    if (!value) {
+      backgroundColor = 'black';
+      fontColor = 'white';
+    }
+
+    dispatch(fontSlice.actions.changeColor({ backgroundColor, fontColor }));
+  };
+
+  const onPressFont = () => {
+    navigation.navigate('BibleScreen', {});
+  };
 
   const findSvg = (name: string) => {
     return navigationData.find((data) => data.name === name)?.svg as any;
   };
+
   return (
     <Box bg={color.white} height={'100%'}>
       <SectionHeaderLayout
         {...{
-          name: '성경 기능 설정',
+          name: '성경 환경 설정',
           type: 'back',
           darkmode: false,
-          advertise: false,
+          advertise: false
         }}
       />
       <Box w={'100%'} h={38} bg={color.status}>
@@ -26,16 +62,24 @@ export default function SettingScreen() {
         </Text>
       </Box>
 
-      <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
+      <VStack h={90} borderBottomColor={color.status} borderBottomWidth={1}>
         <HStack>
           <Box w={'50%'} bg={color.white}>
             <Text fontSize={16} margin={3} fontWeight={600}>
               글자 크기
             </Text>
+            <Text fontSize={fontState.size} marginLeft={5} fontWeight={600}>
+              성경(Bible)
+            </Text>
           </Box>
 
           <Box>
-            <Box w={'50%'} bg={color.white} flexDirection={'row'} justifyContent={'space-between'}>
+            <Box
+              w={'50%'}
+              bg={color.white}
+              flexDirection={'row'}
+              justifyContent={'space-between'}
+            >
               <Text marginTop={3} fontSize={12} style={{ color: color.gray8 }}>
                 작게
               </Text>
@@ -45,18 +89,32 @@ export default function SettingScreen() {
             </Box>
             <Slider
               w="50%"
-              minValue={0}
-              maxValue={100}
+              minValue={16}
+              maxValue={25}
               bg={color.white}
               accessibilityLabel="set"
-              step={10}
+              step={1}
               height={'30px'}
+              value={fontState.size}
+              onChange={(v) => {
+                dispatch(fontSlice.actions.changeSize(v));
+              }}
             >
               <Slider.Track>
                 <Slider.FilledTrack bg={color.bible} />
               </Slider.Track>
-              <Slider.Thumb borderWidth="0" bg="transparent" size={5} height={'20px'}>
-                <Button size={5} bg={color.white} borderRadius={'full'} borderWidth={1} />
+              <Slider.Thumb
+                borderWidth="0"
+                bg="transparent"
+                size={5}
+                height={'20px'}
+              >
+                <Button
+                  size={5}
+                  bg={color.white}
+                  borderRadius={'full'}
+                  borderWidth={1}
+                />
               </Slider.Thumb>
             </Slider>
           </Box>
@@ -69,13 +127,25 @@ export default function SettingScreen() {
             <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
               글꼴
             </Text>
-            <Text fontSize={14} marginLeft={3} style={{ color: color.gray8 }}>
-              CarroisGothicSC-Regular
+            <Text fontSize={14} marginLeft={5} style={{ color: color.gray8 }}>
+              {fontState.name}
             </Text>
           </Box>
 
-          <Box w={'15%'} height={'100%'} flex={1} justifyContent={'center'} alignSelf={'center'}>
-            <Button padding={0} w={20} h={10} bg={color.bible}>
+          <Box
+            w={'15%'}
+            height={'100%'}
+            flex={1}
+            justifyContent={'center'}
+            alignSelf={'center'}
+          >
+            <Button
+              padding={0}
+              w={20}
+              h={10}
+              bg={color.bible}
+              onPress={onPressFont}
+            >
               다른 글꼴
             </Button>
           </Box>
@@ -88,13 +158,24 @@ export default function SettingScreen() {
             <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
               조명선택
             </Text>
-            <Text fontSize={14} marginLeft={3} style={{ color: color.gray8 }}>
+            <Text fontSize={14} marginLeft={5} style={{ color: color.gray8 }}>
               흰바탕에 검은 글자
             </Text>
           </Box>
 
-          <Box w={'14%'} h={'100%'} flex={1} justifyContent={'center'} alignSelf={'baseline'}>
-            <Checkbox value="" colorScheme="green">
+          <Box
+            w={'14%'}
+            h={'100%'}
+            flex={1}
+            justifyContent={'center'}
+            alignSelf={'baseline'}
+          >
+            <Checkbox
+              onChange={setCheckBoxData}
+              value="true"
+              colorScheme="green"
+              defaultIsChecked
+            >
               {''}
             </Checkbox>
           </Box>
@@ -107,64 +188,107 @@ export default function SettingScreen() {
       </Box>
 
       <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
-        <HStack>
-          <Box w={'15%'} flexDirection={'row'} justifyContent={'center'} alignSelf={'center'}>
-            <WithLocalSvg width={22} height={22} asset={findSvg('북마크')} />
-          </Box>
-          <Box w={'75%'} bg={color.white}>
-            <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-              북마크 보기
-            </Text>
-            <Text fontSize={14} marginLeft={3} style={{ color: color.gray8 }}>
-              북마크한 설경 페이지 목록 확인
-            </Text>
-          </Box>
-        </HStack>
+        <TouchableOpacity
+          onPress={() => navigation.navigate('BibleScreen', {})}
+        >
+          <HStack>
+            <Box
+              w={'15%'}
+              flexDirection={'row'}
+              justifyContent={'center'}
+              alignSelf={'center'}
+            >
+              <WithLocalSvg width={22} height={22} asset={findSvg('북마크')} />
+            </Box>
+
+            <Box w={'75%'} bg={color.white}>
+              <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
+                북마크 보기
+              </Text>
+              <Text fontSize={14} marginLeft={3} style={{ color: color.gray8 }}>
+                북마크한 설경 페이지 목록 확인
+              </Text>
+            </Box>
+          </HStack>
+        </TouchableOpacity>
       </VStack>
       <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
-        <HStack>
-          <Box w={'15%'} flexDirection={'row'} justifyContent={'center'} alignSelf={'center'}>
-            <WithLocalSvg width={22} height={22} asset={findSvg('형광펜')} />
-          </Box>
-          <Box w={'75%'} bg={color.white}>
-            <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-              형광펜 보기
-            </Text>
-            <Text fontSize={14} marginLeft={3} style={{ color: color.gray8 }}>
-              형광펜으로 밑줄한 말씀 구절 확인
-            </Text>
-          </Box>
-        </HStack>
+        <TouchableOpacity
+          onPress={() => navigation.navigate('BibleScreen', {})}
+        >
+          <HStack>
+            <Box
+              w={'15%'}
+              flexDirection={'row'}
+              justifyContent={'center'}
+              alignSelf={'center'}
+            >
+              <WithLocalSvg width={22} height={22} asset={findSvg('형광펜')} />
+            </Box>
+            <Box w={'75%'} bg={color.white}>
+              <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
+                형광펜 보기
+              </Text>
+              <Text fontSize={14} marginLeft={3} style={{ color: color.gray8 }}>
+                형광펜으로 밑줄한 말씀 구절 확인
+              </Text>
+            </Box>
+          </HStack>
+        </TouchableOpacity>
       </VStack>
       <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
-        <HStack>
-          <Box w={'15%'} flexDirection={'row'} justifyContent={'center'} alignSelf={'center'}>
-            <WithLocalSvg width={22} height={22} asset={findSvg('즐겨찾기')} />
-          </Box>
-          <Box w={'75%'} bg={color.white}>
-            <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-              즐겨찾기 보기
-            </Text>
-            <Text fontSize={14} marginLeft={3} style={{ color: color.gray8 }}>
-              즐겨찾기로 추가한 성경 장/편 확인
-            </Text>
-          </Box>
-        </HStack>
+        <TouchableOpacity
+          onPress={() => navigation.navigate('BibleScreen', {})}
+        >
+          <HStack>
+            <Box
+              w={'15%'}
+              flexDirection={'row'}
+              justifyContent={'center'}
+              alignSelf={'center'}
+            >
+              <WithLocalSvg
+                width={22}
+                height={22}
+                asset={findSvg('즐겨찾기')}
+              />
+            </Box>
+            <Box w={'75%'} bg={color.white}>
+              <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
+                즐겨찾기 보기
+              </Text>
+              <Text fontSize={14} marginLeft={3} style={{ color: color.gray8 }}>
+                즐겨찾기로 추가한 성경 장/편 확인
+              </Text>
+            </Box>
+          </HStack>
+        </TouchableOpacity>
       </VStack>
       <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
-        <HStack>
-          <Box w={'15%'} flexDirection={'row'} justifyContent={'center'} alignSelf={'center'}>
-            <WithLocalSvg width={22} height={22} asset={findSvg('말씀노트')} />
-          </Box>
-          <Box w={'75%'} bg={color.white}>
-            <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-              말씀노트 보기
-            </Text>
-            <Text fontSize={14} marginLeft={3} style={{ color: color.gray8 }}>
-              말씀노트 목록 확인
-            </Text>
-          </Box>
-        </HStack>
+        <TouchableOpacity onPress={() => navigation.navigate('WordScreen', {})}>
+          <HStack>
+            <Box
+              w={'15%'}
+              flexDirection={'row'}
+              justifyContent={'center'}
+              alignSelf={'center'}
+            >
+              <WithLocalSvg
+                width={22}
+                height={22}
+                asset={findSvg('말씀노트')}
+              />
+            </Box>
+            <Box w={'75%'} bg={color.white}>
+              <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
+                말씀노트 보기
+              </Text>
+              <Text fontSize={14} marginLeft={3} style={{ color: color.gray8 }}>
+                말씀노트 목록 확인
+              </Text>
+            </Box>
+          </HStack>
+        </TouchableOpacity>
       </VStack>
     </Box>
   );
