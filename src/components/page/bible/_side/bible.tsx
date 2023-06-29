@@ -22,7 +22,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
 
   const mapState = (state: combineType) => ({
     /* advertState: state.advert as advertType, */
-    textState: state.bible as bibleTextType
+    textState: state.bible as bibleTextType,
   });
 
   const { /*  advertState, */ textState } = useSelector(mapState);
@@ -31,6 +31,8 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     const dataSelectSql = `SELECT content, jul FROM bible_${BOOK} WHERE type in(${sqlNames
       .map((val) => (val = "'" + val + "'"))
       .join(',')})  and jang =${JANG} order by jul ASC`;
+
+    console.log(dataSelectSql);
 
     fetchSql(BibleNewDB, dataSelectSql, []).then((res: any) => {
       setData(res);
@@ -48,7 +50,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     if (checked) {
       return {
         color: '#B23C0A',
-        fontWeight: '700'
+        fontWeight: '700',
       };
     }
     return {};
@@ -57,9 +59,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
   const onTextBgStyles = (jul: number): any => {
     if (markData.length === 0) return {};
 
-    const find = markData.find(
-      (data: any) => data.jul === jul && data.type === 2
-    );
+    const find = markData.find((data: any) => data.jul === jul && data.type === 2);
 
     if (!find) return {};
     return { backgroundColor: find.color };
@@ -68,19 +68,11 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
   const RenderBookmarkIcon = ({ jul }: { jul: number }) => {
     if (markData.length === 0) return <></>;
 
-    const find = markData.find(
-      (data: any) => data.jul === jul && data.type === 1
-    );
+    const find = markData.find((data: any) => data.jul === jul && data.type === 1);
 
     if (!find) return <></>;
 
-    return (
-      <FontAwesomeIcon
-        name="bookmark"
-        style={{ marginLeft: 2 }}
-        color={find.color}
-      />
-    );
+    return <FontAwesomeIcon name="bookmark" style={{ marginLeft: 2 }} color={find.color} />;
   };
 
   return (
@@ -90,23 +82,16 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
       <Box marginTop={4} marginLeft={3} w={'90%'}>
         <VStack>
           {data.map(({ content, jul }: any, index: number) => (
-            <TouchableOpacity
-              key={`biblekey_${index}`}
-              onPress={() => onTextSelect(jul, content)}
-            >
+            <TouchableOpacity key={`biblekey_${index}`} onPress={() => onTextSelect(jul, content)}>
               <HStack margin={1}>
-                <Text
-                  style={{ color: color.bible }}
-                  marginRight={1}
-                  fontWeight={900}
-                >
+                <Text style={{ color: color.bible }} marginRight={1} fontWeight={900}>
                   {jul}
                 </Text>
 
                 <Text
                   style={{
                     ...onTextStyles(jul),
-                    ...onTextBgStyles(jul)
+                    ...onTextBgStyles(jul),
                   }}
                 >
                   {content}

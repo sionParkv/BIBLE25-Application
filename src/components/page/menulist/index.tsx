@@ -9,23 +9,38 @@ import { isEmpty } from 'lodash';
 import { BibleStep, groupObjectsByTwoCriteria } from '../../../utils/define';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import dayjs from 'dayjs';
+import { useDispatch } from 'react-redux';
+import { indexSlice } from '../../../provider/redux/slice';
 
 export default function MenuListScreen() {
   const { color } = useBaseStyle();
+
   const { navigation, route } = useNativeNavigation();
 
+  const dispatch = useDispatch();
+
   const [data, setData] = useState<any[]>([]);
+
   const [trigger, setTrigger] = useState<number>(1);
 
-  const name = String(route.params?.name).includes('형광펜')
-    ? `${route.params?.name}이`
-    : `${route.params?.name}가`;
   const selectSql = `${defineSQL(['*'], 'SELECT', 'bible_setting', {
     WHERE: { type: '?' },
   })}`;
 
-  const onNavigate = () => {
-    navigation.navigate('MenuDetailScreen', {});
+  const onNavigate = (
+    name: string,
+    _id: string,
+    book: string,
+    jang: string,
+    dname: string,
+    jul?: string
+  ) => {
+    navigation.navigate('MenuDetailScreen', { name, _id, book, jang, dname, jul });
+  };
+
+  const onLightNavigate = (book: number, jang: number) => {
+    dispatch(indexSlice.actions.change({ BOOK: book, JANG: jang }));
+    navigation.navigate('BibleScreen', {});
   };
 
   /**
@@ -57,6 +72,18 @@ export default function MenuListScreen() {
         break;
     }
   }, [route, trigger]);
+
+  const NotfoundComponent = () => {
+    const name = String(route.params?.name).includes('형광펜')
+      ? `${route.params?.name}이`
+      : `${route.params?.name}가`;
+
+    return (
+      <Center marginTop={12}>
+        <Text color={color.gray8}>{`저장된 ${name} 없습니다.`}</Text>
+      </Center>
+    );
+  };
 
   const RenderComponent = (): JSX.Element => {
     const sucMessage = () => {
@@ -95,7 +122,19 @@ export default function MenuListScreen() {
                 key={index * 11}
               >
                 <HStack padding={1}>
-                  <TouchableOpacity style={{ width: '85%' }} onPress={() => onNavigate()}>
+                  <TouchableOpacity
+                    style={{ width: '85%' }}
+                    onPress={() =>
+                      onNavigate(
+                        '북마크',
+                        data[0]._id,
+                        data[0].book,
+                        data[0].jang,
+                        `${BibleStep[data[0].book - 1].name} ${data[0].jang}장`,
+                        String(data.map(({ jul }: any) => jul))
+                      )
+                    }
+                  >
                     <Box>
                       <Flex>
                         <HStack>
@@ -155,7 +194,10 @@ export default function MenuListScreen() {
                 key={index * 11}
               >
                 <HStack padding={1}>
-                  <TouchableOpacity style={{ width: '85%' }} onPress={() => onNavigate()}>
+                  <TouchableOpacity
+                    style={{ width: '85%' }}
+                    onPress={() => onLightNavigate(data[0].book, data[0].jang)}
+                  >
                     <Box>
                       <Flex>
                         <HStack>
@@ -202,9 +244,10 @@ export default function MenuListScreen() {
 
           fetchSql(bibleSetting, delSql, []).then(sucMessage).catch(errMessage);
         };
+
         return (
           <>
-            {data.map(({ title, book, jang, is_time }, index) => (
+            {data.map(({ title, book, jang, is_time, _id }, index) => (
               <VStack
                 minH={'100px'}
                 w={'100%'}
@@ -213,7 +256,18 @@ export default function MenuListScreen() {
                 key={index * 11}
               >
                 <HStack padding={1}>
-                  <TouchableOpacity style={{ width: '85%' }} onPress={() => onNavigate()}>
+                  <TouchableOpacity
+                    style={{ width: '85%' }}
+                    onPress={() =>
+                      onNavigate(
+                        '말씀노트',
+                        _id,
+                        book,
+                        jang,
+                        dayjs(is_time).format('YYYY-MM-DD 작성')
+                      )
+                    }
+                  >
                     <Box>
                       <Flex>
                         <Text fontSize={'16px'} margin={1} fontWeight={600}>
@@ -263,13 +317,7 @@ export default function MenuListScreen() {
         }}
       />
       <ScrollView bg={color.white}>
-        {isEmpty(data) ? (
-          <Center marginTop={12}>
-            <Text color={color.gray8}>{`저장된 ${name} 없습니다.`}</Text>
-          </Center>
-        ) : (
-          <RenderComponent />
-        )}
+        {isEmpty(data) ? <NotfoundComponent /> : <RenderComponent />}
       </ScrollView>
       <FooterLayout />
     </>

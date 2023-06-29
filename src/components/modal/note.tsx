@@ -32,14 +32,14 @@ function NoteModal({ pageName, verseName, textState, menuState, chapterState }: 
   const sucMessage = () => {
     Toast.show({
       type: 'success',
-      text1: '성공했습니다.',
+      text1: '말씀노트 저장에 성공했습니다.',
     });
   };
 
   const errMessage = () => {
     Toast.show({
       type: 'error',
-      text1: '실패했습니다.',
+      text1: '말씀노트 저장에 실패했습니다.',
     });
   };
 
