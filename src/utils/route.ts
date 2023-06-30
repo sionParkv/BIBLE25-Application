@@ -12,6 +12,7 @@ import ProgressScreen from '../components/page/progs';
 import MenuListScreen from '../components/page/menulist';
 import MenuDetailScreen from '../components/page/menudetail';
 import PreferencesScreen from '../components/page/prefer';
+import ManualScreen from '../components/page/manual';
 
 export const route = [
   {
@@ -69,5 +70,9 @@ export const route = [
   {
     name: 'PreferencesScreen',
     component: PreferencesScreen,
+  },
+  {
+    name: 'ManualScreen',
+    component: ManualScreen,
   },
 ];

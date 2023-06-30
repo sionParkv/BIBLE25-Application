@@ -1,4 +1,4 @@
-import { Box, HStack, VStack, Text, ScrollView } from 'native-base';
+import { Box, HStack, VStack, Text, ScrollView, Button } from 'native-base';
 import FooterLayout from '../../layout/footer/footer';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import { useBaseStyle } from '../../../hooks';
@@ -103,7 +103,16 @@ export default function PreferencesScreen() {
               </Text>
             </Box>
             <Box w={'25%'} bg={color.white}>
-              <ToggleSwitch toggle={alarm} onToggle={onAlarmPress} />
+              <Button
+                variant={'biblebtn'}
+                padding={0}
+                w={20}
+                marginTop={6}
+                onPress={() => openSettings()}
+              >
+                <Text color={color.white}>설정</Text>
+              </Button>
+              {/* <ToggleSwitch toggle={alarm} onToggle={onAlarmPress} /> */}
             </Box>
           </HStack>
         </VStack>
@@ -125,7 +134,7 @@ export default function PreferencesScreen() {
               </Text>
             </Box>
             <Box w={'15%'} bg={color.white}>
-              <ToggleSwitch toggle={popAlarm} onToggle={onPopAlarmPress} />
+              {/*  <ToggleSwitch toggle={popAlarm} onToggle={onPopAlarmPress} /> */}
             </Box>
           </HStack>
         </VStack>

@@ -1,4 +1,4 @@
-import { HStack, ScrollView, VStack, Text, Button } from 'native-base';
+import { HStack, ScrollView, VStack, Text, Button, Menu, Box } from 'native-base';
 import FooterLayout from '../../layout/footer/footer';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
@@ -18,6 +18,7 @@ export default function MenuDetailScreen() {
   const dispatch = useDispatch();
 
   const [data, setData] = useState<any>(null);
+  const [trigger] = useState<boolean>(false);
 
   const isFocused = useIsFocused();
 
@@ -90,6 +91,7 @@ export default function MenuDetailScreen() {
           advertise: false,
         }}
       />
+
       {!isEmpty(data) ? (
         <>
           <VStack minH={'0px'} borderBottomColor={color.status} borderBottomWidth={1}>
