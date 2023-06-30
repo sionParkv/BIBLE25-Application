@@ -30,17 +30,20 @@ export default function DrawerLayout({ props }: Props) {
     <>
       <StatusBar barStyle="light-content" />
       <Box safeAreaTop bg={color.status} />
+
       <Box bgColor={color.bible} px="1" py="0" flexDirection={'row'}>
         <IconButton
           bg={color.bible}
-          marginTop={'24px'}
+          marginTop={'14px'}
+          marginBottom={'10px'}
           icon={<Icon name="close" color={color.white} size={20} />}
           onPress={onClose}
         />
         <TouchableOpacity onPress={() => onMenuPress('HomeScreen')}>
           <Text
             fontSize={'24px'}
-            marginTop={'30px'}
+            marginTop={'18px'}
+            marginBottom={'12px'}
             fontFamily={'S-CoreDream-6Bold'}
             style={{ color: color.white, textAlignVertical: 'top' }}
           >
@@ -62,7 +65,12 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
   const [active, setActive] = useState(false);
 
   const onMenuPress = (route: string, name: string, sub?: string) => {
-    if (name === '북마크' || name === '형광펜' || name === '즐겨찾기' || name === '말씀노트') {
+    if (
+      name === '북마크' ||
+      name === '형광펜' ||
+      name === '즐겨찾기' ||
+      name === '말씀노트'
+    ) {
       navigate(route, { name });
     } else if (sub) {
       navigate(route, { data: sub });
