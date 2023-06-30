@@ -1,12 +1,4 @@
-import {
-  Box,
-  Button,
-  Checkbox,
-  HStack,
-  Slider,
-  Text,
-  VStack
-} from 'native-base';
+import { Box, Button, Checkbox, HStack, Slider, Text, VStack } from 'native-base';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { navigationData } from '../../../utils/nav';
@@ -14,14 +6,17 @@ import { WithLocalSvg } from 'react-native-svg';
 import { useDispatch, useSelector } from 'react-redux';
 import { fontSlice } from '../../../provider/redux/slice';
 import { TouchableOpacity } from 'react-native-gesture-handler';
+import { useColorScheme } from 'react-native';
 
 export default function SettingScreen() {
   const { color } = useBaseStyle();
   const dispatch = useDispatch();
   const { navigation } = useNativeNavigation();
 
+  const colorScheme = useColorScheme();
+
   const mapState = (state: combineType) => ({
-    fontState: state.biblefont as fontStateType
+    fontState: state.biblefont as fontStateType,
   });
 
   const { fontState } = useSelector(mapState);
@@ -53,7 +48,7 @@ export default function SettingScreen() {
           name: '성경 환경 설정',
           type: 'back',
           darkmode: false,
-          advertise: false
+          advertise: false,
         }}
       />
       <Box w={'100%'} h={38} bg={color.status}>
@@ -74,12 +69,7 @@ export default function SettingScreen() {
           </Box>
 
           <Box>
-            <Box
-              w={'50%'}
-              bg={color.white}
-              flexDirection={'row'}
-              justifyContent={'space-between'}
-            >
+            <Box w={'50%'} bg={color.white} flexDirection={'row'} justifyContent={'space-between'}>
               <Text marginTop={3} fontSize={12} style={{ color: color.gray8 }}>
                 작게
               </Text>
@@ -103,18 +93,8 @@ export default function SettingScreen() {
               <Slider.Track>
                 <Slider.FilledTrack bg={color.bible} />
               </Slider.Track>
-              <Slider.Thumb
-                borderWidth="0"
-                bg="transparent"
-                size={5}
-                height={'20px'}
-              >
-                <Button
-                  size={5}
-                  bg={color.white}
-                  borderRadius={'full'}
-                  borderWidth={1}
-                />
+              <Slider.Thumb borderWidth="0" bg="transparent" size={5} height={'20px'}>
+                <Button size={5} bg={color.white} borderRadius={'full'} borderWidth={1} />
               </Slider.Thumb>
             </Slider>
           </Box>
@@ -132,20 +112,8 @@ export default function SettingScreen() {
             </Text>
           </Box>
 
-          <Box
-            w={'15%'}
-            height={'100%'}
-            flex={1}
-            justifyContent={'center'}
-            alignSelf={'center'}
-          >
-            <Button
-              padding={0}
-              w={20}
-              h={10}
-              bg={color.bible}
-              onPress={onPressFont}
-            >
+          <Box w={'15%'} height={'100%'} flex={1} justifyContent={'center'} alignSelf={'center'}>
+            <Button padding={0} w={20} h={10} bg={color.bible} onPress={onPressFont}>
               다른 글꼴
             </Button>
           </Box>
@@ -163,19 +131,8 @@ export default function SettingScreen() {
             </Text>
           </Box>
 
-          <Box
-            w={'14%'}
-            h={'100%'}
-            flex={1}
-            justifyContent={'center'}
-            alignSelf={'baseline'}
-          >
-            <Checkbox
-              onChange={setCheckBoxData}
-              value="true"
-              colorScheme="green"
-              defaultIsChecked
-            >
+          <Box w={'14%'} h={'100%'} flex={1} justifyContent={'center'} alignSelf={'baseline'}>
+            <Checkbox onChange={setCheckBoxData} value="true" colorScheme="info" defaultIsChecked>
               {''}
             </Checkbox>
           </Box>
@@ -188,16 +145,9 @@ export default function SettingScreen() {
       </Box>
 
       <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
-        <TouchableOpacity
-          onPress={() => navigation.navigate('MenuListScreen', {})}
-        >
+        <TouchableOpacity onPress={() => navigation.navigate('MenuListScreen', { name: '북마크' })}>
           <HStack>
-            <Box
-              w={'15%'}
-              flexDirection={'row'}
-              justifyContent={'center'}
-              alignSelf={'center'}
-            >
+            <Box w={'15%'} flexDirection={'row'} justifyContent={'center'} alignSelf={'center'}>
               <WithLocalSvg width={22} height={22} asset={findSvg('북마크')} />
             </Box>
 
@@ -213,16 +163,9 @@ export default function SettingScreen() {
         </TouchableOpacity>
       </VStack>
       <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
-        <TouchableOpacity
-          onPress={() => navigation.navigate('MenuListScreen', {})}
-        >
+        <TouchableOpacity onPress={() => navigation.navigate('MenuListScreen', { name: '형광펜' })}>
           <HStack>
-            <Box
-              w={'15%'}
-              flexDirection={'row'}
-              justifyContent={'center'}
-              alignSelf={'center'}
-            >
+            <Box w={'15%'} flexDirection={'row'} justifyContent={'center'} alignSelf={'center'}>
               <WithLocalSvg width={22} height={22} asset={findSvg('형광펜')} />
             </Box>
             <Box w={'75%'} bg={color.white}>
@@ -238,20 +181,11 @@ export default function SettingScreen() {
       </VStack>
       <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
         <TouchableOpacity
-          onPress={() => navigation.navigate('MenuListScreen', {})}
+          onPress={() => navigation.navigate('MenuListScreen', { name: '즐겨찾기' })}
         >
           <HStack>
-            <Box
-              w={'15%'}
-              flexDirection={'row'}
-              justifyContent={'center'}
-              alignSelf={'center'}
-            >
-              <WithLocalSvg
-                width={22}
-                height={22}
-                asset={findSvg('즐겨찾기')}
-              />
+            <Box w={'15%'} flexDirection={'row'} justifyContent={'center'} alignSelf={'center'}>
+              <WithLocalSvg width={22} height={22} asset={findSvg('즐겨찾기')} />
             </Box>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
@@ -266,20 +200,11 @@ export default function SettingScreen() {
       </VStack>
       <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
         <TouchableOpacity
-          onPress={() => navigation.navigate('MenuListScreen', {})}
+          onPress={() => navigation.navigate('MenuListScreen', { name: '말씀노트' })}
         >
           <HStack>
-            <Box
-              w={'15%'}
-              flexDirection={'row'}
-              justifyContent={'center'}
-              alignSelf={'center'}
-            >
-              <WithLocalSvg
-                width={22}
-                height={22}
-                asset={findSvg('말씀노트')}
-              />
+            <Box w={'15%'} flexDirection={'row'} justifyContent={'center'} alignSelf={'center'}>
+              <WithLocalSvg width={22} height={22} asset={findSvg('말씀노트')} />
             </Box>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>

@@ -45,6 +45,15 @@ export const FrameProvider = ({ children }: FrameProviderProps) => {
               borderColor: color.white,
             },
           },
+          biblebtn: {
+            bg: color.bible,
+            _hover: {
+              borderColor: color.white,
+            },
+            _pressed: {
+              borderColor: color.white,
+            },
+          },
         },
       },
     },

@@ -2,19 +2,11 @@ import React, { useEffect } from 'react';
 import { FrameProvider } from './src/provider/baseFrame/FrameProvider';
 import { Navigator } from './src/components/navigator';
 import ReduxProvider from './src/provider/redux/ReduxProvider';
-import {
-  FbBackgrdMsgHandler,
-  FbDeviceHandler,
-  MessageParams,
-  requestUserPermission
-} from './src/utils/firebase';
+import { MessageParams, requestUserPermission } from './src/utils/firebase';
 import Toast from 'react-native-toast-message';
 
-import messaging, {
-  FirebaseMessagingTypes
-} from '@react-native-firebase/messaging';
+import messaging, { FirebaseMessagingTypes } from '@react-native-firebase/messaging';
 import { DisplayNotifee, SetBadgeNotifee } from './src/utils/notifee';
-import { useNavigationState } from '@react-navigation/native';
 
 // FbBackgrdMsgHandler();
 

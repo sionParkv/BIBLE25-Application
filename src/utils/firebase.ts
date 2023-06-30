@@ -24,7 +24,7 @@ export async function requestUserPermission() {
     const result = await check(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
 
     const token = await FbGetFcmToken();
-    console.log(token);
+
     try {
       result === 'denied' &&
         request(platformPermissions)
