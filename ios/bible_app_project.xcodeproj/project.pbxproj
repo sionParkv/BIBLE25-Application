@@ -18,6 +18,7 @@
 		C315B99B2A3085A3004D875E /* www in Resources */ = {isa = PBXBuildFile; fileRef = C315B99A2A3085A3004D875E /* www */; };
 		C31CDE402A1B24330042EBA3 /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = C31CDE3F2A1B24330042EBA3 /* fonts */; };
 		C320263F2A2B14DE00B5FF31 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = C320263E2A2B14DE00B5FF31 /* GoogleService-Info.plist */; };
+		C35C91152A4DDF20006E30EE /* www in Resources */ = {isa = PBXBuildFile; fileRef = C35C91142A4DDF1F006E30EE /* www */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -51,6 +52,7 @@
 		C315B99A2A3085A3004D875E /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; name = www; path = bible_app_project/www; sourceTree = "<group>"; };
 		C31CDE3F2A1B24330042EBA3 /* fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; path = fonts; sourceTree = "<group>"; };
 		C320263E2A2B14DE00B5FF31 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		C35C91142A4DDF1F006E30EE /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; name = www; path = bible_app_project/www; sourceTree = "<group>"; };
 		C3D478BB2A2B1CB8008354EB /* bible_app_project.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = bible_app_project.entitlements; path = bible_app_project/bible_app_project.entitlements; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
@@ -127,6 +129,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				C35C91142A4DDF1F006E30EE /* www */,
 				C320263E2A2B14DE00B5FF31 /* GoogleService-Info.plist */,
 				C31CDE3F2A1B24330042EBA3 /* fonts */,
 				13B07FAE1A68108700A75B9A /* bible_app_project */,
@@ -266,6 +269,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C315B99B2A3085A3004D875E /* www in Resources */,
+				C35C91152A4DDF20006E30EE /* www in Resources */,
 				C31CDE402A1B24330042EBA3 /* fonts in Resources */,
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				C320263F2A2B14DE00B5FF31 /* GoogleService-Info.plist in Resources */,
