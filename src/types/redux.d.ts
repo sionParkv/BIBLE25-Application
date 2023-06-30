@@ -26,5 +26,8 @@ type advertType = {
 
 type fontStateType = {
   name: string;
-  size: string;
+  fontName: string;
+  size: number;
+  backgroundColor: string;
+  fontColor: string;
 };

@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 export const menuSlice = createSlice({
   name: 'menu',
   initialState: {
-    option: { sound: false, vector: false, note: false, search: false },
+    option: { sound: false, vector: false, note: false, search: false }
   },
   reducers: {
     change: (state, action) => {
@@ -11,17 +11,17 @@ export const menuSlice = createSlice({
     },
     reset: () => {
       return {
-        option: { sound: false, vector: false, note: false, search: false },
+        option: { sound: false, vector: false, note: false, search: false }
       };
-    },
-  },
+    }
+  }
 });
 
 export const indexSlice = createSlice({
   name: 'index',
   initialState: {
     BOOK: 1,
-    JANG: 1,
+    JANG: 1
   },
   reducers: {
     change: (state, action) => {
@@ -30,10 +30,10 @@ export const indexSlice = createSlice({
     reset: () => {
       return {
         BOOK: 1,
-        JANG: 1,
+        JANG: 1
       };
-    },
-  },
+    }
+  }
 });
 
 export const bibleTextSlice = createSlice({
@@ -51,8 +51,8 @@ export const bibleTextSlice = createSlice({
 
       return { ...{ value: result } };
     },
-    reset: () => ({ value: [] }),
-  },
+    reset: () => ({ value: [] })
+  }
 });
 export const advertSlice = createSlice({
   name: 'bible',
@@ -60,19 +60,33 @@ export const advertSlice = createSlice({
   reducers: {
     in: (_, action) => {
       return action.payload;
-    },
-  },
+    }
+  }
 });
 
 export const fontSlice = createSlice({
   name: 'biblefont',
-  initialState: { name: 'S-CoreDream-6Bold', size: '16px' },
+  initialState: {
+    name: '기본체',
+    fontName: 'S-CoreDream-6Bold',
+    size: 16,
+    backgroundColor: 'white',
+    fontColor: 'black'
+  },
   reducers: {
     changeFont: (state, action) => {
       state.name = action.payload;
     },
+    changeOriginFont: (state, action) => {
+      state.fontName = action.payload;
+    },
     changeSize: (state, action) => {
       state.size = action.payload;
+    },
+    changeColor: (state, action) => {
+      const { backgroundColor, fontColor } = action.payload;
+      state.backgroundColor = backgroundColor;
+      state.fontColor = fontColor;
     }
   }
 });

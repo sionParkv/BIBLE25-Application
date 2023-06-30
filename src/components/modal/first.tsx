@@ -14,6 +14,7 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
   const { opacity } = useBaseStyle();
 
   const dispatch = useDispatch();
+  console.log('ssss close');
 
   return (
     <>
@@ -29,7 +30,7 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
             <View style={styles.container}>
               <Image
                 source={{
-                  uri: data?.[0]?.image,
+                  uri: data?.[0]?.image
                 }}
                 style={styles.webview}
                 alt={'alt'}
@@ -45,9 +46,9 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    flex: 1
   },
   webview: {
-    flex: 1,
-  },
+    flex: 1
+  }
 });
