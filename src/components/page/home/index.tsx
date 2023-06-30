@@ -7,7 +7,7 @@ import useWebview from '../../../hooks/webview/useWebview';
 import { useNativeNavigation, useSwrMutate } from '../../../hooks';
 import { api } from '../../../api/define';
 import FirstModal from '../../modal/first';
-import { Alert, BackHandler, Linking } from 'react-native';
+import { Alert, BackHandler, Linking, Share } from 'react-native';
 import SplashScreen from 'react-native-splash-screen';
 import { createSqls } from '../../../utils';
 import { useDispatch, useSelector } from 'react-redux';
@@ -56,6 +56,21 @@ export default function HomeScreen() {
     ]);
     return true;
   };
+  const onShare = ({
+    title,
+    message,
+    url
+  }: {
+    title: string;
+    message: string;
+    url: string;
+  }) => {
+    Share.share({
+      // title,
+      message
+      // url
+    });
+  };
 
   useEffect(() => {
     Promise.all(createSqls)
@@ -84,6 +99,7 @@ export default function HomeScreen() {
   }, []);
 
   const onMessage = (event: any) => {
+    console.log('::test', event?.name);
     if (event?.key === 'billBoard') {
       navigation.navigate('WordScreen', {
         data: { uri: event?.url, back: true }
@@ -99,6 +115,12 @@ export default function HomeScreen() {
         navigation.navigate('HymnScreen', {});
       } else if (event?.name === '성경일독') {
         navigation.navigate('ReadingBibleScreen', {});
+      } else if (event?.name === 'share') {
+        onShare({
+          title: '바이블25\r\n',
+          message: event?.content + '\r\n' + event?.url,
+          url: event?.url
+        });
       } else {
         navigation.navigate('WordScreen', { data: { uri: event?.url } });
       }

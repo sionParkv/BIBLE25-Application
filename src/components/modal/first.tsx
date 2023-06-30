@@ -14,7 +14,6 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
   const { opacity } = useBaseStyle();
 
   const dispatch = useDispatch();
-  console.log('ssss close');
 
   return (
     <>
