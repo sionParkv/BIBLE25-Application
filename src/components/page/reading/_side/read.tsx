@@ -1,13 +1,15 @@
-import { Center, Flex, Text, View } from 'native-base';
+import { Center, Text } from 'native-base';
 
 import { memo, useEffect, useState } from 'react';
 import { isEmpty } from 'lodash';
 import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
-import { BibleStep, bibleCount } from '../../../../utils/define';
+import { BibleStep, OldBible, bibleCount } from '../../../../utils/define';
 import { bibleSetting, defineSQL, fetchSql } from '../../../../utils';
 import { useDispatch } from 'react-redux';
 import { indexSlice } from '../../../../provider/redux/slice';
-import { ChangNumber } from '../element/number';
+import { View } from 'react-native';
+import { ReturnEl } from '../element/number';
+import { ReturnE2 } from '../element/wrapper';
 
 interface Props {
   testament: '구약' | '신약';
@@ -57,16 +59,26 @@ function ReadingSidePage({ testament }: Props) {
 
   return (
     <>
-      <LaLaLa title={'창세기'} count={50} />
-      <LaLaLa title={'창세기'} count={40} />
-
+      {OldBible.map((i, d) => {
+        return (
+          <LaLaLa title={i.name} count={i.count} index={d} />
+        )
+      })}
     </>
   );
 }
 
+
+
+
+
+
+
+
+
 export default memo(ReadingSidePage);
 
-const LaLaLa = ({ title, count }: any) => {
+const LaLaLa = ({ title, count, index }: any) => {
   const { color } = useBaseStyle();
 
   return (
@@ -74,23 +86,15 @@ const LaLaLa = ({ title, count }: any) => {
     <Center
       bg={'#fff'}
       borderBottomColor={color.status}
-      borderBottomWidth={1}
+      borderBottomWidth={2}
       paddingBottom={3}
     >
       <Text fontSize={'18px'} fontWeight={'bold'} marginTop={5} marginBottom={5}>
         {title}
       </Text>
       <View>
-        <Flex
-          flexDirection={'row'}
-          flexWrap={'wrap'}
-          margin={4}
-          h={'100%'}
-          marginTop={4}
-          height={'auto'}
-        >
-          <ChangNumber />
-        </Flex>
+        <ReturnEl count={count} index={index} />
+        {false && <ReturnE2 count={count} index={index} />}
       </View>
     </Center>
 
