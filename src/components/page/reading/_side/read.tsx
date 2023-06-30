@@ -32,7 +32,7 @@ function ReadingSidePage({ testament }: Props) {
       setReadState(res);
     });
 
-    return () => { };
+    return () => {};
   }, []);
 
   const onReadStyle = (book: number, jang: number) => {
@@ -60,21 +60,11 @@ function ReadingSidePage({ testament }: Props) {
   return (
     <>
       {OldBible.map((i, d) => {
-        return (
-          <LaLaLa title={i.name} count={i.count} index={d} />
-        )
+        return <LaLaLa title={i.name} key={d} count={i.count} index={d} />;
       })}
     </>
   );
 }
-
-
-
-
-
-
-
-
 
 export default memo(ReadingSidePage);
 
@@ -82,13 +72,7 @@ const LaLaLa = ({ title, count, index }: any) => {
   const { color } = useBaseStyle();
 
   return (
-
-    <Center
-      bg={'#fff'}
-      borderBottomColor={color.status}
-      borderBottomWidth={2}
-      paddingBottom={3}
-    >
+    <Center bg={'#fff'} borderBottomColor={color.status} borderBottomWidth={2} paddingBottom={3}>
       <Text fontSize={'18px'} fontWeight={'bold'} marginTop={5} marginBottom={5}>
         {title}
       </Text>
@@ -97,6 +81,5 @@ const LaLaLa = ({ title, count, index }: any) => {
         {false && <ReturnE2 count={count} index={index} />}
       </View>
     </Center>
-
-  )
-}
+  );
+};

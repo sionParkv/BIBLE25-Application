@@ -135,7 +135,7 @@ export const navigationData: navigationDataType = [
   {
     name: '사용설명서',
     svg: m_14,
-    route: 'HomeScreen',
+    route: 'ManualScreen',
   },
 ];
 
