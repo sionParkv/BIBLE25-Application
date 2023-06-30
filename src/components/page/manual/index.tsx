@@ -1,5 +1,8 @@
-import { Image, ScrollView } from 'native-base';
+import { Box, Center, Image, ScrollView } from 'native-base';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
+import { useState } from 'react';
+import FastImage from 'react-native-fast-image';
+import { Dimensions } from 'react-native';
 export default function ManualScreen() {
   return (
     <>
@@ -11,7 +14,13 @@ export default function ManualScreen() {
           advertise: false,
         }}
       />
-      <ScrollView>{/* <Image source={require('../../../assets/img/jpg')} /> */}</ScrollView>
+      <ScrollView>
+        <FastImage
+          style={{ width: '100%', height: 8000 }}
+          source={require('../../../assets/img/manual.jpg')}
+          resizeMode={FastImage.resizeMode.cover}
+        />
+      </ScrollView>
     </>
   );
 }
