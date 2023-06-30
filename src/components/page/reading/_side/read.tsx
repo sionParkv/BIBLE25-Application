@@ -1,4 +1,4 @@
-import { Center, Flex, Text } from 'native-base';
+import { Center, Text } from 'native-base';
 
 import { memo, useEffect, useState } from 'react';
 import { isEmpty } from 'lodash';
@@ -9,6 +9,7 @@ import { useDispatch } from 'react-redux';
 import { indexSlice } from '../../../../provider/redux/slice';
 import { View } from 'react-native';
 import { ReturnEl } from '../element/number';
+import { ReturnE2 } from '../element/wrapper';
 
 interface Props {
   testament: '구약' | '신약';
@@ -85,7 +86,7 @@ const LaLaLa = ({ title, count, index }: any) => {
     <Center
       bg={'#fff'}
       borderBottomColor={color.status}
-      borderBottomWidth={1}
+      borderBottomWidth={2}
       paddingBottom={3}
     >
       <Text fontSize={'18px'} fontWeight={'bold'} marginTop={5} marginBottom={5}>
@@ -93,6 +94,7 @@ const LaLaLa = ({ title, count, index }: any) => {
       </Text>
       <View>
         <ReturnEl count={count} index={index} />
+        {false && <ReturnE2 count={count} index={index} />}
       </View>
     </Center>
 

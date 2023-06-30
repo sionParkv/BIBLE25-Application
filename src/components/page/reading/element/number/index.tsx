@@ -2,9 +2,6 @@ import { TouchableOpacity, Text, StyleSheet, View, Pressable } from "react-nativ
 
 export const List1 = ({ count }: { count: number }) => {
 
-  const ten = Math.floor(count / 10)
-  const num = count % 10
-
   return (
     <View style={style.MainView}>
       <TenWrapper tensent={0} />
@@ -14,41 +11,16 @@ export const List1 = ({ count }: { count: number }) => {
       <TenWrapper tensent={40} />
     </View>
   )
-
-  // return (
-  //   <View style={style.MainView}>
-  //     {Array.from({ length: ten }, (_, d) =>
-  //     (
-  //       <TenWrapper key={d + ten} tensent={d * 10} />
-  //     ))}
-  //     <View style={style.View}>
-  //       {!!num && Array.from({ length: num }, (_, id) => (
-
-  //         <Pressable key={ten * id} style={style.TouchableOpacity}>
-  //           <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-  //         </Pressable>
-
-  //       ))}
-  //     </View>
-  //   </View>
-  // )
 }
 
 export const List2 = ({ count }: { count: number }) => {
-  const ten = Math.floor(count / 10)
-  const num = count % 10
 
   return (
     <View style={style.MainView}>
       <TenWrapper tensent={0} />
       <TenWrapper tensent={10} />
-      <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + (id + 1)}`}</Text>
-          </Pressable>
-        ))}
-      </View>
+      <TenWrapper tensent={20} />
+      <TenWrapper tensent={30} />
     </View>
   )
 }
@@ -62,11 +34,7 @@ export const List3 = ({ count }: { count: number }) => {
       <TenWrapper tensent={0} />
       <TenWrapper tensent={10} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number7 ten={ten} />
       </View>
     </View>
   )
@@ -81,11 +49,7 @@ export const List4 = ({ count }: { count: number }) => {
       <TenWrapper tensent={10} />
       <TenWrapper tensent={20} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number6 ten={ten} />
       </View>
     </View>
   )
@@ -100,11 +64,7 @@ export const List5 = ({ count }: { count: number }) => {
       <TenWrapper tensent={10} />
       <TenWrapper tensent={20} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number4 ten={ten} />
       </View>
     </View>
   )
@@ -118,11 +78,7 @@ export const List6 = ({ count }: { count: number }) => {
       <TenWrapper tensent={0} />
       <TenWrapper tensent={10} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number4 ten={ten} />
       </View>
     </View>
   )
@@ -136,11 +92,7 @@ export const List7 = ({ count }: { count: number }) => {
       <TenWrapper tensent={0} />
       <TenWrapper tensent={10} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number1 ten={ten} />
       </View>
     </View>
   )
@@ -152,11 +104,7 @@ export const List8 = ({ count }: { count: number }) => {
   return (
     <View style={style.MainView}>
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number4 ten={ten} />
       </View>
     </View>
   )
@@ -171,11 +119,7 @@ export const List9 = ({ count }: { count: number }) => {
       <TenWrapper tensent={10} />
       <TenWrapper tensent={20} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number1 ten={ten} />
       </View>
     </View>
   )
@@ -189,11 +133,7 @@ export const List10 = ({ count }: { count: number }) => {
       <TenWrapper tensent={0} />
       <TenWrapper tensent={10} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number4 ten={ten} />
       </View>
     </View>
   )
@@ -207,11 +147,7 @@ export const List11 = ({ count }: { count: number }) => {
       <TenWrapper tensent={0} />
       <TenWrapper tensent={10} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number2 ten={ten} />
       </View>
     </View>
   )
@@ -226,11 +162,7 @@ export const List12 = ({ count }: { count: number }) => {
       <TenWrapper tensent={10} />
       <TenWrapper tensent={20} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number5 ten={ten} />
       </View>
     </View>
   )
@@ -245,11 +177,7 @@ export const List13 = ({ count }: { count: number }) => {
       <TenWrapper tensent={10} />
       <TenWrapper tensent={20} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number9 ten={ten} />
       </View>
     </View>
   )
@@ -265,11 +193,7 @@ export const List14 = ({ count }: { count: number }) => {
       <TenWrapper tensent={20} />
       <TenWrapper tensent={30} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number6 ten={ten} />
       </View>
     </View>
   )
@@ -281,13 +205,6 @@ export const List15 = ({ count }: { count: number }) => {
   return (
     <View style={style.MainView}>
       <TenWrapper tensent={0} />
-      <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
-      </View>
     </View>
   )
 }
@@ -299,11 +216,7 @@ export const List16 = ({ count }: { count: number }) => {
     <View style={style.MainView}>
       <TenWrapper tensent={0} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number3 ten={ten} />
       </View>
     </View>
   )
@@ -315,13 +228,6 @@ export const List17 = ({ count }: { count: number }) => {
   return (
     <View style={style.MainView}>
       <TenWrapper tensent={0} />
-      <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
-      </View>
     </View>
   )
 }
@@ -336,11 +242,7 @@ export const List18 = ({ count }: { count: number }) => {
       <TenWrapper tensent={20} />
       <TenWrapper tensent={30} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number2 ten={ten} />
       </View>
     </View>
   )
@@ -365,13 +267,6 @@ export const List19 = ({ count }: { count: number }) => {
       <TenWrapper tensent={120} />
       <TenWrapper tensent={130} />
       <TenWrapper tensent={140} />
-      <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
-      </View>
     </View>
   )
 }
@@ -385,11 +280,7 @@ export const List20 = ({ count }: { count: number }) => {
       <TenWrapper tensent={10} />
       <TenWrapper tensent={20} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number1 ten={ten} />
       </View>
     </View>
   )
@@ -402,11 +293,7 @@ export const List21 = ({ count }: { count: number }) => {
     <View style={style.MainView}>
       <TenWrapper tensent={0} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number2 ten={ten} />
       </View>
     </View>
   )
@@ -418,11 +305,7 @@ export const List22 = ({ count }: { count: number }) => {
   return (
     <View style={style.MainView}>
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number8 ten={ten} />
       </View>
     </View>
   )
@@ -440,11 +323,7 @@ export const List23 = ({ count }: { count: number }) => {
       <TenWrapper tensent={40} />
       <TenWrapper tensent={50} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number6 ten={ten} />
       </View>
     </View>
   )
@@ -461,11 +340,7 @@ export const List24 = ({ count }: { count: number }) => {
       <TenWrapper tensent={30} />
       <TenWrapper tensent={40} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number2 ten={ten} />
       </View>
     </View>
   )
@@ -477,11 +352,7 @@ export const List25 = ({ count }: { count: number }) => {
   return (
     <View style={style.MainView}>
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number5 ten={ten} />
       </View>
     </View>
   )
@@ -492,12 +363,12 @@ export const List26 = ({ count }: { count: number }) => {
 
   return (
     <View style={style.MainView}>
+      <TenWrapper tensent={0} />
+      <TenWrapper tensent={1} />
+      <TenWrapper tensent={2} />
+      <TenWrapper tensent={3} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number8 ten={ten} />
       </View>
     </View>
   )
@@ -508,12 +379,9 @@ export const List27 = ({ count }: { count: number }) => {
 
   return (
     <View style={style.MainView}>
+      <TenWrapper tensent={0} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number2 ten={ten} />
       </View>
     </View>
   )
@@ -524,12 +392,9 @@ export const List28 = ({ count }: { count: number }) => {
 
   return (
     <View style={style.MainView}>
+      <TenWrapper tensent={0} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number4 ten={ten} />
       </View>
     </View>
   )
@@ -541,11 +406,7 @@ export const List29 = ({ count }: { count: number }) => {
   return (
     <View style={style.MainView}>
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number3 ten={ten} />
       </View>
     </View>
   )
@@ -557,11 +418,7 @@ export const List30 = ({ count }: { count: number }) => {
   return (
     <View style={style.MainView}>
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number9 ten={ten} />
       </View>
     </View>
   )
@@ -573,11 +430,7 @@ export const List31 = ({ count }: { count: number }) => {
   return (
     <View style={style.MainView}>
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number1 ten={ten} />
       </View>
     </View>
   )
@@ -589,11 +442,7 @@ export const List32 = ({ count }: { count: number }) => {
   return (
     <View style={style.MainView}>
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number4 ten={ten} />
       </View>
     </View>
   )
@@ -605,11 +454,7 @@ export const List33 = ({ count }: { count: number }) => {
   return (
     <View style={style.MainView}>
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number7 ten={ten} />
       </View>
     </View>
   )
@@ -621,11 +466,7 @@ export const List34 = ({ count }: { count: number }) => {
   return (
     <View style={style.MainView}>
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number3 ten={ten} />
       </View>
     </View>
   )
@@ -637,11 +478,7 @@ export const List35 = ({ count }: { count: number }) => {
   return (
     <View style={style.MainView}>
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number3 ten={ten} />
       </View>
     </View>
   )
@@ -653,11 +490,7 @@ export const List36 = ({ count }: { count: number }) => {
   return (
     <View style={style.MainView}>
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number3 ten={ten} />
       </View>
     </View>
   )
@@ -669,11 +502,7 @@ export const List37 = ({ count }: { count: number }) => {
   return (
     <View style={style.MainView}>
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number2 ten={ten} />
       </View>
     </View>
   )
@@ -684,12 +513,9 @@ export const List38 = ({ count }: { count: number }) => {
 
   return (
     <View style={style.MainView}>
+      <TenWrapper tensent={0} />
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number4 ten={ten} />
       </View>
     </View>
   )
@@ -701,11 +527,7 @@ export const List39 = ({ count }: { count: number }) => {
   return (
     <View style={style.MainView}>
       <View style={style.View}>
-        {!!num && Array.from({ length: num }, (_, id) => (
-          <Pressable key={Math.random()} style={style.TouchableOpacity}>
-            <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>
-          </Pressable>
-        ))}
+        <Number4 ten={ten} />
       </View>
     </View>
   )
@@ -846,6 +668,166 @@ const TenWrapper = ({ tensent }: { tensent: number }) => {
     </>
   )
 }
+const Number1 = ({ ten }: { ten: number }) => {
+  return (
+    <>
+      <NumberWrapper ten={ten} id={0} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+    </>
+  )
+}
+
+const Number2 = ({ ten }: { ten: number }) => {
+  return (
+    <>
+      <NumberWrapper ten={ten} id={0} />
+      <NumberWrapper ten={ten} id={1} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+    </>
+  )
+}
+
+const Number3 = ({ ten }: { ten: number }) => {
+  return (
+    <>
+      <NumberWrapper ten={ten} id={0} />
+      <NumberWrapper ten={ten} id={1} />
+      <NumberWrapper ten={ten} id={2} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+    </>
+  )
+}
+
+
+
+const Number4 = ({ ten }: { ten: number }) => {
+  return (
+    <>
+      <NumberWrapper ten={ten} id={0} />
+      <NumberWrapper ten={ten} id={1} />
+      <NumberWrapper ten={ten} id={2} />
+      <NumberWrapper ten={ten} id={3} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+    </>
+  )
+}
+
+const Number6 = ({ ten }: { ten: number }) => {
+  return (
+    <>
+      <NumberWrapper ten={ten} id={0} />
+      <NumberWrapper ten={ten} id={1} />
+      <NumberWrapper ten={ten} id={2} />
+      <NumberWrapper ten={ten} id={3} />
+      <NumberWrapper ten={ten} id={4} />
+      <NumberWrapper ten={ten} id={5} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+    </>
+  )
+}
+const Number7 = ({ ten }: { ten: number }) => {
+  return (
+    <>
+      <NumberWrapper ten={ten} id={0} />
+      <NumberWrapper ten={ten} id={1} />
+      <NumberWrapper ten={ten} id={2} />
+      <NumberWrapper ten={ten} id={3} />
+      <NumberWrapper ten={ten} id={4} />
+      <NumberWrapper ten={ten} id={5} />
+      <NumberWrapper ten={ten} id={6} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+    </>
+  )
+}
+const Number8 = ({ ten }: { ten: number }) => {
+  return (
+    <>
+      <NumberWrapper ten={ten} id={0} />
+      <NumberWrapper ten={ten} id={1} />
+      <NumberWrapper ten={ten} id={2} />
+      <NumberWrapper ten={ten} id={3} />
+      <NumberWrapper ten={ten} id={4} />
+      <NumberWrapper ten={ten} id={5} />
+      <NumberWrapper ten={ten} id={6} />
+      <NumberWrapper ten={ten} id={7} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+    </>
+  )
+}
+const Number5 = ({ ten }: { ten: number }) => {
+  return (
+    <>
+      <NumberWrapper ten={ten} id={0} />
+      <NumberWrapper ten={ten} id={1} />
+      <NumberWrapper ten={ten} id={2} />
+      <NumberWrapper ten={ten} id={3} />
+      <NumberWrapper ten={ten} id={4} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+      <NumberWrapper ten={ten} id={''} />
+    </>
+  )
+}
+const Number9 = ({ ten }: { ten: number }) => {
+  return (
+    <>
+      <NumberWrapper ten={ten} id={0} />
+      <NumberWrapper ten={ten} id={1} />
+      <NumberWrapper ten={ten} id={2} />
+      <NumberWrapper ten={ten} id={3} />
+      <NumberWrapper ten={ten} id={4} />
+      <NumberWrapper ten={ten} id={5} />
+      <NumberWrapper ten={ten} id={6} />
+      <NumberWrapper ten={ten} id={7} />
+      <NumberWrapper ten={ten} id={8} />
+      <NumberWrapper ten={ten} id={''} />
+    </>
+  )
+}
+
+
+const NumberWrapper = ({ ten, id }: { ten: number, id: any }) => {
+
+  return (
+    <Pressable key={Math.random()} style={style.TouchableOpacity}>
+      {id === '' ? <Text style={style.Text}>{''}</Text> : <Text style={style.Text}>{`${ten * 10 + id + 1}`}</Text>}
+    </Pressable>
+  )
+}
 
 const style = StyleSheet.create({
   MainView: {
@@ -862,7 +844,6 @@ const style = StyleSheet.create({
     display: 'flex',
     flexDirection: 'row',
     justifyContent: 'flex-start',
-    alignItems: 'stretch',
     marginVertical: 10
 
   },
