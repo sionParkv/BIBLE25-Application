@@ -41,7 +41,7 @@ export default function DrawerLayout({ props }: Props) {
         />
         <TouchableOpacity onPress={() => onMenuPress('HomeScreen')}>
           <Text
-            fontSize={'24px'}
+            fontSize="24"
             marginTop={'18px'}
             marginBottom={'12px'}
             fontFamily={'S-CoreDream-6Bold'}
