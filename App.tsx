@@ -14,6 +14,7 @@ import messaging, {
   FirebaseMessagingTypes
 } from '@react-native-firebase/messaging';
 import { DisplayNotifee, SetBadgeNotifee } from './src/utils/notifee';
+import { useNavigationState } from '@react-navigation/native';
 
 // FbBackgrdMsgHandler();
 
