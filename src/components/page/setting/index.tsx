@@ -189,7 +189,7 @@ export default function SettingScreen() {
 
       <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
         <TouchableOpacity
-          onPress={() => navigation.navigate('BibleScreen', {})}
+          onPress={() => navigation.navigate('MenuListScreen', {})}
         >
           <HStack>
             <Box
@@ -214,7 +214,7 @@ export default function SettingScreen() {
       </VStack>
       <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
         <TouchableOpacity
-          onPress={() => navigation.navigate('BibleScreen', {})}
+          onPress={() => navigation.navigate('MenuListScreen', {})}
         >
           <HStack>
             <Box
@@ -238,7 +238,7 @@ export default function SettingScreen() {
       </VStack>
       <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
         <TouchableOpacity
-          onPress={() => navigation.navigate('BibleScreen', {})}
+          onPress={() => navigation.navigate('MenuListScreen', {})}
         >
           <HStack>
             <Box
@@ -265,7 +265,9 @@ export default function SettingScreen() {
         </TouchableOpacity>
       </VStack>
       <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
-        <TouchableOpacity onPress={() => navigation.navigate('WordScreen', {})}>
+        <TouchableOpacity
+          onPress={() => navigation.navigate('MenuListScreen', {})}
+        >
           <HStack>
             <Box
               w={'15%'}
