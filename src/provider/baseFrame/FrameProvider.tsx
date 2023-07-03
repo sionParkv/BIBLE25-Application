@@ -1,5 +1,8 @@
 import React, { PropsWithChildren } from 'react';
-import { SafeAreaProvider, initialWindowMetrics } from 'react-native-safe-area-context';
+import {
+  SafeAreaProvider,
+  initialWindowMetrics
+} from 'react-native-safe-area-context';
 import { NativeBaseProvider, extendTheme } from 'native-base';
 import { useBaseStyle } from '../../hooks';
 
@@ -17,46 +20,57 @@ export const FrameProvider = ({ children }: FrameProviderProps) => {
             borderWidth: '2px',
             borderColor: color.bible,
             _hover: {
-              borderColor: color.white,
+              borderColor: color.white
             },
             _pressed: {
-              borderColor: color.white,
-            },
+              borderColor: color.white
+            }
           },
           darkBacklined: {
             bg: color.black,
             size: '25px',
             fontColor: color.white,
             _hover: {
-              borderColor: color.white,
+              borderColor: color.white
             },
             _pressed: {
-              borderColor: color.white,
-            },
+              borderColor: color.white
+            }
           },
           whiteBacklined: {
             bg: color.white,
             size: '25px',
             fontColor: color.black,
             _hover: {
-              borderColor: color.white,
+              borderColor: color.white
             },
             _pressed: {
-              borderColor: color.white,
-            },
+              borderColor: color.white
+            }
           },
           biblebtn: {
             bg: color.bible,
             _hover: {
-              borderColor: color.white,
+              borderColor: color.white
             },
             _pressed: {
-              borderColor: color.white,
-            },
+              borderColor: color.white
+            }
           },
-        },
-      },
-    },
+          grayRoundBtn: {
+            bg: color.white,
+            borderColor: '#E7E7E7',
+            borderWidth: '1',
+            _hover: {
+              borderColor: color.white
+            },
+            _pressed: {
+              borderColor: color.white
+            }
+          }
+        }
+      }
+    }
   });
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
