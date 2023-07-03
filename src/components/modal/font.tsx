@@ -1,4 +1,5 @@
 import { Button, Modal, Text } from 'native-base';
+import { color } from '../../utils';
 
 interface Props {
   isOpen: boolean;
@@ -18,7 +19,7 @@ const fontNames = [
   'Clarendon ',
   'Condensed',
   'Comic Sans MS',
-  'Copperplate ',
+  'Copperplate '
 ];
 export default function FontSelectModal({ isOpen, onSave, onClose }: Props) {
   return (
@@ -34,10 +35,12 @@ export default function FontSelectModal({ isOpen, onSave, onClose }: Props) {
         </Modal.Body>
         <Modal.Footer borderTopWidth={0}>
           <Button.Group space={2}>
-            <Button onPress={onSave}>Save</Button>
+            <Button variant={'biblebtn'} color={color.white} onPress={onSave}>
+              {/*   <Text color={color.white}> */}선택{/* </Text> */}
+            </Button>
 
             <Button variant="ghost" colorScheme="blueGray" onPress={onClose}>
-              Cancel
+              취소
             </Button>
           </Button.Group>
         </Modal.Footer>

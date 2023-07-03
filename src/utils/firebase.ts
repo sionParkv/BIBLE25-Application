@@ -1,4 +1,6 @@
-import messaging, { FirebaseMessagingTypes } from '@react-native-firebase/messaging';
+import messaging, {
+  FirebaseMessagingTypes
+} from '@react-native-firebase/messaging';
 
 import { DisplayNotifee, SetBadgeNotifee } from './notifee';
 import { Alert, Platform } from 'react-native';
@@ -6,12 +8,14 @@ import { PERMISSIONS, check, request } from 'react-native-permissions';
 import { baseAxios } from '../api';
 import { api } from '../api/define';
 
-export const MessageParams = (remoteMessage: FirebaseMessagingTypes.RemoteMessage) => {
+export const MessageParams = (
+  remoteMessage: FirebaseMessagingTypes.RemoteMessage
+) => {
   const { notification } = remoteMessage;
 
   const params = Object.assign({
     title: notification?.title ?? '',
-    body: notification?.body ?? '',
+    body: notification?.body ?? ''
   });
 
   return params;
@@ -48,7 +52,9 @@ export async function requestUserPermission() {
     try {
       if (authorizationStatus === messaging.AuthorizationStatus.AUTHORIZED) {
         console.log('User has notification permissions enabled.');
-      } else if (authorizationStatus === messaging.AuthorizationStatus.PROVISIONAL) {
+      } else if (
+        authorizationStatus === messaging.AuthorizationStatus.PROVISIONAL
+      ) {
         console.log('User has provisional notification permissions.');
       } else {
         console.log('User has notification permissions disabled');

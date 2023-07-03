@@ -5,7 +5,7 @@ export const typography = {
     md: 0,
     lg: '0.025em',
     xl: '0.05em',
-    '2xl': '0.1em',
+    '2xl': '0.1em'
   },
   lineHeights: {
     '2xs': '1em',
@@ -17,7 +17,7 @@ export const typography = {
     '2xl': '2em',
     '3xl': '2.5em',
     '4xl': '3em',
-    '5xl': '4em',
+    '5xl': '4em'
   },
   fontWeights: {
     hairline: 100,
@@ -29,12 +29,12 @@ export const typography = {
     bold: 700,
     extrabold: 800,
     black: 900,
-    extraBlack: 950,
+    extraBlack: 950
   },
   fonts: {
     heading: undefined,
     body: undefined,
-    mono: undefined,
+    mono: undefined
   },
   fontSizes: {
     '2xs': 10,
@@ -50,8 +50,8 @@ export const typography = {
     '6xl': 60,
     '7xl': 72,
     '8xl': 96,
-    '9xl': 128,
-  },
+    '9xl': 128
+  }
 };
 
 export const shadow = {
@@ -59,102 +59,102 @@ export const shadow = {
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 1,
+      height: 1
     },
     shadowOpacity: 0.18,
     shadowRadius: 1.0,
-    elevation: 1,
+    elevation: 1
   },
   1: {
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 1,
+      height: 1
     },
     shadowOpacity: 0.2,
     shadowRadius: 1.41,
-    elevation: 2,
+    elevation: 2
   },
   2: {
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 1,
+      height: 1
     },
     shadowOpacity: 0.22,
     shadowRadius: 2.22,
-    elevation: 3,
+    elevation: 3
   },
   3: {
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 2
     },
     shadowOpacity: 0.23,
     shadowRadius: 2.62,
-    elevation: 4,
+    elevation: 4
   },
   4: {
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 2
     },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
-    elevation: 5,
+    elevation: 5
   },
   5: {
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 3,
+      height: 3
     },
     shadowOpacity: 0.27,
     shadowRadius: 4.65,
-    elevation: 6,
+    elevation: 6
   },
   6: {
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 3,
+      height: 3
     },
     shadowOpacity: 0.29,
     shadowRadius: 4.65,
-    elevation: 7,
+    elevation: 7
   },
   7: {
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 4,
+      height: 4
     },
     shadowOpacity: 0.3,
     shadowRadius: 4.65,
-    elevation: 8,
+    elevation: 8
   },
   8: {
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 4,
+      height: 4
     },
     shadowOpacity: 0.32,
     shadowRadius: 5.46,
-    elevation: 9,
+    elevation: 9
   },
   9: {
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 5,
+      height: 5
     },
     shadowOpacity: 0.34,
     shadowRadius: 6.27,
-    elevation: 10,
-  },
+    elevation: 10
+  }
 };
 
 export const opacity = {
@@ -172,7 +172,7 @@ export const opacity = {
   80: 0.8,
   90: 0.9,
   95: 0.95,
-  100: 1,
+  100: 1
 };
 
 export const color: { [key: string]: string } = {
@@ -188,6 +188,7 @@ export const color: { [key: string]: string } = {
   gray6: '#E7E7E7',
   gray7: '#878787',
   gray8: '#7E7E7E',
+  gray9: '#868686',
   orange: '#F68B87',
   lightOrange: '#FF7575',
   lightYellow: '#DEE21C',
@@ -195,5 +196,5 @@ export const color: { [key: string]: string } = {
   lightSkyBlue: '#75DEFF',
   lightBlue: '#75A4FF',
   lightPurple: '#896BF3',
-  lightPink: '#F98AFC',
+  lightPink: '#F98AFC'
 };
