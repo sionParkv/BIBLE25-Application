@@ -5,7 +5,7 @@ import SearchBar from '../../section/search';
 import { useDispatch } from 'react-redux';
 import { Dispatch, SetStateAction, useEffect } from 'react';
 import { menuSlice } from '../../../provider/redux/slice';
-import { Linking, Share } from 'react-native';
+import { ImageBackground, Linking, Share } from 'react-native';
 import { marketUrl } from '../../../utils/define';
 
 export default function HomeHeaderLayout() {
@@ -90,12 +90,14 @@ export default function HomeHeaderLayout() {
           </Button>
         </HStack>
       </HStack>
-      <Box>
-        <SearchBar
-          placeholder="성경종합 검색. 검색어를 입력하세요."
-          buttonName="검색"
-          onPress={onSearch}
-        />
+      <Box style={{ backgroundColor: '#fff' }}>
+        <ImageBackground source={{ uri: 'https://t1.daumcdn.net/daumtop_deco/images/top/2022/rtn/bg_searchbar.png' }} /* resizeMode="cover" */ style={{ width: '100%', /* flexDirection: 'row', */  padding: 5, margin: 5 }}>
+          <SearchBar
+            placeholder="성경종합 검색. 검색어를 입력하세요."
+            buttonName="검색"
+            onPress={onSearch}
+          />
+        </ImageBackground>
       </Box>
     </>
   );

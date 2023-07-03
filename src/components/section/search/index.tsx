@@ -1,6 +1,8 @@
-import { Box, Button, HStack, Input } from 'native-base';
+import { Box, Button, HStack } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
+import { ImageBackground, Text, View } from 'react-native';
+import { TextInput, TouchableOpacity } from 'react-native';
 
 interface Props {
   placeholder: string;
@@ -13,27 +15,40 @@ export default function SearchBar({ placeholder, buttonName, onPress }: Props) {
   const [inputValue, setInputValue] = useState('');
 
   return (
-    <HStack minH={'42'}>
-      <Input
+
+    <HStack minH={'62'}
+    // borderStyle={'solid'}
+    // borderWidth={'2'}
+    // borderColor={'#595959'}
+    // borderColor={''}
+    >
+
+      <TextInput
         placeholder={placeholder}
-        borderStyle={'solid'}
-        borderWidth={'1'}
-        borderColor={color.status}
-        bg={color.white}
-        w="85%"
+        // borderStyle={'solid'}
+        // borderWidth={'1'}
+        // borderColor={color.status}
+        // bg={color.white}
+        style={{ width: '85%', borderWidth: 0, fontSize: 18, color: 'black', paddingLeft: 15 }}
+        // borderWidth={0}
+        // w="85%"
         value={inputValue}
-        size={13}
+        // size={13}
         onChangeText={(pre) => setInputValue(pre)}
       />
-      <Button
-        w="15%"
-        borderRadius={'none'}
-        fontWeight={900}
-        bg={color.bible}
+      <TouchableOpacity
+        style={{ width: '13%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+        // w="13%"
+        // // borderRadius={'none'}
+        // fontWeight={900}
+        // bg={'#fff'}
         onPress={() => onPress(inputValue, setInputValue)}
       >
-        {buttonName}
-      </Button>
+        <Text style={{ color: /* color.bible */'#9D9C9C', fontWeight: '700', fontSize: 18 }}>
+          {buttonName}
+        </Text>
+      </TouchableOpacity>
+
     </HStack>
   );
 }
