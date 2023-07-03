@@ -47,8 +47,6 @@ export default function BibleScreen() {
   });
   const { menuState, chapterState, textState } = useSelector(mapState);
 
-  console.log(menuState, 'menustate');
-
   const { route } = useNativeNavigation();
 
   const { Alert, onOpen: onWarringOpen } = useAlert({
