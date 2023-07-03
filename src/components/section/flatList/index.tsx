@@ -10,29 +10,35 @@ export default function BibleFlatList({ onPress }: Props) {
   const { color } = useBaseStyle();
 
   return (
-    <Box>
+    <Box paddingBottom={100}>
       <ScrollView>
-        {BibleStep.map((data, index) => (
-          <TouchableOpacity key={index * 11} onPress={() => onPress(index, 1)}>
-            <Box
-              borderBottomWidth="1"
-              _dark={{
-                borderColor: 'muted.50',
-              }}
-              borderColor={color.status}
-              bg={color.white}
-              pl={['0', '4']}
-              pr={['0', '5']}
-              py="2"
+        {BibleStep.map((data, index) => {
+          console.log(data.name);
+          return (
+            <TouchableOpacity
+              key={index * 11}
+              onPress={() => onPress(index, 1)}
             >
-              <HStack space={[2, 3]} justifyContent="space-between">
-                <Text fontSize="14px" marginLeft={2} fontWeight={600}>
-                  {data.name}
-                </Text>
-              </HStack>
-            </Box>
-          </TouchableOpacity>
-        ))}
+              <Box
+                borderBottomWidth="1"
+                _dark={{
+                  borderColor: 'muted.50'
+                }}
+                borderColor={color.status}
+                bg={color.white}
+                pl={['0', '4']}
+                pr={['0', '5']}
+                py="2"
+              >
+                <HStack space={[2, 3]} justifyContent="space-between">
+                  <Text fontSize="14px" marginLeft={2} fontWeight={600}>
+                    {data.name}
+                  </Text>
+                </HStack>
+              </Box>
+            </TouchableOpacity>
+          );
+        })}
       </ScrollView>
     </Box>
   );
