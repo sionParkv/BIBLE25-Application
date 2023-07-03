@@ -21,6 +21,7 @@ export default function FontSelectModal({ isOpen, onSave, onClose }: Props) {
           {FONT_LIST.map(({ name, origin }) => (
             <TouchableOpacity key={origin}>
               <Text size={14}>{name}</Text>
+
             </TouchableOpacity>
           ))}
         </Modal.Body>

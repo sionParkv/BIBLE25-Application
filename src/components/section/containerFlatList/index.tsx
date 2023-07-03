@@ -1,5 +1,6 @@
 import { useScrollToTop } from '@react-navigation/native';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+
 import {
   FlatList,
   FlatListProps,
@@ -24,7 +25,6 @@ const ContainerFlatList = ({
   ...rest
 }: Props) => {
   const scrollRef = useRef<FlatList>(null);
-  // useScrollToTop(scrollRef as any);
 
   const chapterState = useSelector(
     (state: combineType) => state.index
@@ -36,9 +36,12 @@ const ContainerFlatList = ({
       scrollRef.current.scrollToOffset({ offset: 0, animated: false });
   }, [chapterState]);
 
+
+
   return (
     <View style={[styles.container, style]}>
       <FlatList
+
         contentInsetAdjustmentBehavior="always"
         ref={scrollRef}
         contentContainerStyle={[styles.flexGrow, contentContainerStyle]}
