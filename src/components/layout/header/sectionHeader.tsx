@@ -63,8 +63,7 @@ function SectionHeaderLayout({
 
   const SnbComponent = () => {
     if (list && onPress) {
-      const width = 50; //100 / list.length;
-      console.log('llll', width);
+      const width = 100 / list.length;
 
       return (
         <HStack alignItems="center">
