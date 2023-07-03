@@ -50,7 +50,7 @@ export default function SettingScreen() {
 
   return (
     <>
-      <FontSelectModal isOpen={isOpen} onSave={() => {}} onClose={onClose} />
+      <FontSelectModal isOpen={isOpen} onClose={onClose} />
       <SectionHeaderLayout
         {...{
           name: '성경 환경 설정',
