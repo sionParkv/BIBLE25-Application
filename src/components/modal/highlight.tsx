@@ -1,4 +1,12 @@
-import { Button, HStack, IconButton, Input, KeyboardAvoidingView, Modal, Text } from 'native-base';
+import {
+  Button,
+  HStack,
+  IconButton,
+  Input,
+  KeyboardAvoidingView,
+  Modal,
+  Text
+} from 'native-base';
 import EntypoIcon from 'react-native-vector-icons/Entypo';
 import { useBaseStyle } from '../../hooks';
 import { memo, useEffect, useState } from 'react';
@@ -23,7 +31,7 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
 
   const mapState = (state: combineType) => ({
     chapterState: state.index as indexStateType,
-    textState: state.bible as bibleTextType,
+    textState: state.bible as bibleTextType
   });
 
   const { chapterState, textState } = useSelector(mapState);
@@ -59,7 +67,7 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
     padding: 0,
     w: 30,
     h: 30,
-    marginRight: 6,
+    marginRight: 6
   };
   /**
    * @cpt4567
@@ -76,19 +84,35 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
     };
 
     try {
-      if (type === '형광펜') {
+      if (type === '북마크') {
         value.forEach(({ jul, content }) => {
-          const find = markData.find((data: any) => data.jul === jul && data.type === 1);
+          const find = markData.find(
+            (data: any) => data.jul === jul && data.type === 1
+          );
           find
             ? bibleSetting.transaction((tx) => {
-                const updateSql = `${defineSQL(['color', 'is_time'], 'UPDATE', 'bible_setting', {
-                  WHERE: chapterState,
-                })} and JUL=${jul} and type = 1`;
+                const updateSql = `${defineSQL(
+                  ['color', 'is_time'],
+                  'UPDATE',
+                  'bible_setting',
+                  {
+                    WHERE: chapterState
+                  }
+                )} and JUL=${jul} and type = 1`;
                 tx.executeSql(updateSql, [color[lightColor], `${new Date()}`]);
               })
             : bibleSetting.transaction((tx) => {
                 const insertSql = defineSQL(
-                  ['book', 'jang', 'jul', 'bible', 'title', 'is_time', 'color', 'type'],
+                  [
+                    'book',
+                    'jang',
+                    'jul',
+                    'bible',
+                    'title',
+                    'is_time',
+                    'color',
+                    'type'
+                  ],
                   'INSERT',
                   'bible_setting',
                   {}
@@ -102,14 +126,16 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
                   content,
                   `${new Date()}`,
                   color[lightColor],
-                  1,
+                  1
                 ]);
               });
         });
         onReset();
       } else {
         value.forEach(({ jul, content }) => {
-          const find = markData.find((data: any) => data.jul === jul && data.type === 2);
+          const find = markData.find(
+            (data: any) => data.jul === jul && data.type === 2
+          );
 
           find
             ? bibleSetting.transaction((tx) => {
@@ -118,14 +144,27 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
                   'UPDATE',
                   'bible_setting',
                   {
-                    WHERE: chapterState,
+                    WHERE: chapterState
                   }
                 )} and JUL=${jul} and type = 2`;
-                tx.executeSql(updateSql, [color[lightColor], `${new Date()}`, text]);
+                tx.executeSql(updateSql, [
+                  color[lightColor],
+                  `${new Date()}`,
+                  text
+                ]);
               })
             : bibleSetting.transaction((tx) => {
                 const insertSql = defineSQL(
-                  ['book', 'jang', 'jul', 'bible', 'title', 'is_time', 'color', 'type'],
+                  [
+                    'book',
+                    'jang',
+                    'jul',
+                    'bible',
+                    'title',
+                    'is_time',
+                    'color',
+                    'type'
+                  ],
                   'INSERT',
                   'bible_setting',
                   {}
@@ -139,7 +178,7 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
                   text,
                   `${new Date()}`,
                   color[lightColor],
-                  2,
+                  2
                 ]);
               });
         });
@@ -157,15 +196,18 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
         setLightColor('');
       }}
     >
-      <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={statusBarHeight + 44}>
+      <KeyboardAvoidingView
+        behavior="padding"
+        keyboardVerticalOffset={statusBarHeight + 44}
+      >
         <Modal.Content>
           <Modal.CloseButton />
           <Modal.Header borderBottomColor={'#F5F5F5'}>{type}</Modal.Header>
 
           <Modal.Body borderBottomColor={'#F5F5F5'} margin={0}>
-            {type === '북마크' && (
+            {type === '형광펜' && (
               <Input
-                placeholder="북마크 이름 입력"
+                placeholder="형광펜 이름 입력"
                 height={'35px'}
                 marginBottom={1}
                 value={text}
@@ -265,19 +307,26 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
                 {...style}
                 bg={'none'}
                 onPress={() => onPress('')}
-                icon={<EntypoIcon color={color.gray5} name={'block'} size={30} />}
+                icon={
+                  <EntypoIcon color={color.gray5} name={'block'} size={30} />
+                }
                 _hover={{
-                  bg: color.white,
+                  bg: color.white
                 }}
                 _pressed={{
-                  bg: color.white,
+                  bg: color.white
                 }}
               />
             </HStack>
           </Modal.Body>
 
           <Modal.Footer borderTopColor={'#F5F5F5'} alignSelf={'baseline'}>
-            <Button bg={color.bible} width={'70px'} height={'40px'} onPress={onSavePress}>
+            <Button
+              bg={color.bible}
+              width={'70px'}
+              height={'40px'}
+              onPress={onSavePress}
+            >
               저장
             </Button>
             <Button
