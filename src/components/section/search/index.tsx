@@ -16,10 +16,12 @@ export default function SearchBar({ placeholder, buttonName, onPress }: Props) {
 
   return (
 
-    <HStack minH={'62'}
-    // borderStyle={'solid'}
-    // borderWidth={'2'}
-    // borderColor={'#595959'}
+    <HStack
+      // minH={'62'}
+      borderStyle={'solid'}
+      borderWidth={'2'}
+      borderColor={color.bible}
+      borderRadius={10}
     // borderColor={''}
     >
 
@@ -29,7 +31,7 @@ export default function SearchBar({ placeholder, buttonName, onPress }: Props) {
         // borderWidth={'1'}
         // borderColor={color.status}
         // bg={color.white}
-        style={{ width: '85%', borderWidth: 0, fontSize: 18, color: 'black', paddingLeft: 15 }}
+        style={{ width: '85%', borderWidth: 0, fontSize: 16, color: 'black', paddingLeft: 15 }}
         // borderWidth={0}
         // w="85%"
         value={inputValue}
@@ -44,7 +46,7 @@ export default function SearchBar({ placeholder, buttonName, onPress }: Props) {
         // bg={'#fff'}
         onPress={() => onPress(inputValue, setInputValue)}
       >
-        <Text style={{ color: /* color.bible */'#9D9C9C', fontWeight: '700', fontSize: 18 }}>
+        <Text style={{ color: color.bible/* '#9D9C9C' */, fontWeight: '700', fontSize: 16 }}>
           {buttonName}
         </Text>
       </TouchableOpacity>

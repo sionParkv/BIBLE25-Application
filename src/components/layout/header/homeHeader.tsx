@@ -7,6 +7,7 @@ import { Dispatch, SetStateAction, useEffect } from 'react';
 import { menuSlice } from '../../../provider/redux/slice';
 import { ImageBackground, Linking, Share } from 'react-native';
 import { marketUrl } from '../../../utils/define';
+import LinearGradient from 'react-native-linear-gradient';
 
 export default function HomeHeaderLayout() {
   const { navigation, route } = useNativeNavigation();
@@ -90,14 +91,12 @@ export default function HomeHeaderLayout() {
           </Button>
         </HStack>
       </HStack>
-      <Box style={{ backgroundColor: '#fff' }}>
-        <ImageBackground source={{ uri: 'https://t1.daumcdn.net/daumtop_deco/images/top/2022/rtn/bg_searchbar.png' }} /* resizeMode="cover" */ style={{ width: '100%', /* flexDirection: 'row', */  padding: 5, margin: 5 }}>
-          <SearchBar
-            placeholder="성경종합 검색. 검색어를 입력하세요."
-            buttonName="검색"
-            onPress={onSearch}
-          />
-        </ImageBackground>
+      <Box style={{ backgroundColor: '#fff', width: '100%', padding: 3 }}>
+        <SearchBar
+          placeholder="성경종합 검색. 검색어를 입력하세요."
+          buttonName="검색"
+          onPress={onSearch}
+        />
       </Box>
     </>
   );
