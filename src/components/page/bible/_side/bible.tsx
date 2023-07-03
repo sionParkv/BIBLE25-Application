@@ -18,10 +18,9 @@ import ContainerFlatList from '../../../section/containerFlatList';
 interface PropsType {
   jul: number;
   content: string;
-  scrollRef: FlatList;
 }
 
-function BibleSubPage({ BOOK, JANG, markData, scrollRef }: any) {
+function BibleSubPage({ BOOK, JANG, markData }: any) {
   const { color } = useBaseStyle();
   const dispatch = useDispatch();
   const [sqlNames, setSqlNames] = useState<string[]>(['krv']);
@@ -133,7 +132,6 @@ function BibleSubPage({ BOOK, JANG, markData, scrollRef }: any) {
         type="img"
       />
       <ContainerFlatList
-        style={{ backgroundColor: color.white }}
         data={data}
         renderItem={({ item }) => <ListItem item={item} />}
         keyExtractor={(item, index) => item + index}

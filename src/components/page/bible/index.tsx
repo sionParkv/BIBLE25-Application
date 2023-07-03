@@ -47,6 +47,8 @@ export default function BibleScreen() {
   });
   const { menuState, chapterState, textState } = useSelector(mapState);
 
+  console.log(menuState, 'menustate');
+
   const { route } = useNativeNavigation();
 
   const { Alert, onOpen: onWarringOpen } = useAlert({
@@ -123,7 +125,7 @@ export default function BibleScreen() {
           chapterState
         }}
       />
-      <SectionHeaderLayout
+      <SectionBibleHeaderLayout
         {...{
           ...(Object.keys(menuObject)[menuIndex] === '성경' && {
             bibleMenu: menuState
