@@ -26,11 +26,13 @@ import useAlert from '../../../hooks/modal/useAlert';
 import { isEmpty } from 'lodash';
 import { ScrollView } from 'react-native';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
+import { FlatList } from 'react-native';
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
   const { color } = useBaseStyle();
 
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<FlatList>(null);
+
   const [vectorType, setVectorType] = useState<'형광펜' | '북마크'>('형광펜');
   const [markData, setSetMarkData] = useState<any[]>([]);
   const { isOpen, onOpen, onClose } = useDisclose();
@@ -59,10 +61,6 @@ export default function BibleScreen() {
 
   const dispatch = useDispatch();
 
-  const onOffsetReset = () => {
-    scrollRef.current && scrollRef.current.scrollTo({ y: 0, animated: false });
-  };
-
   useEffect(() => {
     setTrigger((pre) => pre + 1);
   }, [route]);
@@ -74,20 +72,11 @@ export default function BibleScreen() {
     tigger &&
       fetchSql(bibleSetting, selectSql, []).then((res: any) => {
         setSetMarkData(res);
-        onOffsetReset();
       });
   }, [chapterState, tigger]);
 
   const menuObject: { [key: string]: JSX.Element } = {
-    ['성경']: (
-      <ScrollView
-        style={{ backgroundColor: color.white }}
-        scrollEventThrottle={1}
-        ref={scrollRef}
-      >
-        <BibleSubPage {...{ BOOK, JANG, markData }} />
-      </ScrollView>
-    ),
+    ['성경']: <BibleSubPage {...{ BOOK, JANG, markData, scrollRef }} />,
     ['스터디']: <StudySubPage />,
     ['핵심']: <CoreSubPage />,
     ['묵상']: <ContemplationSubPage />,

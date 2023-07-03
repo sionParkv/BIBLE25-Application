@@ -12,36 +12,29 @@ export default function PageBar() {
 
   const [read, setRead] = useState<boolean>(false);
 
-  const { BOOK, JANG } = useSelector((state: combineType) => state.index) as indexStateType;
+  const { BOOK, JANG } = useSelector(
+    (state: combineType) => state.index
+  ) as indexStateType;
 
   const dispatch = useDispatch();
 
   useEffect(() => {
     const settingSelectSql = `${defineSQL(['read'], 'SELECT', 'reading_table', {
-      WHERE: { BOOK: '?', JANG: '?' },
+      WHERE: { BOOK: '?', JANG: '?' }
     })}`;
 
-    /* const create = fetchSql(
-      bibleSetting,
-      'CREATE TABLE reading_table ( book INTEGER, jang INTEGER, read TEXT )',
-      []
+    fetchSql(bibleSetting, settingSelectSql, [BOOK, JANG], 0).then(
+      (res: any) => {
+        res !== undefined ? setRead(JSON.parse(res.read)) : setRead(false);
+      }
     );
-    create.catch(() => {
-      fetchSql(bibleSetting, settingSelectSql, [BOOK, JANG]).then((res: any) => {
-        console.log(res);
-      });
-    }); */
-
-    fetchSql(bibleSetting, settingSelectSql, [BOOK, JANG], 0).then((res: any) => {
-      res !== undefined ? setRead(JSON.parse(res.read)) : setRead(false);
-    });
 
     return () => {};
   }, [BOOK, JANG]);
 
   const onReadPress = async () => {
     const settingSelectSql = `${defineSQL(['read'], 'SELECT', 'reading_table', {
-      WHERE: { BOOK: '?', JANG: '?' },
+      WHERE: { BOOK: '?', JANG: '?' }
     })}`;
 
     const settingInserttSql = `${defineSQL(
@@ -51,15 +44,29 @@ export default function PageBar() {
       {}
     )}`;
 
-    const settingUpdatetSql = `${defineSQL(['read'], 'UPDATE', 'reading_table', {
-      WHERE: { BOOK, JANG },
-    })}`;
+    const settingUpdatetSql = `${defineSQL(
+      ['read'],
+      'UPDATE',
+      'reading_table',
+      {
+        WHERE: { BOOK, JANG }
+      }
+    )}`;
 
-    const result = await fetchSql(bibleSetting, settingSelectSql, [BOOK, JANG], 0);
+    const result = await fetchSql(
+      bibleSetting,
+      settingSelectSql,
+      [BOOK, JANG],
+      0
+    );
 
     result
       ? await fetchSql(bibleSetting, settingUpdatetSql, [String(!read)])
-      : await fetchSql(bibleSetting, settingInserttSql, [BOOK, JANG, String(!read)]);
+      : await fetchSql(bibleSetting, settingInserttSql, [
+          BOOK,
+          JANG,
+          String(!read)
+        ]);
     setRead(!read);
   };
 
@@ -70,21 +77,24 @@ export default function PageBar() {
       dispatch(
         indexSlice.actions.change({
           BOOK: Number(BOOK) - 1,
-          JANG: BibleStep[Number(BOOK) - 2].count,
+          JANG: BibleStep[Number(BOOK) - 2].count
         })
       );
       dispatch(bibleTextSlice.actions.reset());
     } else {
       dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
+
       dispatch(bibleTextSlice.actions.reset());
     }
   };
   const onPressNext = (number: number) => {
     if (number < BibleStep[Number(BOOK) - 1].count) {
       dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
+
       dispatch(bibleTextSlice.actions.reset());
     } else if (number >= BibleStep[Number(BOOK) - 1].count) {
       dispatch(indexSlice.actions.change({ BOOK: BOOK + 1, JANG: 1 }));
+
       dispatch(bibleTextSlice.actions.reset());
     } else {
     }
@@ -92,7 +102,7 @@ export default function PageBar() {
   return (
     <HStack
       w={'100%'}
-      h={20}
+      h={'20'}
       flexDirection={'row'}
       justifyContent={'space-between'}
       bg={color.white}
