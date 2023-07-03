@@ -91,6 +91,8 @@ export default function HomeScreen() {
   }, []);
 
   const onMessage = (event: any) => {
+    console.log(event);
+
     console.log('::test', event?.name);
     if (event?.key === 'billBoard') {
       navigation.navigate('WordScreen', {
