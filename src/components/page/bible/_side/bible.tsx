@@ -9,6 +9,7 @@ import { TouchableOpacity } from 'react-native';
 import { bibleTextSlice } from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 import ContainerFlatList from '../../../section/containerFlatList';
+import Highlighter from 'react-native-highlight-words';
 /**
  *
  * 성경 화면
@@ -53,10 +54,11 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     if (checked) {
       return {
         color: '#B23C0A',
-        // fontWeight: '700'
       };
     }
-    return {};
+    return {
+      color: color.black,
+    };
   };
 
   const onTextBgStyles = (jul: number): any => {
@@ -97,19 +99,19 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
             key={`biblekey_${item.jul}`}
             onPress={() => onTextSelect(item.jul, item.content)}
           >
-            <Text
-              fontFamily={fontState.fontName}
-              fontSize={fontState.size}
-              color={fontState.fontColor}
+            <Highlighter
+              highlightStyle={{ ...onTextBgStyles(item.jul) }}
+              searchWords={[`${item.content}`]}
+              textToHighlight={`${item.content}`}
               style={{
                 ...onTextStyles(item.jul),
-                ...onTextBgStyles(item.jul),
+                fontSize: fontState.size,
+                /*color: fontState.fontColor,*/
+                fontFamily: fontState.fontName,
               }}
-            >
-              {item.content}
-            </Text>
-            <RenderBookmarkIcon jul={item.jul} />
+            />
           </TouchableOpacity>
+          <RenderBookmarkIcon jul={item.jul} />
         </View>
       </>
     );
