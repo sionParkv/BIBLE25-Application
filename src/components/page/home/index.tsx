@@ -20,8 +20,12 @@ export default function HomeScreen() {
   const [exit, setExit] = useState(false);
 
   const { data } = useSwrMutate({
-    apiUrl: [api.POST_MARKET_NATIVE_HOME, api.POST_MARKET_NATIVE_HOME, api.POST_MARKET_NATIVE_HOME],
-    res: [{ page: 1 }, { page: 2 }, { page: 3 }],
+    apiUrl: [
+      api.POST_MARKET_NATIVE_HOME,
+      api.POST_MARKET_NATIVE_HOME,
+      api.POST_MARKET_NATIVE_HOME
+    ],
+    res: [{ page: 1 }, { page: 2 }, { page: 3 }]
   });
 
   const [uri] = useState<string>(process.env.WEB_WIEW_BASE_URL ?? '');
@@ -30,7 +34,9 @@ export default function HomeScreen() {
 
   const { isOpen, onOpen, onClose } = useDisclose();
 
-  const advertState = useSelector((state: combineType) => state.advert) as advertType;
+  const advertState = useSelector(
+    (state: combineType) => state.advert
+  ) as advertType;
 
   const dispatch = useDispatch();
 
@@ -94,7 +100,7 @@ export default function HomeScreen() {
     console.log('::test', event?.name);
     if (event?.key === 'billBoard') {
       navigation.navigate('WordScreen', {
-        data: { uri: event?.url, back: true },
+        data: { uri: event?.url, back: true }
       });
     } else if (event?.iconUrl) {
       navigation.navigate('CommonScreen', { data: event?.iconUrl });
@@ -126,8 +132,18 @@ export default function HomeScreen() {
       <HomeHeaderLayout />
       {!isNetWork && <Navigation />}
       {WebView}
-      <FirstModal data={data?.[1]?.data?.data} isOpen={isOpen} onClose={onClose} />
-      {exit && <FirstModal data={data?.[2]?.data?.data} isOpen={exit} onClose={exitApp} />}
+      <FirstModal
+        data={data?.[1]?.data?.data}
+        isOpen={isOpen}
+        onClose={onClose}
+      />
+      {exit && (
+        <FirstModal
+          data={data?.[2]?.data?.data}
+          isOpen={exit}
+          onClose={exitApp}
+        />
+      )}
       <FooterLayout />
     </>
   );
