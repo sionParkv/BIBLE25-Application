@@ -8,7 +8,7 @@ import {
   Image,
   Flex,
   Button,
-  Menu,
+  Menu
 } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
@@ -20,7 +20,12 @@ interface Props {
   onMenuChange: (index: number) => void;
   onBibleChange: (bible: '구약' | '신약') => void;
 }
-function ReadingHeaderLayout({ list, menuIndex, onMenuChange, onBibleChange }: Props) {
+function ReadingHeaderLayout({
+  list,
+  menuIndex,
+  onMenuChange,
+  onBibleChange
+}: Props) {
   const { color } = useBaseStyle();
   const { navigation } = useNativeNavigation();
   const [trigger] = useState(false);
@@ -35,7 +40,11 @@ function ReadingHeaderLayout({ list, menuIndex, onMenuChange, onBibleChange }: P
     <>
       <StatusBar barStyle="light-content" />
       <Box safeAreaTop bg={color.status} />
-      <VStack borderBottomWidth={'1'} borderBottomColor={color.status} bg={color.white}>
+      <VStack
+        borderBottomWidth={'1'}
+        borderBottomColor={color.status}
+        bg={color.white}
+      >
         <HStack
           alignItems="center"
           height={'60px'}
@@ -53,7 +62,7 @@ function ReadingHeaderLayout({ list, menuIndex, onMenuChange, onBibleChange }: P
             />
 
             <Text
-              fontSize="18"
+              fontSize="24"
               marginLeft={2}
               style={{ color: color.black }}
               fontFamily={'S-CoreDream-6Bold'}
@@ -91,7 +100,13 @@ function ReadingHeaderLayout({ list, menuIndex, onMenuChange, onBibleChange }: P
               key={name}
               onPress={() => onMenuChange(index)}
             >
-              <Text style={{ color: index === menuIndex ? color.white : color.black }}>{name}</Text>
+              <Text
+                style={{
+                  color: index === menuIndex ? color.white : color.black
+                }}
+              >
+                {name}
+              </Text>
             </Button>
           ))}
         </HStack>
