@@ -1,4 +1,5 @@
 import { Button, Modal, Text } from 'native-base';
+import { TouchableOpacity } from 'react-native';
 import { color } from '../../utils';
 
 interface Props {
@@ -30,17 +31,19 @@ export default function FontSelectModal({ isOpen, onSave, onClose }: Props) {
 
         <Modal.Body>
           {fontNames.map((data) => (
-            <Text key={data}>{data}</Text>
+            <TouchableOpacity key={data} style={{ marginBottom: 3 }}>
+              <Text size={14}>{data}</Text>
+            </TouchableOpacity>
           ))}
         </Modal.Body>
         <Modal.Footer borderTopWidth={0}>
           <Button.Group space={2}>
             <Button variant={'biblebtn'} color={color.white} onPress={onSave}>
-              {/*   <Text color={color.white}> */}선택{/* </Text> */}
+              <Text color={color.white}>선택</Text>
             </Button>
 
-            <Button variant="ghost" colorScheme="blueGray" onPress={onClose}>
-              취소
+            <Button variant={'grayRoundBtn'} onPress={onClose}>
+              <Text color={'#878787'}>취소</Text>
             </Button>
           </Button.Group>
         </Modal.Footer>
