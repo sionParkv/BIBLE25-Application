@@ -1,4 +1,4 @@
-import { Box, HStack, Text, VStack } from 'native-base';
+import { Text, View } from 'native-base';
 import { useBaseStyle } from '../../../../hooks';
 import PageBar from '../../../section/pagebar';
 import Advertisting from '../../../section/advertising';
@@ -8,11 +8,17 @@ import { memo, useEffect, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import { bibleTextSlice } from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
+import ContainerFlatList from '../../../section/containerFlatList';
 /**
  *
  * 성경 화면
  *
  */
+
+interface PropsType {
+  jul: number;
+  content: string;
+}
 
 function BibleSubPage({ BOOK, JANG, markData }: any) {
   const { color } = useBaseStyle();
@@ -21,12 +27,12 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
   const [data, setData] = useState<{ content: string; jul: number }[]>([]);
 
   const mapState = (state: combineType) => ({
-    /* advertState: state.advert as advertType, */
+    advertState: state.advert as advertType,
     textState: state.bible as bibleTextType,
     fontState: state.biblefont as fontStateType
   });
 
-  const { /*  advertState, */ textState, fontState } = useSelector(mapState);
+  const { advertState, textState, fontState } = useSelector(mapState);
 
   useEffect(() => {
     const dataSelectSql = `SELECT content, jul FROM bible_${BOOK} WHERE type in(${sqlNames
@@ -46,8 +52,8 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     const checked = textState.value.find((data: any) => data.jul === jul);
     if (checked) {
       return {
-        color: '#B23C0A',
-        fontWeight: '700'
+        color: '#B23C0A'
+        // fontWeight: '700'
       };
     }
     return {};
@@ -82,49 +88,57 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     );
   };
 
+  const ListItem = ({ item }: { item: PropsType }) => {
+    return (
+      <>
+        <View
+          style={{
+            flexDirection: 'row',
+            paddingLeft: 2,
+            paddingBottom: 10,
+            paddingTop: 4
+          }}
+        >
+          <Text style={{ color: color.bible }} marginRight={1} fontWeight={900}>
+            {item.jul}
+          </Text>
+          <TouchableOpacity
+            key={`biblekey_${item.jul}`}
+            onPress={() => onTextSelect(item.jul, item.content)}
+          >
+            <Text
+              fontFamily={fontState.fontName}
+              fontSize={fontState.size}
+              color={fontState.fontColor}
+              style={{
+                ...onTextStyles(item.jul),
+                ...onTextBgStyles(item.jul)
+              }}
+            >
+              {item.content}
+            </Text>
+            <RenderBookmarkIcon jul={item.jul} />
+          </TouchableOpacity>
+        </View>
+      </>
+    );
+  };
+
   return (
     <>
-      {/*  <Advertisting data={advertState[JANG - 1] as any} isValidating={false} type="img" /> */}
-
-      <Box
-        marginTop={4}
-        marginLeft={3}
-        w={'90%'}
-        backgroundColor={fontState.backgroundColor}
-      >
-        <VStack>
-          {data.map(({ content, jul }: any, index: number) => (
-            <TouchableOpacity
-              key={`biblekey_${index}`}
-              onPress={() => onTextSelect(jul, content)}
-            >
-              <HStack margin={1}>
-                <Text
-                  style={{ color: color.bible }}
-                  marginRight={1}
-                  fontWeight={900}
-                >
-                  {jul}
-                </Text>
-
-                <Text
-                  fontFamily={fontState.fontName}
-                  fontSize={fontState.size}
-                  color={fontState.fontColor}
-                  style={{
-                    ...onTextStyles(jul),
-                    ...onTextBgStyles(jul)
-                  }}
-                >
-                  {content}
-                </Text>
-                <RenderBookmarkIcon jul={jul} />
-              </HStack>
-            </TouchableOpacity>
-          ))}
-          <PageBar />
-        </VStack>
-      </Box>
+      <Advertisting
+        data={advertState[JANG - 1] as any}
+        isValidating={false}
+        type="img"
+      />
+      <ContainerFlatList
+        data={data}
+        renderItem={({ item }) => <ListItem item={item} />}
+        keyExtractor={(item, index) => item + index}
+        showsVerticalScrollIndicator={false}
+        showsHorizontalScrollIndicator={false}
+      />
+      <PageBar />
     </>
   );
 }

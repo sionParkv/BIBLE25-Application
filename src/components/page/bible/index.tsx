@@ -1,6 +1,6 @@
 import { useDisclose } from 'native-base';
 import FooterLayout from '../../layout/footer/footer';
-import SectionHeaderLayout from '../../layout/header/sectionHeader';
+import SectionBibleHeaderLayout from '../../layout/header/sectionHeader';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import BibleSubPage from './_side/bible';
 import StudySubPage from './_side/study';
@@ -41,6 +41,8 @@ export default function BibleScreen() {
   });
   const { menuState, chapterState, textState } = useSelector(mapState);
 
+  console.log(menuState, 'menustate');
+
   const { route } = useNativeNavigation();
 
   const { Alert, onOpen: onWarringOpen } = useAlert({
@@ -51,7 +53,7 @@ export default function BibleScreen() {
 
   const { BOOK, JANG } = chapterState;
 
-  const name = `${BibleStep[Number(BOOK) - 1].name} ${JANG}장`;
+  const bibleName = `${BibleStep[Number(BOOK) - 1].name} ${JANG}장`;
 
   const dispatch = useDispatch();
 
@@ -126,16 +128,16 @@ export default function BibleScreen() {
           pageName: '말씀 노트',
           menuState,
           textState,
-          verseName: name,
+          verseName: bibleName,
           chapterState
         }}
       />
-      <SectionHeaderLayout
+      <SectionBibleHeaderLayout
         {...{
           ...(Object.keys(menuObject)[menuIndex] === '성경' && {
             bibleMenu: menuState
           }),
-          name: name,
+          name: bibleName,
           type: 'drawer',
           darkmode: false,
           list: vector ? Object.keys(vectorObject) : Object.keys(menuObject),
