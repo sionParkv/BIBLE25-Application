@@ -1,4 +1,4 @@
-import { Box, Image, Modal, Text, View, useDisclose } from 'native-base';
+import { Box, Button, Image, Modal, Text, View, useDisclose } from 'native-base';
 import { useBaseStyle } from '../../hooks';
 import { StyleSheet } from 'react-native';
 import { isEmpty } from 'lodash';
@@ -19,7 +19,7 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
     <>
       {!isEmpty(data) && (
         <Modal isOpen={isOpen} onClose={onClose} zIndex={20}>
-          <Modal.Content height={'100%'} width={'100%'} zIndex={20}>
+          <Modal.Content minHeight={600} width={'100%'} /* paddingX={2} */ /* zIndex={20} */>
             <Modal.CloseButton />
             <Modal.Header borderBottomColor={'#F5F5F5'}>
               <Text fontSize={'18px'} fontWeight={500}>
@@ -35,7 +35,12 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
                 alt={'alt'}
               />
             </View>
-            <Box bg={'#ffff'} height={'40px'} />
+            {/* <Box bg={'#ffff'} height={'40px'} > */}
+            <Button borderRadius={0} height={'40px'} backgroundColor={'#2AC1BC'} onPress={onClose}>
+              닫기
+            </Button>
+            {/* </Box> */}
+
           </Modal.Content>
         </Modal>
       )}
