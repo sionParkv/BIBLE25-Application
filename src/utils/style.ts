@@ -198,3 +198,16 @@ export const color: { [key: string]: string } = {
   lightPurple: '#896BF3',
   lightPink: '#F98AFC'
 };
+
+export const FONT_LIST = [
+  { name: 'S-CoreDream-6Bold', origin: 'S-CoreDream-6Bold' },
+  { name: 'NanumMyeongjo', origin: 'NanumMyeongjo' },
+  { name: 'NanumBarunGothic', origin: 'NanumBarunGothic' },
+  { name: 'NanumGothic', origin: 'NanumGothic' },
+  { name: 'NanumBarunpenR', origin: 'NanumBarunpenR' },
+  { name: 'NanumPen', origin: 'NanumPen' }
+];
+
+export const BIBLE_MESSAGE = [
+  { kor: '성경 말씀을 선택해 주세요.', eng: 'Choice Bible' }
+];

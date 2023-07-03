@@ -16,12 +16,16 @@ import NoteModal from '../../modal/note';
 import { BibleStep } from '../../../utils/define';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 
-import { bibleSetting, defineSQL, fetchSql } from '../../../utils';
+import {
+  bibleSetting,
+  BIBLE_MESSAGE,
+  defineSQL,
+  fetchSql
+} from '../../../utils';
 import useAlert from '../../../hooks/modal/useAlert';
 import { isEmpty } from 'lodash';
 import { ScrollView } from 'react-native';
-import { BIBLE_MESSAGE } from './_constant/messge';
-
+import SectionHeaderLayout from '../../layout/header/sectionHeader';
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
   const { color } = useBaseStyle();
@@ -40,8 +44,6 @@ export default function BibleScreen() {
     textState: state.bible as bibleTextType
   });
   const { menuState, chapterState, textState } = useSelector(mapState);
-
-  console.log(menuState, 'menustate');
 
   const { route } = useNativeNavigation();
 
@@ -132,7 +134,7 @@ export default function BibleScreen() {
           chapterState
         }}
       />
-      <SectionBibleHeaderLayout
+      <SectionHeaderLayout
         {...{
           ...(Object.keys(menuObject)[menuIndex] === '성경' && {
             bibleMenu: menuState
