@@ -4,7 +4,7 @@ import { menuSlice } from '../../../provider/redux/slice';
 import { useNativeNavigation } from '../../../hooks';
 import useAlert from '../../../hooks/modal/useAlert';
 import { isEmpty } from 'lodash';
-import { BIBLE_MESSAGE } from '../../page/bible/_constant/messge';
+import { BIBLE_MESSAGE } from '../../../utils';
 
 export default function BibleMenu() {
   const stateMap = (state: combineType) => {

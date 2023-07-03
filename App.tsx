@@ -5,14 +5,15 @@ import ReduxProvider from './src/provider/redux/ReduxProvider';
 import { MessageParams, requestUserPermission } from './src/utils/firebase';
 import Toast from 'react-native-toast-message';
 
-import messaging, { FirebaseMessagingTypes } from '@react-native-firebase/messaging';
+import messaging, {
+  FirebaseMessagingTypes
+} from '@react-native-firebase/messaging';
 import { DisplayNotifee, SetBadgeNotifee } from './src/utils/notifee';
 
 // FbBackgrdMsgHandler();
 
 function App(): JSX.Element {
   useEffect(() => {
-    /* 임시 로직 정리 필요 */
     requestUserPermission();
     // FbDeviceHandler();
   }, []);

@@ -5,7 +5,7 @@ import Advertisting from '../../../section/advertising';
 import { useDispatch, useSelector } from 'react-redux';
 import { BibleNewDB, fetchSql } from '../../../../utils';
 import { memo, useEffect, useState } from 'react';
-import { TouchableOpacity } from 'react-native';
+import { FlatList, TouchableOpacity } from 'react-native';
 import { bibleTextSlice } from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 import ContainerFlatList from '../../../section/containerFlatList';

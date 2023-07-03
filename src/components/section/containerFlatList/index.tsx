@@ -1,5 +1,6 @@
 import { useScrollToTop } from '@react-navigation/native';
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+
 import {
   FlatList,
   FlatListProps,
@@ -9,6 +10,7 @@ import {
   View,
   ViewStyle
 } from 'react-native';
+import { useSelector } from 'react-redux';
 
 interface Props extends FlatListProps<any> {
   style?: StyleProp<ViewStyle>;
@@ -23,27 +25,23 @@ const ContainerFlatList = ({
   ...rest
 }: Props) => {
   const scrollRef = useRef<FlatList>(null);
-  // useScrollToTop(scrollRef as any);
 
-  const [refreshing, setRefreshing] = useState(false);
+  const chapterState = useSelector(
+    (state: combineType) => state.index
+  ) as indexStateType;
 
-  const handleRefresh = useCallback(async () => {
-    if (!onRefresh) {
-      return;
-    }
-    setRefreshing(true);
-    await onRefresh();
-    setRefreshing(false);
-  }, [onRefresh]);
+  useEffect(() => {
+    chapterState &&
+      scrollRef.current &&
+      scrollRef.current.scrollToOffset({ offset: 0, animated: false });
+  }, [chapterState]);
+
+
 
   return (
     <View style={[styles.container, style]}>
       <FlatList
-        refreshControl={
-          onRefresh && (
-            <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />
-          )
-        }
+
         contentInsetAdjustmentBehavior="always"
         ref={scrollRef}
         contentContainerStyle={[styles.flexGrow, contentContainerStyle]}
