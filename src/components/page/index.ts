@@ -7,3 +7,5 @@ export * from './hymn/index';
 export * from './biblestudy/index';
 export * from './words/index';
 export * from './reading/index';
+export * from './support/index';
+export * from './associate/index';

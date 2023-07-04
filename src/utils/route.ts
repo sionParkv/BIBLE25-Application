@@ -13,66 +13,76 @@ import MenuListScreen from '../components/page/menulist';
 import MenuDetailScreen from '../components/page/menudetail';
 import PreferencesScreen from '../components/page/prefer';
 import ManualScreen from '../components/page/manual';
+import AssociateScreen from '../components/page/associate';
+import SupportScreen from '../components/page/support';
 
 export const route = [
   {
     name: 'HomeScreen',
-    component: HomeScreen,
+    component: HomeScreen
   },
   {
     name: 'BibleScreen',
-    component: BibleScreen,
+    component: BibleScreen
   },
   {
     name: 'PhotoDetailScreen',
-    component: PhotoDetailScreen,
+    component: PhotoDetailScreen
   },
   {
     name: 'ChapterScreen',
-    component: ChapterScreen,
+    component: ChapterScreen
   },
   {
     name: 'SettingScreen',
-    component: SettingSrceen,
+    component: SettingSrceen
   },
   {
     name: 'HymnScreen',
-    component: HymnScreen,
+    component: HymnScreen
   },
   {
     name: 'BibleStudyScreen',
-    component: BibleStudyScreen,
+    component: BibleStudyScreen
   },
   {
     name: 'WordScreen',
-    component: WordScreen,
+    component: WordScreen
   },
   {
     name: 'CommonScreen',
-    component: CommonScreen,
+    component: CommonScreen
   },
   {
     name: 'ReadingBibleScreen',
-    component: ReadingBibleScreen,
+    component: ReadingBibleScreen
   },
   {
     name: 'ProgressScreen',
-    component: ProgressScreen,
+    component: ProgressScreen
   },
   {
     name: 'MenuListScreen',
-    component: MenuListScreen,
+    component: MenuListScreen
   },
   {
     name: 'MenuDetailScreen',
-    component: MenuDetailScreen,
+    component: MenuDetailScreen
   },
   {
     name: 'PreferencesScreen',
-    component: PreferencesScreen,
+    component: PreferencesScreen
   },
   {
     name: 'ManualScreen',
-    component: ManualScreen,
+    component: ManualScreen
   },
+  {
+    name: 'AssociateScreen',
+    component: AssociateScreen
+  },
+  {
+    name: 'SupportScreen',
+    component: SupportScreen
+  }
 ];
