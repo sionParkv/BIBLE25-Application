@@ -12,9 +12,10 @@ import { useIsFocused } from '@react-navigation/native';
 
 interface Props {
   chapterState: indexStateType;
+  sound: boolean;
 }
 
-function PlayFooterLayout({ chapterState }: Props) {
+function PlayFooterLayout({ chapterState, sound: sChecked }: Props) {
   const { color } = useBaseStyle();
 
   const [sound, setSound] = useState<Sound | null>(null);
@@ -137,77 +138,83 @@ function PlayFooterLayout({ chapterState }: Props) {
     const checked = BOOK && JANG;
     checked && onReset();
     !isFocused && onReset();
-  }, [BOOK, JANG, isFocused]);
+    sChecked === false && onReset();
+    console.log(sChecked);
+  }, [BOOK, JANG, isFocused, sChecked]);
 
   return (
-    <Box bg="white" width="100%" height={85} alignSelf="center">
-      {isloading && (
-        <VStack>
-          <Slider
-            w="100%"
-            value={currentTime}
-            minValue={0}
-            maxValue={totalDuration}
-            accessibilityLabel="sound"
-            onChange={onSliderValueChanged}
-            step={1}
-          >
-            <Slider.Track>
-              <Slider.FilledTrack bg={color.bible} />
-            </Slider.Track>
-          </Slider>
-          <Box flexDirection={'row'} justifyContent={'space-around'} w={'100%'}>
-            <Button
-              variant={'bibleoutlined'}
-              padding={1.4}
-              marginTop={2}
-              width={'50'}
-              textAlign={'center'}
-              height={7}
-              onPress={onAudioUp}
-            >
-              <Text color={color.bible} fontSize={12} fontWeight={700}>
-                {speed * 2} 배속
-              </Text>
-            </Button>
-            <TouchableOpacity
-              style={{ marginTop: 10 }}
-              onPress={() => onPressforward(Number(JANG) - 1)}
-            >
-              <FontAwesomeIcons name="step-backward" size={30} color={color.bible} />
-            </TouchableOpacity>
+    <>
+      {sChecked && (
+        <Box bg="white" width="100%" height={85} alignSelf="center">
+          {isloading && (
+            <VStack>
+              <Slider
+                w="100%"
+                value={currentTime}
+                minValue={0}
+                maxValue={totalDuration}
+                accessibilityLabel="sound"
+                onChange={onSliderValueChanged}
+                step={1}
+              >
+                <Slider.Track>
+                  <Slider.FilledTrack bg={color.bible} />
+                </Slider.Track>
+              </Slider>
+              <Box flexDirection={'row'} justifyContent={'space-around'} w={'100%'}>
+                <Button
+                  variant={'bibleoutlined'}
+                  padding={1.4}
+                  marginTop={2}
+                  width={'50'}
+                  textAlign={'center'}
+                  height={7}
+                  onPress={onAudioUp}
+                >
+                  <Text color={color.bible} fontSize={12} fontWeight={700}>
+                    {speed * 2} 배속
+                  </Text>
+                </Button>
+                <TouchableOpacity
+                  style={{ marginTop: 10 }}
+                  onPress={() => onPressforward(Number(JANG) - 1)}
+                >
+                  <FontAwesomeIcons name="step-backward" size={30} color={color.bible} />
+                </TouchableOpacity>
 
-            <TouchableOpacity onPress={onPlayPausePressed}>
-              <FontAwesomeIcons
-                name={isPlaying ? 'pause-circle' : 'play-circle'}
-                style={{ marginTop: 5 }}
-                size={40}
-                color={color.bible}
-              />
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={{ marginTop: 10 }}
-              onPress={() => onPressNext(Number(JANG) + 1)}
-            >
-              <FontAwesomeIcons name="step-forward" size={30} color={color.bible} />
-            </TouchableOpacity>
-            <Button
-              variant={'bibleoutlined'}
-              marginTop={2}
-              padding={1.4}
-              width={'50'}
-              textAlign={'center'}
-              height={7}
-              onPress={() => navigation.navigate('HymnScreen', {})}
-            >
-              <Text color={color.bible} fontSize={13} fontWeight={700}>
-                찬송가
-              </Text>
-            </Button>
-          </Box>
-        </VStack>
+                <TouchableOpacity onPress={onPlayPausePressed}>
+                  <FontAwesomeIcons
+                    name={isPlaying ? 'pause-circle' : 'play-circle'}
+                    style={{ marginTop: 5 }}
+                    size={40}
+                    color={color.bible}
+                  />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={{ marginTop: 10 }}
+                  onPress={() => onPressNext(Number(JANG) + 1)}
+                >
+                  <FontAwesomeIcons name="step-forward" size={30} color={color.bible} />
+                </TouchableOpacity>
+                <Button
+                  variant={'bibleoutlined'}
+                  marginTop={2}
+                  padding={1.4}
+                  width={'50'}
+                  textAlign={'center'}
+                  height={7}
+                  onPress={() => navigation.navigate('HymnScreen', {})}
+                >
+                  <Text color={color.bible} fontSize={13} fontWeight={700}>
+                    찬송가
+                  </Text>
+                </Button>
+              </Box>
+            </VStack>
+          )}
+        </Box>
       )}
-    </Box>
+    </>
   );
 }
 export default memo(PlayFooterLayout);

@@ -28,11 +28,10 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     advertState: state.advert as advertType,
     textState: state.bible as bibleTextType,
     fontState: state.biblefont as fontStateType,
-    namesState: state.translate as string[]
+    namesState: state.translate as string[],
   });
 
-  const { advertState, textState, fontState, namesState } =
-    useSelector(mapState);
+  const { advertState, textState, fontState, namesState } = useSelector(mapState);
 
   useEffect(() => {
     const dataSelectSql = `SELECT content, jul FROM bible_${BOOK} WHERE type in(${namesState
@@ -52,20 +51,18 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     const checked = textState.value.find((data: any) => data.jul === jul);
     if (checked) {
       return {
-        color: '#B23C0A'
+        color: '#B23C0A',
       };
     }
     return {
-      color: fontState.fontColor
+      color: fontState.fontColor,
     };
   };
 
   const onTextBgStyles = (jul: number): any => {
     if (markData.length === 0) return {};
 
-    const find = markData.find(
-      (data: any) => data.jul === jul && data.type === 2
-    );
+    const find = markData.find((data: any) => data.jul === jul && data.type === 2);
 
     if (!find) return {};
     return { backgroundColor: find.color };
@@ -74,19 +71,11 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
   const RenderBookmarkIcon = ({ jul }: { jul: number }) => {
     if (markData.length === 0) return <></>;
 
-    const find = markData.find(
-      (data: any) => data.jul === jul && data.type === 1
-    );
+    const find = markData.find((data: any) => data.jul === jul && data.type === 1);
 
     if (!find) return <></>;
 
-    return (
-      <FontAwesomeIcon
-        name="bookmark"
-        style={{ marginLeft: 2 }}
-        color={find.color}
-      />
-    );
+    return <FontAwesomeIcon name="bookmark" style={{ marginLeft: 2 }} color={find.color} />;
   };
 
   const ListItem = ({ item }: { item: PropsType }) => {
@@ -98,7 +87,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
             paddingLeft: 2,
             paddingBottom: 10,
             padding: 4,
-            width: '95%'
+            width: '95%',
           }}
         >
           <Text style={{ color: color.bible }} marginRight={1} fontWeight={900}>
@@ -117,7 +106,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
                 fontSize: fontState.size,
                 /*  color: fontState.fontColor, */
 
-                fontFamily: fontState.fontName
+                fontFamily: fontState.fontName,
               }}
             />
           </TouchableOpacity>
@@ -129,11 +118,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
 
   return (
     <>
-      <Advertisting
-        data={advertState[JANG - 1] as any}
-        isValidating={false}
-        type="img"
-      />
+      <Advertisting data={advertState[JANG - 1] as any} isValidating={false} type="img" />
       <ContainerFlatList
         style={{ backgroundColor: fontState.backgroundColor }}
         data={data}
