@@ -41,7 +41,7 @@ export default function SearchBar({ placeholder, buttonName, onPress }: Props) {
         onSubmitEditing={() => onPress(inputValue, setInputValue)}
       />
       <TouchableOpacity
-        style={{ width: '10%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+        style={{ width: '10%', display: 'flex', alignItems: 'center', justifyContent: 'center', marginRight: 10 }}
         // w="13%"
         // // borderRadius={'none'}
         // fontWeight={900}
