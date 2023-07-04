@@ -6,7 +6,12 @@ import { WithLocalSvg } from 'react-native-svg';
 import { useEffect, useState } from 'react';
 import ToggleSwitch from '../../section/toggle';
 import messaging from '@react-native-firebase/messaging';
-import { PERMISSIONS, check, openSettings, request } from 'react-native-permissions';
+import {
+  PERMISSIONS,
+  check,
+  openSettings,
+  request
+} from 'react-native-permissions';
 import { PermissionsAndroid, Platform } from 'react-native';
 import { FbGetFcmToken } from '../../../utils/firebase';
 import { api } from '../../../api/define';
@@ -42,7 +47,10 @@ export default function PreferencesScreen() {
         } else {
           await messaging().setAutoInitEnabled(true);
 
-          baseAxios.post(api.POST_APP_PUSH_FCM_TOKEN, { deviceId: token });
+          baseAxios.post(api.POST_APP_PUSH_FCM_TOKEN, {
+            deviceId: token,
+            pushyn: popAlarm ? 1 : 0
+          });
 
           setPopAlarm(true);
         }
@@ -81,13 +89,23 @@ export default function PreferencesScreen() {
           name: '환경설정',
           type: 'drawer',
           darkmode: false,
-          advertise: false,
+          advertise: false
         }}
       />
       <ScrollView bg={color.white}>
-        <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1} bg={color.white}>
+        <VStack
+          h={70}
+          borderBottomColor={color.status}
+          borderBottomWidth={1}
+          bg={color.white}
+        >
           <HStack>
-            <Box w={'15%'} flexDirection={'row'} justifyContent={'center'} alignSelf={'center'}>
+            <Box
+              w={'15%'}
+              flexDirection={'row'}
+              justifyContent={'center'}
+              alignSelf={'center'}
+            >
               <WithLocalSvg
                 width={22}
                 height={22}
@@ -116,9 +134,19 @@ export default function PreferencesScreen() {
             </Box>
           </HStack>
         </VStack>
-        <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1} bg={color.white}>
+        <VStack
+          h={70}
+          borderBottomColor={color.status}
+          borderBottomWidth={1}
+          bg={color.white}
+        >
           <HStack>
-            <Box w={'15%'} flexDirection={'row'} justifyContent={'center'} alignSelf={'center'}>
+            <Box
+              w={'15%'}
+              flexDirection={'row'}
+              justifyContent={'center'}
+              alignSelf={'center'}
+            >
               <WithLocalSvg
                 width={22}
                 height={22}
@@ -138,9 +166,19 @@ export default function PreferencesScreen() {
             </Box>
           </HStack>
         </VStack>
-        <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1} bg={color.white}>
+        <VStack
+          h={70}
+          borderBottomColor={color.status}
+          borderBottomWidth={1}
+          bg={color.white}
+        >
           <HStack>
-            <Box w={'15%'} flexDirection={'row'} justifyContent={'center'} alignSelf={'center'}>
+            <Box
+              w={'15%'}
+              flexDirection={'row'}
+              justifyContent={'center'}
+              alignSelf={'center'}
+            >
               <WithLocalSvg
                 width={22}
                 height={22}
@@ -157,9 +195,19 @@ export default function PreferencesScreen() {
             </Box>
           </HStack>
         </VStack>
-        <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1} bg={color.white}>
+        <VStack
+          h={70}
+          borderBottomColor={color.status}
+          borderBottomWidth={1}
+          bg={color.white}
+        >
           <HStack>
-            <Box w={'15%'} flexDirection={'row'} justifyContent={'center'} alignSelf={'center'}>
+            <Box
+              w={'15%'}
+              flexDirection={'row'}
+              justifyContent={'center'}
+              alignSelf={'center'}
+            >
               <WithLocalSvg
                 width={22}
                 height={22}

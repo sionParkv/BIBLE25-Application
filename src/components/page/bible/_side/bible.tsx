@@ -103,6 +103,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
               highlightStyle={{ ...onTextBgStyles(item.jul) }}
               searchWords={[`${item.content}`]}
               textToHighlight={`${item.content}`}
+
               style={{
                 ...onTextStyles(item.jul),
                 fontSize: fontState.size,
@@ -121,6 +122,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     <>
       <Advertisting data={advertState[JANG - 1] as any} isValidating={false} type="img" />
       <ContainerFlatList
+        style={{ backgroundColor: 'green' }}
         data={data}
         renderItem={({ item }) => <ListItem item={item} />}
         keyExtractor={(item, index) => item + index}

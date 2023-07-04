@@ -31,13 +31,13 @@ export default function FooterLayout() {
       route: 'HymnScreen'
     },
     {
-      name: '후원 상품',
+      name: '후원상품',
       open_img: require(`../../../assets/img/navbar_m04_on.png`),
       off_img: require(`../../../assets/img/navbar_m04_off.png`),
       url: 'https://kpuri.co.kr'
     },
     {
-      name: '후원 마트',
+      name: '후원마트',
       open_img: require(`../../../assets/img/navbar_m05_on.png`),
       off_img: require(`../../../assets/img/navbar_m05_off.png`),
       url: 'https://www.by1004.co.kr'

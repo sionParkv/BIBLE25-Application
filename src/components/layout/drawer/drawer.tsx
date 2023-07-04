@@ -82,7 +82,7 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
   return (
     <Box pt={['3', '3']}>
       {navigationData.map(({ name, svg, sub, route, menu }: any) => (
-        <Box key={name}>
+        <Box key={name} paddingTop={1}>
           <Pressable
             onPress={() => {
               sub ? setActive((pre) => !pre) : onMenuPress(route, name);

@@ -5,8 +5,9 @@ import SearchBar from '../../section/search';
 import { useDispatch } from 'react-redux';
 import { Dispatch, SetStateAction, useEffect } from 'react';
 import { menuSlice } from '../../../provider/redux/slice';
-import { Linking, Share } from 'react-native';
+import { ImageBackground, Linking, Share } from 'react-native';
 import { marketUrl } from '../../../utils/define';
+import LinearGradient from 'react-native-linear-gradient';
 
 export default function HomeHeaderLayout() {
   const { navigation, route } = useNativeNavigation();
@@ -90,7 +91,7 @@ export default function HomeHeaderLayout() {
           </Button>
         </HStack>
       </HStack>
-      <Box>
+      <Box style={{ backgroundColor: '#fff', width: '100%', padding: 3 }}>
         <SearchBar
           placeholder="성경종합 검색. 검색어를 입력하세요."
           buttonName="검색"
