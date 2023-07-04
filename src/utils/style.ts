@@ -211,3 +211,9 @@ export const FONT_LIST = [
 export const BIBLE_MESSAGE = [
   { kor: '성경 말씀을 선택해 주세요.', eng: 'Choice Bible' }
 ];
+
+export const APP_STORE_URL =
+  'https://play.google.com/store/apps/details?id=com.clsk.media&hl=ko-KR';
+
+export const FIREBASE_SEND_IMG =
+  'https://bible25-data.s3.ap-northeast-2.amazonaws.com/bible25_icon.png';

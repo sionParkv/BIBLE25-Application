@@ -1,18 +1,32 @@
 import notifee from '@notifee/react-native';
+import { FIREBASE_SEND_IMG } from './style';
 
-export async function DisplayNotifee(notification: { title: string; body: string }) {
+export async function DisplayNotifee(notification: {
+  title: string;
+  body: string;
+}) {
   const channelId = await notifee.createChannel({
     id: 'bible25',
-    name: 'bible25 Channel',
+    name: 'bible25 Channel'
   });
 
   await notifee.requestPermission();
 
+  // await notifee.displayNotification({
+  //   …notification,
+  //   android: {
+  //     channelId
+  //   }
+  // });
+
   await notifee.displayNotification({
-    ...notification,
+    title: `<b>${notification.title}</span>`,
+    subtitle: '23.07.04',
+    body: `${notification.body}`,
     android: {
       channelId,
-    },
+      largeIcon: FIREBASE_SEND_IMG
+    }
   });
 }
 
