@@ -50,16 +50,16 @@ export default function HomeScreen() {
 
   const backAction = () => {
     setExit(true);
-    /*   if (route.name === 'HomeScreen') {
+    if (route.name === 'HomeScreen') {
       Alert.alert('앱 종료', '앱을 종료하시겠습니까?', [
         {
           text: '취소',
           onPress: () => null,
-          style: 'cancel',
+          style: 'cancel'
         },
-        { text: '확인', onPress: () => BackHandler.exitApp() },
+        { text: '확인', onPress: () => BackHandler.exitApp() }
       ]);
-    } */
+    }
 
     return true;
   };
