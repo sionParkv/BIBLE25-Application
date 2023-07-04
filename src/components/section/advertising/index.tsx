@@ -1,9 +1,22 @@
-import { Box, Image, View, Pressable, Center, VStack, Skeleton, Button, Text } from 'native-base';
+import {
+  Box,
+  Image,
+  View,
+  Pressable,
+  Center,
+  VStack,
+  Skeleton,
+  Button,
+  Text
+} from 'native-base';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { Dimensions, Linking, Touchable, TouchableOpacity } from 'react-native';
 import { isEmpty } from 'lodash';
 import type { ICarouselInstance } from 'react-native-reanimated-carousel';
 import Carousel from 'react-native-reanimated-carousel';
+import { OpenMarketUrl } from '../../../utils';
+import { api } from '../../../api/define';
+import { useSwrMutate } from '../../../hooks';
 interface Props {
   data: AdvertistingDataType & {
     id: number;
@@ -19,19 +32,34 @@ function Advertisting({ data, type, isValidating }: Props) {
   // 해당 파트는 Api로 대체
   const windowWidth = Dimensions.get('window').width;
 
-  const renderItem = useCallback(({ item }: { item: { image: string; link: string } }) => {
-    return (
-      <Pressable key={item.image} onPress={() => Linking.openURL(item.link)}>
-        <Image
-          w={windowWidth}
-          h={'80px'}
-          resizeMode="stretch"
-          source={{ uri: item.image }}
-          alt={item.link}
-        />
-      </Pressable>
-    );
-  }, []);
+  const { mutate } = useSwrMutate({
+    apiUrl: api.POST_BANNER_CLICK,
+    res: { id: data.id }
+  });
+  const CallOpenUrl = (id: number, url: string) => {
+    mutate();
+    OpenMarketUrl(id, url);
+  };
+
+  const renderItem = useCallback(
+    ({ item }: { item: { image: string; link: string } }) => {
+      return (
+        <Pressable
+          key={item.image}
+          onPress={() => CallOpenUrl(data.id, data.link)}
+        >
+          <Image
+            w={windowWidth}
+            h={'80px'}
+            resizeMode="stretch"
+            source={{ uri: item.image }}
+            alt={item.link}
+          />
+        </Pressable>
+      );
+    },
+    []
+  );
 
   return (
     <Box alignItems="center">
@@ -39,7 +67,7 @@ function Advertisting({ data, type, isValidating }: Props) {
         <>
           {type === 'img' &&
             (!isValidating ? (
-              <TouchableOpacity onPress={() => Linking.openURL(data.link)}>
+              <TouchableOpacity onPress={() => CallOpenUrl(data.id, data.link)}>
                 <Image
                   w={windowWidth}
                   h={'80px'}
