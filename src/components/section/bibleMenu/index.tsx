@@ -1,16 +1,19 @@
 import { Image, HStack, Pressable } from 'native-base';
 import { useDispatch, useSelector } from 'react-redux';
 import { menuSlice } from '../../../provider/redux/slice';
-import { useNativeNavigation } from '../../../hooks';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import useAlert from '../../../hooks/modal/useAlert';
 import { isEmpty } from 'lodash';
 import { BIBLE_MESSAGE } from '../../../utils';
+import { WithLocalSvg } from 'react-native-svg';
 
 export default function BibleMenu() {
+  const { color } = useBaseStyle();
+
   const stateMap = (state: combineType) => {
     return {
       menuState: state.menu as menuStateType,
-      bibleTextState: state.bible as bibleTextType
+      bibleTextState: state.bible as bibleTextType,
     };
   };
 
@@ -41,18 +44,26 @@ export default function BibleMenu() {
   return (
     <>
       {Alert}
-      <HStack w={'30%'} marginBottom={1}>
+      <HStack w={'40%'} marginBottom={1}>
         <Pressable
           style={{ marginRight: 15 }}
           onPress={() => {
             onPress('sound');
           }}
         >
-          <Image
-            size={5}
-            source={require('../../../assets/img/sound.png')}
-            alt="sound"
-          />
+          {datas.sound ? (
+            <WithLocalSvg
+              width={22}
+              height={22}
+              asset={require(`../../../assets/svg/sound_on.svg`)}
+            />
+          ) : (
+            <WithLocalSvg
+              width={22}
+              height={22}
+              asset={require(`../../../assets/svg/sound_off.svg`)}
+            />
+          )}
         </Pressable>
 
         <Pressable
@@ -61,11 +72,19 @@ export default function BibleMenu() {
             onPress('vector');
           }}
         >
-          <Image
-            size={5}
-            source={require('../../../assets/img/vector.png')}
-            alt="vector"
-          />
+          {datas.vector ? (
+            <WithLocalSvg
+              width={22}
+              height={22}
+              asset={require(`../../../assets/svg/star_on.svg`)}
+            />
+          ) : (
+            <WithLocalSvg
+              width={22}
+              height={22}
+              asset={require(`../../../assets/svg/star_off.svg`)}
+            />
+          )}
         </Pressable>
 
         <Pressable
@@ -74,11 +93,19 @@ export default function BibleMenu() {
             onPress('note');
           }}
         >
-          <Image
-            size={5}
-            source={require('../../../assets/img/note.png')}
-            alt="note"
-          />
+          {datas.note ? (
+            <WithLocalSvg
+              width={22}
+              height={22}
+              asset={require(`../../../assets/svg/note_on.svg`)}
+            />
+          ) : (
+            <WithLocalSvg
+              width={22}
+              height={22}
+              asset={require(`../../../assets/svg/note_off.svg`)}
+            />
+          )}
         </Pressable>
         <Pressable
           style={{ marginRight: 15 }}
@@ -86,14 +113,15 @@ export default function BibleMenu() {
             onPress('setting');
           }}
         >
-          <Image
-            size={5}
-            source={require('../../../assets/img/setting.png')}
-            alt="setting"
+          <WithLocalSvg
+            color={color.bible}
+            width={22}
+            height={22}
+            asset={require('../../../assets/svg/setting_off.svg')}
           />
         </Pressable>
 
-        <Pressable
+        {/* <Pressable
           style={{ marginRight: 15 }}
           onPress={() => {
             onPress('search');
@@ -104,7 +132,7 @@ export default function BibleMenu() {
             source={require('../../../assets/img/search.png')}
             alt="search"
           />
-        </Pressable>
+        </Pressable> */}
       </HStack>
     </>
   );

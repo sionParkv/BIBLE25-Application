@@ -5,10 +5,11 @@ import Advertisting from '../../../section/advertising';
 import { useDispatch, useSelector } from 'react-redux';
 import { BibleNewDB, fetchSql } from '../../../../utils';
 import { memo, useEffect, useState } from 'react';
-import { FlatList, TouchableOpacity } from 'react-native';
+import { TouchableOpacity } from 'react-native';
 import { bibleTextSlice } from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 import ContainerFlatList from '../../../section/containerFlatList';
+import Highlighter from 'react-native-highlight-words';
 /**
  *
  * 성경 화면
@@ -29,7 +30,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
   const mapState = (state: combineType) => ({
     advertState: state.advert as advertType,
     textState: state.bible as bibleTextType,
-    fontState: state.biblefont as fontStateType
+    fontState: state.biblefont as fontStateType,
   });
 
   const { advertState, textState, fontState } = useSelector(mapState);
@@ -52,19 +53,18 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     const checked = textState.value.find((data: any) => data.jul === jul);
     if (checked) {
       return {
-        color: '#B23C0A'
-        // fontWeight: '700'
+        color: '#B23C0A',
       };
     }
-    return {};
+    return {
+      color: color.black,
+    };
   };
 
   const onTextBgStyles = (jul: number): any => {
     if (markData.length === 0) return {};
 
-    const find = markData.find(
-      (data: any) => data.jul === jul && data.type === 2
-    );
+    const find = markData.find((data: any) => data.jul === jul && data.type === 2);
 
     if (!find) return {};
     return { backgroundColor: find.color };
@@ -73,19 +73,11 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
   const RenderBookmarkIcon = ({ jul }: { jul: number }) => {
     if (markData.length === 0) return <></>;
 
-    const find = markData.find(
-      (data: any) => data.jul === jul && data.type === 1
-    );
+    const find = markData.find((data: any) => data.jul === jul && data.type === 1);
 
     if (!find) return <></>;
 
-    return (
-      <FontAwesomeIcon
-        name="bookmark"
-        style={{ marginLeft: 2 }}
-        color={find.color}
-      />
-    );
+    return <FontAwesomeIcon name="bookmark" style={{ marginLeft: 2 }} color={find.color} />;
   };
 
   const ListItem = ({ item }: { item: PropsType }) => {
@@ -96,7 +88,8 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
             flexDirection: 'row',
             paddingLeft: 2,
             paddingBottom: 10,
-            paddingTop: 4
+            padding: 4,
+            width: '95%',
           }}
         >
           <Text style={{ color: color.bible }} marginRight={1} fontWeight={900}>
@@ -106,20 +99,20 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
             key={`biblekey_${item.jul}`}
             onPress={() => onTextSelect(item.jul, item.content)}
           >
-            <Text
-              marginRight={3}
-              fontFamily={fontState.fontName}
-              fontSize={fontState.size}
-              color={fontState.fontColor}
+            <Highlighter
+              highlightStyle={{ ...onTextBgStyles(item.jul) }}
+              searchWords={[`${item.content}`]}
+              textToHighlight={`${item.content}`}
+
               style={{
                 ...onTextStyles(item.jul),
-                ...onTextBgStyles(item.jul)
+                fontSize: fontState.size,
+                /*color: fontState.fontColor,*/
+                fontFamily: fontState.fontName,
               }}
-            >
-              {item.content}
-            </Text>
-            <RenderBookmarkIcon jul={item.jul} />
+            />
           </TouchableOpacity>
+          <RenderBookmarkIcon jul={item.jul} />
         </View>
       </>
     );
@@ -127,11 +120,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
 
   return (
     <>
-      <Advertisting
-        data={advertState[JANG - 1] as any}
-        isValidating={false}
-        type="img"
-      />
+      <Advertisting data={advertState[JANG - 1] as any} isValidating={false} type="img" />
       <ContainerFlatList
         style={{ backgroundColor: 'green' }}
         data={data}

@@ -1,12 +1,4 @@
-import {
-  Box,
-  Button,
-  HStack,
-  IconButton,
-  StatusBar,
-  Text,
-  VStack
-} from 'native-base';
+import { Box, Button, HStack, IconButton, StatusBar, Text, VStack } from 'native-base';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import ChapterListBtn from '../../section/chapterListBtn';
@@ -35,7 +27,7 @@ function SectionHeaderLayout({
   darkmode,
   index: mIndex,
   bibleMenu,
-  onPress
+  onPress,
 }: Props) {
   const { color } = useBaseStyle();
 
@@ -93,7 +85,7 @@ function SectionHeaderLayout({
                       : color.gray1
                     : index === mIndex
                     ? color.white
-                    : color.gray1
+                    : color.gray1,
                 }}
                 fontSize={13}
               >
@@ -151,7 +143,7 @@ function SectionHeaderLayout({
             <Text
               marginLeft={2}
               style={{
-                color: darkmode ? color.white : color.black
+                color: darkmode ? color.white : color.black,
               }}
               fontSize="24"
               fontFamily={'S-CoreDream-6Bold'}
@@ -161,13 +153,11 @@ function SectionHeaderLayout({
             >
               {name}
             </Text>
-            {route.name === 'BibleScreen' && (
-              <ChapterListBtn onPress={onChapNavigate} />
-            )}
+            {route.name === 'BibleScreen' && <ChapterListBtn onPress={onChapNavigate} />}
           </HStack>
 
           {(bibleMenu || route.name === 'BibleScreen') && (
-            <HStack alignItems="center" minH={'25px'}>
+            <HStack alignItems="center" w={'100%'} minH={'25px'}>
               {route.name === 'BibleScreen' && <VerseListBtn />}
               {bibleMenu && <BibleMenu />}
             </HStack>
@@ -175,11 +165,7 @@ function SectionHeaderLayout({
         </VStack>
       </HStack>
       {bibleMenu?.option.search && (
-        <SearchBar
-          placeholder={'검색어를 입력하세요'}
-          buttonName={'검색'}
-          onPress={() => {}}
-        />
+        <SearchBar placeholder={'검색어를 입력하세요'} buttonName={'검색'} onPress={() => {}} />
       )}
       <SnbComponent />
     </>
