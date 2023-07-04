@@ -13,14 +13,17 @@ export default function ProgressScreen() {
           name: '진도현황',
           type: 'back',
           darkmode: false,
-          advertise: false,
           list: ['전체현황', '읽기현황', '듣기현황'],
           index: 0,
-          onPress(index) {},
+          onPress(index) {}
         }}
       />
       <Box bg={color.white} height={'80%'}>
-        <VStack h={'90px'} borderBottomColor={color.status} borderBottomWidth={1}>
+        <VStack
+          h={'90px'}
+          borderBottomColor={color.status}
+          borderBottomWidth={1}
+        >
           <HStack>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
@@ -28,7 +31,7 @@ export default function ProgressScreen() {
               </Text>
               <Progress
                 _filledTrack={{
-                  bg: color.bible,
+                  bg: color.bible
                 }}
                 w={'60%'}
                 value={3}
@@ -41,14 +44,24 @@ export default function ProgressScreen() {
               </Text>
             </Box>
 
-            <Box w={'15%'} height={'100%'} flex={1} justifyContent={'center'} alignSelf={'center'}>
+            <Box
+              w={'15%'}
+              height={'100%'}
+              flex={1}
+              justifyContent={'center'}
+              alignSelf={'center'}
+            >
               <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
                 0%
               </Text>
             </Box>
           </HStack>
         </VStack>
-        <VStack h={'90px'} borderBottomColor={color.status} borderBottomWidth={1}>
+        <VStack
+          h={'90px'}
+          borderBottomColor={color.status}
+          borderBottomWidth={1}
+        >
           <HStack>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
@@ -56,7 +69,7 @@ export default function ProgressScreen() {
               </Text>
               <Progress
                 _filledTrack={{
-                  bg: color.bible,
+                  bg: color.bible
                 }}
                 w={'60%'}
                 value={3}
@@ -69,14 +82,24 @@ export default function ProgressScreen() {
               </Text>
             </Box>
 
-            <Box w={'15%'} height={'100%'} flex={1} justifyContent={'center'} alignSelf={'center'}>
+            <Box
+              w={'15%'}
+              height={'100%'}
+              flex={1}
+              justifyContent={'center'}
+              alignSelf={'center'}
+            >
               <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
                 0%
               </Text>
             </Box>
           </HStack>
         </VStack>
-        <VStack h={'90px'} borderBottomColor={color.status} borderBottomWidth={1}>
+        <VStack
+          h={'90px'}
+          borderBottomColor={color.status}
+          borderBottomWidth={1}
+        >
           <HStack>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
@@ -84,7 +107,7 @@ export default function ProgressScreen() {
               </Text>
               <Progress
                 _filledTrack={{
-                  bg: color.bible,
+                  bg: color.bible
                 }}
                 w={'60%'}
                 value={3}
@@ -97,7 +120,13 @@ export default function ProgressScreen() {
               </Text>
             </Box>
 
-            <Box w={'15%'} height={'100%'} flex={1} justifyContent={'center'} alignSelf={'center'}>
+            <Box
+              w={'15%'}
+              height={'100%'}
+              flex={1}
+              justifyContent={'center'}
+              alignSelf={'center'}
+            >
               <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
                 0%
               </Text>

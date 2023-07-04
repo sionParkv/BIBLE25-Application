@@ -12,7 +12,6 @@ import {
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { Dimensions, Linking, Touchable, TouchableOpacity } from 'react-native';
 import { isEmpty } from 'lodash';
-import type { ICarouselInstance } from 'react-native-reanimated-carousel';
 import Carousel from 'react-native-reanimated-carousel';
 import { OpenMarketUrl } from '../../../utils';
 import { api } from '../../../api/define';

@@ -24,26 +24,27 @@ interface PropsType {
 function BibleSubPage({ BOOK, JANG, markData }: any) {
   const { color } = useBaseStyle();
   const dispatch = useDispatch();
-  const [sqlNames, setSqlNames] = useState<string[]>(['krv']);
   const [data, setData] = useState<{ content: string; jul: number }[]>([]);
-
   const mapState = (state: combineType) => ({
     advertState: state.advert as advertType,
     textState: state.bible as bibleTextType,
-    fontState: state.biblefont as fontStateType
+    fontState: state.biblefont as fontStateType,
+    namesState: state.translate as string[]
+
   });
 
-  const { advertState, textState, fontState } = useSelector(mapState);
+  const { advertState, textState, fontState, namesState } =
+    useSelector(mapState);
 
   useEffect(() => {
-    const dataSelectSql = `SELECT content, jul FROM bible_${BOOK} WHERE type in(${sqlNames
+    const dataSelectSql = `SELECT content, jul FROM bible_${BOOK} WHERE type in(${namesState
       .map((val) => (val = "'" + val + "'"))
-      .join(',')})  and jang =${JANG} order by jul ASC`;
+      .join(',')})  and jang =${JANG} order by jul ,sequence ASC`;
 
     fetchSql(BibleNewDB, dataSelectSql, []).then((res: any) => {
       setData(res);
     });
-  }, [BOOK, JANG]);
+  }, [BOOK, JANG, namesState]);
 
   console.log(fontState.fontName);
 
@@ -118,7 +119,8 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
               style={{
                 ...onTextStyles(item.jul),
                 fontSize: fontState.size,
-                color: fontState.fontColor,
+                /*  color: fontState.fontColor, */
+
                 fontFamily: fontState.fontName
               }}
             />

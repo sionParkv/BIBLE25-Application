@@ -4,6 +4,7 @@ type combineType = {
   bible: bibleTextType;
   advert: advertType;
   biblefont: fontStateType;
+  translate: stirng[];
 };
 
 type menuStateType = {

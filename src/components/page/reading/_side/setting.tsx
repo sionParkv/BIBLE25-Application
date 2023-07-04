@@ -1,4 +1,13 @@
-import { Box, Button, Center, HStack, Progress, Text, VStack, useDisclose } from 'native-base';
+import {
+  Box,
+  Button,
+  Center,
+  HStack,
+  Progress,
+  Text,
+  VStack,
+  useDisclose
+} from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
 import Calender from '../../../section/calendar';
 import { useState } from 'react';
@@ -13,9 +22,12 @@ export default function SettingSidePage({}: Props) {
 
   const [conclusion, setConclusion] = useState<string>();
 
-  const [calendarState, setCalenderState] = useState<{ start: string; end: string }>({
+  const [calendarState, setCalenderState] = useState<{
+    start: string;
+    end: string;
+  }>({
     start: dayjs(new Date()).format('YYYY년 MM월DD일'),
-    end: dayjs(new Date()).format('YYYY년 MM월DD일'),
+    end: dayjs(new Date()).format('YYYY년 MM월DD일')
   });
 
   const onDateChange = (date: string) => {};
@@ -39,8 +51,20 @@ export default function SettingSidePage({}: Props) {
               </Text>
             </Box>
 
-            <Box w={'15%'} height={'100%'} flex={1} justifyContent={'center'} alignSelf={'center'}>
-              <Button padding={0} w={20} h={10} bg={color.bible} onPress={onOpen}>
+            <Box
+              w={'15%'}
+              height={'100%'}
+              flex={1}
+              justifyContent={'center'}
+              alignSelf={'center'}
+            >
+              <Button
+                padding={0}
+                w={20}
+                h={10}
+                bg={color.bible}
+                onPress={onOpen}
+              >
                 날짜 선택
               </Button>
             </Box>
@@ -58,8 +82,20 @@ export default function SettingSidePage({}: Props) {
               </Text>
             </Box>
 
-            <Box w={'15%'} height={'100%'} flex={1} justifyContent={'center'} alignSelf={'center'}>
-              <Button padding={0} w={20} h={10} bg={color.bible} onPress={onOpen}>
+            <Box
+              w={'15%'}
+              height={'100%'}
+              flex={1}
+              justifyContent={'center'}
+              alignSelf={'center'}
+            >
+              <Button
+                padding={0}
+                w={20}
+                h={10}
+                bg={color.bible}
+                onPress={onOpen}
+              >
                 날짜 선택
               </Button>
             </Box>
@@ -72,7 +108,11 @@ export default function SettingSidePage({}: Props) {
           </Text>
         </Box>
 
-        <VStack h={'90px'} borderBottomColor={color.status} borderBottomWidth={1}>
+        <VStack
+          h={'90px'}
+          borderBottomColor={color.status}
+          borderBottomWidth={1}
+        >
           <HStack>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
@@ -80,7 +120,7 @@ export default function SettingSidePage({}: Props) {
               </Text>
               <Progress
                 _filledTrack={{
-                  bg: color.bible,
+                  bg: color.bible
                 }}
                 w={'60%'}
                 value={3}
@@ -93,7 +133,13 @@ export default function SettingSidePage({}: Props) {
               </Text>
             </Box>
 
-            <Box w={'15%'} height={'100%'} flex={1} justifyContent={'center'} alignSelf={'center'}>
+            <Box
+              w={'15%'}
+              height={'100%'}
+              flex={1}
+              justifyContent={'center'}
+              alignSelf={'center'}
+            >
               <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
                 70%
               </Text>
@@ -101,7 +147,11 @@ export default function SettingSidePage({}: Props) {
           </HStack>
         </VStack>
 
-        <VStack h={'90px'} borderBottomColor={color.status} borderBottomWidth={1}>
+        <VStack
+          h={'90px'}
+          borderBottomColor={color.status}
+          borderBottomWidth={1}
+        >
           <HStack>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
@@ -111,7 +161,7 @@ export default function SettingSidePage({}: Props) {
                 value={3}
                 w={'60%'}
                 _filledTrack={{
-                  bg: color.bible,
+                  bg: color.bible
                 }}
                 marginTop={3}
                 marginLeft={3}
@@ -122,7 +172,13 @@ export default function SettingSidePage({}: Props) {
               </Text>
             </Box>
 
-            <Box w={'15%'} height={'100%'} flex={1} justifyContent={'center'} alignSelf={'center'}>
+            <Box
+              w={'15%'}
+              height={'100%'}
+              flex={1}
+              justifyContent={'center'}
+              alignSelf={'center'}
+            >
               <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
                 70%
               </Text>
@@ -136,7 +192,11 @@ export default function SettingSidePage({}: Props) {
           </Text>
         </Box>
 
-        <VStack h={'90px'} borderBottomColor={color.status} borderBottomWidth={1}>
+        <VStack
+          h={'90px'}
+          borderBottomColor={color.status}
+          borderBottomWidth={1}
+        >
           <HStack>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
@@ -146,7 +206,7 @@ export default function SettingSidePage({}: Props) {
                 value={0}
                 w={'60%'}
                 _filledTrack={{
-                  bg: color.bible,
+                  bg: color.bible
                 }}
                 marginTop={3}
                 marginLeft={3}
@@ -157,14 +217,24 @@ export default function SettingSidePage({}: Props) {
               </Text>
             </Box>
 
-            <Box w={'15%'} height={'100%'} flex={1} justifyContent={'center'} alignSelf={'center'}>
+            <Box
+              w={'15%'}
+              height={'100%'}
+              flex={1}
+              justifyContent={'center'}
+              alignSelf={'center'}
+            >
               <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
                 0%
               </Text>
             </Box>
           </HStack>
         </VStack>
-        <VStack h={'90px'} borderBottomColor={color.status} borderBottomWidth={1}>
+        <VStack
+          h={'90px'}
+          borderBottomColor={color.status}
+          borderBottomWidth={1}
+        >
           <HStack>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
@@ -174,7 +244,7 @@ export default function SettingSidePage({}: Props) {
                 value={0}
                 w={'60%'}
                 _filledTrack={{
-                  bg: color.bible,
+                  bg: color.bible
                 }}
                 marginTop={3}
                 marginLeft={3}
@@ -185,7 +255,13 @@ export default function SettingSidePage({}: Props) {
               </Text>
             </Box>
 
-            <Box w={'15%'} height={'100%'} flex={1} justifyContent={'center'} alignSelf={'center'}>
+            <Box
+              w={'15%'}
+              height={'100%'}
+              flex={1}
+              justifyContent={'center'}
+              alignSelf={'center'}
+            >
               <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
                 0%
               </Text>
@@ -193,7 +269,13 @@ export default function SettingSidePage({}: Props) {
           </HStack>
         </VStack>
         <Center>
-          <Button w={'80%'} h={10} bg={color.bible} marginBottom={2} onPress={onNavigate}>
+          <Button
+            w={'80%'}
+            h={10}
+            bg={color.bible}
+            marginBottom={2}
+            onPress={onNavigate}
+          >
             진도현황
           </Button>
           <Button
@@ -203,6 +285,7 @@ export default function SettingSidePage({}: Props) {
             marginBottom={6}
             borderColor={color.status}
             borderWidth={'1'}
+            padding={2}
           >
             <Text color={color.gray8}>설정초기화</Text>
           </Button>

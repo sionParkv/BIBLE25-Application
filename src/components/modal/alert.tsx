@@ -8,7 +8,13 @@ interface Props {
   onClose: () => void;
 }
 
-const Alert = ({ open, title, content, onSave, onClose }: Props): JSX.Element => {
+const Alert = ({
+  open,
+  title,
+  content,
+  onSave,
+  onClose
+}: Props): JSX.Element => {
   return (
     <Modal isOpen={open} onClose={onClose}>
       <Modal.Content maxWidth="400px">
@@ -23,9 +29,11 @@ const Alert = ({ open, title, content, onSave, onClose }: Props): JSX.Element =>
         <Modal.Footer borderTopWidth={0}>
           <Button.Group space={2}>
             <Button variant="ghost" colorScheme="blueGray" onPress={onClose}>
-              Cancel
+              확인
             </Button>
-            <>{onSave !== undefined && <Button onPress={onSave}>Save</Button>}</>
+            <>
+              {onSave !== undefined && <Button onPress={onSave}>Save</Button>}
+            </>
           </Button.Group>
         </Modal.Footer>
       </Modal.Content>

@@ -13,8 +13,10 @@ import MenuListScreen from '../components/page/menulist';
 import MenuDetailScreen from '../components/page/menudetail';
 import PreferencesScreen from '../components/page/prefer';
 import ManualScreen from '../components/page/manual';
+import TranslateScreen from '../components/page/translate';
 import AssociateScreen from '../components/page/associate';
 import SupportScreen from '../components/page/support';
+
 
 export const route = [
   {
@@ -76,6 +78,10 @@ export const route = [
   {
     name: 'ManualScreen',
     component: ManualScreen
+  },
+  {
+    name: 'TranslateScreen',
+    component: TranslateScreen
   },
   {
     name: 'AssociateScreen',

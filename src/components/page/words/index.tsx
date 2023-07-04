@@ -42,8 +42,7 @@ export default function WordScreen() {
           {...{
             name: '',
             type: 'back',
-            darkmode: false,
-            advertise: false,
+            darkmode: false
           }}
         />
       )}

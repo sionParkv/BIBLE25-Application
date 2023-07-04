@@ -88,8 +88,7 @@ export default function PreferencesScreen() {
         {...{
           name: '환경설정',
           type: 'drawer',
-          darkmode: false,
-          advertise: false
+          darkmode: false
         }}
       />
       <ScrollView bg={color.white}>

@@ -55,8 +55,7 @@ export default function SettingScreen() {
         {...{
           name: '성경 환경 설정',
           type: 'back',
-          darkmode: false,
-          advertise: false
+          darkmode: false
         }}
       />
       <ScrollView>
