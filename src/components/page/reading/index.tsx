@@ -14,7 +14,7 @@ export default function ReadingBibleScreen() {
 
   const { data: imgData, isValidating } = useSwrMutate({
     apiUrl: api.POST_MARKET_NATIVE_HOME,
-    res: { page: 301 },
+    res: { page: 301 }
   });
 
   const HandleTestamentChange = (bible: '구약' | '신약') => {
@@ -32,11 +32,15 @@ export default function ReadingBibleScreen() {
           list: ['읽기표', '듣기표', '설정'],
           menuIndex,
           onMenuChange,
-          onBibleChange: HandleTestamentChange,
+          onBibleChange: HandleTestamentChange
         }}
       />
       <ScrollView>
-        <Advertisting data={imgData?.[0]} isValidating={isValidating} type="img" />
+        <Advertisting
+          data={imgData?.[0]}
+          isValidating={isValidating}
+          type="img"
+        />
 
         {menuIndex === 0 && <ReadingSidePage testament={testament} />}
         {menuIndex === 2 && <SettingSidePage />}
