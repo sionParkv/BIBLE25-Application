@@ -8,6 +8,7 @@ import { PERMISSIONS, check, request } from 'react-native-permissions';
 import { baseAxios } from '../api';
 import { api } from '../api/define';
 import Geolocation from 'react-native-geolocation-service';
+import { CheckUpgradeYN } from './market';
 
 export const MessageParams = (
   remoteMessage: FirebaseMessagingTypes.RemoteMessage
@@ -107,10 +108,39 @@ export async function requestUserPermission() {
   else if (Platform.OS === 'android') {
     androidReqPermission();
     requestUserLocation();
+    const isCheck = CheckUpgradeYN(); // promise
+    console.log('::test', isCheck);
   } else if (Platform.OS === 'ios') {
     iosRequestPermission();
   }
 }
+
+// export function fetchSql(
+//   db: SQLite.SQLiteDatabase,
+//   sql: string,
+//   machingData: any[],
+//   item?: number
+// ): Promise<any> {
+//   return new Promise((resolve: any, reject) => {
+//     db.transaction(
+//       (tx) => {
+//         // Apply query optimization techniques
+//         tx.executeSql(sql, machingData, (tx, results) => {
+//           const { rows } = results;
+
+//           if (item !== undefined) {
+//             resolve(rows.item(item));
+//           } else {
+//             resolve(rows.raw());
+//           }
+//         });
+//       },
+//       (error) => {
+//         reject(error);
+//       }
+//     );
+//   });
+// }
 
 export const FbGetFcmToken = async () => {
   const fcmToken = await messaging().getToken();
