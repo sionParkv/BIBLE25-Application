@@ -102,10 +102,12 @@ export default function PageBar() {
   return (
     <HStack
       w={'100%'}
-      h={'20'}
+      h={'10'}
       flexDirection={'row'}
       justifyContent={'space-between'}
-      bg={color.white}
+      //bg={color.white}
+      bg={'rgba(255, 255, 255, 0.1)'}
+      //opacity={0.5}
     >
       <IconButton
         onPress={() => onPressforward(Number(JANG) - 1)}

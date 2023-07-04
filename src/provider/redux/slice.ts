@@ -77,7 +77,7 @@ export const fontSlice = createSlice({
     changeFont: (state, action) => {
       const { name, fontName } = action.payload;
       state.name = name;
-      state.name = fontName;
+      state.fontName = fontName;
     },
 
     changeSize: (state, action) => {
