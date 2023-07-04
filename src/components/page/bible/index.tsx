@@ -9,17 +9,19 @@ import QaSubPage from './_side/qa';
 import PhotoSubPage from './_side/photo';
 import { useDispatch, useSelector } from 'react-redux';
 import PlayFooterLayout from '../../layout/footer/playFooter';
-import { menuSlice } from '../../../provider/redux/slice';
+import { bibleTextSlice, menuSlice } from '../../../provider/redux/slice';
 import HighLightModal from '../../modal/highlight';
 import NoteModal from '../../modal/note';
 import { BibleStep } from '../../../utils/define';
 import { useNativeNavigation } from '../../../hooks';
-
 import { bibleSetting, BIBLE_MESSAGE, fetchSql } from '../../../utils';
 import useAlert from '../../../hooks/modal/useAlert';
 import { isEmpty } from 'lodash';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
-import { FlatList } from 'react-native';
+import { FlatList, Share } from 'react-native';
+import Clipboard from '@react-native-clipboard/clipboard';
+import { Toast } from 'react-native-toast-message/lib/src/Toast';
+
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
 
@@ -78,10 +80,40 @@ export default function BibleScreen() {
 
   const vectorObject: { [key: string]: (index: number) => void } = {
     ['공유']: () => {
-      console.log('공유');
+      const onShare = () => {
+        const copy = textState.value.map(
+          ({ content, jul }) => `${jul} ${content}`
+        );
+        Share.share({
+          message: `${copy}`
+        });
+        dispatch(bibleTextSlice.actions.reset());
+      };
+
+      isEmpty(textState.value) ? onWarringOpen() : onShare();
     },
     ['복사']: () => {
-      console.log('복사');
+      const onCopy = () => {
+        try {
+          const copy = textState.value.map(
+            ({ content, jul }) => `${jul} ${content}`
+          );
+          Clipboard.setString(`${copy}`);
+          Toast.show({
+            type: 'success',
+            text1: '복사했습니다.'
+          });
+          dispatch(bibleTextSlice.actions.reset());
+        } catch (error) {
+          Toast.show({
+            type: 'error',
+            text1: '실패했습니다.'
+          });
+          console.log(error);
+        }
+      };
+
+      isEmpty(textState.value) ? onWarringOpen() : onCopy();
     },
     ['북마크']: () => {
       setVectorType('북마크');
