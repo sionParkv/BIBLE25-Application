@@ -20,9 +20,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { baseAxios } from '../../../api';
 import { advertSlice } from '../../../provider/redux/slice';
 import { isEmpty } from 'lodash';
+import ExitModal from '../../modal/exit';
 export default function HomeScreen() {
-  const [exit, setExit] = useState(false);
-
+  const [exit, setExit] = useState<boolean>(false);
   const { data } = useSwrMutate({
     apiUrl: [
       api.POST_MARKET_NATIVE_HOME,
@@ -31,6 +31,8 @@ export default function HomeScreen() {
     ],
     res: [{ page: 1 }, { page: 2 }, { page: 3 }]
   });
+
+  console.log(data?.[2]?.data?.data?.[0]?.image);
 
   const [uri] = useState<string>(process.env.WEB_WIEW_BASE_URL ?? '');
 
@@ -46,19 +48,12 @@ export default function HomeScreen() {
 
   const exitApp = () => {
     BackHandler.exitApp();
+    setExit(false);
   };
 
   const backAction = () => {
-    setExit(true);
     if (route.name === 'HomeScreen') {
-      Alert.alert('앱 종료', '앱을 종료하시겠습니까?', [
-        {
-          text: '취소',
-          onPress: () => null,
-          style: 'cancel'
-        },
-        { text: '확인', onPress: () => BackHandler.exitApp() }
-      ]);
+      setExit(true);
     }
 
     return true;
@@ -94,9 +89,10 @@ export default function HomeScreen() {
         dispatch(advertSlice.actions.in(result.data.data));
       })();
     }
-
     BackHandler.addEventListener('hardwareBackPress', backAction);
-    //  return () => {};
+    return () => {
+      BackHandler.removeEventListener('hardwareBackPress', backAction);
+    };
   }, []);
 
   const onMessage = (event: any) => {
@@ -132,6 +128,7 @@ export default function HomeScreen() {
   return (
     <>
       <HomeHeaderLayout />
+
       {!isNetWork && <Navigation />}
       {WebView}
       <FirstModal
@@ -139,13 +136,11 @@ export default function HomeScreen() {
         isOpen={isOpen}
         onClose={onClose}
       />
-      {exit && (
-        <FirstModal
-          data={data?.[2]?.data?.data}
-          isOpen={exit}
-          onClose={exitApp}
-        />
-      )}
+      <ExitModal
+        data={data?.[2]?.data?.data?.[0]?.image}
+        isOpen={exit}
+        onClose={exitApp}
+      />
       <FooterLayout />
     </>
   );

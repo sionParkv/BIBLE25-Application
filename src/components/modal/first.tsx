@@ -1,4 +1,12 @@
-import { Box, Button, Image, Modal, Text, View, useDisclose } from 'native-base';
+import {
+  Box,
+  Button,
+  Image,
+  Modal,
+  Text,
+  View,
+  useDisclose
+} from 'native-base';
 import { useBaseStyle } from '../../hooks';
 import { StyleSheet } from 'react-native';
 import { isEmpty } from 'lodash';
@@ -18,8 +26,11 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
   return (
     <>
       {!isEmpty(data) && (
-        <Modal isOpen={isOpen} onClose={onClose} display={'flex'}>
-          <Modal.Content minHeight={700} width={'100%'} /* paddingX={2} */ /* zIndex={20} */>
+        <Modal isOpen={isOpen} onClose={onClose} zIndex={20}>
+          <Modal.Content
+            minHeight={600}
+            width={'100%'} /* paddingX={2} */ /* zIndex={20} */
+          >
             <Modal.CloseButton />
             <Modal.Header borderBottomColor={'#F5F5F5'}>
               <Text fontSize={'18px'} fontWeight={500}>
@@ -31,13 +42,19 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
                 // width={'100%'}
                 height={'100%'}
                 source={{
-                  uri: data?.[0]?.image,
+                  uri: data?.[0]?.image
                 }}
                 // style={styles.webview}
                 alt={'alt'}
               />
             </View>
-            <Button borderRadius={0} height={'40px'} backgroundColor={'#2AC1BC'} onPress={onClose}>
+            {/* <Box bg={'#ffff'} height={'40px'} > */}
+            <Button
+              borderRadius={0}
+              height={'40px'}
+              backgroundColor={'#2AC1BC'}
+              onPress={onClose}
+            >
               닫기
             </Button>
             {/* </Box> */}
@@ -50,10 +67,9 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-
+    flex: 1
   },
   webview: {
-    flex: 1,
-  },
+    flex: 1
+  }
 });
