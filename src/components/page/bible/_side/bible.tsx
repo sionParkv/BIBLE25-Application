@@ -117,7 +117,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
               style={{
                 ...onTextStyles(item.jul),
                 fontSize: fontState.size,
-                /*color: fontState.fontColor,*/
+                /*  color: fontState.fontColor, */
                 fontFamily: fontState.fontName
               }}
             />
@@ -136,7 +136,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
         type="img"
       />
       <ContainerFlatList
-        style={{ backgroundColor: 'green' }}
+        style={{ backgroundColor: fontState.backgroundColor }}
         data={data}
         renderItem={({ item }) => <ListItem item={item} />}
         keyExtractor={(item, index) => item + index}

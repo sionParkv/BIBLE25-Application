@@ -16,7 +16,6 @@ export default function FontSelectModal({ isOpen, onClose }: Props) {
   ) as fontStateType;
 
   const [index, setIndex] = useState<number>();
-
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -35,7 +34,7 @@ export default function FontSelectModal({ isOpen, onClose }: Props) {
       dispatch(
         fontSlice.actions.changeFont({
           name: FONT_LIST[index].name,
-          fontName: FONT_LIST[index].name
+          fontName: FONT_LIST[index].origin
         })
       );
       onClose();

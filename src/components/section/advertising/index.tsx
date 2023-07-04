@@ -12,7 +12,6 @@ import {
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { Dimensions, Linking, Touchable, TouchableOpacity } from 'react-native';
 import { isEmpty } from 'lodash';
-import type { ICarouselInstance } from 'react-native-reanimated-carousel';
 import Carousel from 'react-native-reanimated-carousel';
 import { OpenMarketUrl } from '../../../utils';
 import { api } from '../../../api/define';
@@ -34,8 +33,9 @@ function Advertisting({ data, type, isValidating }: Props) {
 
   const { mutate } = useSwrMutate({
     apiUrl: api.POST_BANNER_CLICK,
-    res: { id: data?.id }
+    res: { id: data.id ?? 0 }
   });
+
   const CallOpenUrl = (id: number, url: string) => {
     mutate();
     OpenMarketUrl(id, url);
