@@ -63,7 +63,7 @@ export default function FooterLayout() {
       borderTopRadius={10}
       bg="white"
       width="100%"
-      height={95}
+      height={75}
       alignSelf="center"
     >
       <HStack justifyContent={'space-around'}>
@@ -85,7 +85,7 @@ export default function FooterLayout() {
                   color: route === routeName ? color.bible : color.gray9
                 }}
                 fontFamily={'S-CoreDream-6Bold'}
-                fontSize={'16px'}
+                fontSize={'10px'}
                 textAlign={'center'}
               >
                 {name}
