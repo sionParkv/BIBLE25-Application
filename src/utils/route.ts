@@ -17,7 +17,6 @@ import TranslateScreen from '../components/page/translate';
 import AssociateScreen from '../components/page/associate';
 import SupportScreen from '../components/page/support';
 
-
 export const route = [
   {
     name: 'HomeScreen',
