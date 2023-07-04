@@ -34,7 +34,7 @@ function Advertisting({ data, type, isValidating }: Props) {
 
   const { mutate } = useSwrMutate({
     apiUrl: api.POST_BANNER_CLICK,
-    res: { id: data.id }
+    res: { id: data?.id }
   });
   const CallOpenUrl = (id: number, url: string) => {
     mutate();

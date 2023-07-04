@@ -33,7 +33,6 @@ export default function ChapterScreen() {
           name: '목차 선택',
           type: 'back',
           darkmode: false,
-          advertise: false,
           list: ['성경', '장'],
           index: menuIndex,
           onPress: () => {}

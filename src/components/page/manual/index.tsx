@@ -10,8 +10,7 @@ export default function ManualScreen() {
         {...{
           name: '사용설명서',
           type: 'drawer',
-          darkmode: false,
-          advertise: false,
+          darkmode: false
         }}
       />
       <ScrollView>

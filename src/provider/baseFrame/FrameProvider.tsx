@@ -13,6 +13,15 @@ export const FrameProvider = ({ children }: FrameProviderProps) => {
 
   const theme = extendTheme({
     components: {
+      Checkbox: {
+        baseStyle: {
+          _checked: {
+            bg: '#2AC1BC',
+            borderWidth: 0,
+            padding: 1
+          }
+        }
+      },
       Button: {
         variants: {
           bibleoutlined: {

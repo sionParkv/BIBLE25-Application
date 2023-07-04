@@ -1,6 +1,5 @@
 import { useDisclose } from 'native-base';
 import FooterLayout from '../../layout/footer/footer';
-import SectionBibleHeaderLayout from '../../layout/header/sectionHeader';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import BibleSubPage from './_side/bible';
 import StudySubPage from './_side/study';
@@ -14,22 +13,15 @@ import { menuSlice } from '../../../provider/redux/slice';
 import HighLightModal from '../../modal/highlight';
 import NoteModal from '../../modal/note';
 import { BibleStep } from '../../../utils/define';
-import { useBaseStyle, useNativeNavigation } from '../../../hooks';
+import { useNativeNavigation } from '../../../hooks';
 
-import {
-  bibleSetting,
-  BIBLE_MESSAGE,
-  defineSQL,
-  fetchSql
-} from '../../../utils';
+import { bibleSetting, BIBLE_MESSAGE, fetchSql } from '../../../utils';
 import useAlert from '../../../hooks/modal/useAlert';
 import { isEmpty } from 'lodash';
-import { ScrollView } from 'react-native';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import { FlatList } from 'react-native';
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
-  const { color } = useBaseStyle();
 
   const scrollRef = useRef<FlatList>(null);
 
@@ -123,7 +115,7 @@ export default function BibleScreen() {
           chapterState
         }}
       />
-      <SectionBibleHeaderLayout
+      <SectionHeaderLayout
         {...{
           ...(Object.keys(menuObject)[menuIndex] === '성경' && {
             bibleMenu: menuState
@@ -135,8 +127,7 @@ export default function BibleScreen() {
           index: menuIndex,
           onPress: vector
             ? (index: number) => Object.values(vectorObject)[index](index)
-            : (index: number) => setMenuIndex(index),
-          advertise: false
+            : (index: number) => setMenuIndex(index)
         }}
       />
 

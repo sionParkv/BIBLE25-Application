@@ -380,8 +380,7 @@ export default function MenuListScreen() {
         {...{
           name: route.params?.name ?? '',
           type: 'drawer',
-          darkmode: false,
-          advertise: false
+          darkmode: false
         }}
       />
       <ScrollView bg={color.white}>

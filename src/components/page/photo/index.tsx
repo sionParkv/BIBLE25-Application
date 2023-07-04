@@ -3,7 +3,11 @@ import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import { Animated } from 'react-native';
 import React, { useState, useRef, createRef, useEffect } from 'react';
-import { PanGestureHandler, PinchGestureHandler, State } from 'react-native-gesture-handler';
+import {
+  PanGestureHandler,
+  PinchGestureHandler,
+  State
+} from 'react-native-gesture-handler';
 import useWebview from '../../../hooks/webview/useWebview';
 import { useIsFocused } from '@react-navigation/native';
 
@@ -24,7 +28,7 @@ export default function PhotoDetailScreen() {
 
   return (
     <>
-      <SectionHeaderLayout {...{ name, type: 'back', darkmode: true, advertise: false }} />
+      <SectionHeaderLayout {...{ name, type: 'back', darkmode: true }} />
       {WebView}
     </>
   );
