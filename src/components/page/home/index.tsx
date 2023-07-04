@@ -7,15 +7,19 @@ import useWebview from '../../../hooks/webview/useWebview';
 import { useNativeNavigation, useSwrMutate } from '../../../hooks';
 import { api } from '../../../api/define';
 import FirstModal from '../../modal/first';
-import { Alert, BackHandler, Linking, Share } from 'react-native';
+import {
+  Alert,
+  BackHandler,
+  Linking,
+  PermissionsAndroid,
+  Share
+} from 'react-native';
 import SplashScreen from 'react-native-splash-screen';
 import { createSqls } from '../../../utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { baseAxios } from '../../../api';
 import { advertSlice } from '../../../provider/redux/slice';
 import { isEmpty } from 'lodash';
-import { useNavigationState } from '@react-navigation/native';
-
 export default function HomeScreen() {
   const [exit, setExit] = useState(false);
 
@@ -92,14 +96,10 @@ export default function HomeScreen() {
     }
 
     BackHandler.addEventListener('hardwareBackPress', backAction);
-
     //  return () => {};
   }, []);
 
   const onMessage = (event: any) => {
-    console.log(event);
-
-    console.log('::test', event?.name);
     if (event?.key === 'billBoard') {
       navigation.navigate('WordScreen', {
         data: { uri: event?.url, back: true }

@@ -107,6 +107,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
             onPress={() => onTextSelect(item.jul, item.content)}
           >
             <Text
+              marginRight={3}
               fontFamily={fontState.fontName}
               fontSize={fontState.size}
               color={fontState.fontColor}
@@ -132,6 +133,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
         type="img"
       />
       <ContainerFlatList
+        style={{ backgroundColor: 'green' }}
         data={data}
         renderItem={({ item }) => <ListItem item={item} />}
         keyExtractor={(item, index) => item + index}

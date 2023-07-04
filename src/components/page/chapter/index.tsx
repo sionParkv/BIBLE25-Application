@@ -17,7 +17,14 @@ export default function ChapterScreen() {
     setMenuIndex(active);
   };
 
-  const menuObject = [<BibleFlatList onPress={onPressBook} />, <NumberList count={BibleStep[selectBook].count} bookNumber={selectBook + 1} setActive={setMenuIndex} />]
+  const menuObject = [
+    <BibleFlatList onPress={onPressBook} />,
+    <NumberList
+      count={BibleStep[selectBook].count}
+      bookNumber={selectBook + 1}
+      setActive={setMenuIndex}
+    />
+  ];
 
   return (
     <>
@@ -29,7 +36,7 @@ export default function ChapterScreen() {
           advertise: false,
           list: ['성경', '장'],
           index: menuIndex,
-          onPress: () => { },
+          onPress: () => {}
         }}
       />
       <Box
