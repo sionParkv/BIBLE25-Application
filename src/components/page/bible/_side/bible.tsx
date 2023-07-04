@@ -30,6 +30,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     textState: state.bible as bibleTextType,
     fontState: state.biblefont as fontStateType,
     namesState: state.translate as string[]
+
   });
 
   const { advertState, textState, fontState, namesState } =
@@ -44,6 +45,8 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
       setData(res);
     });
   }, [BOOK, JANG, namesState]);
+
+  console.log(fontState.fontName);
 
   const onTextSelect = (jul: number, content: string) => {
     dispatch(bibleTextSlice.actions.innerData({ jul, content }));
@@ -117,6 +120,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
                 ...onTextStyles(item.jul),
                 fontSize: fontState.size,
                 /*  color: fontState.fontColor, */
+
                 fontFamily: fontState.fontName
               }}
             />

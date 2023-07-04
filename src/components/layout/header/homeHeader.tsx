@@ -1,4 +1,12 @@
-import { Box, Button, HStack, IconButton, Image, StatusBar, Text } from 'native-base';
+import {
+  Box,
+  Button,
+  HStack,
+  IconButton,
+  Image,
+  StatusBar,
+  Text
+} from 'native-base';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import SearchBar from '../../section/search';
@@ -8,6 +16,8 @@ import { menuSlice } from '../../../provider/redux/slice';
 import { ImageBackground, Linking, Share } from 'react-native';
 import { marketUrl } from '../../../utils/define';
 import LinearGradient from 'react-native-linear-gradient';
+import { APP_STORE_URL } from '../../../utils';
+import AssociateScreen from '../../page/associate';
 
 export default function HomeHeaderLayout() {
   const { navigation, route } = useNativeNavigation();
@@ -28,11 +38,14 @@ export default function HomeHeaderLayout() {
 
   const onShare = () => {
     Share.share({
-      message: 'https://play.google.com/store/apps/details?id=com.clsk.media&hl=ko-KR',
+      message: APP_STORE_URL
     });
   };
 
-  const onSearch = (data: string, setInputValue: Dispatch<SetStateAction<string>>) => {
+  const onSearch = (
+    data: string,
+    setInputValue: Dispatch<SetStateAction<string>>
+  ) => {
     !!data && navigation.navigate('CommonScreen', { data: `search/${data}` });
     setInputValue('');
   };
@@ -42,7 +55,14 @@ export default function HomeHeaderLayout() {
       <StatusBar barStyle="light-content" />
       <Box safeAreaTop bg={color.status} />
 
-      <HStack bg="white" px="2" py="1" justifyContent="space-between" alignItems="center" w="100%">
+      <HStack
+        bg="white"
+        px="2"
+        py="1"
+        justifyContent="space-between"
+        alignItems="center"
+        w="100%"
+      >
         <HStack alignItems="center">
           <IconButton
             borderRadius="full"
@@ -65,27 +85,46 @@ export default function HomeHeaderLayout() {
             bg={'none'}
             variant={'unstyled'}
             height={'auto'}
-            onPress={() => Linking.openURL(marketUrl['마트'])}
+            //onPress={() => Linking.openURL(marketUrl['제휴'])}
+            onPress={() => navigation.navigate('AssociateScreen', {})}
           >
-            <Image size={6} source={require('../../../assets/img/mart_icon.png')} alt="1" />
-            <Text fontSize="10" textAlign={'center'}>
-              마트
+            <Image
+              size={8}
+              source={require('../../../assets/img/associate_icon.png')}
+              alt="1"
+            />
+            <Text fontSize="12" textAlign={'center'}>
+              제휴
             </Text>
           </Button>
           <Button
             bg={'none'}
             variant={'unstyled'}
             height={'auto'}
-            onPress={() => Linking.openURL(marketUrl['후원마트'])}
+            // onPress={() => Linking.openURL(marketUrl['후원마트'])}
+            onPress={() => navigation.navigate('SupportScreen', {})}
           >
-            <Image size={6} source={require('../../../assets/img/love_icon.png')} alt="2" />
-            <Text fontSize="10" textAlign={'center'}>
+            <Image
+              size={8}
+              source={require('../../../assets/img/love_icon.png')}
+              alt="2"
+            />
+            <Text fontSize="12" textAlign={'center'}>
               후원
             </Text>
           </Button>
-          <Button bg={'none'} variant={'unstyled'} height={'auto'} onPress={onShare}>
-            <Image size={6} source={require('../../../assets/img/like_icon.png')} alt="3" />
-            <Text fontSize="10" textAlign={'center'}>
+          <Button
+            bg={'none'}
+            variant={'unstyled'}
+            height={'auto'}
+            onPress={onShare}
+          >
+            <Image
+              size={8}
+              source={require('../../../assets/img/like_icon.png')}
+              alt="3"
+            />
+            <Text fontSize="12" textAlign={'center'}>
               추천
             </Text>
           </Button>
