@@ -23,10 +23,17 @@ function ReadingSidePage({ testament }: Props) {
   const dispatch = useDispatch();
 
   const biblelist =
-    testament === '구약' ? BibleStep.slice(0, 39) : BibleStep.slice(39, BibleStep.length);
+    testament === '구약'
+      ? BibleStep.slice(0, 39)
+      : BibleStep.slice(39, BibleStep.length);
 
   useEffect(() => {
-    const settingSelectSql = `${defineSQL(['*'], 'SELECT', 'reading_table', {})}`;
+    const settingSelectSql = `${defineSQL(
+      ['*'],
+      'SELECT',
+      'reading_table',
+      {}
+    )}`;
 
     fetchSql(bibleSetting, settingSelectSql, []).then((res: any) => {
       setReadState(res);
@@ -35,19 +42,22 @@ function ReadingSidePage({ testament }: Props) {
     return () => {};
   }, []);
 
+  console.log(readState);
+
   const onReadStyle = (book: number, jang: number) => {
     const checked =
-      !isEmpty(readState) && readState.find((data) => data.book === book && data.jang === jang);
+      !isEmpty(readState) &&
+      readState.find((data) => data.book === book && data.jang === jang);
 
     if (checked) {
       return {
         bg: color.bible,
-        color: color.white,
+        color: color.white
       };
     } else {
       return {
         bg: color.white,
-        color: color.black,
+        color: color.black
       };
     }
   };
@@ -66,16 +76,25 @@ function ReadingSidePage({ testament }: Props) {
   );
 }
 
-export default memo(ReadingSidePage);
-
 const LaLaLa = ({ title, count, index }: any) => {
   const { color } = useBaseStyle();
 
   return (
-    <Center bg={'#fff'} borderBottomColor={color.status} borderBottomWidth={2} paddingBottom={3}>
-      <Text fontSize={'18px'} fontWeight={'bold'} marginTop={5} marginBottom={5}>
+    <Center
+      bg={'#fff'}
+      borderBottomColor={color.status}
+      borderBottomWidth={2}
+      paddingBottom={3}
+    >
+      <Text
+        fontSize={'18px'}
+        fontWeight={'bold'}
+        marginTop={5}
+        marginBottom={5}
+      >
         {title}
       </Text>
+
       <View>
         <ReturnEl count={count} index={index} />
         {false && <ReturnE2 count={count} index={index} />}
@@ -83,3 +102,5 @@ const LaLaLa = ({ title, count, index }: any) => {
     </Center>
   );
 };
+
+export default memo(ReadingSidePage);

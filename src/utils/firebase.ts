@@ -46,7 +46,6 @@ export async function requestUserLocation() {
           lat: position.coords.latitude.toString(),
           lon: position.coords.longitude.toString()
         });
-        console.log('허용', position);
       },
       (error) => {
         console.log(error.code, error.message);
@@ -69,7 +68,6 @@ export async function requestUserPermission() {
         deviceId: token,
         pushyn: 1
       });
-      console.log('허용');
 
       // // result === 'denied' &&
       // request(platformPermissions)

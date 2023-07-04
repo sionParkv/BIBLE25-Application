@@ -1,6 +1,5 @@
 import { Text, View } from 'native-base';
 import { useBaseStyle } from '../../../../hooks';
-import PageBar from '../../../section/pagebar';
 import Advertisting from '../../../section/advertising';
 import { useDispatch, useSelector } from 'react-redux';
 import { BibleNewDB, fetchSql } from '../../../../utils';
@@ -143,7 +142,6 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
       />
-      <PageBar />
     </>
   );
 }

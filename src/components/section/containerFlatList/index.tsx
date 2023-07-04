@@ -4,13 +4,13 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   FlatList,
   FlatListProps,
-  RefreshControl,
   StyleProp,
   StyleSheet,
   View,
   ViewStyle
 } from 'react-native';
 import { useSelector } from 'react-redux';
+import PageBar from '../pagebar';
 
 interface Props extends FlatListProps<any> {
   style?: StyleProp<ViewStyle>;
@@ -45,6 +45,7 @@ const ContainerFlatList = ({
         scrollEventThrottle={200}
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
+        ListFooterComponent={<PageBar />}
         {...rest}
       />
     </View>
