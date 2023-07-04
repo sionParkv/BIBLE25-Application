@@ -103,11 +103,15 @@ export const Navigator = () => {
           name={route[15].name}
           component={route[15].component}
         />
-
         <Drawer.Screen
           key={route[16].name}
           name={route[16].name}
           component={route[16].component}
+        />
+        <Drawer.Screen
+          key={route[17].name}
+          name={route[17].name}
+          component={route[17].component}
         />
       </Drawer.Navigator>
     </NavigationContainer>

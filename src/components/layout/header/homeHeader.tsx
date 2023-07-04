@@ -130,7 +130,10 @@ export default function HomeHeaderLayout() {
           </Button>
         </HStack>
       </HStack>
-      <Box style={{ backgroundColor: '#fff', width: '100%', padding: 5 }} paddingX={3}>
+      <Box
+        style={{ backgroundColor: '#fff', width: '100%', padding: 5 }}
+        paddingX={3}
+      >
         <SearchBar
           placeholder="성경종합 검색. 검색어를 입력하세요."
           buttonName="검색"
