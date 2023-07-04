@@ -38,10 +38,9 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
   useEffect(() => {
     const dataSelectSql = `SELECT content, jul FROM bible_${BOOK} WHERE type in(${namesState
       .map((val) => (val = "'" + val + "'"))
-      .join(',')})  and jang =${JANG} order by jul ASC`;
+      .join(',')})  and jang =${JANG} order by jul ,sequence ASC`;
 
     fetchSql(BibleNewDB, dataSelectSql, []).then((res: any) => {
-      console.log(res);
       setData(res);
     });
   }, [BOOK, JANG, namesState]);
