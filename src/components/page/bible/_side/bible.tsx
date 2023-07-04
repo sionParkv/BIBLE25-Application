@@ -45,8 +45,6 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     });
   }, [BOOK, JANG, namesState]);
 
-  console.log(fontState.fontName);
-
   const onTextSelect = (jul: number, content: string) => {
     dispatch(bibleTextSlice.actions.innerData({ jul, content }));
   };
