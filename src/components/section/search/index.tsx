@@ -21,8 +21,9 @@ export default function SearchBar({ placeholder, buttonName, onPress }: Props) {
       borderStyle={'solid'}
       borderWidth={'2'}
       borderColor={color.bible}
-      borderRadius={10}
-    // borderColor={''}
+      borderRadius={17}
+      // borderColor={''}
+      style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
     >
 
       <TextInput
@@ -37,16 +38,17 @@ export default function SearchBar({ placeholder, buttonName, onPress }: Props) {
         value={inputValue}
         // size={13}
         onChangeText={(pre) => setInputValue(pre)}
+        onSubmitEditing={() => onPress(inputValue, setInputValue)}
       />
       <TouchableOpacity
-        style={{ width: '13%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+        style={{ width: '10%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
         // w="13%"
         // // borderRadius={'none'}
         // fontWeight={900}
         // bg={'#fff'}
         onPress={() => onPress(inputValue, setInputValue)}
       >
-        <Text style={{ color: color.bible/* '#9D9C9C' */, fontWeight: '700', fontSize: 16 }}>
+        <Text style={{ color: color.bible/* '#9D9C9C' */, fontWeight: '700', fontSize: 17 }}>
           {buttonName}
         </Text>
       </TouchableOpacity>
