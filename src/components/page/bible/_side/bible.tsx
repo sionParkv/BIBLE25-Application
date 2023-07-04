@@ -30,7 +30,6 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     textState: state.bible as bibleTextType,
     fontState: state.biblefont as fontStateType,
     namesState: state.translate as string[]
-
   });
 
   const { advertState, textState, fontState, namesState } =
@@ -60,7 +59,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
       };
     }
     return {
-      color: color.black
+      color: fontState.fontColor
     };
   };
 
