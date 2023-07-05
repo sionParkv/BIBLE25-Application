@@ -4,7 +4,6 @@ import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 
 export default function VerseListBtn() {
   const { color } = useBaseStyle();
-
   const { navigation } = useNativeNavigation();
 
   const onNavigate = () => {
@@ -12,16 +11,16 @@ export default function VerseListBtn() {
   };
 
   return (
-    <VStack space={6} alignSelf="flex-start" w="60%">
-      <Box marginLeft={8} marginTop={0.5}>
+    <VStack space={6}>
+      <Box marginLeft={2}>
         <Button
           bg={color.status}
           size={0}
           w={'65px'}
-          h={4}
+          h={8}
           onPress={onNavigate}
         >
-          <Text fontSize={10}>개역개정</Text>
+          <Text fontSize={14}>개역개정</Text>
         </Button>
       </Box>
     </VStack>
