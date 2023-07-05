@@ -52,7 +52,13 @@ export default function TranslateScreen() {
           onChange={(e) => onChecked(e, keys)}
           isChecked={bibleNames.includes(keys)}
         >
-          <Text style={{ fontFamily: 'S-CoreDream-6Bold', padding: 10 }}>
+          <Text
+            style={{
+              fontFamily: 'S-CoreDream-6Bold',
+              padding: 10,
+              color: 'black'
+            }}
+          >
             {text}
           </Text>
         </Checkbox>

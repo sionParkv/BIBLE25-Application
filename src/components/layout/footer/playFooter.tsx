@@ -16,10 +16,10 @@ import { useIsFocused } from '@react-navigation/native';
 
 interface Props {
   chapterState: indexStateType;
-  sound: boolean;
+  schecked: boolean;
 }
 
-function PlayFooterLayout({ chapterState, sound: sChecked }: Props) {
+function PlayFooterLayout({ chapterState, schecked }: Props) {
   const { color } = useBaseStyle();
 
   const [sound, setSound] = useState<Sound | null>(null);
@@ -42,7 +42,7 @@ function PlayFooterLayout({ chapterState, sound: sChecked }: Props) {
 
   const isFocused = useIsFocused();
 
-  useMemo(() => {
+  useEffect(() => {
     Sound.setCategory('Playback');
     const audio = new Sound(data?.name ?? '', Sound.MAIN_BUNDLE, (error) => {
       if (error) {
@@ -50,6 +50,7 @@ function PlayFooterLayout({ chapterState, sound: sChecked }: Props) {
       } else {
         setSound(audio);
         setIsLoading(true);
+        console.log(audio.getDuration());
         setTotalDuration(audio.getDuration());
       }
     });
@@ -59,21 +60,28 @@ function PlayFooterLayout({ chapterState, sound: sChecked }: Props) {
         setSound(null);
       }
     };
-  }, [data]);
+  }, [data, isFocused]);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      if (sound && isPlaying) {
+      if (sound && isPlaying && schecked) {
         sound.getCurrentTime((seconds: any) => {
           setCurrentTime(seconds);
         });
       }
     }, 1000);
 
+    const pause = () => {
+      sound?.pause();
+      setIsPlaying(false);
+    };
+
+    schecked === false && pause();
+
     return () => {
       clearInterval(interval);
     };
-  }, [sound, isPlaying]);
+  }, [sound, isPlaying, schecked]);
 
   const onPlayPausePressed = () => {
     if (isPlaying) {
@@ -136,9 +144,10 @@ function PlayFooterLayout({ chapterState, sound: sChecked }: Props) {
   const onAudioUp = () => {
     isPlaying &&
       setSpeed((pre) => {
-        const up = pre * 2;
-        up !== 8 ? sound?.setSpeed(up) : sound?.setSpeed(1);
-        return up !== 8 ? up : 1;
+        const up = pre === 1 ? pre + 1 : pre + 2;
+        console.log(up);
+        up < 5 ? sound?.setSpeed(up) : sound?.setSpeed(1);
+        return up < 5 ? up : 1;
       });
   };
 
@@ -148,16 +157,21 @@ function PlayFooterLayout({ chapterState, sound: sChecked }: Props) {
     !isFocused && onReset();
   }, [BOOK, JANG, isFocused]);
 
-  /* useEffect(() => {
-    if (sChecked === false) {
-      sound?.pause();
-      setIsPlaying(false);
+  const count = () => {
+    switch (speed) {
+      case 1:
+        return 2;
+
+      case 2:
+        return 4;
+      default:
+        return 1;
     }
-  }, [sChecked]); */
+  };
 
   return (
     <>
-      {sChecked && (
+      {schecked && (
         <Box bg="white" width="100%" height={85} alignSelf="center">
           {isloading && (
             <VStack>
@@ -189,7 +203,7 @@ function PlayFooterLayout({ chapterState, sound: sChecked }: Props) {
                   onPress={onAudioUp}
                 >
                   <Text color={color.bible} fontSize={12} fontWeight={700}>
-                    {speed * 2} 배속
+                    {count()} 배속
                   </Text>
                 </Button>
                 <TouchableOpacity
