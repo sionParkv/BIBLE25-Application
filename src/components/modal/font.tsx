@@ -1,9 +1,8 @@
 import { Box, Button, Modal, Pressable, Text } from 'native-base';
 import { color, FONT_LIST } from '../../utils';
 import EntypoIcon from 'react-native-vector-icons/Entypo';
-import { useDispatch, useSelector } from 'react-redux';
 import { useEffect, useState } from 'react';
-import { fontSlice } from '../../provider/redux/slice';
+import { defaultStorage } from '../../utils/mmkv';
 
 interface Props {
   isOpen: boolean;
@@ -11,34 +10,44 @@ interface Props {
 }
 
 export default function FontSelectModal({ isOpen, onClose }: Props) {
-  const bibleTextState = useSelector(
-    (state: combineType) => state.biblefont
-  ) as fontStateType;
-
   const [index, setIndex] = useState<number>();
-  const dispatch = useDispatch();
+
+  const mmkv = defaultStorage.getString('fontStyle');
 
   useEffect(() => {
-    const index = FONT_LIST.findIndex(
-      ({ name }) => name === bibleTextState.name
-    );
-    setIndex(index);
-  }, [bibleTextState]);
+    if (mmkv) {
+      const index = FONT_LIST.findIndex(
+        ({ name }) => name === JSON.parse(mmkv).name
+      );
+      setIndex(index);
+    }
+  }, [mmkv]);
 
   const onPressText = (index: number) => {
     setIndex(index);
   };
 
   const onSave = () => {
-    if (index) {
-      dispatch(
-        fontSlice.actions.changeFont({
-          name: FONT_LIST[index].name,
-          fontName: FONT_LIST[index].origin
-        })
-      );
+    if (mmkv && index !== undefined) {
+      const result = Object.assign({
+        ...JSON.parse(mmkv),
+        name: FONT_LIST[index].name,
+        fontName: FONT_LIST[index].origin
+      });
+      defaultStorage.set('fontStyle', JSON.stringify(result));
       onClose();
     }
+  };
+
+  const handleClose = () => {
+    if (mmkv) {
+      const index = FONT_LIST.findIndex(
+        ({ name }) => name === JSON.parse(mmkv).name
+      );
+      console.log(index);
+      setIndex(index);
+    }
+    onClose();
   };
 
   return (
@@ -73,7 +82,7 @@ export default function FontSelectModal({ isOpen, onClose }: Props) {
               <Text color={color.white}>선택</Text>
             </Button>
 
-            <Button variant={'grayRoundBtn'} onPress={onClose}>
+            <Button variant={'grayRoundBtn'} onPress={handleClose}>
               <Text color={'#878787'}>취소</Text>
             </Button>
           </Button.Group>

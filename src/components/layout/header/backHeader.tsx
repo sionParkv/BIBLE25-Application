@@ -38,10 +38,7 @@ export default function BackHeaderLayout({ title }: Props) {
               style={{ padding: 10 }}
               onPress={onGoBack}
             />
-            {/* <IconButton
-              icon={<Icon name="arrow-back-ios" color="black" size={16} />}
-              onPress={onGoBack}
-            /> */}
+ 
 
             <Text
               fontSize="24"

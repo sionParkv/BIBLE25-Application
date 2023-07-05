@@ -26,15 +26,17 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
   const { color } = useBaseStyle();
   const dispatch = useDispatch();
   const [data, setData] = useState<{ content: string; jul: number }[]>([]);
+
   const mapState = (state: combineType) => ({
     advertState: state.advert as advertType,
-    textState: state.bible as bibleTextType,
-    fontState: state.biblefont as fontStateType
+    textState: state.bible as bibleTextType
   });
 
-  const { advertState, textState, fontState } = useSelector(mapState);
+  const { advertState, textState } = useSelector(mapState);
 
   const isFocused = useIsFocused();
+
+  const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
 
   useEffect(() => {
     const mmkv = defaultStorage.getString('bibleNames');
@@ -64,7 +66,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
       };
     }
     return {
-      color: fontState.fontColor
+      color: fontStyle?.fontColor
     };
   };
 
@@ -122,8 +124,8 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
               textToHighlight={`${item.content}`}
               style={{
                 ...onTextStyles(item.jul),
-                fontSize: fontState.size,
-                fontFamily: fontState.fontName
+                fontSize: fontStyle?.size,
+                fontFamily: fontStyle?.fontName
               }}
             />
           </TouchableOpacity>
@@ -141,7 +143,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
         type="img"
       />
       <ContainerFlatList
-        style={{ backgroundColor: fontState.backgroundColor }}
+        style={{ backgroundColor: fontStyle?.backgroundColor }}
         data={data}
         renderItem={({ item }) => <ListItem item={item} />}
         keyExtractor={(item, index) => item + index}
