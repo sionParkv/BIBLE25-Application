@@ -1,5 +1,9 @@
 import { Box, Button, Slider, Text, VStack } from 'native-base';
-import { useBaseStyle, useNativeNavigation, useSwrFetcher } from '../../../hooks';
+import {
+  useBaseStyle,
+  useNativeNavigation,
+  useSwrFetcher
+} from '../../../hooks';
 import FontAwesomeIcons from 'react-native-vector-icons/FontAwesome';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { memo, useEffect, useMemo, useState } from 'react';
@@ -12,9 +16,10 @@ import { useIsFocused } from '@react-navigation/native';
 
 interface Props {
   chapterState: indexStateType;
+  schecked: boolean;
 }
 
-function PlayFooterLayout({ chapterState }: Props) {
+function PlayFooterLayout({ chapterState, schecked }: Props) {
   const { color } = useBaseStyle();
 
   const [sound, setSound] = useState<Sound | null>(null);
@@ -30,14 +35,14 @@ function PlayFooterLayout({ chapterState }: Props) {
   const { BOOK, JANG } = chapterState;
 
   const { data, mutate } = useSwrFetcher({
-    apiUrl: api.GET_BIBLE_AUDIO.replace('{book}', BOOK).replace('{jang}', JANG),
+    apiUrl: api.GET_BIBLE_AUDIO.replace('{book}', BOOK).replace('{jang}', JANG)
   });
 
   const dispatch = useDispatch();
 
   const isFocused = useIsFocused();
 
-  useMemo(() => {
+  useEffect(() => {
     Sound.setCategory('Playback');
     const audio = new Sound(data?.name ?? '', Sound.MAIN_BUNDLE, (error) => {
       if (error) {
@@ -45,6 +50,7 @@ function PlayFooterLayout({ chapterState }: Props) {
       } else {
         setSound(audio);
         setIsLoading(true);
+        console.log(audio.getDuration());
         setTotalDuration(audio.getDuration());
       }
     });
@@ -54,21 +60,28 @@ function PlayFooterLayout({ chapterState }: Props) {
         setSound(null);
       }
     };
-  }, [data]);
+  }, [data, isFocused]);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      if (sound && isPlaying) {
+      if (sound && isPlaying && schecked) {
         sound.getCurrentTime((seconds: any) => {
           setCurrentTime(seconds);
         });
       }
     }, 1000);
 
+    const pause = () => {
+      sound?.pause();
+      setIsPlaying(false);
+    };
+
+    schecked === false && pause();
+
     return () => {
       clearInterval(interval);
     };
-  }, [sound, isPlaying]);
+  }, [sound, isPlaying, schecked]);
 
   const onPlayPausePressed = () => {
     if (isPlaying) {
@@ -101,12 +114,14 @@ function PlayFooterLayout({ chapterState }: Props) {
   const onPressforward = async (number: number) => {
     if (Number(BOOK) === 1 && number === 0) {
       onReset();
-      mutate(api.GET_BIBLE_AUDIO.replace('{book}', BOOK).replace('{jang}', JANG));
+      mutate(
+        api.GET_BIBLE_AUDIO.replace('{book}', BOOK).replace('{jang}', JANG)
+      );
     } else if (number === 0) {
       dispatch(
         indexSlice.actions.change({
           BOOK: Number(BOOK) - 1,
-          JANG: BibleStep[Number(BOOK) - 2].count,
+          JANG: BibleStep[Number(BOOK) - 2].count
         })
       );
     } else {
@@ -119,7 +134,9 @@ function PlayFooterLayout({ chapterState }: Props) {
     } else if (number >= BibleStep[Number(BOOK) - 1].count) {
       dispatch(indexSlice.actions.change({ BOOK: BOOK + 1, JANG: 1 }));
     } else {
-      mutate(api.GET_BIBLE_AUDIO.replace('{book}', BOOK).replace('{jang}', JANG));
+      mutate(
+        api.GET_BIBLE_AUDIO.replace('{book}', BOOK).replace('{jang}', JANG)
+      );
       onReset();
     }
   };
@@ -127,9 +144,10 @@ function PlayFooterLayout({ chapterState }: Props) {
   const onAudioUp = () => {
     isPlaying &&
       setSpeed((pre) => {
-        const up = pre * 2;
-        up !== 8 ? sound?.setSpeed(up) : sound?.setSpeed(1);
-        return up !== 8 ? up : 1;
+        const up = pre === 1 ? pre + 1 : pre + 2;
+        console.log(up);
+        up < 5 ? sound?.setSpeed(up) : sound?.setSpeed(1);
+        return up < 5 ? up : 1;
       });
   };
 
@@ -139,75 +157,103 @@ function PlayFooterLayout({ chapterState }: Props) {
     !isFocused && onReset();
   }, [BOOK, JANG, isFocused]);
 
-  return (
-    <Box bg="white" width="100%" height={85} alignSelf="center">
-      {isloading && (
-        <VStack>
-          <Slider
-            w="100%"
-            value={currentTime}
-            minValue={0}
-            maxValue={totalDuration}
-            accessibilityLabel="sound"
-            onChange={onSliderValueChanged}
-            step={1}
-          >
-            <Slider.Track>
-              <Slider.FilledTrack bg={color.bible} />
-            </Slider.Track>
-          </Slider>
-          <Box flexDirection={'row'} justifyContent={'space-around'} w={'100%'}>
-            <Button
-              variant={'bibleoutlined'}
-              padding={1.4}
-              marginTop={2}
-              width={'50'}
-              textAlign={'center'}
-              height={7}
-              onPress={onAudioUp}
-            >
-              <Text color={color.bible} fontSize={12} fontWeight={700}>
-                {speed * 2} 배속
-              </Text>
-            </Button>
-            <TouchableOpacity
-              style={{ marginTop: 10 }}
-              onPress={() => onPressforward(Number(JANG) - 1)}
-            >
-              <FontAwesomeIcons name="step-backward" size={30} color={color.bible} />
-            </TouchableOpacity>
+  const count = () => {
+    switch (speed) {
+      case 1:
+        return 2;
 
-            <TouchableOpacity onPress={onPlayPausePressed}>
-              <FontAwesomeIcons
-                name={isPlaying ? 'pause-circle' : 'play-circle'}
-                style={{ marginTop: 5 }}
-                size={40}
-                color={color.bible}
-              />
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={{ marginTop: 10 }}
-              onPress={() => onPressNext(Number(JANG) + 1)}
-            >
-              <FontAwesomeIcons name="step-forward" size={30} color={color.bible} />
-            </TouchableOpacity>
-            <Button
-              variant={'bibleoutlined'}
-              marginTop={2}
-              padding={1.4}
-              width={'50'}
-              textAlign={'center'}
-              height={7}
-              onPress={() => navigation.navigate('HymnScreen', {})}
-            >
-              <Text color={color.bible} fontSize={13} fontWeight={700}>
-                찬송가
-              </Text>
-            </Button>
-          </Box>
-        </VStack>
+      case 2:
+        return 4;
+      default:
+        return 1;
+    }
+  };
+
+  return (
+    <>
+      {schecked && (
+        <Box bg="white" width="100%" height={85} alignSelf="center">
+          {isloading && (
+            <VStack>
+              <Slider
+                w="100%"
+                value={currentTime}
+                minValue={0}
+                maxValue={totalDuration}
+                accessibilityLabel="sound"
+                onChange={onSliderValueChanged}
+                step={1}
+              >
+                <Slider.Track>
+                  <Slider.FilledTrack bg={color.bible} />
+                </Slider.Track>
+              </Slider>
+              <Box
+                flexDirection={'row'}
+                justifyContent={'space-around'}
+                w={'100%'}
+              >
+                <Button
+                  variant={'bibleoutlined'}
+                  padding={1.4}
+                  marginTop={2}
+                  width={'50'}
+                  textAlign={'center'}
+                  height={7}
+                  onPress={onAudioUp}
+                >
+                  <Text color={color.bible} fontSize={12} fontWeight={700}>
+                    {count()} 배속
+                  </Text>
+                </Button>
+                <TouchableOpacity
+                  style={{ marginTop: 10 }}
+                  onPress={() => onPressforward(Number(JANG) - 1)}
+                >
+                  <FontAwesomeIcons
+                    name="step-backward"
+                    size={30}
+                    color={color.bible}
+                  />
+                </TouchableOpacity>
+
+                <TouchableOpacity onPress={onPlayPausePressed}>
+                  <FontAwesomeIcons
+                    name={isPlaying ? 'pause-circle' : 'play-circle'}
+                    style={{ marginTop: 5 }}
+                    size={40}
+                    color={color.bible}
+                  />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={{ marginTop: 10 }}
+                  onPress={() => onPressNext(Number(JANG) + 1)}
+                >
+                  <FontAwesomeIcons
+                    name="step-forward"
+                    size={30}
+                    color={color.bible}
+                  />
+                </TouchableOpacity>
+                <Button
+                  variant={'bibleoutlined'}
+                  marginTop={2}
+                  padding={1.4}
+                  width={'50'}
+                  textAlign={'center'}
+                  height={7}
+                  onPress={() => navigation.navigate('HymnScreen', {})}
+                >
+                  <Text color={color.bible} fontSize={13} fontWeight={700}>
+                    찬송가
+                  </Text>
+                </Button>
+              </Box>
+            </VStack>
+          )}
+        </Box>
       )}
-    </Box>
+    </>
   );
 }
 export default memo(PlayFooterLayout);

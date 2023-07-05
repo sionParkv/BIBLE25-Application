@@ -9,17 +9,19 @@ import { useBaseStyle } from '../../hooks';
 type FrameProviderProps = PropsWithChildren<{}>;
 
 export const FrameProvider = ({ children }: FrameProviderProps) => {
-  const { color } = useBaseStyle();
+  const { color, opacity } = useBaseStyle();
 
   const theme = extendTheme({
     components: {
       Checkbox: {
         baseStyle: {
+          transition: 'none',
           _checked: {
             bg: '#2AC1BC',
             borderWidth: 0,
             padding: 1
-          }
+          },
+          _pressed: {}
         }
       },
       Button: {

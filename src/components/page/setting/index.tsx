@@ -9,7 +9,6 @@ import {
   useDisclose,
   ScrollView
 } from 'native-base';
-import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { navigationData } from '../../../utils/nav';
 import { WithLocalSvg } from 'react-native-svg';
@@ -18,6 +17,11 @@ import { fontSlice } from '../../../provider/redux/slice';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import FontSelectModal from '../../modal/font';
 import FooterLayout from '../../layout/footer/footer';
+import BackHeaderLayout from '../../layout/header/backHeader';
+import { useEffect, useState } from 'react';
+import { defaultStorage } from '../../../utils/mmkv';
+import { useIsFocused } from '@react-navigation/native';
+import { preload } from 'swr';
 
 export default function SettingScreen() {
   const { color } = useBaseStyle();
@@ -27,11 +31,23 @@ export default function SettingScreen() {
 
   const { navigation } = useNativeNavigation();
 
-  const mapState = (state: combineType) => ({
-    fontState: state.biblefont as fontStateType
-  });
+  const isFocused = useIsFocused();
 
-  const { fontState } = useSelector(mapState);
+  const [fontStyle, setFontStyle] = useState<fontStateType>({
+    name: 'S-CoreDream-6Bold',
+    fontName: 'S-CoreDream-6Bold',
+    size: 16,
+    backgroundColor: 'white',
+    fontColor: 'black'
+  });
+  const mmkv = defaultStorage.getString('fontStyle');
+
+  useEffect(() => {
+    if (mmkv) {
+      setFontStyle(JSON.parse(mmkv));
+    }
+  }, [isFocused, mmkv]);
+
   const setCheckBoxData = (value: any) => {
     let backgroundColor = 'white';
     let fontColor = 'black';
@@ -48,16 +64,21 @@ export default function SettingScreen() {
     return navigationData.find((data) => data.name === name)?.svg as any;
   };
 
+  const handleChangeFontSize = (v: number) => {
+    setFontStyle((pre) => ({ ...pre, size: v }));
+  };
+
+  const HandlePressEnd = () => {
+    defaultStorage.set(
+      'fontStyle',
+      JSON.stringify({ ...fontStyle, size: fontStyle.size })
+    );
+  };
+
   return (
     <>
       <FontSelectModal isOpen={isOpen} onClose={onClose} />
-      <SectionHeaderLayout
-        {...{
-          name: '성경 환경 설정',
-          type: 'back',
-          darkmode: false
-        }}
-      />
+      <BackHeaderLayout title={'성경 환경 설정'} />
       <ScrollView>
         <Box bg={color.white} h={'100%'}>
           <Box w={'100%'} h={38} bg={color.status}>
@@ -71,7 +92,12 @@ export default function SettingScreen() {
                 <Text fontSize={16} margin={3} fontWeight={600}>
                   글자 크기
                 </Text>
-                <Text fontSize={fontState.size} marginLeft={5} fontWeight={600}>
+                <Text
+                  fontSize={fontStyle.size}
+                  fontFamily={fontStyle.fontName}
+                  marginLeft={5}
+                  fontWeight={600}
+                >
                   성경(Bible)
                 </Text>
               </Box>
@@ -106,10 +132,11 @@ export default function SettingScreen() {
                   accessibilityLabel="set"
                   step={1}
                   height={'30px'}
-                  value={fontState.size}
+                  value={fontStyle?.size}
                   onChange={(v) => {
-                    dispatch(fontSlice.actions.changeSize(v));
+                    handleChangeFontSize(v);
                   }}
+                  onTouchEnd={HandlePressEnd}
                 >
                   <Slider.Track>
                     <Slider.FilledTrack bg={color.bible} />
@@ -147,7 +174,7 @@ export default function SettingScreen() {
                   marginLeft={5}
                   style={{ color: color.gray8 }}
                 >
-                  {fontState.name}
+                  {fontStyle.name}
                 </Text>
               </Box>
 
@@ -203,7 +230,7 @@ export default function SettingScreen() {
                   colorScheme="info"
                   defaultIsChecked
                 >
-                  {''}
+                  {'   '}
                 </Checkbox>
               </Box>
             </HStack>

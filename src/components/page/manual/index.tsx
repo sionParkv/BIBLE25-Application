@@ -15,7 +15,7 @@ export default function ManualScreen() {
       />
       <ScrollView>
         <FastImage
-          style={{ width: '100%', height: 8000 }}
+          style={{ width: Dimensions.get('window').width, height: 8000 }}
           source={require('../../../assets/img/manual.jpg')}
           resizeMode={FastImage.resizeMode.cover}
         />

@@ -49,6 +49,17 @@ export default function BibleMenu() {
   return (
     <>
       {Alert}
+      <HStack
+        marginLeft={8}
+        justifyContent={'space-between'}
+        space={3}
+        // style={{ backgroundColor: 'red' }}
+      >
+        <Pressable onPress={() => onPress('sound')}>
+          {datas.sound ? (
+            <WithLocalSvg width={22} height={22} asset={souund_on} />
+          ) : (
+            <WithLocalSvg width={22} height={22} asset={souund_off} />
       <HStack marginLeft={8} justifyContent={'space-between'} space={3}>
         <Pressable onPress={() => onPress('sound')}>
           {datas.sound ? (
@@ -68,6 +79,9 @@ export default function BibleMenu() {
 
         <Pressable onPress={() => onPress('vector')}>
           {datas.vector ? (
+            <WithLocalSvg width={22} height={22} asset={star_on} />
+          ) : (
+            <WithLocalSvg width={22} height={22} asset={star_off} />
             <WithLocalSvg width={iconSize} height={iconSize} asset={star_on} />
           ) : (
             <WithLocalSvg width={iconSize} height={iconSize} asset={star_off} />
@@ -76,6 +90,14 @@ export default function BibleMenu() {
 
         <Pressable onPress={() => onPress('note')}>
           {datas.note ? (
+            <WithLocalSvg width={22} height={22} asset={note_on} />
+          ) : (
+            <WithLocalSvg width={22} height={22} asset={note_off} />
+          )}
+        </Pressable>
+        <Pressable onPress={() => onPress('setting')}>
+          <WithLocalSvg width={22} height={22} asset={setting_off} />
+
             <WithLocalSvg width={iconSize} height={iconSize} asset={note_on} />
           ) : (
             <WithLocalSvg width={iconSize} height={iconSize} asset={note_off} />

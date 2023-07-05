@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react';
-import { TouchableOpacity, Text, StyleSheet, View, Pressable } from 'react-native';
-import { bibleSetting, defineSQL, fetchSql } from '../../../../../utils';
+import { Text, StyleSheet, View, Pressable } from 'react-native';
+
 import { useDispatch } from 'react-redux';
 import { indexSlice } from '../../../../../provider/redux/slice';
 import { useNativeNavigation } from '../../../../../hooks';
@@ -536,7 +535,13 @@ export const List39 = ({ count, index }: { count: number; index: number }) => {
   );
 };
 
-export const ReturnEl = ({ count, index }: { count: number; index: number }) => {
+export const ReturnEl = ({
+  count,
+  index
+}: {
+  count: number;
+  index: number;
+}) => {
   switch (index + 1) {
     case 1:
       return <List1 count={count} index={index} />;
@@ -624,10 +629,6 @@ export const ReturnEl = ({ count, index }: { count: number; index: number }) => 
 const TenWrapper = ({ tensent, index }: { tensent: number; index: number }) => {
   const { navigation } = useNativeNavigation();
 
-  const [cellStyle, setCellStyle] = useState<any>({});
-
-  console.log(cellStyle);
-
   const dispatch = useDispatch();
 
   const onMainNavigate = (book: number, jang: number) => {
@@ -635,20 +636,6 @@ const TenWrapper = ({ tensent, index }: { tensent: number; index: number }) => {
 
     navigation.navigate('BibleScreen', {});
   };
-
-  /*   const cellColor = async (book: number, jang: number) => {
-    const settingSelectSql = `${defineSQL(['*'], 'SELECT', 'reading_table', {
-      WHERE: { book: '?', jang: '?' },
-    })}`;
-
-    try {
-      const result = await fetchSql(bibleSetting, settingSelectSql, [1, index + 1], 0);
-
-      result.read ? true : false;
-    } catch (error) {
-      return {};
-    }
-  }; */
 
   return (
     <>
@@ -884,7 +871,7 @@ const style = StyleSheet.create({
     flexWrap: 'wrap',
     flexDirection: 'row',
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   },
   View: {
     width: '90%',
@@ -892,14 +879,15 @@ const style = StyleSheet.create({
     display: 'flex',
     flexDirection: 'row',
     justifyContent: 'flex-start',
-    marginVertical: 10,
+    marginVertical: 10
   },
   TouchableOpacity: {
     width: '10%',
     justifyContent: 'center',
-    fontSize: 14,
+    fontSize: 14
   },
   Text: {
-    textAlign: 'center',
-  },
+    color: '#000000',
+    textAlign: 'center'
+  }
 });

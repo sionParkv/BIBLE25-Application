@@ -1,6 +1,7 @@
 import { ScrollView } from 'native-base';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import FastImage from 'react-native-fast-image';
+import { Dimensions } from 'react-native';
 
 export default function SupportScreen() {
   return (
@@ -15,7 +16,7 @@ export default function SupportScreen() {
       />
       <ScrollView>
         <FastImage
-          style={{ width: '100%', height: 800 }}
+          style={{ width: Dimensions.get('window').width, height: 800 }}
           source={require('../../../assets/img/support.png')}
           resizeMode={FastImage.resizeMode.stretch}
         />

@@ -32,6 +32,7 @@ export default function HomeScreen() {
     ],
     res: [{ page: 1 }, { page: 2 }, { page: 3 }]
   });
+
   const [uri] = useState<string>(process.env.WEB_WIEW_BASE_URL ?? '');
 
   const { navigation, route } = useNativeNavigation();

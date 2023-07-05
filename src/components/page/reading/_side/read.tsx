@@ -43,6 +43,8 @@ function ReadingSidePage({ testament }: Props) {
     return () => {};
   }, []);
 
+  console.log(readState);
+
   const onReadStyle = (book: number, jang: number) => {
     const checked =
       !isEmpty(readState) &&
@@ -78,8 +80,6 @@ function ReadingSidePage({ testament }: Props) {
   );
 }
 
-export default memo(ReadingSidePage);
-
 const LaLaLa = ({ title, count, index }: any) => {
   const { color } = useBaseStyle();
 
@@ -98,6 +98,7 @@ const LaLaLa = ({ title, count, index }: any) => {
       >
         {title}
       </Text>
+
       <View>
         <ReturnEl count={count} index={index} />
         {false && <ReturnE2 count={count} index={index} />}
@@ -105,3 +106,5 @@ const LaLaLa = ({ title, count, index }: any) => {
     </Center>
   );
 };
+
+export default memo(ReadingSidePage);

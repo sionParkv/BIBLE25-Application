@@ -21,6 +21,7 @@ import SectionBibleHeaderLayout from '../../layout/header/sectionBibleHeader';
 import { FlatList, Share } from 'react-native';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
+import { defaultStorage } from '../../../utils/mmkv';
 
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
@@ -39,6 +40,7 @@ export default function BibleScreen() {
     chapterState: state.index as indexStateType,
     textState: state.bible as bibleTextType
   });
+
   const { menuState, chapterState, textState } = useSelector(mapState);
 
   const { route } = useNativeNavigation();
@@ -162,9 +164,9 @@ export default function BibleScreen() {
             : (index: number) => setMenuIndex(index)
         }}
       />
-
       {menuObject[Object.keys(menuObject)[menuIndex]]}
-      {sound ? <PlayFooterLayout {...{ chapterState }} /> : <FooterLayout />}
+      <PlayFooterLayout {...{ chapterState, schecked: sound }} />
+      {!sound && <FooterLayout />}
     </>
   );
 }

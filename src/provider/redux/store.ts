@@ -4,8 +4,7 @@ import {
   bibleTextSlice,
   fontSlice,
   indexSlice,
-  menuSlice,
-  translateSlice
+  menuSlice
 } from './slice';
 
 const rootReducer = combineReducers({
@@ -13,8 +12,7 @@ const rootReducer = combineReducers({
   index: indexSlice.reducer,
   bible: bibleTextSlice.reducer,
   advert: advertSlice.reducer,
-  biblefont: fontSlice.reducer,
-  translate: translateSlice.reducer
+  biblefont: fontSlice.reducer
 });
 
 export const store = configureStore({
