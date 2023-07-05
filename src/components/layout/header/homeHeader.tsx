@@ -58,7 +58,7 @@ export default function HomeHeaderLayout() {
       <HStack
         bg="white"
         px="2"
-        py="1"
+        pt="1"
         justifyContent="space-between"
         alignItems="center"
         w="100%"
@@ -131,12 +131,11 @@ export default function HomeHeaderLayout() {
         </HStack>
       </HStack>
       <Box
-        style={{ backgroundColor: '#fff', width: '100%', padding: 5 }}
+        style={{ backgroundColor: '#fff', width: '100%', paddingBottom: 10 }}
         paddingX={3}
       >
         <SearchBar
           placeholder="성경종합 검색. 검색어를 입력하세요."
-          buttonName="검색"
           onPress={onSearch}
         />
       </Box>

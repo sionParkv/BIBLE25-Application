@@ -1,6 +1,6 @@
 import { memo, useState } from 'react';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
-import { Button, Center, Flex, HStack, ScrollView, Text, VStack, View } from 'native-base';
+import { Button, Center, Flex, HStack, ScrollView, Text, VStack, View, Pressable } from 'native-base';
 import { useDispatch } from 'react-redux';
 import { bibleTextSlice, indexSlice } from '../../../provider/redux/slice';
 
@@ -23,20 +23,22 @@ function NumberList({ count, bookNumber, setActive }: Props) {
   };
 
   return (
-    <View>
+    <View style={{ display: 'flex', justifyContent: 'center' }}>
       <Flex
         flexDirection={'row'}
         flexWrap={'wrap'}
         margin={4}
-        h={'100%'}
+        // h={'100%'}
         marginTop={4}
-        height={'auto'}
+        justifyContent={'flex-start'}
+      // height={'auto'}
       >
         {Array.from({ length: count }).map((_, index) => {
           return (
-            <Button
+            <Pressable
               key={index}
               margin={1}
+              mb={2}
               size={17}
               width={7}
               h={7}
@@ -45,8 +47,8 @@ function NumberList({ count, bookNumber, setActive }: Props) {
               _pressed={{}}
               onPress={() => onPressJang(index + 1)}
             >
-              <Text>{index + 1}</Text>
-            </Button>
+              <Text style={{ textAlign: 'center' }}> {index + 1}</Text>
+            </Pressable>
           );
         })}
       </Flex>
