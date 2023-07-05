@@ -70,8 +70,8 @@ function SectionHeaderLayout({
                     ? color.orange
                     : color.white
                   : index === mIndex
-                  ? color.bible
-                  : color.white
+                    ? color.bible
+                    : color.white
               }
               fontSize={13}
               key={index * 13}
@@ -84,8 +84,8 @@ function SectionHeaderLayout({
                       ? color.white
                       : color.gray1
                     : index === mIndex
-                    ? color.white
-                    : color.gray1,
+                      ? color.white
+                      : color.gray1,
                 }}
                 fontSize={13}
               >
@@ -164,9 +164,9 @@ function SectionHeaderLayout({
           )}
         </VStack>
       </HStack>
-      {bibleMenu?.option.search && (
-        <SearchBar placeholder={'검색어를 입력하세요'} buttonName={'검색'} onPress={() => {}} />
-      )}
+      {/* {bibleMenu?.option.search && (
+        <SearchBar placeholder={'검색어를 입력하세요'} onPress={() => { }} />
+      )} */}
       <SnbComponent />
     </>
   );

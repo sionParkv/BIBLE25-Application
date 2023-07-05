@@ -13,7 +13,6 @@ export default function BibleFlatList({ onPress }: Props) {
     <Box paddingBottom={100}>
       <ScrollView>
         {BibleStep.map((data, index) => {
-          console.log(data.name);
           return (
             <TouchableOpacity
               key={index * 11}
@@ -31,7 +30,7 @@ export default function BibleFlatList({ onPress }: Props) {
                 py="2"
               >
                 <HStack space={[2, 3]} justifyContent="space-between">
-                  <Text fontSize="14px" marginLeft={2} fontWeight={600}>
+                  <Text fontSize="16px" paddingLeft={3} py={1} fontWeight='700'>
                     {data.name}
                   </Text>
                 </HStack>

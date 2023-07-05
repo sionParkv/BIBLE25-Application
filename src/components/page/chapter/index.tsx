@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
-import { Box } from 'native-base';
+import { Box, Pressable } from 'native-base';
 import { useBaseStyle } from '../../../hooks';
 import { BibleStep } from '../../../utils/define';
 import BibleFlatList from '../../section/flatList';
 import NumberList from '../../section/numberList';
+import { Text } from 'react-native';
 
 export default function ChapterScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
   const [selectBook, setSelectBook] = useState<number>(0);
+  const [click, setClick] = useState<boolean>(false);
 
   const { color } = useBaseStyle();
 
@@ -35,7 +37,7 @@ export default function ChapterScreen() {
           darkmode: false,
           list: ['성경', '장'],
           index: menuIndex,
-          onPress: () => {}
+          onPress: (index) => { setMenuIndex(index) }
         }}
       />
       <Box
