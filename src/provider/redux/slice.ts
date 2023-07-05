@@ -90,19 +90,3 @@ export const fontSlice = createSlice({
     }
   }
 });
-
-export const translateSlice = createSlice({
-  name: 'translate',
-  initialState: ['krv'],
-  reducers: {
-    todo: (state, action) => {
-      const { check, name } = action.payload;
-
-      const result = check
-        ? state.concat(name)
-        : state.filter((data) => data !== name);
-
-      return state.length === 1 && !check ? state : result;
-    }
-  }
-});

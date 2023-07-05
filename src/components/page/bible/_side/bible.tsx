@@ -9,6 +9,8 @@ import { bibleTextSlice } from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 import ContainerFlatList from '../../../section/containerFlatList';
 import Highlighter from 'react-native-highlight-words';
+import { defaultStorage } from '../../../../utils/mmkv';
+import { useIsFocused } from '@react-navigation/native';
 /**
  *
  * 성경 화면
@@ -27,21 +29,28 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
   const mapState = (state: combineType) => ({
     advertState: state.advert as advertType,
     textState: state.bible as bibleTextType,
-    fontState: state.biblefont as fontStateType,
-    namesState: state.translate as string[],
+    fontState: state.biblefont as fontStateType
   });
 
-  const { advertState, textState, fontState, namesState } = useSelector(mapState);
+  const { advertState, textState, fontState } = useSelector(mapState);
+
+  const isFocused = useIsFocused();
 
   useEffect(() => {
-    const dataSelectSql = `SELECT content, jul FROM bible_${BOOK} WHERE type in(${namesState
-      .map((val) => (val = "'" + val + "'"))
-      .join(',')})  and jang =${JANG} order by jul ,sequence ASC`;
+    const mmkv = defaultStorage.getString('bibleNames');
 
-    fetchSql(BibleNewDB, dataSelectSql, []).then((res: any) => {
-      setData(res);
-    });
-  }, [BOOK, JANG, namesState]);
+    if (mmkv) {
+      const dataSelectSql = `SELECT content, jul FROM bible_${BOOK} WHERE type in(${JSON.parse(
+        mmkv
+      )
+        .map((val: string) => (val = "'" + val + "'"))
+        .join(',')})  and jang =${JANG} order by jul ,sequence ASC`;
+
+      fetchSql(BibleNewDB, dataSelectSql, []).then((res: any) => {
+        setData(res);
+      });
+    }
+  }, [BOOK, JANG, isFocused]);
 
   const onTextSelect = (jul: number, content: string) => {
     dispatch(bibleTextSlice.actions.innerData({ jul, content }));
@@ -51,18 +60,20 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     const checked = textState.value.find((data: any) => data.jul === jul);
     if (checked) {
       return {
-        color: '#B23C0A',
+        color: '#B23C0A'
       };
     }
     return {
-      color: fontState.fontColor,
+      color: fontState.fontColor
     };
   };
 
   const onTextBgStyles = (jul: number): any => {
     if (markData.length === 0) return {};
 
-    const find = markData.find((data: any) => data.jul === jul && data.type === 2);
+    const find = markData.find(
+      (data: any) => data.jul === jul && data.type === 2
+    );
 
     if (!find) return {};
     return { backgroundColor: find.color };
@@ -71,11 +82,19 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
   const RenderBookmarkIcon = ({ jul }: { jul: number }) => {
     if (markData.length === 0) return <></>;
 
-    const find = markData.find((data: any) => data.jul === jul && data.type === 1);
+    const find = markData.find(
+      (data: any) => data.jul === jul && data.type === 1
+    );
 
     if (!find) return <></>;
 
-    return <FontAwesomeIcon name="bookmark" style={{ marginLeft: 2 }} color={find.color} />;
+    return (
+      <FontAwesomeIcon
+        name="bookmark"
+        style={{ marginLeft: 2 }}
+        color={find.color}
+      />
+    );
   };
 
   const ListItem = ({ item }: { item: PropsType }) => {
@@ -87,7 +106,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
             paddingLeft: 2,
             paddingBottom: 10,
             padding: 4,
-            width: '95%',
+            width: '95%'
           }}
         >
           <Text style={{ color: color.bible }} marginRight={1} fontWeight={900}>
@@ -104,9 +123,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
               style={{
                 ...onTextStyles(item.jul),
                 fontSize: fontState.size,
-                /*  color: fontState.fontColor, */
-
-                fontFamily: fontState.fontName,
+                fontFamily: fontState.fontName
               }}
             />
           </TouchableOpacity>
@@ -118,7 +135,11 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
 
   return (
     <>
-      <Advertisting data={advertState[JANG - 1] as any} isValidating={false} type="img" />
+      <Advertisting
+        data={advertState[JANG - 1] as any}
+        isValidating={false}
+        type="img"
+      />
       <ContainerFlatList
         style={{ backgroundColor: fontState.backgroundColor }}
         data={data}

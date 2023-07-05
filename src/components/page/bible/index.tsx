@@ -37,14 +37,15 @@ export default function BibleScreen() {
   const mapState = (state: combineType) => ({
     menuState: state.menu as menuStateType,
     chapterState: state.index as indexStateType,
-    textState: state.bible as bibleTextType,
+    textState: state.bible as bibleTextType
   });
+
   const { menuState, chapterState, textState } = useSelector(mapState);
 
   const { route } = useNativeNavigation();
 
   const { Alert, onOpen: onWarringOpen } = useAlert({
-    title: BIBLE_MESSAGE[0].kor,
+    title: BIBLE_MESSAGE[0].kor
   });
 
   const { sound, vector } = menuState.option;
@@ -75,15 +76,17 @@ export default function BibleScreen() {
     ['핵심']: <CoreSubPage />,
     ['묵상']: <ContemplationSubPage />,
     ['QA']: <QaSubPage />,
-    ['포토']: <PhotoSubPage />,
+    ['포토']: <PhotoSubPage />
   };
 
   const vectorObject: { [key: string]: (index: number) => void } = {
     ['공유']: () => {
       const onShare = () => {
-        const copy = textState.value.map(({ content, jul }) => `${jul} ${content}`);
+        const copy = textState.value.map(
+          ({ content, jul }) => `${jul} ${content}`
+        );
         Share.share({
-          message: `${copy}`,
+          message: `${copy}`
         });
         dispatch(bibleTextSlice.actions.reset());
       };
@@ -93,17 +96,19 @@ export default function BibleScreen() {
     ['복사']: () => {
       const onCopy = () => {
         try {
-          const copy = textState.value.map(({ content, jul }) => `${jul} ${content}`);
+          const copy = textState.value.map(
+            ({ content, jul }) => `${jul} ${content}`
+          );
           Clipboard.setString(`${copy}`);
           Toast.show({
             type: 'success',
-            text1: '복사했습니다.',
+            text1: '복사했습니다.'
           });
           dispatch(bibleTextSlice.actions.reset());
         } catch (error) {
           Toast.show({
             type: 'error',
-            text1: '실패했습니다.',
+            text1: '실패했습니다.'
           });
           console.log(error);
         }
@@ -121,7 +126,7 @@ export default function BibleScreen() {
     },
     ['취소']: () => {
       dispatch(menuSlice.actions.reset());
-    },
+    }
   };
 
   return (
@@ -140,13 +145,13 @@ export default function BibleScreen() {
           menuState,
           textState,
           verseName: bibleName,
-          chapterState,
+          chapterState
         }}
       />
       <SectionBibleHeaderLayout
         {...{
           ...(Object.keys(menuObject)[menuIndex] === '성경' && {
-            bibleMenu: menuState,
+            bibleMenu: menuState
           }),
           name: bibleName,
           type: 'drawer',
@@ -155,7 +160,7 @@ export default function BibleScreen() {
           index: menuIndex,
           onPress: vector
             ? (index: number) => Object.values(vectorObject)[index](index)
-            : (index: number) => setMenuIndex(index),
+            : (index: number) => setMenuIndex(index)
         }}
       />
 

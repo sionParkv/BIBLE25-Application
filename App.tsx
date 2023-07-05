@@ -15,6 +15,27 @@ import { defaultStorage } from './src/utils/mmkv';
 
 function App(): JSX.Element {
   useEffect(() => {
+    const bibleNames = ['krv'];
+
+    const fontStyle = {
+      name: 'S-CoreDream-6Bold',
+      fontName: 'S-CoreDream-6Bold',
+      size: 16,
+      backgroundColor: 'white',
+      fontColor: 'black'
+    };
+
+    const mmkvKey = ['bibleNames', 'fontStyle'];
+
+    const mmkvValue = [bibleNames, fontStyle];
+
+    const machingKey = defaultStorage.getAllKeys();
+
+    mmkvKey.forEach((name, index) => {
+      !machingKey.includes(name) &&
+        defaultStorage.set(name, JSON.stringify(mmkvValue[index]));
+    });
+
     requestUserPermission();
 
     const unsubscribe = messaging().onMessage(async (remoteMessage) => {

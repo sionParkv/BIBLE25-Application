@@ -1,5 +1,9 @@
 import { Box, Button, Slider, Text, VStack } from 'native-base';
-import { useBaseStyle, useNativeNavigation, useSwrFetcher } from '../../../hooks';
+import {
+  useBaseStyle,
+  useNativeNavigation,
+  useSwrFetcher
+} from '../../../hooks';
 import FontAwesomeIcons from 'react-native-vector-icons/FontAwesome';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { memo, useEffect, useMemo, useState } from 'react';
@@ -31,7 +35,7 @@ function PlayFooterLayout({ chapterState, sound: sChecked }: Props) {
   const { BOOK, JANG } = chapterState;
 
   const { data, mutate } = useSwrFetcher({
-    apiUrl: api.GET_BIBLE_AUDIO.replace('{book}', BOOK).replace('{jang}', JANG),
+    apiUrl: api.GET_BIBLE_AUDIO.replace('{book}', BOOK).replace('{jang}', JANG)
   });
 
   const dispatch = useDispatch();
@@ -102,12 +106,14 @@ function PlayFooterLayout({ chapterState, sound: sChecked }: Props) {
   const onPressforward = async (number: number) => {
     if (Number(BOOK) === 1 && number === 0) {
       onReset();
-      mutate(api.GET_BIBLE_AUDIO.replace('{book}', BOOK).replace('{jang}', JANG));
+      mutate(
+        api.GET_BIBLE_AUDIO.replace('{book}', BOOK).replace('{jang}', JANG)
+      );
     } else if (number === 0) {
       dispatch(
         indexSlice.actions.change({
           BOOK: Number(BOOK) - 1,
-          JANG: BibleStep[Number(BOOK) - 2].count,
+          JANG: BibleStep[Number(BOOK) - 2].count
         })
       );
     } else {
@@ -120,7 +126,9 @@ function PlayFooterLayout({ chapterState, sound: sChecked }: Props) {
     } else if (number >= BibleStep[Number(BOOK) - 1].count) {
       dispatch(indexSlice.actions.change({ BOOK: BOOK + 1, JANG: 1 }));
     } else {
-      mutate(api.GET_BIBLE_AUDIO.replace('{book}', BOOK).replace('{jang}', JANG));
+      mutate(
+        api.GET_BIBLE_AUDIO.replace('{book}', BOOK).replace('{jang}', JANG)
+      );
       onReset();
     }
   };
@@ -138,9 +146,14 @@ function PlayFooterLayout({ chapterState, sound: sChecked }: Props) {
     const checked = BOOK && JANG;
     checked && onReset();
     !isFocused && onReset();
-    sChecked === false && onReset();
-    console.log(sChecked);
-  }, [BOOK, JANG, isFocused, sChecked]);
+  }, [BOOK, JANG, isFocused]);
+
+  /* useEffect(() => {
+    if (sChecked === false) {
+      sound?.pause();
+      setIsPlaying(false);
+    }
+  }, [sChecked]); */
 
   return (
     <>
@@ -161,7 +174,11 @@ function PlayFooterLayout({ chapterState, sound: sChecked }: Props) {
                   <Slider.FilledTrack bg={color.bible} />
                 </Slider.Track>
               </Slider>
-              <Box flexDirection={'row'} justifyContent={'space-around'} w={'100%'}>
+              <Box
+                flexDirection={'row'}
+                justifyContent={'space-around'}
+                w={'100%'}
+              >
                 <Button
                   variant={'bibleoutlined'}
                   padding={1.4}
@@ -179,7 +196,11 @@ function PlayFooterLayout({ chapterState, sound: sChecked }: Props) {
                   style={{ marginTop: 10 }}
                   onPress={() => onPressforward(Number(JANG) - 1)}
                 >
-                  <FontAwesomeIcons name="step-backward" size={30} color={color.bible} />
+                  <FontAwesomeIcons
+                    name="step-backward"
+                    size={30}
+                    color={color.bible}
+                  />
                 </TouchableOpacity>
 
                 <TouchableOpacity onPress={onPlayPausePressed}>
@@ -194,7 +215,11 @@ function PlayFooterLayout({ chapterState, sound: sChecked }: Props) {
                   style={{ marginTop: 10 }}
                   onPress={() => onPressNext(Number(JANG) + 1)}
                 >
-                  <FontAwesomeIcons name="step-forward" size={30} color={color.bible} />
+                  <FontAwesomeIcons
+                    name="step-forward"
+                    size={30}
+                    color={color.bible}
+                  />
                 </TouchableOpacity>
                 <Button
                   variant={'bibleoutlined'}
