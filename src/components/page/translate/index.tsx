@@ -6,7 +6,6 @@ import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { defaultStorage } from '../../../utils/mmkv';
 import BackHeaderLayout from '../../layout/header/backHeader';
 
-
 export default function TranslateScreen() {
   const { color } = useBaseStyle();
 
@@ -73,7 +72,7 @@ export default function TranslateScreen() {
 
   const fontSize = 20;
 
-  const BibleItem = ({ name, display }: { name: string; display: string }) => (
+  /* const BibleItem = ({ name, display }: { name: string; display: string }) => (
     <Box padding={2} borderBottomColor={'#ECECEC'} borderBottomWidth={1}>
       <Checkbox
         value={name}
@@ -93,11 +92,10 @@ export default function TranslateScreen() {
       </Checkbox>
     </Box>
   );
-
+ */
   return (
     <>
       <BackHeaderLayout title="번역본 선택" />
- 
 
       <ScrollView style={{ backgroundColor: color.white }}>
         <RenderItems text={`NKRV     개역개정`} keys={'nkrv'} />

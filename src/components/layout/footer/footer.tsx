@@ -80,8 +80,8 @@ export default function FooterLayout() {
           >
             <Center>
               <Image
-                width={'40px'}
-                height={'40px'}
+                width={'38px'}
+                height={'38px'}
                 source={route === routeName ? open_img : off_img}
                 alt={name}
               />
