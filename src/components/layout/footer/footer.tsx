@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { Linking } from 'react-native';
 import { WithLocalSvg } from 'react-native-svg';
+import { defaultStorage } from '../../../utils/mmkv';
 
 export default function FooterLayout() {
   const { color } = useBaseStyle();
@@ -45,6 +46,10 @@ export default function FooterLayout() {
   ];
 
   const onNavigate = (route: string | undefined, url: string | undefined) => {
+    if (route === 'BibleScreen') {
+      defaultStorage.set('bibleRoot', false);
+    }
+
     route && navigation.navigate(route, {});
     url && Linking.openURL(url);
   };

@@ -35,15 +35,18 @@ export default function ReadingBibleScreen() {
           onBibleChange: HandleTestamentChange
         }}
       />
+
       <ScrollView>
         <Advertisting
           data={imgData?.[0]}
           isValidating={isValidating}
           type="img"
         />
-
-        {menuIndex === 0 && <ReadingSidePage testament={testament} />}
-        {menuIndex === 2 && <SettingSidePage />}
+        {menuIndex === 2 ? (
+          <SettingSidePage />
+        ) : (
+          <ReadingSidePage testament={testament} />
+        )}
       </ScrollView>
       <FooterLayout />
     </>

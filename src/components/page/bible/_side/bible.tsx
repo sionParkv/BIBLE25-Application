@@ -10,6 +10,7 @@ import { bibleTextSlice } from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 import ContainerFlatList from '../../../section/containerFlatList';
 import Highlighter from 'react-native-highlight-words';
+import { defaultStorage } from '../../../../utils/mmkv';
 /**
  *
  * 성경 화면
