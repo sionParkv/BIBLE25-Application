@@ -17,7 +17,7 @@ import { useNativeNavigation } from '../../../hooks';
 import { bibleSetting, BIBLE_MESSAGE, fetchSql } from '../../../utils';
 import useAlert from '../../../hooks/modal/useAlert';
 import { isEmpty } from 'lodash';
-import SectionHeaderLayout from '../../layout/header/sectionHeader';
+import SectionBibleHeaderLayout from '../../layout/header/sectionBibleHeader';
 import { FlatList, Share } from 'react-native';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
@@ -147,7 +147,7 @@ export default function BibleScreen() {
           chapterState
         }}
       />
-      <SectionHeaderLayout
+      <SectionBibleHeaderLayout
         {...{
           ...(Object.keys(menuObject)[menuIndex] === '성경' && {
             bibleMenu: menuState

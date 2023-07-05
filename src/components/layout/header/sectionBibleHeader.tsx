@@ -38,13 +38,7 @@ function SectionBibleHeaderLayout({
   onPress
 }: Props) {
   const { color } = useBaseStyle();
-
-  console.log('ddd', bibleMenu);
-
-  console.log('ddd', mIndex);
-
   const { navigation, route } = useNativeNavigation();
-
   const dispatch = useDispatch();
 
   const onToggle = () => {
@@ -59,19 +53,15 @@ function SectionBibleHeaderLayout({
     navigation.navigate('ChapterScreen', {});
   };
 
-  // useEffect(() => {
-  //   route.name !== 'PhotoDetailScreen' &&
-  //     route.name !== 'BibleScreen' &&
-  //     dispatch(menuSlice.actions.reset());
-  // }, [route]);
-
   const SnbComponent = () => {
     if (list && onPress) {
+      const width = 100 / list.length;
+
       return (
         <HStack alignItems="center">
           {list.map((name, index) => (
             <Button
-              w={`50%`}
+              w={`${width}%`}
               borderRadius={'none'}
               fontWeight={900}
               bg={
@@ -128,35 +118,21 @@ function SectionBibleHeaderLayout({
       >
         <VStack>
           <HStack alignItems="center" height={'40px'}>
-            {type === 'drawer' && (
+            {/* {
               <IconButton
                 borderRadius="full"
-                size={'25px'}
                 bg={color.bible}
-                icon={<Icon name="menu" color="white" size={16} />}
+                icon={<Icon name="menu" color="white" size={15} />}
                 onPress={onToggle}
               />
-            )}
-            {type === 'back' && (
-              <IconButton
-                variant={darkmode ? 'darkBacklined' : 'darkBacklined'}
-                icon={
-                  <Icon
-                    name="arrow-back-ios"
-                    color={darkmode ? color.white : color.black}
-                    size={16}
-                  />
-                }
-                onPress={onBack}
-              />
-            )}
+            } */}
 
             <Text
-              fontSize="18"
               marginLeft={2}
               style={{
                 color: darkmode ? color.white : color.black
               }}
+              fontSize="24"
               fontFamily={'S-CoreDream-6Bold'}
               onPress={() => {
                 onChapNavigate();
@@ -164,24 +140,11 @@ function SectionBibleHeaderLayout({
             >
               {name}
             </Text>
-            {<ChapterListBtn onPress={onChapNavigate} />}
+            <VerseListBtn />
+            <BibleMenu />
           </HStack>
-
-          {(bibleMenu || route.name === 'BibleScreen') && (
-            <HStack alignItems="center" minH={'25px'}>
-              {<VerseListBtn />}
-              {bibleMenu && <BibleMenu />}
-            </HStack>
-          )}
         </VStack>
       </HStack>
-      {bibleMenu?.option.search && (
-        <SearchBar
-          placeholder={'검색어를 입력하세요'}
-          buttonName={'검색'}
-          onPress={() => {}}
-        />
-      )}
       <SnbComponent />
     </>
   );
