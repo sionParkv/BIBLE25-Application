@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
+import { gFontFamily } from '../../constant/global';
 
 export const menuSlice = createSlice({
   name: 'menu',
@@ -67,8 +68,8 @@ export const advertSlice = createSlice({
 export const fontSlice = createSlice({
   name: 'biblefont',
   initialState: {
-    name: 'S-CoreDream-6Bold',
-    fontName: 'S-CoreDream-6Bold',
+    name: gFontFamily,
+    fontName: gFontFamily,
     size: 16,
     backgroundColor: 'white',
     fontColor: 'black'

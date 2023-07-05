@@ -30,6 +30,7 @@ export default function BibleMenu() {
   const { Alert, onOpen } = useAlert({ title: BIBLE_MESSAGE[0].kor });
   const dispatch = useDispatch();
 
+  //이건 무슨 용도 일까...ㅠ.ㅠ 바뻐서 놔둠
   const onPress = (params: string) => {
     const change = { [params]: !datas[params] };
     const result = { ...datas, ...change };
@@ -43,40 +44,49 @@ export default function BibleMenu() {
       : dispatch(menuSlice.actions.change({ option: result }));
   };
 
+  const iconSize = 22;
+
   return (
     <>
       {Alert}
-      <HStack
-        marginLeft={8}
-        justifyContent={'space-between'}
-        space={3}
-        // style={{ backgroundColor: 'red' }}
-      >
+      <HStack marginLeft={8} justifyContent={'space-between'} space={3}>
         <Pressable onPress={() => onPress('sound')}>
           {datas.sound ? (
-            <WithLocalSvg width={22} height={22} asset={souund_on} />
+            <WithLocalSvg
+              width={iconSize}
+              height={iconSize}
+              asset={souund_on}
+            />
           ) : (
-            <WithLocalSvg width={22} height={22} asset={souund_off} />
+            <WithLocalSvg
+              width={iconSize}
+              height={iconSize}
+              asset={souund_off}
+            />
           )}
         </Pressable>
 
         <Pressable onPress={() => onPress('vector')}>
           {datas.vector ? (
-            <WithLocalSvg width={22} height={22} asset={star_on} />
+            <WithLocalSvg width={iconSize} height={iconSize} asset={star_on} />
           ) : (
-            <WithLocalSvg width={22} height={22} asset={star_off} />
+            <WithLocalSvg width={iconSize} height={iconSize} asset={star_off} />
           )}
         </Pressable>
 
         <Pressable onPress={() => onPress('note')}>
           {datas.note ? (
-            <WithLocalSvg width={22} height={22} asset={note_on} />
+            <WithLocalSvg width={iconSize} height={iconSize} asset={note_on} />
           ) : (
-            <WithLocalSvg width={22} height={22} asset={note_off} />
+            <WithLocalSvg width={iconSize} height={iconSize} asset={note_off} />
           )}
         </Pressable>
         <Pressable onPress={() => onPress('setting')}>
-          <WithLocalSvg width={22} height={22} asset={setting_off} />
+          <WithLocalSvg
+            width={iconSize}
+            height={iconSize}
+            asset={setting_off}
+          />
         </Pressable>
       </HStack>
     </>
