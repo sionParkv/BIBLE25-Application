@@ -9,16 +9,14 @@ import messaging, {
   FirebaseMessagingTypes
 } from '@react-native-firebase/messaging';
 import { DisplayNotifee, SetBadgeNotifee } from './src/utils/notifee';
+import { defaultStorage } from './src/utils/mmkv';
 
 // FbBackgrdMsgHandler();
 
 function App(): JSX.Element {
   useEffect(() => {
     requestUserPermission();
-    // FbDeviceHandler();
-  }, []);
 
-  useEffect(() => {
     const unsubscribe = messaging().onMessage(async (remoteMessage) => {
       DisplayNotifee(MessageParams(remoteMessage));
       await SetBadgeNotifee();
