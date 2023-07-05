@@ -370,6 +370,45 @@ export default function SettingScreen() {
               </HStack>
             </TouchableOpacity>
           </VStack>
+          <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
+            <TouchableOpacity
+              onPress={() =>
+                navigation.navigate('MenuListScreen', { name: '말씀노트' })
+              }
+            >
+              <HStack>
+                <Box
+                  w={'15%'}
+                  flexDirection={'row'}
+                  justifyContent={'center'}
+                  alignSelf={'center'}
+                >
+                  <WithLocalSvg
+                    width={22}
+                    height={22}
+                    asset={findSvg('말씀노트')}
+                  />
+                </Box>
+                <Box w={'75%'} bg={color.white}>
+                  <Text
+                    fontSize={16}
+                    marginTop={3}
+                    marginLeft={3}
+                    fontWeight={600}
+                  >
+                    사용자 설명서
+                  </Text>
+                  <Text
+                    fontSize={14}
+                    marginLeft={3}
+                    style={{ color: color.gray8 }}
+                  >
+                    사용 방법과 기능을 소개합니다.
+                  </Text>
+                </Box>
+              </HStack>
+            </TouchableOpacity>
+          </VStack>
         </Box>
       </ScrollView>
 
