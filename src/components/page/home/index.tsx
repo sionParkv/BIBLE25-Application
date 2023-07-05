@@ -21,6 +21,7 @@ import { baseAxios } from '../../../api';
 import { advertSlice } from '../../../provider/redux/slice';
 import { isEmpty } from 'lodash';
 import ExitModal from '../../modal/exit';
+import { defaultStorage } from '../../../utils/mmkv';
 export default function HomeScreen() {
   const [exit, setExit] = useState<boolean>(false);
   const { data } = useSwrMutate({
@@ -31,9 +32,6 @@ export default function HomeScreen() {
     ],
     res: [{ page: 1 }, { page: 2 }, { page: 3 }]
   });
-
-  console.log(data?.[2]?.data?.data?.[0]?.image);
-
   const [uri] = useState<string>(process.env.WEB_WIEW_BASE_URL ?? '');
 
   const { navigation, route } = useNativeNavigation();
@@ -106,10 +104,12 @@ export default function HomeScreen() {
       if (event?.name === 'billboard') {
         Linking.openURL(event?.link ?? '');
       } else if (event?.name === '성경') {
+        defaultStorage.set('bibleRoot', false);
         navigation.navigate('BibleScreen', {});
       } else if (event?.name === '찬송') {
         navigation.navigate('HymnScreen', {});
       } else if (event?.name === '성경일독') {
+        defaultStorage.set('bibleRoot', true);
         navigation.navigate('ReadingBibleScreen', {});
       } else if (event?.name === 'share') {
         onShare({

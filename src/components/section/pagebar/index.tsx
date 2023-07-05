@@ -6,9 +6,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import { bibleTextSlice, indexSlice } from '../../../provider/redux/slice';
 import { bibleSetting, defineSQL, fetchSql } from '../../../utils';
 import { BibleStep } from '../../../utils/define';
+import { defaultStorage } from '../../../utils/mmkv';
 
 export default function PageBar() {
   const { color } = useBaseStyle();
+  const bibleRoot = defaultStorage.getBoolean('bibleRoot');
 
   const [read, setRead] = useState<boolean>(false);
 
@@ -113,22 +115,25 @@ export default function PageBar() {
         onPress={() => onPressforward(Number(JANG) - 1)}
         icon={<AntDesignIcon name="caretleft" size={20} color={color.black} />}
       />
-      <Button
-        alignSelf={'center'}
-        borderRadius="full"
-        bg={read ? color.bible : color.gray4}
-        fontSize={12}
-        _pressed={{}}
-        _hover={{}}
-        width={'120px'}
-        height={'30px'}
-        onPress={onReadPress}
-        padding={0}
-      >
-        <Text color={read ? color.white : color.black} fontSize={'10px'}>
-          {read ? '안읽음 체크' : '읽었음 체크'}
-        </Text>
-      </Button>
+      {bibleRoot && (
+        <Button
+          alignSelf={'center'}
+          borderRadius="full"
+          bg={read ? color.bible : color.gray4}
+          fontSize={12}
+          _pressed={{}}
+          _hover={{}}
+          width={'120px'}
+          height={'30px'}
+          onPress={onReadPress}
+          padding={0}
+        >
+          <Text color={read ? color.white : color.black} fontSize={'10px'}>
+            {read ? '안읽음 체크' : '읽었음 체크'}
+          </Text>
+        </Button>
+      )}
+
       <IconButton
         onPress={() => onPressNext(Number(JANG) + 1)}
         icon={<AntDesignIcon name="caretright" size={20} color={color.black} />}
