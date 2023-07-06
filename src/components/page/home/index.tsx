@@ -22,6 +22,8 @@ import { advertSlice } from '../../../provider/redux/slice';
 import { isEmpty } from 'lodash';
 import ExitModal from '../../modal/exit';
 import { defaultStorage } from '../../../utils/mmkv';
+import RNExitApp from 'react-native-exit-app';
+
 export default function HomeScreen() {
   const [exit, setExit] = useState<boolean>(false);
   const { data } = useSwrMutate({
@@ -47,6 +49,7 @@ export default function HomeScreen() {
 
   const exitApp = () => {
     BackHandler.exitApp();
+    RNExitApp.exitApp();
     setExit(false);
   };
 
