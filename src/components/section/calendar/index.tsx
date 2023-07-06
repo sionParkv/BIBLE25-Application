@@ -54,10 +54,11 @@ function Calender({ isOpen, onClose, onChange }: Props) {
           style={{ width, height: 500 }}
           onDayPress={(day) => {
             onChange(day.dateString);
+            onClose()
           }}
-          /*  markedDates={{
-            [selected]: { selected: true, disableTouchEvent: true },
-          }} */
+        /*  markedDates={{
+          [selected]: { selected: true, disableTouchEvent: true },
+        }} */
         />
       </Actionsheet.Content>
     </Actionsheet>
