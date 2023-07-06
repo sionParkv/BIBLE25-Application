@@ -16,6 +16,7 @@ import ManualScreen from '../components/page/manual';
 import TranslateScreen from '../components/page/translate';
 import AssociateScreen from '../components/page/associate';
 import SupportScreen from '../components/page/support';
+import VersionInfoScreen from '../components/page/version';
 
 export const route = [
   {
@@ -89,5 +90,9 @@ export const route = [
   {
     name: 'SupportScreen',
     component: SupportScreen
+  },
+  {
+    name: 'VersionInfoScreen',
+    component: VersionInfoScreen
   }
 ];
