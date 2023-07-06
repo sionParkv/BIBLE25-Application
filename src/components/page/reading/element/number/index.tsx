@@ -634,7 +634,7 @@ const TenWrapper = ({ tensent, index }: { tensent: number; index: number }) => {
   const onMainNavigate = (book: number, jang: number) => {
     dispatch(indexSlice.actions.change({ BOOK: book + 1, JANG: jang }));
 
-    navigation.navigate('BibleScreen', {});
+    navigation.navigate('BibleScreen', { show: true });
   };
 
   return (

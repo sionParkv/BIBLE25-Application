@@ -22,6 +22,8 @@ import { advertSlice } from '../../../provider/redux/slice';
 import { isEmpty } from 'lodash';
 import ExitModal from '../../modal/exit';
 import { defaultStorage } from '../../../utils/mmkv';
+import RNExitApp from 'react-native-exit-app';
+
 export default function HomeScreen() {
   const [exit, setExit] = useState<boolean>(false);
   const { data } = useSwrMutate({
@@ -47,6 +49,7 @@ export default function HomeScreen() {
 
   const exitApp = () => {
     BackHandler.exitApp();
+    RNExitApp.exitApp();
     setExit(false);
   };
 
@@ -107,12 +110,10 @@ export default function HomeScreen() {
       if (event?.name === 'billboard') {
         Linking.openURL(event?.link ?? '');
       } else if (event?.name === '성경') {
-        defaultStorage.set('bibleRoot', false);
         navigation.navigate('BibleScreen', {});
       } else if (event?.name === '찬송') {
         navigation.navigate('HymnScreen', {});
       } else if (event?.name === '성경일독') {
-        defaultStorage.set('bibleRoot', true);
         navigation.navigate('ReadingBibleScreen', {});
       } else if (event?.name === 'share') {
         /* onShare({
