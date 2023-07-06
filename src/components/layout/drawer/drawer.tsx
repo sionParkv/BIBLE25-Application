@@ -10,6 +10,7 @@ import { WithLocalSvg } from 'react-native-svg';
 import { navigationData, upDownIcon } from '../../../utils/nav';
 import { useRef, useState } from 'react';
 import { TouchableOpacity } from 'react-native-gesture-handler';
+import { gFontFamily } from '../../../constant/global';
 interface Props {
   props: DrawerContentComponentProps;
 }
@@ -44,7 +45,7 @@ export default function DrawerLayout({ props }: Props) {
             fontSize="24"
             marginTop={'18px'}
             marginBottom={'12px'}
-            fontFamily={'S-CoreDream-6Bold'}
+            fontFamily={gFontFamily}
             style={{ color: color.white, textAlignVertical: 'top' }}
           >
             바이블 25
@@ -103,38 +104,41 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
                 alignItems={'center'}
               >
                 <WithLocalSvg width={18} height={18} asset={svg} />
-                <Text fontWeight={'medium'} fontSize={18}>{name}</Text>
+                <Text fontWeight={'medium'} fontSize={18}>
+                  {name}
+                </Text>
               </HStack>
               {sub && (
                 <WithLocalSvg width={18} height={18} asset={upDownIcon} />
               )}
             </Box>
           </Pressable>
-          {
-            sub?.map(({ name: subName, route: subRoute, svg, sub }: any) => (
-              <Box
-                key={subName}
-                pl={['6', '4']}
-                pr={['3', '5']}
-                py="2"
-                marginLeft={6}
-                flexDirection={'row'}
-                justifyContent={'space-between'}
-                display={active ? 'flex' : 'none'}
-              >
-                <Pressable onPress={() => onMenuPress(subRoute, subName, sub)}>
-                  <HStack
-                    space={[2, 3]}
-                    color={'#000000'}
-                    justifyContent={'flex-start'}
-                    alignItems={'center'}
-                  >
-                    <WithLocalSvg width={18} height={18} asset={svg} />
-                    <Text fontWeight={'medium'} fontSize={16}>{subName}</Text>
-                  </HStack>
-                </Pressable>
-              </Box>
-            ))}
+          {sub?.map(({ name: subName, route: subRoute, svg, sub }: any) => (
+            <Box
+              key={subName}
+              pl={['6', '4']}
+              pr={['3', '5']}
+              py="2"
+              marginLeft={6}
+              flexDirection={'row'}
+              justifyContent={'space-between'}
+              display={active ? 'flex' : 'none'}
+            >
+              <Pressable onPress={() => onMenuPress(subRoute, subName, sub)}>
+                <HStack
+                  space={[2, 3]}
+                  color={'#000000'}
+                  justifyContent={'flex-start'}
+                  alignItems={'center'}
+                >
+                  <WithLocalSvg width={18} height={18} asset={svg} />
+                  <Text fontWeight={'medium'} fontSize={16}>
+                    {subName}
+                  </Text>
+                </HStack>
+              </Pressable>
+            </Box>
+          ))}
         </Box>
       ))}
     </Box>

@@ -4,6 +4,7 @@ import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { Linking } from 'react-native';
 import { WithLocalSvg } from 'react-native-svg';
 import { defaultStorage } from '../../../utils/mmkv';
+import { gFontFamily } from '../../../constant/global';
 
 export default function FooterLayout() {
   const { color } = useBaseStyle();
@@ -89,7 +90,7 @@ export default function FooterLayout() {
                 style={{
                   color: route === routeName ? color.bible : color.gray9
                 }}
-                fontFamily={'S-CoreDream-6Bold'}
+                fontFamily={gFontFamily}
                 fontSize={'10px'}
                 textAlign={'center'}
               >

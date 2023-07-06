@@ -1,16 +1,10 @@
-import {
-  Box,
-  Button,
-  HStack,
-  StatusBar,
-  Text,
-  VStack
-} from 'native-base';
+import { Box, Button, HStack, StatusBar, Text, VStack } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import VerseListBtn from '../../section/verseListBtn';
 import BibleMenu from '../../section/bibleMenu';
 import { memo } from 'react';
 import { useDispatch } from 'react-redux';
+import { gFontFamily } from '../../../constant/global';
 interface Props {
   name: string;
   type: 'drawer' | 'back';
@@ -64,8 +58,8 @@ function SectionBibleHeaderLayout({
                     ? color.orange
                     : color.white
                   : index === mIndex
-                    ? color.bible
-                    : color.white
+                  ? color.bible
+                  : color.white
               }
               fontSize={13}
               key={index * 13}
@@ -78,8 +72,8 @@ function SectionBibleHeaderLayout({
                       ? color.white
                       : color.gray1
                     : index === mIndex
-                      ? color.white
-                      : color.gray1
+                    ? color.white
+                    : color.gray1
                 }}
                 fontSize={13}
               >
@@ -127,7 +121,7 @@ function SectionBibleHeaderLayout({
                 color: darkmode ? color.white : color.black
               }}
               fontSize="24"
-              fontFamily={'S-CoreDream-6Bold'}
+              fontFamily={gFontFamily}
               onPress={() => {
                 onChapNavigate();
               }}

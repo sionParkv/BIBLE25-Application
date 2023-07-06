@@ -6,6 +6,7 @@ import { Button, Text } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { defaultStorage } from '../../../utils/mmkv';
 import BackHeaderLayout from '../../layout/header/backHeader';
+import { gFontFamily } from '../../../constant/global';
 
 export default function TranslateScreen() {
   const { color } = useBaseStyle();
@@ -59,7 +60,7 @@ export default function TranslateScreen() {
         >
           <Text
             style={{
-              fontFamily: 'S-CoreDream-6Bold',
+              fontFamily: gFontFamily,
               padding: 10,
               color: 'black'
             }}
