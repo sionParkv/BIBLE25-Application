@@ -5,6 +5,7 @@ import useNativeNavigation from '../navigate/useNativeNavigation';
 import NetInfo from '@react-native-community/netinfo';
 import { ScrollView } from 'native-base';
 import { Share } from 'react-native';
+import { defaultStorage } from '../../utils/mmkv';
 
 interface Props {
   uri: string;
@@ -93,13 +94,15 @@ export const useWebview = ({
     return () => {};
   }, []);
 
+  const latlon = defaultStorage.getString('latlon')?.split('|');
+  const realUrl = uri + '?' + 'lat=' + latlon?.[0] + '&lon=' + latlon?.[1];
   return {
     WebView: (
       <>
         {isNetWork ? (
           <WebView
             webRef={handleSetRef}
-            source={{ uri }}
+            source={{ uri: realUrl }}
             onMessage={onReadMessage}
             onLoadProgress={onLoadProgress}
             javaScriptEnabled={true}

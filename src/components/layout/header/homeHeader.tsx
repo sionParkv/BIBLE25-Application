@@ -2,6 +2,7 @@ import {
   Box,
   Button,
   HStack,
+  IconButton,
   Image,
   StatusBar,
   Text
@@ -12,6 +13,7 @@ import SearchBar from '../../section/search';
 import { useDispatch } from 'react-redux';
 import { Dispatch, SetStateAction, useEffect } from 'react';
 import { menuSlice } from '../../../provider/redux/slice';
+
 import { Share, TouchableOpacity } from 'react-native';
 import { APP_STORE_URL } from '../../../utils';
 import { gFontFamily } from '../../../constant/global';
@@ -61,18 +63,11 @@ export default function HomeHeaderLayout() {
         w="100%"
       >
         <HStack alignItems="center">
-          {/* <IconButton
-            borderRadius="full"
-            bg={color.bible}
-            icon={<Icon name="menu" color="white" size={15} />}
-            onPress={onToggle}
-          /> */}
           <TouchableOpacity style={{ borderRadius: 20, backgroundColor: color.bible, width: 35, height: 35, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 8 }} onPress={onToggle}>
             <Box style={{ width: 20, height: 3, backgroundColor: color.white, borderRadius: 5 }}></Box>
             <Box style={{ width: 20, height: 3, backgroundColor: color.white, borderRadius: 5 }}></Box>
             <Box style={{ width: 20, height: 3, backgroundColor: color.white, borderRadius: 5 }}></Box>
           </TouchableOpacity>
-
           <Text
             fontSize="24"
             marginLeft={2}
