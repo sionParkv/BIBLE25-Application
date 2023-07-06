@@ -10,24 +10,19 @@ import {
 } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
 import Calender from '../../../section/calendar';
-<<<<<<< HEAD
+
 import { useEffect, useState } from 'react';
 import dayjs from 'dayjs';
 import { defaultStorage } from '../../../../utils/mmkv';
-=======
-import { useState } from 'react';
-import dayjs from 'dayjs';
->>>>>>> a59e4a51 (test)
 
-interface Props { }
-export default function SettingSidePage({ }: Props) {
+interface Props {}
+export default function SettingSidePage({}: Props) {
   const { color } = useBaseStyle();
-<<<<<<< HEAD
+
   const [open, setOpen] = useState<number>(0);
 
   const { navigation } = useNativeNavigation();
 
-<<<<<<< HEAD
   const mmkv = defaultStorage.getString('calender');
 
   const s1Day = (cDay: Date, fDay: Date) => {
@@ -38,25 +33,6 @@ export default function SettingSidePage({ }: Props) {
   };
 
   // ! 시작, 끝 날짜 분리
-=======
->>>>>>> a59e4a51 (test)
-=======
-  const [open, setOpen] = useState<number>(0)
-
-  const { navigation } = useNativeNavigation();
-
-  const s1Day = (cDay: Date, fDay: Date) => {
-
-    return dayjs(cDay).diff(fDay, "day") + 1
-  }
-  const s2Day = (lDay: Date, fDay: Date) => {
-
-    return dayjs(lDay).diff(fDay, "day")
-  }
-
-
-  // ! 시작, 끝 날짜 분리
->>>>>>> ec0dc053 (add)
   const [calendarState, setCalenderState] = useState<{
     start: string;
     end: string;
@@ -66,8 +42,6 @@ export default function SettingSidePage({ }: Props) {
   });
 
   const onDateChange = (date: string) => {
-<<<<<<< HEAD
-<<<<<<< HEAD
     if (open === 1) {
       setCalenderState((pre) => ({
         ...pre,
@@ -124,14 +98,17 @@ export default function SettingSidePage({ }: Props) {
       });
     }
   }, []);
-=======
-    setCalenderState(pre => ({ ...pre, start: dayjs(date).format('YYYY년 MM월DD일') }))
-=======
-    open === 1 && setCalenderState(pre => ({ ...pre, start: dayjs(date).format('YYYY년 MM월DD일') }));
-    open === 2 && setCalenderState(pre => ({ ...pre, end: dayjs(date).format('YYYY년 MM월DD일') }));
->>>>>>> ec0dc053 (add)
-  };
->>>>>>> a59e4a51 (test)
+
+  useEffect(() => {
+    if (mmkv) {
+      const result = JSON.parse(mmkv);
+
+      setCalenderState({
+        start: dayjs(result.start ?? new Date()).format('YYYY년 MM월DD일'),
+        end: dayjs(result.end ?? new Date()).format('YYYY년 MM월DD일')
+      });
+    }
+  }, []);
 
   const onNavigate = () => {
     navigation.navigate('ProgressScreen', {});
@@ -387,11 +364,7 @@ export default function SettingSidePage({ }: Props) {
             borderColor={color.bible}
             borderWidth={'1'}
             padding={2}
-<<<<<<< HEAD
             onPress={() => {}}
-=======
-            onPress={() => { }}
->>>>>>> a59e4a51 (test)
           >
             <Text color={color.bible}>설정초기화</Text>
           </Button>
