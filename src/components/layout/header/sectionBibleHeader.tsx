@@ -4,7 +4,10 @@ import VerseListBtn from '../../section/verseListBtn';
 import BibleMenu from '../../section/bibleMenu';
 import { memo } from 'react';
 import { useDispatch } from 'react-redux';
-import { gFontFamily } from '../../../constant/global';
+import { gFontTitle } from '../../../constant/global';
+import { View } from 'react-native';
+import Icon from 'react-native-vector-icons/MaterialIcons';
+
 interface Props {
   name: string;
   type: 'drawer' | 'back';
@@ -33,7 +36,7 @@ function SectionBibleHeaderLayout({
     navigation.toggleDrawer();
   };
 
-  const onBack = () => {
+  const onGoBack = () => {
     navigation.goBack();
   };
 
@@ -50,18 +53,18 @@ function SectionBibleHeaderLayout({
           {list.map((name, index) => (
             <Button
               w={`${width}%`}
+              padding={1}
               borderRadius={'none'}
               fontWeight={900}
               bg={
-                bibleMenu?.option.vector
+                /*  bibleMenu?.option.vector
                   ? index === list.length - 1
                     ? color.orange
                     : color.white
                   : index === mIndex
                   ? color.bible
-                  : color.white
+                  :  */ color.white
               }
-              fontSize={13}
               key={index * 13}
               onPress={() => onPress(index)}
             >
@@ -69,12 +72,13 @@ function SectionBibleHeaderLayout({
                 style={{
                   color: bibleMenu?.option.vector
                     ? index === list.length - 1
-                      ? color.white
-                      : color.gray1
+                      ? color.orange
+                      : color.black
                     : index === mIndex
-                    ? color.white
-                    : color.gray1
+                    ? color.bible
+                    : color.black
                 }}
+                fontFamily={gFontTitle}
                 fontSize={13}
               >
                 {name}
@@ -104,34 +108,54 @@ function SectionBibleHeaderLayout({
         borderBottomWidth={1}
         borderBottomStyle={bibleMenu?.option.search ? 'solid' : 'none'}
       >
-        <VStack>
-          <HStack alignItems="center" height={'40px'}>
-            {/* {
-              <IconButton
-                borderRadius="full"
-                bg={color.bible}
-                icon={<Icon name="menu" color="white" size={15} />}
-                onPress={onToggle}
-              />
-            } */}
-
+        <View
+          style={{
+            height: 40,
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            width: '100%'
+          }}
+        >
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between'
+            }}
+          >
+            <Icon
+              name="arrow-back-ios"
+              color="black"
+              size={16}
+              style={{ paddingTop: 10 }}
+              onPress={onGoBack}
+            />
             <Text
-              marginLeft={2}
+              margin={2}
               style={{
                 color: darkmode ? color.white : color.black
               }}
-              fontSize="24"
-              fontFamily={gFontFamily}
+              fontSize={16}
+              fontFamily={gFontTitle}
               onPress={() => {
                 onChapNavigate();
               }}
             >
               {name}
             </Text>
+          </View>
+
+          <View
+            style={{
+              padding: 5,
+              flexDirection: 'row',
+              justifyContent: 'space-between'
+            }}
+          >
             <VerseListBtn />
+
             <BibleMenu />
-          </HStack>
-        </VStack>
+          </View>
+        </View>
       </HStack>
       <SnbComponent />
     </>

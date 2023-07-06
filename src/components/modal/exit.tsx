@@ -14,17 +14,15 @@ import { isEmpty } from 'lodash';
 interface Props {
   data: any;
   isOpen: boolean;
+  onCancel: () => void;
   onClose: () => void;
 }
 
-export default function ExitModal({ data, isOpen, onClose }: Props) {
+export default function ExitModal({ data, isOpen, onCancel, onClose }: Props) {
   return (
     <>
-      <Modal isOpen={isOpen} onClose={onClose} zIndex={20}>
-        <Modal.Content
-          minHeight={600}
-          width={'100%'} /* paddingX={2} */ /* zIndex={20} */
-        >
+      <Modal isOpen={isOpen} onClose={onCancel} zIndex={20}>
+        <Modal.Content minHeight={600} width={'100%'}>
           <Modal.CloseButton />
           <Modal.Header borderBottomColor={'#F5F5F5'}>
             <Text fontSize={'18px'} fontWeight={500}>
@@ -42,14 +40,29 @@ export default function ExitModal({ data, isOpen, onClose }: Props) {
               />
             )}
           </View>
-          <Button
-            borderRadius={0}
-            height={'40px'}
-            backgroundColor={'#2AC1BC'}
-            onPress={onClose}
-          >
-            닫기
-          </Button>
+          <Box flexDir={'row'}>
+            <Button
+              borderRadius={0}
+              borderRightWidth={1}
+              borderRightColor={'white'}
+              w={'50%'}
+              height={'40px'}
+              backgroundColor={'#2AC1BC'}
+              onPress={onCancel}
+            >
+              취소
+            </Button>
+
+            <Button
+              borderRadius={0}
+              w={'50%'}
+              height={'40px'}
+              backgroundColor={'#2AC1BC'}
+              onPress={onClose}
+            >
+              확인
+            </Button>
+          </Box>
         </Modal.Content>
       </Modal>
     </>

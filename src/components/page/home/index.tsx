@@ -21,7 +21,6 @@ import { baseAxios } from '../../../api';
 import { advertSlice } from '../../../provider/redux/slice';
 import { isEmpty } from 'lodash';
 import ExitModal from '../../modal/exit';
-import { defaultStorage } from '../../../utils/mmkv';
 import RNExitApp from 'react-native-exit-app';
 
 export default function HomeScreen() {
@@ -142,6 +141,7 @@ export default function HomeScreen() {
       <ExitModal
         data={data?.[2]?.data?.data?.[0]?.image}
         isOpen={exit}
+        onCancel={() => setExit(false)}
         onClose={exitApp}
       />
       <FooterLayout />

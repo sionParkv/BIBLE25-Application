@@ -59,6 +59,7 @@ export default function BibleScreen() {
 
   useEffect(() => {
     setTrigger((pre) => pre + 1);
+    route.params?.show && setMenuIndex(0);
   }, [route]);
 
   useMemo(() => {

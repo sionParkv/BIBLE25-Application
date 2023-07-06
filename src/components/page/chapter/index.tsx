@@ -6,7 +6,6 @@ import { BibleStep } from '../../../utils/define';
 import BibleFlatList from '../../section/flatList';
 import NumberList from '../../section/numberList';
 
-
 export default function ChapterScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
   const [selectBook, setSelectBook] = useState<number>(0);
@@ -38,7 +37,9 @@ export default function ChapterScreen() {
           darkmode: false,
           list: ['성경', '장'],
           index: menuIndex,
-          onPress: (index) => { setMenuIndex(index) }
+          onPress: (index) => {
+            setMenuIndex(index);
+          }
         }}
       />
       <Box
