@@ -20,6 +20,7 @@ import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import dayjs from 'dayjs';
 import { useDispatch } from 'react-redux';
 import { indexSlice } from '../../../provider/redux/slice';
+import BackHeaderLayout from '../../layout/header/backHeader';
 
 export default function MenuListScreen() {
   const { color } = useBaseStyle();
@@ -376,13 +377,8 @@ export default function MenuListScreen() {
 
   return (
     <>
-      <SectionHeaderLayout
-        {...{
-          name: route.params?.name ?? '',
-          type: 'drawer',
-          darkmode: false
-        }}
-      />
+      <BackHeaderLayout title={route.params?.name ?? ''} />
+
       <ScrollView bg={color.white}>
         {isEmpty(data) ? <NotfoundComponent /> : <RenderComponent />}
       </ScrollView>

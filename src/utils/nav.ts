@@ -94,7 +94,7 @@ export const navigationData: navigationDataType = [
     ]
   },
   {
-    name: '성경연구',
+    name: '성경사전',
     svg: m_03,
     route: 'BibleStudyScreen'
   },
@@ -168,7 +168,7 @@ export const sectionNavigationData = [
       route: 'ReadingBibleScreen'
     },
     {
-      name: '성경연구',
+      name: '성경사전',
       img: require('../assets/img/main_m_04.png'),
       route: 'BibleStudyScreen'
     }
