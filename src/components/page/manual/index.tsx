@@ -2,7 +2,7 @@ import { Box, Center, Image, ScrollView } from 'native-base';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import { useState } from 'react';
 import FastImage from 'react-native-fast-image';
-import { Dimensions } from 'react-native';
+import { Dimensions, Text } from 'react-native';
 export default function ManualScreen() {
   return (
     <>
@@ -17,7 +17,7 @@ export default function ManualScreen() {
         <FastImage
           style={{ width: Dimensions.get('window').width, height: 8000 }}
           source={require('../../../assets/img/manual.jpg')}
-          resizeMode={FastImage.resizeMode.cover}
+          resizeMode={FastImage.resizeMode.stretch}
         />
       </ScrollView>
     </>

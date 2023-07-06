@@ -1,7 +1,7 @@
 import { Box, HStack, VStack, Text, ScrollView, Button } from 'native-base';
 import FooterLayout from '../../layout/footer/footer';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
-import { useBaseStyle } from '../../../hooks';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { WithLocalSvg } from 'react-native-svg';
 import { useEffect, useState } from 'react';
 import ToggleSwitch from '../../section/toggle';
@@ -16,13 +16,15 @@ import { PermissionsAndroid, Platform } from 'react-native';
 import { FbGetFcmToken } from '../../../utils/firebase';
 import { api } from '../../../api/define';
 import { baseAxios } from '../../../api';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 
 export default function PreferencesScreen() {
   const { color } = useBaseStyle();
 
   const [alarm, setAlarm] = useState<boolean>(false);
-
   const [popAlarm, setPopAlarm] = useState<boolean>(false);
+
+  const { navigation, route } = useNativeNavigation();
 
   const onAlarmPress = async () => {
     const token = await FbGetFcmToken();
@@ -120,7 +122,7 @@ export default function PreferencesScreen() {
               </Text>
             </Box>
             <Box w={'25%'} bg={color.white}>
-              <Button
+              {/* <Button
                 variant={'biblebtn'}
                 padding={0}
                 w={20}
@@ -128,12 +130,12 @@ export default function PreferencesScreen() {
                 onPress={() => openSettings()}
               >
                 <Text color={color.white}>설정</Text>
-              </Button>
-              {/* <ToggleSwitch toggle={alarm} onToggle={onAlarmPress} /> */}
+              </Button> */}
+              <ToggleSwitch toggle={alarm} onToggle={onAlarmPress} />
             </Box>
           </HStack>
         </VStack>
-        <VStack
+        {/* <VStack
           h={70}
           borderBottomColor={color.status}
           borderBottomWidth={1}
@@ -161,10 +163,10 @@ export default function PreferencesScreen() {
               </Text>
             </Box>
             <Box w={'15%'} bg={color.white}>
-              {/*  <ToggleSwitch toggle={popAlarm} onToggle={onPopAlarmPress} /> */}
+              <ToggleSwitch toggle={popAlarm} onToggle={onPopAlarmPress} />
             </Box>
           </HStack>
-        </VStack>
+        </VStack> */}
         <VStack
           h={70}
           borderBottomColor={color.status}
@@ -184,14 +186,27 @@ export default function PreferencesScreen() {
                 asset={require('../../../assets/svg/office.svg')}
               />
             </Box>
-            <Box w={'70%'} bg={color.white}>
-              <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                개발 및 버전정보
-              </Text>
-              <Text fontSize={14} marginLeft={3} style={{ color: color.gray8 }}>
-                사단법인 바이블25
-              </Text>
-            </Box>
+            <TouchableOpacity
+              onPress={() => navigation.navigate('VersionInfoScreen', {})}
+            >
+              <Box w={'100%'} bg={color.white}>
+                <Text
+                  fontSize={16}
+                  marginTop={3}
+                  marginLeft={3}
+                  fontWeight={600}
+                >
+                  개발 및 버전정보
+                </Text>
+                <Text
+                  fontSize={14}
+                  marginLeft={3}
+                  style={{ color: color.gray8 }}
+                >
+                  사단법인 바이블25
+                </Text>
+              </Box>
+            </TouchableOpacity>
           </HStack>
         </VStack>
         <VStack
@@ -213,14 +228,27 @@ export default function PreferencesScreen() {
                 asset={require('../../../assets/svg/heart.svg')}
               />
             </Box>
-            <Box w={'70%'} bg={color.white}>
-              <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                후원하기
-              </Text>
-              <Text fontSize={14} marginLeft={3} style={{ color: color.gray8 }}>
-                성도님들과 함께
-              </Text>
-            </Box>
+            <TouchableOpacity
+              onPress={() => navigation.navigate('SupportScreen', {})}
+            >
+              <Box w={'100%'} bg={color.white}>
+                <Text
+                  fontSize={16}
+                  marginTop={3}
+                  marginLeft={3}
+                  fontWeight={600}
+                >
+                  후원하기
+                </Text>
+                <Text
+                  fontSize={14}
+                  marginLeft={3}
+                  style={{ color: color.gray8 }}
+                >
+                  성도님들과 함께
+                </Text>
+              </Box>
+            </TouchableOpacity>
           </HStack>
         </VStack>
       </ScrollView>
