@@ -68,6 +68,17 @@ export default function SettingScreen() {
     setFontStyle((pre) => ({ ...pre, size: v }));
   };
 
+  const handleChangeFontSizePlus = (v: number) => {
+    console.log(v);
+    setFontStyle((pre) => ({ ...pre, size: v }));
+    HandlePressEnd();
+  };
+
+  const handleChangeFontSizeMinus = (v: number) => {
+    setFontStyle((pre) => ({ ...pre, size: v }));
+    HandlePressEnd();
+  };
+
   const HandlePressEnd = () => {
     defaultStorage.set(
       'fontStyle',
@@ -89,7 +100,7 @@ export default function SettingScreen() {
           <VStack h={90} borderBottomColor={color.status} borderBottomWidth={1}>
             <HStack>
               <Box w={'50%'} bg={color.white}>
-                <Text fontSize={16} margin={3} fontWeight={600}>
+                <Text fontSize={16} ml={3} mt={3} fontWeight={600}>
                   글자 크기
                 </Text>
                 <Text
@@ -109,34 +120,42 @@ export default function SettingScreen() {
                   flexDirection={'row'}
                   justifyContent={'space-between'}
                 >
-                  <Text
-                    marginTop={3}
-                    fontSize={12}
-                    style={{ color: color.gray8 }}
+                  <TouchableOpacity
+                    onPress={() =>
+                      handleChangeFontSizeMinus(fontStyle?.size - 1)
+                    }
                   >
-                    작게
-                  </Text>
-                  <Text
-                    marginTop={3}
-                    fontSize={12}
-                    style={{ color: color.gray8 }}
+                    <Text
+                      marginTop={3}
+                      fontSize={16}
+                      style={{ color: color.gray8 }}
+                    >
+                      작게
+                    </Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={() =>
+                      handleChangeFontSizePlus(fontStyle?.size + 1)
+                    }
                   >
-                    크게
-                  </Text>
+                    <Text
+                      marginTop={3}
+                      fontSize={16}
+                      style={{ color: color.gray8 }}
+                    >
+                      크게
+                    </Text>
+                  </TouchableOpacity>
                 </Box>
                 <Slider
                   w="50%"
                   minValue={16}
-                  maxValue={25}
+                  maxValue={30}
                   bg={color.white}
                   accessibilityLabel="set"
                   step={1}
                   height={'30px'}
                   value={fontStyle?.size}
-                  onChange={(v) => {
-                    handleChangeFontSize(v);
-                  }}
-                  onTouchEnd={HandlePressEnd}
                 >
                   <Slider.Track>
                     <Slider.FilledTrack bg={color.bible} />
@@ -147,12 +166,12 @@ export default function SettingScreen() {
                     size={5}
                     height={'20px'}
                   >
-                    <Button
+                    {/* <Button
                       size={5}
                       bg={color.white}
                       borderRadius={'full'}
                       borderWidth={1}
-                    />
+                    /> */}
                   </Slider.Thumb>
                 </Slider>
               </Box>
@@ -413,7 +432,7 @@ export default function SettingScreen() {
                   <WithLocalSvg
                     width={22}
                     height={22}
-                    asset={findSvg('말씀노트')}
+                    asset={findSvg('사용설명서')}
                   />
                 </Box>
                 <Box w={'75%'} bg={color.white}>
