@@ -16,10 +16,21 @@ import dayjs from 'dayjs';
 interface Props { }
 export default function SettingSidePage({ }: Props) {
   const { color } = useBaseStyle();
-  const { isOpen, onOpen, onClose } = useDisclose();
+  const [open, setOpen] = useState<number>(0)
 
   const { navigation } = useNativeNavigation();
 
+  const s1Day = (cDay: Date, fDay: Date) => {
+
+    return dayjs(cDay).diff(fDay, "day") + 1
+  }
+  const s2Day = (lDay: Date, fDay: Date) => {
+
+    return dayjs(lDay).diff(fDay, "day")
+  }
+
+
+  // ! 시작, 끝 날짜 분리
   const [calendarState, setCalenderState] = useState<{
     start: string;
     end: string;
@@ -29,7 +40,8 @@ export default function SettingSidePage({ }: Props) {
   });
 
   const onDateChange = (date: string) => {
-    setCalenderState(pre => ({ ...pre, start: dayjs(date).format('YYYY년 MM월DD일') }))
+    open === 1 && setCalenderState(pre => ({ ...pre, start: dayjs(date).format('YYYY년 MM월DD일') }));
+    open === 2 && setCalenderState(pre => ({ ...pre, end: dayjs(date).format('YYYY년 MM월DD일') }));
   };
 
   const onNavigate = () => {
@@ -38,7 +50,7 @@ export default function SettingSidePage({ }: Props) {
 
   return (
     <>
-      <Calender isOpen={isOpen} onClose={onClose} onChange={onDateChange} />
+      <Calender isOpen={open} onClose={setOpen} onChange={onDateChange} />
       <Box bg={color.white}>
         <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
           <HStack>
@@ -63,7 +75,7 @@ export default function SettingSidePage({ }: Props) {
                 w={20}
                 h={10}
                 bg={color.bible}
-                onPress={onOpen}
+                onPress={() => setOpen(1)}
               >
                 날짜 선택
               </Button>
@@ -94,7 +106,7 @@ export default function SettingSidePage({ }: Props) {
                 w={20}
                 h={10}
                 bg={color.bible}
-                onPress={onOpen}
+                onPress={() => setOpen(2)}
               >
                 날짜 선택
               </Button>
@@ -116,7 +128,7 @@ export default function SettingSidePage({ }: Props) {
           <HStack>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                경과일수 3/100
+                {/* {'경과일수' s1Day()'/'s2Day()} */}
               </Text>
               <Progress
                 _filledTrack={{
