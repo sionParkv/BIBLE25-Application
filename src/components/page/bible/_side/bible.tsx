@@ -1,5 +1,5 @@
 import { Text, View } from 'native-base';
-import { useBaseStyle } from '../../../../hooks';
+import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
 import Advertisting from '../../../section/advertising';
 import { useDispatch, useSelector } from 'react-redux';
 import { BibleNewDB, fetchSql } from '../../../../utils';
@@ -27,6 +27,9 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
   const { color } = useBaseStyle();
   const dispatch = useDispatch();
   const [data, setData] = useState<{ content: string; jul: number }[]>([]);
+  const { route } = useNativeNavigation();
+
+  console.log(route.params);
 
   const mapState = (state: combineType) => ({
     advertState: state.advert as advertType,

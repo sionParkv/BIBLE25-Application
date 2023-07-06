@@ -43,8 +43,6 @@ function ReadingSidePage({ testament }: Props) {
     return () => {};
   }, []);
 
-  console.log(readState);
-
   const onReadStyle = (book: number, jang: number) => {
     const checked =
       !isEmpty(readState) &&
@@ -65,11 +63,8 @@ function ReadingSidePage({ testament }: Props) {
 
   const onNavigate = (book: number, jang: number) => {
     dispatch(indexSlice.actions.change({ BOOK: book, JANG: jang }));
-    navigation.navigate('BibleScreen', {});
+    navigation.navigate('BibleScreen', { show: true });
   };
-
-  defaultStorage.set('bibleRoot', false);
-  console.log('ssss');
 
   return (
     <>

@@ -110,12 +110,10 @@ export default function HomeScreen() {
       if (event?.name === 'billboard') {
         Linking.openURL(event?.link ?? '');
       } else if (event?.name === '성경') {
-        defaultStorage.set('bibleRoot', false);
         navigation.navigate('BibleScreen', {});
       } else if (event?.name === '찬송') {
         navigation.navigate('HymnScreen', {});
       } else if (event?.name === '성경일독') {
-        defaultStorage.set('bibleRoot', true);
         navigation.navigate('ReadingBibleScreen', {});
       } else if (event?.name === 'share') {
         /* onShare({

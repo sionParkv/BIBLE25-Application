@@ -47,10 +47,6 @@ export default function FooterLayout() {
   ];
 
   const onNavigate = (route: string | undefined, url: string | undefined) => {
-    if (route === 'BibleScreen') {
-      defaultStorage.set('bibleRoot', false);
-    }
-
     route && navigation.navigate(route, {});
     url && Linking.openURL(url);
   };

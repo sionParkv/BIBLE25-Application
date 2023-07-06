@@ -1,18 +1,18 @@
 import { Box, Button, HStack, IconButton, Text } from 'native-base';
 import { useEffect, useRef, useState } from 'react';
 import AntDesignIcon from 'react-native-vector-icons/AntDesign';
-import { useBaseStyle, useSqlite } from '../../../hooks';
+import { useBaseStyle, useNativeNavigation, useSqlite } from '../../../hooks';
 import { useDispatch, useSelector } from 'react-redux';
 import { bibleTextSlice, indexSlice } from '../../../provider/redux/slice';
 import { bibleSetting, defineSQL, fetchSql } from '../../../utils';
 import { BibleStep } from '../../../utils/define';
-import { defaultStorage } from '../../../utils/mmkv';
 
 export default function PageBar() {
   const { color } = useBaseStyle();
-  const bibleRoot = defaultStorage.getBoolean('bibleRoot');
 
   const [read, setRead] = useState<boolean>(false);
+
+  const { route } = useNativeNavigation();
 
   const { BOOK, JANG } = useSelector(
     (state: combineType) => state.index
@@ -115,7 +115,7 @@ export default function PageBar() {
         onPress={() => onPressforward(Number(JANG) - 1)}
         icon={<AntDesignIcon name="caretleft" size={20} color={color.black} />}
       />
-      {bibleRoot && (
+      {route.params?.show && (
         <Button
           alignSelf={'center'}
           borderRadius="full"
