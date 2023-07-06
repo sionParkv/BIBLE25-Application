@@ -90,7 +90,8 @@ export default function FooterLayout() {
                 style={{
                   color: route === routeName ? color.bible : color.gray9
                 }}
-                fontFamily={gFontFamily}
+                fontWeight={900}
+                fontFamily={'S-CoreDream-6Bold'}
                 fontSize={'10px'}
                 textAlign={'center'}
               >
