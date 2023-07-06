@@ -1,7 +1,8 @@
 import { useIsFocused } from '@react-navigation/native';
 import { Checkbox } from 'native-base';
 import { useEffect, useState } from 'react';
-import { View, ScrollView, Text, Button } from 'react-native';
+import { View, ScrollView } from 'react-native';
+import { Button, Text } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { defaultStorage } from '../../../utils/mmkv';
 import BackHeaderLayout from '../../layout/header/backHeader';
@@ -96,41 +97,36 @@ export default function TranslateScreen() {
   return (
     <>
       <BackHeaderLayout title="번역본 선택" />
-
-      <ScrollView style={{ backgroundColor: color.white }}>
-        <RenderItems text={`NKRV     개역개정`} keys={'nkrv'} />
-        <RenderItems text={`KRV       개역한글`} keys={'krv'} />
-        <RenderItems text={`KJV        KJV`} keys={'kjv'} />
-        <RenderItems text={`ASV        ASV`} keys={'asv'} />
-        <RenderItems text={`RSV        RSV`} keys={'rsv'} />
-        <RenderItems text={`CHA      중국어`} keys={'cha'} />
-        <RenderItems text={`JPS       일본어`} keys={'jps'} />
-        <RenderItems text={`SCH      독일어`} keys={'sch'} />
-        <RenderItems text={`LSG      프랑스어`} keys={'lsg'} />
-        <RenderItems text={`LND      이태리어`} keys={'lnd'} />
-        <RenderItems text={`SRV      스페인어`} keys={'srv'} />
-        <RenderItems text={`RST      러시아어`} keys={'rst'} />
-        <RenderItems text={`SWE     스웨덴어`} keys={'swe'} />
-        {/*
-      <ScrollView bg={color.white}>
-        <BibleItem name="nkrv" display="개역개정" />
-        <BibleItem name="krv" display="개역한글" />
-        <BibleItem name="kjv" display="KJV" />
-        <BibleItem name="asv" display="ASV" />
-        <BibleItem name="rsv" display="RSV" />
-        <BibleItem name="cha" display="중국어" />
-        <BibleItem name="jps" display="일본어" />
-        <BibleItem name="sch" display="독일어" />
-        <BibleItem name="lsg" display="프랑스어" />
-        <BibleItem name="lnd" display="이태리어" />
-        <BibleItem name="srv" display="스페인어" />
-        <BibleItem name="rst" display="러시아어" />
-        <BibleItem name="swe" display="스웨덴어" />
-*/}
-      </ScrollView>
+      <View style={{ marginLeft: 16 }}>
+        <ScrollView style={{ backgroundColor: color.white }}>
+          <RenderItems text={`NKRV     개역개정`} keys={'nkrv'} />
+          <RenderItems text={`KRV       개역한글`} keys={'krv'} />
+          <RenderItems text={`KJV        KJV`} keys={'kjv'} />
+          <RenderItems text={`ASV        ASV`} keys={'asv'} />
+          <RenderItems text={`RSV        RSV`} keys={'rsv'} />
+          <RenderItems text={`CHA      중국어`} keys={'cha'} />
+          <RenderItems text={`JPS       일본어`} keys={'jps'} />
+          <RenderItems text={`SCH      독일어`} keys={'sch'} />
+          <RenderItems text={`LSG      프랑스어`} keys={'lsg'} />
+          <RenderItems text={`LND      이태리어`} keys={'lnd'} />
+          <RenderItems text={`SRV      스페인어`} keys={'srv'} />
+          <RenderItems text={`RST      러시아어`} keys={'rst'} />
+          <RenderItems text={`SWE     스웨덴어`} keys={'swe'} />
+        </ScrollView>
+      </View>
 
       <View>
-        <Button title="적용" color={color.bible} onPress={onPress} />
+        <Button
+          bg={color.bible}
+          width={'100%'}
+          height={'60px'}
+          size={6}
+          onPress={onPress}
+        >
+          <Text style={{ color: color.white }} fontSize={24}>
+            적 용
+          </Text>
+        </Button>
       </View>
     </>
   );
