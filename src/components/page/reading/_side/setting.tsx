@@ -11,16 +11,14 @@ import {
 import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
 import Calender from '../../../section/calendar';
 import { useState } from 'react';
-import dayjs, { Dayjs } from 'dayjs';
+import dayjs from 'dayjs';
 
-interface Props {}
-export default function SettingSidePage({}: Props) {
+interface Props { }
+export default function SettingSidePage({ }: Props) {
   const { color } = useBaseStyle();
   const { isOpen, onOpen, onClose } = useDisclose();
 
   const { navigation } = useNativeNavigation();
-
-  const [conclusion, setConclusion] = useState<string>();
 
   const [calendarState, setCalenderState] = useState<{
     start: string;
@@ -30,7 +28,9 @@ export default function SettingSidePage({}: Props) {
     end: dayjs(new Date()).format('YYYY년 MM월DD일')
   });
 
-  const onDateChange = (date: string) => {};
+  const onDateChange = (date: string) => {
+    setCalenderState(pre => ({ ...pre, start: dayjs(date).format('YYYY년 MM월DD일') }))
+  };
 
   const onNavigate = () => {
     navigation.navigate('ProgressScreen', {});
@@ -268,7 +268,7 @@ export default function SettingSidePage({}: Props) {
             </Box>
           </HStack>
         </VStack>
-        <Center>
+        <Center mt={5}>
           <Button
             w={'80%'}
             h={10}
@@ -283,11 +283,12 @@ export default function SettingSidePage({}: Props) {
             h={10}
             bg={color.white}
             marginBottom={6}
-            borderColor={color.status}
+            borderColor={color.bible}
             borderWidth={'1'}
             padding={2}
+            onPress={() => { }}
           >
-            <Text color={color.gray8}>설정초기화</Text>
+            <Text color={color.bible}>설정초기화</Text>
           </Button>
         </Center>
       </Box>
