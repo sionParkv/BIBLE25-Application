@@ -18,8 +18,8 @@ function App(): JSX.Element {
     const bibleNames = ['krv'];
 
     const fontStyle = {
-      name: 'S-CoreDream-6Bold',
-      fontName: 'S-CoreDream-6Bold',
+      name: 'SCDream6',
+      fontName: 'SCDream6',
       size: 16,
       backgroundColor: 'white',
       fontColor: 'black'

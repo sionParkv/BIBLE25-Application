@@ -1,4 +1,12 @@
-import { Box, Button, HStack, IconButton, StatusBar, Text, VStack } from 'native-base';
+import {
+  Box,
+  Button,
+  HStack,
+  IconButton,
+  StatusBar,
+  Text,
+  VStack
+} from 'native-base';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import ChapterListBtn from '../../section/chapterListBtn';
@@ -8,6 +16,7 @@ import SearchBar from '../../section/search';
 import { memo, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { menuSlice } from '../../../provider/redux/slice';
+import { gFontFamily } from '../../../constant/global';
 
 interface Props {
   name: string;
@@ -27,7 +36,7 @@ function SectionHeaderLayout({
   darkmode,
   index: mIndex,
   bibleMenu,
-  onPress,
+  onPress
 }: Props) {
   const { color } = useBaseStyle();
 
@@ -70,8 +79,8 @@ function SectionHeaderLayout({
                     ? color.orange
                     : color.white
                   : index === mIndex
-                    ? color.bible
-                    : color.white
+                  ? color.bible
+                  : color.white
               }
               fontSize={13}
               key={index * 13}
@@ -84,8 +93,8 @@ function SectionHeaderLayout({
                       ? color.white
                       : color.gray1
                     : index === mIndex
-                      ? color.white
-                      : color.gray1,
+                    ? color.white
+                    : color.gray1
                 }}
                 fontSize={13}
               >
@@ -143,17 +152,19 @@ function SectionHeaderLayout({
             <Text
               marginLeft={2}
               style={{
-                color: darkmode ? color.white : color.black,
+                color: darkmode ? color.white : color.black
               }}
               fontSize="24"
-              fontFamily={'S-CoreDream-6Bold'}
+              fontFamily={gFontFamily}
               onPress={() => {
                 route.name === 'BibleScreen' && onChapNavigate();
               }}
             >
               {name}
             </Text>
-            {route.name === 'BibleScreen' && <ChapterListBtn onPress={onChapNavigate} />}
+            {route.name === 'BibleScreen' && (
+              <ChapterListBtn onPress={onChapNavigate} />
+            )}
           </HStack>
 
           {(bibleMenu || route.name === 'BibleScreen') && (

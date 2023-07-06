@@ -2,6 +2,7 @@ import { Box, HStack, StatusBar, VStack, Text, Flex } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { memo, useState } from 'react';
+import { gFontFamily } from '../../../constant/global';
 
 interface Props {
   title: string;
@@ -38,13 +39,12 @@ export default function BackHeaderLayout({ title }: Props) {
               style={{ padding: 10 }}
               onPress={onGoBack}
             />
- 
 
             <Text
               fontSize="24"
               marginLeft={2}
               style={{ color: color.black }}
-              fontFamily={'S-CoreDream-6Bold'}
+              fontFamily={gFontFamily}
             >
               {title}
             </Text>

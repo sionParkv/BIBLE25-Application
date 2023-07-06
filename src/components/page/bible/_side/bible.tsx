@@ -106,16 +106,23 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
         <View
           style={{
             flexDirection: 'row',
-            paddingLeft: 2,
+            marginLeft: 4,
             paddingBottom: 10,
             padding: 4,
             width: '95%'
           }}
         >
-          <Text style={{ color: color.bible }} marginRight={1} fontWeight={900}>
+          <Text
+            style={{ color: color.bible }}
+            marginRight={1}
+            fontWeight={900}
+            fontSize={fontStyle?.size}
+            fontFamily={fontStyle?.fontName}
+          >
             {item.jul}
           </Text>
           <TouchableOpacity
+            style={{ marginLeft: 2 }}
             key={`biblekey_${item.jul}`}
             onPress={() => onTextSelect(item.jul, item.content)}
           >

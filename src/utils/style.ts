@@ -201,6 +201,7 @@ export const color: { [key: string]: string } = {
 
 export const FONT_LIST = [
   { name: 'S-CoreDream-6Bold', origin: 'S-CoreDream-6Bold' },
+  { name: 'SCDream6', origin: 'SCDream6' },
   { name: 'NanumMyeongjo', origin: 'NanumMyeongjo' },
   { name: 'NanumBarunGothic', origin: 'NanumBarunGothic' },
   { name: 'NanumGothic', origin: 'NanumGothic' },

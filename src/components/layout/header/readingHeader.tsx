@@ -13,6 +13,7 @@ import {
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { memo, useState } from 'react';
+import { gFontFamily } from '../../../constant/global';
 
 interface Props {
   list: string[];
@@ -65,7 +66,7 @@ function ReadingHeaderLayout({
               fontSize="24"
               marginLeft={2}
               style={{ color: color.black }}
-              fontFamily={'S-CoreDream-6Bold'}
+              fontFamily={gFontFamily}
             >
               성경일독
             </Text>
