@@ -10,17 +10,23 @@ import {
 } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
 import Calender from '../../../section/calendar';
+<<<<<<< HEAD
 import { useEffect, useState } from 'react';
 import dayjs from 'dayjs';
 import { defaultStorage } from '../../../../utils/mmkv';
+=======
+import { useState } from 'react';
+import dayjs from 'dayjs';
+>>>>>>> a59e4a51 (test)
 
-interface Props {}
-export default function SettingSidePage({}: Props) {
+interface Props { }
+export default function SettingSidePage({ }: Props) {
   const { color } = useBaseStyle();
   const [open, setOpen] = useState<number>(0);
 
   const { navigation } = useNativeNavigation();
 
+<<<<<<< HEAD
   const mmkv = defaultStorage.getString('calender');
 
   const s1Day = (cDay: Date, fDay: Date) => {
@@ -31,6 +37,8 @@ export default function SettingSidePage({}: Props) {
   };
 
   // ! 시작, 끝 날짜 분리
+=======
+>>>>>>> a59e4a51 (test)
   const [calendarState, setCalenderState] = useState<{
     start: string;
     end: string;
@@ -40,6 +48,7 @@ export default function SettingSidePage({}: Props) {
   });
 
   const onDateChange = (date: string) => {
+<<<<<<< HEAD
     if (open === 1) {
       setCalenderState((pre) => ({
         ...pre,
@@ -96,6 +105,10 @@ export default function SettingSidePage({}: Props) {
       });
     }
   }, []);
+=======
+    setCalenderState(pre => ({ ...pre, start: dayjs(date).format('YYYY년 MM월DD일') }))
+  };
+>>>>>>> a59e4a51 (test)
 
   const onNavigate = () => {
     navigation.navigate('ProgressScreen', {});
@@ -351,7 +364,11 @@ export default function SettingSidePage({}: Props) {
             borderColor={color.bible}
             borderWidth={'1'}
             padding={2}
+<<<<<<< HEAD
             onPress={() => {}}
+=======
+            onPress={() => { }}
+>>>>>>> a59e4a51 (test)
           >
             <Text color={color.bible}>설정초기화</Text>
           </Button>

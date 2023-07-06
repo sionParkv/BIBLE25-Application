@@ -55,7 +55,11 @@ function Calender({ isOpen, onClose, onChange }: Props) {
           style={{ width, height: 500 }}
           onDayPress={(day) => {
             onChange(day.dateString);
+<<<<<<< HEAD
             onClose(0)
+=======
+            onClose()
+>>>>>>> a59e4a51 (test)
           }}
         /*  markedDates={{
           [selected]: { selected: true, disableTouchEvent: true },
