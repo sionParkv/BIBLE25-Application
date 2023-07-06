@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useDisclose } from 'native-base';
+import { Button, useDisclose } from 'native-base';
 import Navigation from '../../section/snb';
 import HomeHeaderLayout from '../../layout/header/homeHeader';
 import FooterLayout from '../../layout/footer/footer';
@@ -59,7 +59,8 @@ export default function HomeScreen() {
 
     return true;
   };
-  const onShare = ({
+
+  /*  const onShare = ({
     title,
     message,
     url
@@ -73,7 +74,7 @@ export default function HomeScreen() {
       message
       // url
     });
-  };
+  }; */
 
   useEffect(() => {
     Promise.all(createSqls)
