@@ -24,7 +24,7 @@ export default function CommonScreen() {
 
   const { WebView } = useWebview({
     uri,
-    onMessage,
+    onMessage
   });
 
   return (

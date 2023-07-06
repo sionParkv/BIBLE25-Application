@@ -256,7 +256,7 @@ export default function SettingScreen() {
                   <WithLocalSvg
                     width={22}
                     height={22}
-                    asset={findSvg('북마크')}
+                    asset={findSvg('말씀노트')}
                   />
                 </Box>
 
@@ -413,7 +413,7 @@ export default function SettingScreen() {
                   <WithLocalSvg
                     width={22}
                     height={22}
-                    asset={findSvg('말씀노트')}
+                    asset={findSvg('사용설명서')}
                   />
                 </Box>
                 <Box w={'75%'} bg={color.white}>

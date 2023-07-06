@@ -16,11 +16,14 @@ export default function HymnScreen() {
   const isFocused = useIsFocused();
 
   useEffect(() => {
-    isFocused ? setUri(`${process.env.WEB_WIEW_BASE_URL}/hymn/list`) : setUri('');
+    isFocused
+      ? setUri(`${process.env.WEB_WIEW_BASE_URL}/hymn/list`)
+      : setUri('');
   }, [isFocused]);
 
   const onMessage = (event: any) => {
     const { side, name } = event;
+
     name && name === '성경' && navigation.navigate('BibleScreen', {});
     side && navigation.toggleDrawer();
   };
