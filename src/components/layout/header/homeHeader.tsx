@@ -2,7 +2,6 @@ import {
   Box,
   Button,
   HStack,
-  IconButton,
   Image,
   StatusBar,
   Text
@@ -13,7 +12,7 @@ import SearchBar from '../../section/search';
 import { useDispatch } from 'react-redux';
 import { Dispatch, SetStateAction, useEffect } from 'react';
 import { menuSlice } from '../../../provider/redux/slice';
-import { ImageBackground, Linking, Share } from 'react-native';
+import { ImageBackground, Linking, Share, TouchableOpacity } from 'react-native';
 import { marketUrl } from '../../../utils/define';
 import LinearGradient from 'react-native-linear-gradient';
 import { APP_STORE_URL } from '../../../utils';
@@ -65,12 +64,18 @@ export default function HomeHeaderLayout() {
         w="100%"
       >
         <HStack alignItems="center">
-          <IconButton
+          {/* <IconButton
             borderRadius="full"
             bg={color.bible}
             icon={<Icon name="menu" color="white" size={15} />}
             onPress={onToggle}
-          />
+          /> */}
+          <TouchableOpacity style={{ borderRadius: 20, backgroundColor: color.bible, width: 35, height: 35, display: 'flex', flexDirection: 'column', justifyContent: 'space-around', alignItems: 'center', paddingVertical: 5 }} onPress={onToggle}>
+            <Box style={{ width: 20, height: 4, backgroundColor: color.white }}></Box>
+            <Box style={{ width: 20, height: 4, backgroundColor: color.white }}></Box>
+            <Box style={{ width: 20, height: 4, backgroundColor: color.white }}></Box>
+          </TouchableOpacity>
+
           <Text
             fontSize="24"
             marginLeft={2}
