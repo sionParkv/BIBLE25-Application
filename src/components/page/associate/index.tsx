@@ -16,7 +16,7 @@ export default function AssociateScreen() {
       />
       <ScrollView>
         <FastImage
-          style={{ width: Dimensions.get('window').width, height: 8000 }}
+          style={{ width: Dimensions.get('window').width, height: 4000 }}
           source={require('../../../assets/img/support_2.jpeg')}
           resizeMode={FastImage.resizeMode.stretch}
         />

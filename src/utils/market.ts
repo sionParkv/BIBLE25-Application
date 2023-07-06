@@ -6,6 +6,10 @@ export async function OpenMarketUrl(id: number, url: string) {
   Linking.openURL(url);
 }
 
+export async function OnlyMarketUrl(url: string) {
+  Linking.openURL(url);
+}
+
 export const CheckUpgradeYN = (): boolean => {
   let isUpgrade = false;
   VersionCheck.getLatestVersion().then((latestVersion) => {

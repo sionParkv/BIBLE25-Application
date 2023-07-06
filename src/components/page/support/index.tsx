@@ -1,9 +1,13 @@
 import { ScrollView } from 'native-base';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import FastImage from 'react-native-fast-image';
-import { Dimensions } from 'react-native';
+import { Dimensions, TouchableOpacity } from 'react-native';
+import { color, OnlyMarketUrl } from '../../../utils';
 
 export default function SupportScreen() {
+  const onPress = () => {
+    OnlyMarketUrl('https://naver.com/');
+  };
   return (
     <>
       <SectionHeaderLayout
@@ -14,12 +18,14 @@ export default function SupportScreen() {
           advertise: false
         }}
       />
-      <ScrollView>
-        <FastImage
-          style={{ width: Dimensions.get('window').width, height: 800 }}
-          source={require('../../../assets/img/support.png')}
-          resizeMode={FastImage.resizeMode.stretch}
-        />
+      <ScrollView bg={color.white}>
+        <TouchableOpacity onPress={() => onPress()}>
+          <FastImage
+            style={{ width: Dimensions.get('window').width, height: 400 }}
+            source={require('../../../assets/img/supportonly.png')}
+            resizeMode={FastImage.resizeMode.stretch}
+          />
+        </TouchableOpacity>
       </ScrollView>
     </>
   );
