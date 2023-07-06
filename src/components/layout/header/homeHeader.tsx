@@ -16,7 +16,7 @@ import { menuSlice } from '../../../provider/redux/slice';
 
 import { Share, TouchableOpacity } from 'react-native';
 import { APP_STORE_URL } from '../../../utils';
-import { gFontFamily } from '../../../constant/global';
+import { gFontFamily, gFontTitle } from '../../../constant/global';
 
 export default function HomeHeaderLayout() {
   const { navigation, route } = useNativeNavigation();
@@ -63,15 +63,49 @@ export default function HomeHeaderLayout() {
         w="100%"
       >
         <HStack alignItems="center">
-          <TouchableOpacity style={{ borderRadius: 20, backgroundColor: color.bible, width: 35, height: 35, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 8 }} onPress={onToggle}>
-            <Box style={{ width: 20, height: 3, backgroundColor: color.white, borderRadius: 5 }}></Box>
-            <Box style={{ width: 20, height: 3, backgroundColor: color.white, borderRadius: 5 }}></Box>
-            <Box style={{ width: 20, height: 3, backgroundColor: color.white, borderRadius: 5 }}></Box>
+          <TouchableOpacity
+            style={{
+              borderRadius: 20,
+              backgroundColor: color.bible,
+              width: 35,
+              height: 35,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              paddingVertical: 8
+            }}
+            onPress={onToggle}
+          >
+            <Box
+              style={{
+                width: 20,
+                height: 3,
+                backgroundColor: color.white,
+                borderRadius: 5
+              }}
+            ></Box>
+            <Box
+              style={{
+                width: 20,
+                height: 3,
+                backgroundColor: color.white,
+                borderRadius: 5
+              }}
+            ></Box>
+            <Box
+              style={{
+                width: 20,
+                height: 3,
+                backgroundColor: color.white,
+                borderRadius: 5
+              }}
+            ></Box>
           </TouchableOpacity>
           <Text
             fontSize="24"
             marginLeft={2}
-            fontFamily={gFontFamily}
+            fontFamily={gFontTitle}
             style={{ color: color.bible }}
           >
             바이블 25

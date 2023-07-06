@@ -65,14 +65,14 @@ export default function FooterLayout() {
       borderTopRadius={10}
       bg="white"
       width="100%"
-      height={75}
+      height={55}
       alignSelf="center"
     >
       <HStack justifyContent={'space-around'}>
         {object.map(({ name, open_img, off_img, route, url }) => (
           <Pressable
             key={name}
-            style={{ width: `${100 / object.length}%`, marginTop: 10 }}
+            style={{ width: `${100 / object.length}%`, marginTop: 0 }}
             onPress={() => onNavigate(route, url)}
           >
             <Center>
@@ -87,8 +87,8 @@ export default function FooterLayout() {
                   color: route === routeName ? color.bible : color.gray9
                 }}
                 fontWeight={900}
-                fontFamily={'S-CoreDream-6Bold'}
-                fontSize={'10px'}
+                fontFamily={gFontFamily}
+                fontSize={'11px'}
                 textAlign={'center'}
               >
                 {name}
