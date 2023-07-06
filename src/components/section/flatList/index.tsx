@@ -1,7 +1,7 @@
 import { Box, HStack, Text, ScrollView } from 'native-base';
 import { useBaseStyle } from '../../../hooks';
-import { TouchableOpacity } from 'react-native-gesture-handler';
 import { BibleStep } from '../../../utils/define';
+import { TouchableOpacity } from 'react-native';
 
 interface Props {
   onPress: (index: number, active: number) => void;
@@ -14,14 +14,11 @@ export default function BibleFlatList({ onPress }: Props) {
       <ScrollView>
         {BibleStep.map((data, index) => {
           return (
-            <TouchableOpacity
-              key={index * 11}
-              onPress={() => onPress(index, 1)}
-            >
+            <TouchableOpacity key={index * 11} onPress={() => onPress(index, 1)}>
               <Box
                 borderBottomWidth="1"
                 _dark={{
-                  borderColor: 'muted.50'
+                  borderColor: 'muted.50',
                 }}
                 borderColor={color.status}
                 bg={color.white}
@@ -30,7 +27,7 @@ export default function BibleFlatList({ onPress }: Props) {
                 py="2"
               >
                 <HStack space={[2, 3]} justifyContent="space-between">
-                  <Text fontSize="16px" paddingLeft={3} py={1} fontWeight='700'>
+                  <Text fontSize="16px" paddingLeft={3} py={1} fontWeight="700">
                     {data.name}
                   </Text>
                 </HStack>

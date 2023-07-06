@@ -3,11 +3,7 @@ import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import { Animated } from 'react-native';
 import React, { useState, useRef, createRef, useEffect } from 'react';
-import {
-  PanGestureHandler,
-  PinchGestureHandler,
-  State
-} from 'react-native-gesture-handler';
+
 import useWebview from '../../../hooks/webview/useWebview';
 import { useIsFocused } from '@react-navigation/native';
 
