@@ -5,7 +5,6 @@ import {
   useSwrFetcher
 } from '../../../hooks';
 import FontAwesomeIcons from 'react-native-vector-icons/FontAwesome';
-import { TouchableOpacity } from 'react-native-gesture-handler';
 import { memo, useEffect, useMemo, useState } from 'react';
 import Sound from 'react-native-sound';
 import { api } from '../../../api/define';
@@ -13,6 +12,7 @@ import { useDispatch } from 'react-redux';
 import { indexSlice } from '../../../provider/redux/slice';
 import { BibleStep } from '../../../utils/define';
 import { useIsFocused } from '@react-navigation/native';
+import { TouchableOpacity } from 'react-native';
 
 interface Props {
   chapterState: indexStateType;

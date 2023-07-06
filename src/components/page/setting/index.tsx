@@ -12,16 +12,13 @@ import {
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { navigationData } from '../../../utils/nav';
 import { WithLocalSvg } from 'react-native-svg';
-import { useDispatch, useSelector } from 'react-redux';
-import { fontSlice } from '../../../provider/redux/slice';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import FontSelectModal from '../../modal/font';
 import FooterLayout from '../../layout/footer/footer';
 import BackHeaderLayout from '../../layout/header/backHeader';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { defaultStorage } from '../../../utils/mmkv';
 import { useIsFocused } from '@react-navigation/native';
-import { preload } from 'swr';
 import { gFontTitle } from '../../../constant/global';
 
 export default function SettingScreen() {

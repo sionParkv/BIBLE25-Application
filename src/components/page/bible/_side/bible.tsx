@@ -1,6 +1,5 @@
 import { Text, View } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
-import Advertisting from '../../../section/advertising';
 import { useDispatch, useSelector } from 'react-redux';
 import { BibleNewDB, fetchSql } from '../../../../utils';
 import { memo, useEffect, useState } from 'react';
