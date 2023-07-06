@@ -34,8 +34,8 @@ export default function SettingScreen() {
   const isFocused = useIsFocused();
 
   const [fontStyle, setFontStyle] = useState<fontStateType>({
-    name: 'S-CoreDream-6Bold',
-    fontName: 'S-CoreDream-6Bold',
+    name: 'SCDream6',
+    fontName: 'SCDream6',
     size: 16,
     backgroundColor: 'white',
     fontColor: 'black'

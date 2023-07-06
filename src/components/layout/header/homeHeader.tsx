@@ -18,6 +18,7 @@ import { marketUrl } from '../../../utils/define';
 import LinearGradient from 'react-native-linear-gradient';
 import { APP_STORE_URL } from '../../../utils';
 import AssociateScreen from '../../page/associate';
+import { gFontFamily } from '../../../constant/global';
 
 export default function HomeHeaderLayout() {
   const { navigation, route } = useNativeNavigation();
@@ -73,7 +74,7 @@ export default function HomeHeaderLayout() {
           <Text
             fontSize="24"
             marginLeft={2}
-            fontFamily={'S-CoreDream-6Bold'}
+            fontFamily={gFontFamily}
             style={{ color: color.bible }}
           >
             바이블 25
