@@ -206,7 +206,22 @@ export const FONT_LIST = [
   { name: 'NanumBarunGothic', origin: 'NanumBarunGothic' },
   { name: 'NanumGothic', origin: 'NanumGothic' },
   { name: 'NanumBarunpenR', origin: 'NanumBarunpenR' },
-  { name: 'NanumPen', origin: 'NanumPen' }
+  { name: 'NanumPen', origin: 'NanumPen' },
+  { name: 'ChosunCentennial_otf', origin: 'ChosunCentennial_otf' },
+  { name: 'IM_Hyemin-Regular', origin: 'IM_Hyemin-Regular' },
+  { name: 'KCC-Chassam', origin: 'KCC-Chassam' },
+  { name: 'KCCDodamdodam_OTF(MAC용)', origin: 'KCCDodamdodam_OTF(MAC용)' },
+  { name: 'KyoboHandwriting2020pdy', origin: 'KyoboHandwriting2020pdy' },
+  { name: 'KyoboHandwriting2021sjy', origin: 'KyoboHandwriting2021sjy' },
+  { name: 'KyoboHandwriting2022khn', origin: 'KyoboHandwriting2022khn' },
+  { name: 'LINESeedKR-Rg', origin: 'LINESeedKR-Rg' },
+  { name: 'NanumSquareNeoOTF-Rg', origin: 'NanumSquareNeoOTF-Rg' },
+  { name: 'NotoSansKR-Regular', origin: 'NotoSansKR-Regular' },
+  { name: 'PyeongChang-Regular', origin: 'PyeongChang-Regular' },
+  { name: 'TAEBAEK milkyway', origin: 'TAEBAEK milkyway' },
+  { name: 'The Jamsil OTF 3 Regular', origin: 'The Jamsil OTF 3 Regular' },
+  { name: 'KOTRA HOPE', origin: 'KOTRA HOPE' },
+  { name: '휴먼범석체', origin: '휴먼범석체' }
 ];
 
 export const BIBLE_MESSAGE = [
