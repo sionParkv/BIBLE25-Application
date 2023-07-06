@@ -112,12 +112,10 @@ export default function HomeHeaderLayout() {
           </Text>
         </HStack>
 
-        <HStack borderBottomStyle={'solid'}>
+        <HStack>
           <Button
-            bg={'none'}
             variant={'unstyled'}
             height={'auto'}
-            //onPress={() => Linking.openURL(marketUrl['제휴'])}
             onPress={() => navigation.navigate('AssociateScreen', {})}
           >
             <Image
@@ -130,10 +128,8 @@ export default function HomeHeaderLayout() {
             </Text>
           </Button>
           <Button
-            bg={'none'}
             variant={'unstyled'}
             height={'auto'}
-            // onPress={() => Linking.openURL(marketUrl['후원마트'])}
             onPress={() => navigation.navigate('SupportScreen', {})}
           >
             <Image
@@ -145,12 +141,7 @@ export default function HomeHeaderLayout() {
               후원
             </Text>
           </Button>
-          <Button
-            bg={'none'}
-            variant={'unstyled'}
-            height={'auto'}
-            onPress={onShare}
-          >
+          <Button variant={'unstyled'} height={'auto'} onPress={onShare}>
             <Image
               size={8}
               source={require('../../../assets/img/like_icon.png')}
