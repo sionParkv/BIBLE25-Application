@@ -70,7 +70,7 @@ function Advertisting({ data, type, isValidating }: Props) {
               <TouchableOpacity onPress={() => CallOpenUrl(data.id, data.link)}>
                 <Image
                   w={windowWidth}
-                  h={'80px'}
+                  h={'92px'}
                   resizeMode="stretch"
                   alt="advertising"
                   source={{ uri: data.image }}

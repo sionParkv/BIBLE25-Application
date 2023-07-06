@@ -98,23 +98,21 @@ export default function TranslateScreen() {
   return (
     <>
       <BackHeaderLayout title="번역본 선택" />
-      <View style={{ marginLeft: 16 }}>
-        <ScrollView style={{ backgroundColor: color.white }}>
-          <RenderItems text={`NKRV     개역개정`} keys={'nkrv'} />
-          <RenderItems text={`KRV       개역한글`} keys={'krv'} />
-          <RenderItems text={`KJV        KJV`} keys={'kjv'} />
-          <RenderItems text={`ASV        ASV`} keys={'asv'} />
-          <RenderItems text={`RSV        RSV`} keys={'rsv'} />
-          <RenderItems text={`CHA      중국어`} keys={'cha'} />
-          <RenderItems text={`JPS       일본어`} keys={'jps'} />
-          <RenderItems text={`SCH      독일어`} keys={'sch'} />
-          <RenderItems text={`LSG      프랑스어`} keys={'lsg'} />
-          <RenderItems text={`LND      이태리어`} keys={'lnd'} />
-          <RenderItems text={`SRV      스페인어`} keys={'srv'} />
-          <RenderItems text={`RST      러시아어`} keys={'rst'} />
-          <RenderItems text={`SWE     스웨덴어`} keys={'swe'} />
-        </ScrollView>
-      </View>
+      <ScrollView style={{ backgroundColor: color.white }}>
+        <RenderItems text={`NKRV     개역개정`} keys={'nkrv'} />
+        <RenderItems text={`KRV       개역한글`} keys={'krv'} />
+        <RenderItems text={`KJV        KJV`} keys={'kjv'} />
+        <RenderItems text={`ASV        ASV`} keys={'asv'} />
+        <RenderItems text={`RSV        RSV`} keys={'rsv'} />
+        <RenderItems text={`CHA      중국어`} keys={'cha'} />
+        <RenderItems text={`JPS       일본어`} keys={'jps'} />
+        <RenderItems text={`SCH      독일어`} keys={'sch'} />
+        <RenderItems text={`LSG      프랑스어`} keys={'lsg'} />
+        <RenderItems text={`LND      이태리어`} keys={'lnd'} />
+        <RenderItems text={`SRV      스페인어`} keys={'srv'} />
+        <RenderItems text={`RST      러시아어`} keys={'rst'} />
+        <RenderItems text={`SWE     스웨덴어`} keys={'swe'} />
+      </ScrollView>
 
       <View>
         <Button
