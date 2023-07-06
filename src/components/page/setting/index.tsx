@@ -53,36 +53,20 @@ export default function SettingScreen() {
     }
   }, [isFocused, mmkv]);
 
-  const setCheckBoxData = useCallback(
-    (value: boolean, style: fontStateType) => {
-      setFontChecked(value);
+  const setCheckBoxData = (value: boolean) => {
+    setFontChecked(value);
 
+    setFontStyle((pre) => {
       const result = {
-        ...style,
+        ...pre,
         backgroundColor: value ? 'green' : 'white',
         fontColor: value ? 'white' : 'black'
       };
-
-      setFontStyle(result);
       defaultStorage.set('fontStyle', JSON.stringify(result));
-    },
-    [fontStyle]
-  );
-  console.log(fontStyle.size);
 
-  /*  const setCheckBoxData = (value: boolean) => {
-    setFontChecked(value);
-    const result = {
-      ...fontStyle,
-      backgroundColor: value ? 'green' : 'white',
-      fontColor: value ? 'white' : 'black'
-    };
-    console.log(result);
-
-     console.log(result);
-
-    defaultStorage.set('fontStyle', JSON.stringify(result));
-  }; */
+      return result;
+    });
+  };
 
   const findSvg = (name: string) => {
     return navigationData.find((data) => data.name === name)?.svg as any;
@@ -99,10 +83,7 @@ export default function SettingScreen() {
   };
 
   const HandlePressEnd = (size: number) => {
-    defaultStorage.set(
-      'fontStyle',
-      JSON.stringify({ ...fontStyle, size: fontStyle.size })
-    );
+    defaultStorage.set('fontStyle', JSON.stringify({ ...fontStyle, size }));
   };
 
   return (
@@ -251,7 +232,7 @@ export default function SettingScreen() {
               >
                 <Checkbox
                   value=""
-                  onChange={(event) => setCheckBoxData(event, fontStyle)}
+                  onChange={(event) => setCheckBoxData(event)}
                   isChecked={fontChecked}
                   colorScheme="info"
                 >

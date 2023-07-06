@@ -146,11 +146,6 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
 
   return (
     <>
-      <Advertisting
-        data={advertState[JANG % 10] as any}
-        isValidating={false}
-        type="img"
-      />
       <ContainerFlatList
         style={{ backgroundColor: fontStyle?.backgroundColor }}
         data={data}
