@@ -128,11 +128,11 @@ export const navigationData: navigationDataType = [
     svg: m_11,
     route: 'MenuListScreen'
   },
-  {
-    name: '즐겨찾기',
-    svg: m_12,
-    route: 'MenuListScreen'
-  },
+  // {
+  //   name: '즐겨찾기',
+  //   svg: m_12,
+  //   route: 'MenuListScreen'
+  // },
   {
     name: '환경설정',
     svg: m_13,
