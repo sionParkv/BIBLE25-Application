@@ -22,7 +22,7 @@ LocaleConfig.locales['fr'] = {
     '9월',
     '10월',
     '11월',
-    '12월',
+    '12월'
   ],
   monthNamesShort: [
     '1월',
@@ -36,17 +36,25 @@ LocaleConfig.locales['fr'] = {
     '9월',
     '10월',
     '11월',
-    '12월',
+    '12월'
   ],
-  dayNames: ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'],
+  dayNames: [
+    '일요일',
+    '월요일',
+    '화요일',
+    '수요일',
+    '목요일',
+    '금요일',
+    '토요일'
+  ],
   dayNamesShort: ['일', '월', '화', '수', '목', '금', '토'],
-  today: "Aujourd'hui",
+  today: "Aujourd'hui"
 };
 LocaleConfig.defaultLocale = 'fr';
 
 function Calender({ isOpen, onClose, onChange }: Props) {
   const width = Dimensions.get('window').width;
-  const open = isOpen === 1 || isOpen === 2
+  const open = isOpen === 1 || isOpen === 2;
 
   return (
     <Actionsheet isOpen={open} onClose={() => onClose(0)}>
@@ -55,9 +63,10 @@ function Calender({ isOpen, onClose, onChange }: Props) {
           style={{ width, height: 500 }}
           onDayPress={(day) => {
             onChange(day.dateString);
-            onClose(0)
+
+            onClose(0);
           }}
-        /*  markedDates={{
+          /*  markedDates={{
           [selected]: { selected: true, disableTouchEvent: true },
         }} */
         />

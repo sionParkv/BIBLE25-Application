@@ -10,6 +10,7 @@ import {
 } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
 import Calender from '../../../section/calendar';
+
 import { useEffect, useState } from 'react';
 import dayjs from 'dayjs';
 import { defaultStorage } from '../../../../utils/mmkv';
@@ -17,6 +18,7 @@ import { defaultStorage } from '../../../../utils/mmkv';
 interface Props {}
 export default function SettingSidePage({}: Props) {
   const { color } = useBaseStyle();
+
   const [open, setOpen] = useState<number>(0);
 
   const { navigation } = useNativeNavigation();
@@ -85,6 +87,17 @@ export default function SettingSidePage({}: Props) {
       defaultStorage.set('calender', JSON.stringify({ end: new Date(date) }));
     }
   };
+
+  useEffect(() => {
+    if (mmkv) {
+      const result = JSON.parse(mmkv);
+
+      setCalenderState({
+        start: dayjs(result.start ?? new Date()).format('YYYY년 MM월DD일'),
+        end: dayjs(result.end ?? new Date()).format('YYYY년 MM월DD일')
+      });
+    }
+  }, []);
 
   useEffect(() => {
     if (mmkv) {

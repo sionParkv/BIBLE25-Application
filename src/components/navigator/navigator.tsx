@@ -5,35 +5,55 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import DrawerLayout from '../layout/drawer/drawer';
 import { route } from '../../utils';
 
-const Drawer = createDrawerNavigator();
-// ! 고정 요소들은 map 제거 요청
+const DrawerNavigator = () => {
+  const Drawer = createDrawerNavigator();
+
+  return (
+    <Drawer.Navigator
+      initialRouteName="HomeScreen"
+      backBehavior="history"
+      drawerContent={(props) => DrawerLayout({ props })}
+      screenOptions={{
+        header: () => {
+          return <></>;
+        },
+        drawerType: 'front',
+        swipeEnabled: false
+      }}
+    >
+      <Drawer.Screen
+        key={route[0].name}
+        name={route[0].name}
+        component={route[0].component}
+      />
+    </Drawer.Navigator>
+  );
+};
+
 export const Navigator = () => {
   const Stack = createNativeStackNavigator();
+
   return (
     <NavigationContainer>
-      <Drawer.Navigator
-        initialRouteName="HomeScreen"
-        backBehavior="history"
-        drawerContent={(props) => DrawerLayout({ props })}
+      <Stack.Navigator
         screenOptions={{
           header: () => {
             return <></>;
           },
-          drawerType: 'front',
-          swipeEnabled: false
+          animation: 'fade'
         }}
       >
         <Stack.Screen
           key={route[0].name}
           name={route[0].name}
-          component={route[0].component}
+          component={DrawerNavigator}
         />
         <Stack.Screen
           key={route[1].name}
           name={route[1].name}
           component={route[1].component}
         />
-        <Drawer.Screen
+        <Stack.Screen
           key={route[2].name}
           name={route[2].name}
           component={route[2].component}
@@ -118,7 +138,7 @@ export const Navigator = () => {
           name={route[18].name}
           component={route[18].component}
         />
-      </Drawer.Navigator>
+      </Stack.Navigator>
     </NavigationContainer>
   );
 };
