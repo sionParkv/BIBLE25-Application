@@ -5,8 +5,8 @@ import { memo } from 'react';
 import { Dimensions } from 'react-native';
 
 interface Props {
-  isOpen: boolean;
-  onClose: () => void;
+  isOpen: number;
+  onClose: (e?: any) => void;
   onChange: (day: string) => void;
 }
 LocaleConfig.locales['fr'] = {
@@ -46,15 +46,16 @@ LocaleConfig.defaultLocale = 'fr';
 
 function Calender({ isOpen, onClose, onChange }: Props) {
   const width = Dimensions.get('window').width;
+  const open = isOpen === 1 || isOpen === 2
 
   return (
-    <Actionsheet isOpen={isOpen} onClose={onClose}>
+    <Actionsheet isOpen={open} onClose={() => onClose(0)}>
       <Actionsheet.Content>
         <Calendar
           style={{ width, height: 500 }}
           onDayPress={(day) => {
             onChange(day.dateString);
-            onClose()
+            onClose(0)
           }}
         /*  markedDates={{
           [selected]: { selected: true, disableTouchEvent: true },
