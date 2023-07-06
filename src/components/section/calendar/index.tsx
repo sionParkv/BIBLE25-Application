@@ -57,6 +57,7 @@ function Calender({ isOpen, onClose, onChange }: Props) {
             onChange(day.dateString);
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
             onClose(0)
 =======
             onClose()
@@ -64,6 +65,9 @@ function Calender({ isOpen, onClose, onChange }: Props) {
 =======
             onClose(0)
 >>>>>>> ec0dc053 (add)
+=======
+            onClose()
+>>>>>>> a59e4a51 (test)
           }}
         /*  markedDates={{
           [selected]: { selected: true, disableTouchEvent: true },
