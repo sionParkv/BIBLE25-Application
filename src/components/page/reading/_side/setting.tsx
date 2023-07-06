@@ -22,6 +22,7 @@ import dayjs from 'dayjs';
 interface Props { }
 export default function SettingSidePage({ }: Props) {
   const { color } = useBaseStyle();
+<<<<<<< HEAD
   const [open, setOpen] = useState<number>(0);
 
   const { navigation } = useNativeNavigation();
@@ -39,6 +40,23 @@ export default function SettingSidePage({ }: Props) {
   // ! 시작, 끝 날짜 분리
 =======
 >>>>>>> a59e4a51 (test)
+=======
+  const [open, setOpen] = useState<number>(0)
+
+  const { navigation } = useNativeNavigation();
+
+  const s1Day = (cDay: Date, fDay: Date) => {
+
+    return dayjs(cDay).diff(fDay, "day") + 1
+  }
+  const s2Day = (lDay: Date, fDay: Date) => {
+
+    return dayjs(lDay).diff(fDay, "day")
+  }
+
+
+  // ! 시작, 끝 날짜 분리
+>>>>>>> ec0dc053 (add)
   const [calendarState, setCalenderState] = useState<{
     start: string;
     end: string;
@@ -48,6 +66,7 @@ export default function SettingSidePage({ }: Props) {
   });
 
   const onDateChange = (date: string) => {
+<<<<<<< HEAD
 <<<<<<< HEAD
     if (open === 1) {
       setCalenderState((pre) => ({
@@ -107,6 +126,10 @@ export default function SettingSidePage({ }: Props) {
   }, []);
 =======
     setCalenderState(pre => ({ ...pre, start: dayjs(date).format('YYYY년 MM월DD일') }))
+=======
+    open === 1 && setCalenderState(pre => ({ ...pre, start: dayjs(date).format('YYYY년 MM월DD일') }));
+    open === 2 && setCalenderState(pre => ({ ...pre, end: dayjs(date).format('YYYY년 MM월DD일') }));
+>>>>>>> ec0dc053 (add)
   };
 >>>>>>> a59e4a51 (test)
 
