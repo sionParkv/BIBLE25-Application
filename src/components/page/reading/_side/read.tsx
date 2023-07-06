@@ -10,7 +10,6 @@ import { indexSlice } from '../../../../provider/redux/slice';
 import { View } from 'react-native';
 import { ReturnEl } from '../element/number';
 import { ReturnE2 } from '../element/wrapper';
-import { defaultStorage } from '../../../../utils/mmkv';
 
 interface Props {
   testament: '구약' | '신약';

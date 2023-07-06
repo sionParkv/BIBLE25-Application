@@ -29,8 +29,6 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
   const [data, setData] = useState<{ content: string; jul: number }[]>([]);
   const { route } = useNativeNavigation();
 
-  console.log(route.params);
-
   const mapState = (state: combineType) => ({
     advertState: state.advert as advertType,
     textState: state.bible as bibleTextType
@@ -149,7 +147,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
   return (
     <>
       <Advertisting
-        data={advertState[JANG - 1] as any}
+        data={advertState[JANG % 10] as any}
         isValidating={false}
         type="img"
       />

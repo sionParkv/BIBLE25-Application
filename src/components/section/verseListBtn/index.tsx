@@ -11,18 +11,12 @@ export default function VerseListBtn() {
   };
 
   return (
-    <VStack space={6}>
-      <Box marginLeft={2}>
-        <Button
-          bg={color.status}
-          size={0}
-          w={'65px'}
-          h={8}
-          onPress={onNavigate}
-        >
-          <Text fontSize={14}>개역개정</Text>
-        </Button>
-      </Box>
-    </VStack>
+    /*    <VStack space={6} padding={1}> */
+    <Box /* margi={2} */>
+      <Button bg={color.status} size={0} w={'65px'} h={8} onPress={onNavigate}>
+        <Text fontSize={14}>개역개정</Text>
+      </Button>
+    </Box>
+    /*  </VStack> */
   );
 }

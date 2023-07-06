@@ -18,10 +18,11 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 import FontSelectModal from '../../modal/font';
 import FooterLayout from '../../layout/footer/footer';
 import BackHeaderLayout from '../../layout/header/backHeader';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { defaultStorage } from '../../../utils/mmkv';
 import { useIsFocused } from '@react-navigation/native';
 import { preload } from 'swr';
+import { gFontTitle } from '../../../constant/global';
 
 export default function SettingScreen() {
   const { color } = useBaseStyle();
@@ -35,58 +36,69 @@ export default function SettingScreen() {
   const isFocused = useIsFocused();
 
   const [fontStyle, setFontStyle] = useState<fontStateType>({
-    name: 'SCDream6',
-    fontName: 'SCDream6',
+    name: gFontTitle,
+    fontName: gFontTitle,
     size: 16,
     backgroundColor: 'white',
     fontColor: 'black'
   });
+
   const mmkv = defaultStorage.getString('fontStyle');
 
   useEffect(() => {
     if (mmkv) {
       const result = JSON.parse(mmkv);
       setFontStyle(result);
-      console.log(mmkv);
       setFontChecked(result.fontColor === 'black' ? false : true);
     }
   }, [isFocused, mmkv]);
 
-  const setCheckBoxData = (value: boolean) => {
+  const setCheckBoxData = useCallback(
+    (value: boolean, style: fontStateType) => {
+      setFontChecked(value);
+
+      const result = {
+        ...style,
+        backgroundColor: value ? 'green' : 'white',
+        fontColor: value ? 'white' : 'black'
+      };
+
+      setFontStyle(result);
+      defaultStorage.set('fontStyle', JSON.stringify(result));
+    },
+    [fontStyle]
+  );
+  console.log(fontStyle.size);
+
+  /*  const setCheckBoxData = (value: boolean) => {
     setFontChecked(value);
     const result = {
-      backgroundColor: value ? 'black' : 'white',
+      ...fontStyle,
+      backgroundColor: value ? 'green' : 'white',
       fontColor: value ? 'white' : 'black'
     };
+    console.log(result);
 
-    defaultStorage.set(
-      'fontStyle',
-      JSON.stringify({
-        ...fontStyle,
-        ...result
-      })
-    );
-  };
+     console.log(result);
+
+    defaultStorage.set('fontStyle', JSON.stringify(result));
+  }; */
 
   const findSvg = (name: string) => {
     return navigationData.find((data) => data.name === name)?.svg as any;
   };
 
-  const handleChangeFontSize = (v: number) => {
-    setFontStyle((pre) => ({ ...pre, size: v }));
-  };
-
   const handleChangeFontSizePlus = (v: number) => {
     v <= 30 && setFontStyle((pre) => ({ ...pre, size: v }));
-    HandlePressEnd();
+    HandlePressEnd(v);
   };
 
   const handleChangeFontSizeMinus = (v: number) => {
     v >= 16 && setFontStyle((pre) => ({ ...pre, size: v }));
-    HandlePressEnd();
+    HandlePressEnd(v);
   };
 
-  const HandlePressEnd = () => {
+  const HandlePressEnd = (size: number) => {
     defaultStorage.set(
       'fontStyle',
       JSON.stringify({ ...fontStyle, size: fontStyle.size })
@@ -226,7 +238,7 @@ export default function SettingScreen() {
                   marginLeft={5}
                   style={{ color: color.gray8 }}
                 >
-                  흰바탕에 검은 글자
+                  흰바탕에 녹색 글자
                 </Text>
               </Box>
 
@@ -239,7 +251,7 @@ export default function SettingScreen() {
               >
                 <Checkbox
                   value=""
-                  onChange={setCheckBoxData}
+                  onChange={(event) => setCheckBoxData(event, fontStyle)}
                   isChecked={fontChecked}
                   colorScheme="info"
                 >
@@ -267,9 +279,9 @@ export default function SettingScreen() {
                   alignSelf={'center'}
                 >
                   <WithLocalSvg
-                    width={22}
-                    height={22}
-                    asset={findSvg('말씀노트')}
+                    width={23}
+                    height={23}
+                    asset={findSvg('북마크')}
                   />
                 </Box>
 
@@ -332,45 +344,7 @@ export default function SettingScreen() {
               </HStack>
             </TouchableOpacity>
           </VStack>
-          <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
-            <TouchableOpacity
-              onPress={() =>
-                navigation.navigate('MenuListScreen', { name: '즐겨찾기' })
-              }
-            >
-              <HStack>
-                <Box
-                  w={'15%'}
-                  flexDirection={'row'}
-                  justifyContent={'center'}
-                  alignSelf={'center'}
-                >
-                  <WithLocalSvg
-                    width={22}
-                    height={22}
-                    asset={findSvg('즐겨찾기')}
-                  />
-                </Box>
-                <Box w={'75%'} bg={color.white}>
-                  <Text
-                    fontSize={16}
-                    marginTop={3}
-                    marginLeft={3}
-                    fontWeight={600}
-                  >
-                    즐겨찾기 보기
-                  </Text>
-                  <Text
-                    fontSize={14}
-                    marginLeft={3}
-                    style={{ color: color.gray8 }}
-                  >
-                    즐겨찾기로 추가한 성경 장/편 확인
-                  </Text>
-                </Box>
-              </HStack>
-            </TouchableOpacity>
-          </VStack>
+
           <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
             <TouchableOpacity
               onPress={() =>

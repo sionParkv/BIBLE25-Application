@@ -42,7 +42,12 @@ export default function BibleMenu() {
   return (
     <>
       {Alert}
-      <HStack marginLeft={8} justifyContent={'space-between'} space={3}>
+      <HStack
+        paddingLeft={3}
+        margin={1}
+        justifyContent={'space-between'}
+        space={3}
+      >
         <Pressable onPress={() => onPress('sound')}>
           {datas.sound ? (
             <WithLocalSvg

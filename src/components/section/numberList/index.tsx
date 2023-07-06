@@ -1,24 +1,24 @@
 import { memo, useState } from 'react';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
-import { Button, Center, Flex, HStack, ScrollView, Text, VStack, View, Pressable } from 'native-base';
+import { Flex, Text, View, Pressable } from 'native-base';
 import { useDispatch } from 'react-redux';
 import { bibleTextSlice, indexSlice } from '../../../provider/redux/slice';
 
 interface Props {
   count: number;
   bookNumber: number;
-  setActive: React.Dispatch<React.SetStateAction<number>>
+  setActive: React.Dispatch<React.SetStateAction<number>>;
 }
 function NumberList({ count, bookNumber, setActive }: Props) {
   const { color } = useBaseStyle();
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
 
   const { navigation, route } = useNativeNavigation();
 
   const onPressJang = (index: number) => {
     dispatch(indexSlice.actions.change({ BOOK: bookNumber, JANG: index }));
     navigation.navigate('BibleScreen', {});
-    setActive(0)
+    setActive(0);
     dispatch(bibleTextSlice.actions.reset());
   };
 
@@ -31,20 +31,21 @@ function NumberList({ count, bookNumber, setActive }: Props) {
         // h={'100%'}
         marginTop={4}
         justifyContent={'flex-start'}
-      // height={'auto'}
+        // height={'auto'}
       >
         {Array.from({ length: count }).map((_, index) => {
           return (
             <Pressable
               key={index}
               margin={1}
-              mb={2}
               size={17}
-              width={7}
+              w={7}
               h={7}
               borderRadius={'full'}
               bg={color.white}
-              _pressed={{}}
+              _pressed={{
+                bg: color.bible
+              }}
               onPress={() => onPressJang(index + 1)}
             >
               <Text style={{ textAlign: 'center' }}> {index + 1}</Text>
