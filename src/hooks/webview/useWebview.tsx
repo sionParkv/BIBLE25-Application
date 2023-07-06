@@ -4,6 +4,7 @@ import { WebViewProgressEvent } from 'react-native-webview/lib/WebViewTypes';
 import useNativeNavigation from '../navigate/useNativeNavigation';
 import NetInfo from '@react-native-community/netinfo';
 import { ScrollView } from 'native-base';
+import { Share } from 'react-native';
 
 interface Props {
   uri: string;
@@ -16,7 +17,7 @@ export const useWebview = ({
   onMessage,
   onPostMessage = () => {
     return '';
-  },
+  }
 }: Props) => {
   let webRef = useRef<WebView>(null);
 
@@ -34,8 +35,36 @@ export const useWebview = ({
     setIsNetWork(netInfo.isConnected ?? true);
   };
 
+  const onShare = ({
+    title,
+    message,
+    url
+  }: {
+    title: string;
+    message: string;
+    url: string;
+  }) => {
+    Share.share({
+      // title,
+      message
+      // url
+    });
+  };
+
   const onReadMessage = (e: WebViewMessageEvent) => {
     const event = JSON.parse(e.nativeEvent.data);
+
+    //console.log('ss', event);
+    console.log('ss', event.name);
+
+    if (event.name === 'share') {
+      onShare({
+        title: '바이블25\r\n',
+        message: event?.content + '\r\n' + event?.url,
+        url: event?.url
+      });
+    }
+
     if (event) {
       onMessage && onMessage(event);
     }
@@ -84,7 +113,7 @@ export const useWebview = ({
       </>
     ),
     currentUrl,
-    isNetWork,
+    isNetWork
   };
 };
 
