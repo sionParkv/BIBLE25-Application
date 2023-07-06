@@ -220,7 +220,7 @@ export const FONT_LIST = [
   { name: 'PyeongChang-Regular', origin: 'PyeongChang-Regular' },
   { name: 'TAEBAEK milkyway', origin: 'TAEBAEK milkyway' },
   { name: 'The Jamsil OTF 3 Regular', origin: 'The Jamsil OTF 3 Regular' },
-  { name: '코트라 희망체', origin: '코트라 희망체' },
+  { name: 'KOTRA HOPE', origin: 'KOTRA HOPE' },
   { name: '휴먼범석체', origin: '휴먼범석체' }
 ];
 
