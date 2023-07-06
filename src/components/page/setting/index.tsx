@@ -25,9 +25,10 @@ import { preload } from 'swr';
 
 export default function SettingScreen() {
   const { color } = useBaseStyle();
-  const dispatch = useDispatch();
 
   const { isOpen, onOpen, onClose } = useDisclose();
+
+  const [fontChecked, setFontChecked] = useState<boolean>(false);
 
   const { navigation } = useNativeNavigation();
 
@@ -44,20 +45,27 @@ export default function SettingScreen() {
 
   useEffect(() => {
     if (mmkv) {
-      setFontStyle(JSON.parse(mmkv));
+      const result = JSON.parse(mmkv);
+      setFontStyle(result);
+      console.log(mmkv);
+      setFontChecked(result.fontColor === 'black' ? false : true);
     }
   }, [isFocused, mmkv]);
 
-  const setCheckBoxData = (value: any) => {
-    let backgroundColor = 'white';
-    let fontColor = 'black';
+  const setCheckBoxData = (value: boolean) => {
+    setFontChecked(value);
+    const result = {
+      backgroundColor: value ? 'black' : 'white',
+      fontColor: value ? 'white' : 'black'
+    };
 
-    if (!value) {
-      backgroundColor = 'black';
-      fontColor = 'white';
-    }
-
-    dispatch(fontSlice.actions.changeColor({ backgroundColor, fontColor }));
+    defaultStorage.set(
+      'fontStyle',
+      JSON.stringify({
+        ...fontStyle,
+        ...result
+      })
+    );
   };
 
   const findSvg = (name: string) => {
@@ -69,13 +77,12 @@ export default function SettingScreen() {
   };
 
   const handleChangeFontSizePlus = (v: number) => {
-    console.log(v);
-    setFontStyle((pre) => ({ ...pre, size: v }));
+    v <= 30 && setFontStyle((pre) => ({ ...pre, size: v }));
     HandlePressEnd();
   };
 
   const handleChangeFontSizeMinus = (v: number) => {
-    setFontStyle((pre) => ({ ...pre, size: v }));
+    v >= 16 && setFontStyle((pre) => ({ ...pre, size: v }));
     HandlePressEnd();
   };
 
@@ -160,19 +167,6 @@ export default function SettingScreen() {
                   <Slider.Track>
                     <Slider.FilledTrack bg={color.bible} />
                   </Slider.Track>
-                  <Slider.Thumb
-                    borderWidth="0"
-                    bg="transparent"
-                    size={5}
-                    height={'20px'}
-                  >
-                    {/* <Button
-                      size={5}
-                      bg={color.white}
-                      borderRadius={'full'}
-                      borderWidth={1}
-                    /> */}
-                  </Slider.Thumb>
                 </Slider>
               </Box>
             </HStack>
@@ -244,12 +238,12 @@ export default function SettingScreen() {
                 alignSelf={'baseline'}
               >
                 <Checkbox
+                  value=""
                   onChange={setCheckBoxData}
-                  value="true"
+                  isChecked={fontChecked}
                   colorScheme="info"
-                  defaultIsChecked
                 >
-                  {'   '}
+                  {'     '}
                 </Checkbox>
               </Box>
             </HStack>
