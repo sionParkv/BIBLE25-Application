@@ -9,6 +9,7 @@ import { baseAxios } from '../api';
 import { api } from '../api/define';
 import Geolocation from 'react-native-geolocation-service';
 import { CheckUpgradeYN } from './market';
+import { defaultStorage } from './mmkv';
 
 export const MessageParams = (
   remoteMessage: FirebaseMessagingTypes.RemoteMessage
@@ -46,6 +47,13 @@ export async function requestUserLocation() {
           lat: position.coords.latitude.toString(),
           lon: position.coords.longitude.toString()
         });
+
+        defaultStorage.set(
+          'latlon',
+          position.coords.latitude.toString() +
+            '|' +
+            position.coords.longitude.toString()
+        );
       },
       (error) => {
         console.log(error.code, error.message);

@@ -1,5 +1,6 @@
 import { useScrollToTop } from '@react-navigation/native';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import Advertisting from '../../section/advertising';
 
 import {
   FlatList,
@@ -26,9 +27,14 @@ const ContainerFlatList = ({
 }: Props) => {
   const scrollRef = useRef<FlatList>(null);
 
-  const chapterState = useSelector(
-    (state: combineType) => state.index
-  ) as indexStateType;
+  const mapState = (state: combineType) => {
+    return {
+      advertState: state.advert as advertType,
+      chapterState: state.index as indexStateType
+    };
+  };
+
+  const { chapterState, advertState } = useSelector(mapState);
 
   useEffect(() => {
     chapterState &&
@@ -45,6 +51,13 @@ const ContainerFlatList = ({
         scrollEventThrottle={200}
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
+        ListHeaderComponent={
+          <Advertisting
+            data={advertState[Number(chapterState.JANG) % 10] as any}
+            isValidating={false}
+            type="img"
+          />
+        }
         ListFooterComponent={<PageBar />}
         {...rest}
       />

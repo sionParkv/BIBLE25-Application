@@ -21,7 +21,6 @@ import SectionBibleHeaderLayout from '../../layout/header/sectionBibleHeader';
 import { FlatList, Share } from 'react-native';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
-import { defaultStorage } from '../../../utils/mmkv';
 
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);

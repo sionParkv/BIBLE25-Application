@@ -142,12 +142,12 @@ export const navigationData: navigationDataType = [
     name: '사용설명서',
     svg: m_14,
     route: 'ManualScreen'
-  },
-  {
-    name: '저작권',
-    svg: m_14,
-    route: 'ManualScreen'
   }
+  // {
+  //   name: '저작권',
+  //   svg: m_14,
+  //   route: 'ManualScreen'
+  // }
 ];
 
 export const sectionNavigationData = [

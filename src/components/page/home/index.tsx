@@ -22,16 +22,23 @@ import { advertSlice } from '../../../provider/redux/slice';
 import { isEmpty } from 'lodash';
 import ExitModal from '../../modal/exit';
 import RNExitApp from 'react-native-exit-app';
+import { defaultStorage } from '../../../utils/mmkv';
 
 export default function HomeScreen() {
   const [exit, setExit] = useState<boolean>(false);
+
+  const latlon = defaultStorage.getString('latlon')?.split('|');
   const { data } = useSwrMutate({
     apiUrl: [
       api.POST_MARKET_NATIVE_HOME,
       api.POST_MARKET_NATIVE_HOME,
       api.POST_MARKET_NATIVE_HOME
     ],
-    res: [{ page: 1 }, { page: 2 }, { page: 3 }]
+    res: [
+      { page: 1, lat: latlon?.[0], lon: latlon?.[1] },
+      { page: 2, lat: latlon?.[0], lon: latlon?.[1] },
+      { page: 3, lat: latlon?.[0], lon: latlon?.[1] }
+    ]
   });
 
   const [uri] = useState<string>(process.env.WEB_WIEW_BASE_URL ?? '');

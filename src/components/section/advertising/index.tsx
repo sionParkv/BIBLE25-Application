@@ -1,16 +1,6 @@
-import {
-  Box,
-  Image,
-  View,
-  Pressable,
-  Center,
-  VStack,
-  Skeleton,
-  Button,
-  Text
-} from 'native-base';
-import { memo, useCallback, useEffect, useRef, useState } from 'react';
-import { Dimensions, Linking, Touchable, TouchableOpacity } from 'react-native';
+import { Box, Image, Pressable, Skeleton } from 'native-base';
+import { memo, useCallback } from 'react';
+import { Dimensions, TouchableOpacity } from 'react-native';
 import { isEmpty } from 'lodash';
 import Carousel from 'react-native-reanimated-carousel';
 import { OpenMarketUrl } from '../../../utils';
@@ -70,7 +60,7 @@ function Advertisting({ data, type, isValidating }: Props) {
               <TouchableOpacity onPress={() => CallOpenUrl(data.id, data.link)}>
                 <Image
                   w={windowWidth}
-                  h={'80px'}
+                  h={'92px'}
                   resizeMode="stretch"
                   alt="advertising"
                   source={{ uri: data.image }}

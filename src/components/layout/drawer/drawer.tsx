@@ -1,15 +1,11 @@
-import {
-  DrawerContentComponentProps,
-  DrawerContentScrollView
-} from '@react-navigation/drawer';
+import { DrawerContentComponentProps, DrawerContentScrollView } from '@react-navigation/drawer';
 import { Box, HStack, IconButton, StatusBar, Text } from 'native-base';
 import { useBaseStyle } from '../../../hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import { Pressable, Animated } from 'react-native';
+import { Pressable, TouchableOpacity } from 'react-native';
 import { WithLocalSvg } from 'react-native-svg';
 import { navigationData, upDownIcon } from '../../../utils/nav';
 import { useRef, useState } from 'react';
-import { TouchableOpacity } from 'react-native-gesture-handler';
 import { gFontFamily } from '../../../constant/global';
 interface Props {
   props: DrawerContentComponentProps;
@@ -52,10 +48,7 @@ export default function DrawerLayout({ props }: Props) {
           </Text>
         </TouchableOpacity>
       </Box>
-      <DrawerContentScrollView
-        {...props}
-        contentContainerStyle={{ paddingTop: 0 }}
-      >
+      <DrawerContentScrollView {...props} contentContainerStyle={{ paddingTop: 0 }}>
         <ListComponent navigationData={navigationData} navigate={navigate} />
       </DrawerContentScrollView>
     </>
@@ -66,12 +59,7 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
   const [active, setActive] = useState(false);
 
   const onMenuPress = (route: string, name: string, sub?: string) => {
-    if (
-      name === '북마크' ||
-      name === '형광펜' ||
-      name === '즐겨찾기' ||
-      name === '말씀노트'
-    ) {
+    if (name === '북마크' || name === '형광펜' || name === '즐겨찾기' || name === '말씀노트') {
       navigate(route, { name });
     } else if (sub) {
       navigate(route, { data: sub });
@@ -108,9 +96,7 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
                   {name}
                 </Text>
               </HStack>
-              {sub && (
-                <WithLocalSvg width={18} height={18} asset={upDownIcon} />
-              )}
+              {sub && <WithLocalSvg width={18} height={18} asset={upDownIcon} />}
             </Box>
           </Pressable>
           {sub?.map(({ name: subName, route: subRoute, svg, sub }: any) => (

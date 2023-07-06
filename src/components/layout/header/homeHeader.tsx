@@ -2,6 +2,7 @@ import {
   Box,
   Button,
   HStack,
+  IconButton,
   Image,
   StatusBar,
   Text
@@ -12,9 +13,11 @@ import SearchBar from '../../section/search';
 import { useDispatch } from 'react-redux';
 import { Dispatch, SetStateAction, useEffect } from 'react';
 import { menuSlice } from '../../../provider/redux/slice';
+
 import { Share, TouchableOpacity } from 'react-native';
 import { APP_STORE_URL } from '../../../utils';
 import { gFontFamily, boldFontFamily } from '../../../constant/global';
+
 
 export default function HomeHeaderLayout() {
   const { navigation, route } = useNativeNavigation();
@@ -61,18 +64,45 @@ export default function HomeHeaderLayout() {
         w="100%"
       >
         <HStack alignItems="center">
-          {/* <IconButton
-            borderRadius="full"
-            bg={color.bible}
-            icon={<Icon name="menu" color="white" size={15} />}
+          <TouchableOpacity
+            style={{
+              borderRadius: 20,
+              backgroundColor: color.bible,
+              width: 35,
+              height: 35,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              paddingVertical: 8
+            }}
             onPress={onToggle}
-          /> */}
-          <TouchableOpacity style={{ borderRadius: 20, backgroundColor: color.bible, width: 35, height: 35, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 8 }} onPress={onToggle}>
-            <Box style={{ width: 20, height: 3, backgroundColor: color.white, borderRadius: 5 }}></Box>
-            <Box style={{ width: 20, height: 3, backgroundColor: color.white, borderRadius: 5 }}></Box>
-            <Box style={{ width: 20, height: 3, backgroundColor: color.white, borderRadius: 5 }}></Box>
+          >
+            <Box
+              style={{
+                width: 20,
+                height: 3,
+                backgroundColor: color.white,
+                borderRadius: 5
+              }}
+            ></Box>
+            <Box
+              style={{
+                width: 20,
+                height: 3,
+                backgroundColor: color.white,
+                borderRadius: 5
+              }}
+            ></Box>
+            <Box
+              style={{
+                width: 20,
+                height: 3,
+                backgroundColor: color.white,
+                borderRadius: 5
+              }}
+            ></Box>
           </TouchableOpacity>
-
           <Text
             fontSize="26"
             marginLeft={2}
@@ -83,12 +113,10 @@ export default function HomeHeaderLayout() {
           </Text>
         </HStack>
 
-        <HStack borderBottomStyle={'solid'}>
+        <HStack>
           <Button
-            bg={'none'}
             variant={'unstyled'}
             height={'auto'}
-            //onPress={() => Linking.openURL(marketUrl['제휴'])}
             onPress={() => navigation.navigate('AssociateScreen', {})}
           >
             <Image
@@ -101,10 +129,8 @@ export default function HomeHeaderLayout() {
             </Text>
           </Button>
           <Button
-            bg={'none'}
             variant={'unstyled'}
             height={'auto'}
-            // onPress={() => Linking.openURL(marketUrl['후원마트'])}
             onPress={() => navigation.navigate('SupportScreen', {})}
           >
             <Image
@@ -116,12 +142,7 @@ export default function HomeHeaderLayout() {
               후원
             </Text>
           </Button>
-          <Button
-            bg={'none'}
-            variant={'unstyled'}
-            height={'auto'}
-            onPress={onShare}
-          >
+          <Button variant={'unstyled'} height={'auto'} onPress={onShare}>
             <Image
               size={8}
               source={require('../../../assets/img/like_icon.png')}

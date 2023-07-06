@@ -1,6 +1,5 @@
 import { Text, View } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
-import Advertisting from '../../../section/advertising';
 import { useDispatch, useSelector } from 'react-redux';
 import { BibleNewDB, fetchSql } from '../../../../utils';
 import { memo, useEffect, useState } from 'react';
@@ -146,11 +145,6 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
 
   return (
     <>
-      <Advertisting
-        data={advertState[JANG % 10] as any}
-        isValidating={false}
-        type="img"
-      />
       <ContainerFlatList
         style={{ backgroundColor: fontStyle?.backgroundColor }}
         data={data}

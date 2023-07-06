@@ -6,17 +6,11 @@ import { WithLocalSvg } from 'react-native-svg';
 import { useEffect, useState } from 'react';
 import ToggleSwitch from '../../section/toggle';
 import messaging from '@react-native-firebase/messaging';
-import {
-  PERMISSIONS,
-  check,
-  openSettings,
-  request
-} from 'react-native-permissions';
-import { PermissionsAndroid, Platform } from 'react-native';
+import { PERMISSIONS, check, openSettings, request } from 'react-native-permissions';
+import { PermissionsAndroid, Platform, TouchableOpacity } from 'react-native';
 import { FbGetFcmToken } from '../../../utils/firebase';
 import { api } from '../../../api/define';
 import { baseAxios } from '../../../api';
-import { TouchableOpacity } from 'react-native-gesture-handler';
 
 export default function PreferencesScreen() {
   const { color } = useBaseStyle();
@@ -51,7 +45,7 @@ export default function PreferencesScreen() {
 
           baseAxios.post(api.POST_APP_PUSH_FCM_TOKEN, {
             deviceId: token,
-            pushyn: popAlarm ? 1 : 0
+            pushyn: popAlarm ? 1 : 0,
           });
 
           setPopAlarm(true);
@@ -90,23 +84,13 @@ export default function PreferencesScreen() {
         {...{
           name: '환경설정',
           type: 'drawer',
-          darkmode: false
+          darkmode: false,
         }}
       />
       <ScrollView bg={color.white}>
-        <VStack
-          h={70}
-          borderBottomColor={color.status}
-          borderBottomWidth={1}
-          bg={color.white}
-        >
+        <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1} bg={color.white}>
           <HStack>
-            <Box
-              w={'15%'}
-              flexDirection={'row'}
-              justifyContent={'center'}
-              alignSelf={'center'}
-            >
+            <Box w={'15%'} flexDirection={'row'} justifyContent={'center'} alignSelf={'center'}>
               <WithLocalSvg
                 width={22}
                 height={22}
@@ -167,84 +151,42 @@ export default function PreferencesScreen() {
             </Box>
           </HStack>
         </VStack> */}
-        <VStack
-          h={70}
-          borderBottomColor={color.status}
-          borderBottomWidth={1}
-          bg={color.white}
-        >
+        <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1} bg={color.white}>
           <HStack>
-            <Box
-              w={'15%'}
-              flexDirection={'row'}
-              justifyContent={'center'}
-              alignSelf={'center'}
-            >
+            <Box w={'15%'} flexDirection={'row'} justifyContent={'center'} alignSelf={'center'}>
               <WithLocalSvg
                 width={22}
                 height={22}
                 asset={require('../../../assets/svg/office.svg')}
               />
             </Box>
-            <TouchableOpacity
-              onPress={() => navigation.navigate('VersionInfoScreen', {})}
-            >
+            <TouchableOpacity onPress={() => navigation.navigate('VersionInfoScreen', {})}>
               <Box w={'100%'} bg={color.white}>
-                <Text
-                  fontSize={16}
-                  marginTop={3}
-                  marginLeft={3}
-                  fontWeight={600}
-                >
+                <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
                   개발 및 버전정보
                 </Text>
-                <Text
-                  fontSize={14}
-                  marginLeft={3}
-                  style={{ color: color.gray8 }}
-                >
+                <Text fontSize={14} marginLeft={3} style={{ color: color.gray8 }}>
                   사단법인 바이블25
                 </Text>
               </Box>
             </TouchableOpacity>
           </HStack>
         </VStack>
-        <VStack
-          h={70}
-          borderBottomColor={color.status}
-          borderBottomWidth={1}
-          bg={color.white}
-        >
+        <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1} bg={color.white}>
           <HStack>
-            <Box
-              w={'15%'}
-              flexDirection={'row'}
-              justifyContent={'center'}
-              alignSelf={'center'}
-            >
+            <Box w={'15%'} flexDirection={'row'} justifyContent={'center'} alignSelf={'center'}>
               <WithLocalSvg
                 width={22}
                 height={22}
                 asset={require('../../../assets/svg/heart.svg')}
               />
             </Box>
-            <TouchableOpacity
-              onPress={() => navigation.navigate('SupportScreen', {})}
-            >
+            <TouchableOpacity onPress={() => navigation.navigate('SupportScreen', {})}>
               <Box w={'100%'} bg={color.white}>
-                <Text
-                  fontSize={16}
-                  marginTop={3}
-                  marginLeft={3}
-                  fontWeight={600}
-                >
+                <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
                   후원하기
                 </Text>
-                <Text
-                  fontSize={14}
-                  marginLeft={3}
-                  style={{ color: color.gray8 }}
-                >
+                <Text fontSize={14} marginLeft={3} style={{ color: color.gray8 }}>
                   성도님들과 함께
                 </Text>
               </Box>
