@@ -14,7 +14,7 @@ import { Dispatch, SetStateAction, useEffect } from 'react';
 import { menuSlice } from '../../../provider/redux/slice';
 import { Share, TouchableOpacity } from 'react-native';
 import { APP_STORE_URL } from '../../../utils';
-import { gFontFamily } from '../../../constant/global';
+import { gFontFamily, boldFontFamily } from '../../../constant/global';
 
 export default function HomeHeaderLayout() {
   const { navigation, route } = useNativeNavigation();
@@ -74,9 +74,9 @@ export default function HomeHeaderLayout() {
           </TouchableOpacity>
 
           <Text
-            fontSize="24"
+            fontSize="26"
             marginLeft={2}
-            fontFamily={gFontFamily}
+            fontFamily={boldFontFamily}
             style={{ color: color.bible }}
           >
             바이블 25
