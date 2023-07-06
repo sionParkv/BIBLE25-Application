@@ -1,4 +1,4 @@
-import { Box, ScrollView, StatusBar } from 'native-base';
+import { Box, ScrollView, StatusBar, Text } from 'native-base';
 
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { useEffect, useState } from 'react';
@@ -29,7 +29,6 @@ export default function BibleStudyScreen() {
     <>
       <StatusBar barStyle="light-content" />
       <Box safeAreaTop bg={color.status} />
-
       {WebView}
       <FooterLayout />
     </>

@@ -1,8 +1,7 @@
 import { useIsFocused } from '@react-navigation/native';
-import { Checkbox } from 'native-base';
+import { Button, Checkbox } from 'native-base';
 import { useEffect, useState } from 'react';
-import { View, ScrollView } from 'react-native';
-import { Button, Text } from 'native-base';
+import { View, ScrollView, Text } from 'react-native';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { defaultStorage } from '../../../utils/mmkv';
 import BackHeaderLayout from '../../layout/header/backHeader';
@@ -50,7 +49,8 @@ export default function TranslateScreen() {
       <View
         style={{
           borderBottomColor: '#ECECEC',
-          borderBottomWidth: 1
+          borderBottomWidth: 1,
+          paddingLeft: 20
         }}
       >
         <Checkbox
@@ -62,7 +62,9 @@ export default function TranslateScreen() {
             style={{
               fontFamily: gFontFamily,
               padding: 10,
-              color: 'black'
+              color: 'black',
+              fontSize: 20,
+              alignItems: 'center'
             }}
           >
             {text}
@@ -122,9 +124,7 @@ export default function TranslateScreen() {
           size={6}
           onPress={onPress}
         >
-          <Text style={{ color: color.white }} fontSize={24}>
-            적 용
-          </Text>
+          <Text style={{ color: color.white, fontSize: 24 }}>적 용</Text>
         </Button>
       </View>
     </>

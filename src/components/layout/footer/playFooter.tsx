@@ -241,7 +241,7 @@ function PlayFooterLayout({ chapterState, schecked }: Props) {
                   padding={1.4}
                   width={'50'}
                   textAlign={'center'}
-                  height={7}
+                  height={8}
                   onPress={() => navigation.navigate('HymnScreen', {})}
                 >
                   <Text color={color.bible} fontSize={13} fontWeight={700}>

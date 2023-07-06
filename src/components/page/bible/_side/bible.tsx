@@ -10,6 +10,7 @@ import ContainerFlatList from '../../../section/containerFlatList';
 import Highlighter from 'react-native-highlight-words';
 import { defaultStorage } from '../../../../utils/mmkv';
 import { useIsFocused } from '@react-navigation/native';
+import { background } from 'native-base/lib/typescript/theme/styled-system';
 
 /**
  *
@@ -110,6 +111,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
             paddingBottom: 10,
             padding: 4,
             width: '95%'
+            // backgroundColor: 'red'
           }}
         >
           <Text
@@ -131,6 +133,8 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
               searchWords={[`${item.content}`]}
               textToHighlight={`${item.content}`}
               style={{
+                padding: 4,
+                marginRight: 2,
                 ...onTextStyles(item.jul),
                 fontSize: fontStyle?.size,
                 fontFamily: fontStyle?.fontName
