@@ -21,6 +21,7 @@ import dayjs from 'dayjs';
 import { useDispatch } from 'react-redux';
 import { indexSlice } from '../../../provider/redux/slice';
 import BackHeaderLayout from '../../layout/header/backHeader';
+import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 
 export default function MenuListScreen() {
   const { color } = useBaseStyle();
@@ -242,20 +243,33 @@ export default function MenuListScreen() {
                       <Flex>
                         <HStack>
                           <Text
+                            //backgroundColor={'red.100'}
                             fontSize={'16px'}
                             margin={1}
                             fontWeight={600}
-                            w={'80%'}
+                            w={'85%'}
                           >
                             {String(data[0].title).trim()}
                           </Text>
-                          <Box
+                          <FontAwesomeIcon
+                            // backgroundColor={'red.100'}
+                            name="bookmark"
+                            size={24}
+                            style={{
+                              marginLeft: 2,
+                              position: 'absolute',
+                              top: 4,
+                              right: 28
+                            }}
+                            color={data[0].color}
+                          />
+                          {/* <Box
                             bg={data[0].color}
                             borderRadius={'50'}
                             marginTop={'10px'}
                             w={'12px'}
                             h={'12px'}
-                          />
+                          /> */}
                         </HStack>
                         <Text
                           fontSize={'16px'}

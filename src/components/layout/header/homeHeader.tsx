@@ -112,11 +112,13 @@ export default function HomeHeaderLayout() {
           </Text>
         </HStack>
 
-        <HStack>
+        <HStack marginRight={2}>
           <Button
             variant={'unstyled'}
             height={'auto'}
             onPress={() => navigation.navigate('AssociateScreen', {})}
+            paddingTop={1}
+            size={8}
           >
             <Image
               size={8}
@@ -131,6 +133,8 @@ export default function HomeHeaderLayout() {
             variant={'unstyled'}
             height={'auto'}
             onPress={() => navigation.navigate('SupportScreen', {})}
+            paddingTop={1}
+            size={8}
           >
             <Image
               size={8}
@@ -141,7 +145,13 @@ export default function HomeHeaderLayout() {
               후원
             </Text>
           </Button>
-          <Button variant={'unstyled'} height={'auto'} onPress={onShare}>
+          <Button
+            variant={'unstyled'}
+            height={'auto'}
+            onPress={onShare}
+            paddingTop={1}
+            size={8}
+          >
             <Image
               size={8}
               source={require('../../../assets/img/like_icon.png')}
