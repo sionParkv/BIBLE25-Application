@@ -30,7 +30,7 @@ function ReadingSidePage({ testament }: Props) {
 
   const [scrollViewHeight, setScrollViewHeight] = useState(0);
 
-  const [renderIndex, setRenderIndex] = useState([0, 1, 2]);
+  const [renderIndex, setRenderIndex] = useState([0, 1, 2, 3, 4, 5]);
 
   const dispatch = useDispatch();
 
@@ -104,17 +104,19 @@ function ReadingSidePage({ testament }: Props) {
       </>
     );
   };
+
+  console.log(renderIndex.length);
+
   const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const { y } = event.nativeEvent.contentOffset;
     if (y > scrollViewHeight) {
       renderIndex.length <= 38 &&
         setRenderIndex((pre) => {
-          const plus = Array.from({ length: 3 }).map(
+          const plus = Array.from({ length: 6 }).map(
             (_, index) => pre[pre.length - 1] + (index + 1)
           );
           return [...pre, ...plus];
         });
-      /*  setRenderIndex((pre) => [...pre, 4, 5, 6]); */
     }
   };
 
@@ -132,8 +134,8 @@ function ReadingSidePage({ testament }: Props) {
       >
         {renderIndex.map((data) => (
           <RenderItems
-            length={OldBible[data].count}
-            title={OldBible[data].name}
+            length={biblelist[data].count}
+            title={biblelist[data].name}
           />
         ))}
         {/*    <RenderItems length={36} title={'민수기'} />
