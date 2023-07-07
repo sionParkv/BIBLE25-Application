@@ -3,21 +3,16 @@ import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import FastImage from 'react-native-fast-image';
 import { Dimensions, TouchableOpacity } from 'react-native';
 import { color, OnlyMarketUrl } from '../../../utils';
+import BackHeaderLayout from '../../layout/header/backHeader';
+import { gSupportUrl } from '../../../constant/global';
 
 export default function SupportScreen() {
   const onPress = () => {
-    OnlyMarketUrl('https://naver.com/');
+    OnlyMarketUrl(gSupportUrl);
   };
   return (
     <>
-      <SectionHeaderLayout
-        {...{
-          name: '후원',
-          type: 'drawer',
-          darkmode: false,
-          advertise: false
-        }}
-      />
+      <BackHeaderLayout title={'후원'} />
       <ScrollView bg={color.white}>
         <TouchableOpacity onPress={() => onPress()}>
           <FastImage

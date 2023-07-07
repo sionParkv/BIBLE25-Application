@@ -146,12 +146,14 @@ export default function HomeScreen() {
         isOpen={isOpen}
         onClose={onClose}
       />
-      <ExitModal
-        data={data?.[2]?.data?.data?.[0]?.image}
-        isOpen={exit}
-        onCancel={() => setExit(false)}
-        onClose={exitApp}
-      />
+      {route.name === 'HomeScreen' && (
+        <ExitModal
+          data={data?.[2]?.data?.data?.[0]?.image}
+          isOpen={exit}
+          onCancel={() => setExit(false)}
+          onClose={exitApp}
+        />
+      )}
       <FooterLayout />
     </>
   );

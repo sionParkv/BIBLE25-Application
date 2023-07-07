@@ -2,18 +2,12 @@ import { ScrollView } from 'native-base';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import FastImage from 'react-native-fast-image';
 import { Dimensions } from 'react-native';
+import BackHeaderLayout from '../../layout/header/backHeader';
 
 export default function AssociateScreen() {
   return (
     <>
-      <SectionHeaderLayout
-        {...{
-          name: '제휴',
-          type: 'drawer',
-          darkmode: false,
-          advertise: false
-        }}
-      />
+      <BackHeaderLayout title={'제휴'} />
       <ScrollView>
         <FastImage
           style={{ width: Dimensions.get('window').width, height: 4000 }}
