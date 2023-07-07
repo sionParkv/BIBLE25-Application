@@ -13,7 +13,7 @@ import {
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { memo, useState } from 'react';
-import { gFontFamily } from '../../../constant/global';
+import { gFontFamily, gFontTitle } from '../../../constant/global';
 
 interface Props {
   list: string[];
@@ -33,9 +33,11 @@ function ReadingHeaderLayout({
 
   const width = 100 / list.length;
 
-  const onToggle = () => {
-    navigation.toggleDrawer();
+  const onGoBack = () => {
+    navigation.goBack();
   };
+
+  console.log(list);
 
   return (
     <>
@@ -54,19 +56,19 @@ function ReadingHeaderLayout({
           borderBottomWidth={'1'}
         >
           <Flex w={'80%'} flexDirection={'row'}>
-            <IconButton
-              borderRadius="full"
-              size={'25px'}
-              bg={color.bible}
-              icon={<Icon name="menu" color="white" size={16} />}
-              onPress={onToggle}
+            <Icon
+              name="arrow-back-ios"
+              color="black"
+              size={16}
+              style={{ padding: 10 }}
+              onPress={onGoBack}
             />
 
             <Text
               fontSize="24"
               marginLeft={2}
               style={{ color: color.black }}
-              fontFamily={gFontFamily}
+              fontFamily={gFontTitle}
             >
               성경일독
             </Text>
@@ -95,7 +97,6 @@ function ReadingHeaderLayout({
             <Button
               w={`${width}%`}
               borderRadius={'none'}
-              fontWeight={900}
               bg={index === menuIndex ? color.bible : color.white}
               fontSize={13}
               key={name}
@@ -103,7 +104,8 @@ function ReadingHeaderLayout({
             >
               <Text
                 style={{
-                  color: index === menuIndex ? color.white : color.black
+                  color: index === menuIndex ? color.white : color.black,
+                  fontWeight: '900'
                 }}
               >
                 {name}
