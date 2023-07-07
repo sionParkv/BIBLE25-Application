@@ -2,7 +2,7 @@ import { Box, HStack, StatusBar, VStack, Text, Flex } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { memo, useState } from 'react';
-import { gFontFamily } from '../../../constant/global';
+import { gFontFamily, gFontTitle } from '../../../constant/global';
 
 interface Props {
   title: string;
@@ -35,8 +35,8 @@ export default function BackHeaderLayout({ title }: Props) {
             <Icon
               name="arrow-back-ios"
               color="black"
-              size={16}
-              style={{ padding: 10 }}
+              size={26}
+              style={{ padding: 5, marginLeft: 5 }}
               onPress={onGoBack}
             />
 
@@ -44,7 +44,7 @@ export default function BackHeaderLayout({ title }: Props) {
               fontSize="24"
               marginLeft={2}
               style={{ color: color.black }}
-              fontFamily={gFontFamily}
+              fontFamily={gFontTitle}
             >
               {title}
             </Text>

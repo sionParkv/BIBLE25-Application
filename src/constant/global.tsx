@@ -16,3 +16,5 @@ export const gBibleTotal = [
   { name: 'rst', display: '러시아어' },
   { name: 'swe', display: '스웨덴어' }
 ];
+
+export const gSupportUrl = 'https://www.kpuri.co.kr/';

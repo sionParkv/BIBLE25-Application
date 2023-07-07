@@ -30,8 +30,6 @@ export default function PreferencesScreen() {
   const onAlarmPress = async () => {
     const token = await FbGetFcmToken();
 
-    console.log('sssss', token);
-
     const latlon = defaultStorage.getString('latlon')?.split('|');
     baseAxios.post(api.POST_APP_PUSH_FCM_TOKEN, {
       deviceId: token,
@@ -42,9 +40,11 @@ export default function PreferencesScreen() {
 
     if (Platform.OS === 'android') {
       try {
+        setAlarm(!alarm);
+
         if (alarm) {
           try {
-            openSettings();
+            //openSettings();
           } catch (error) {
             console.log('Error requesting permission:', error);
           }
@@ -112,7 +112,7 @@ export default function PreferencesScreen() {
                 asset={require('../../../assets/svg/alarm.svg')}
               />
             </Box>
-            <Box w={'60%'} bg={color.white}>
+            <Box w={'60%'}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
                 푸쉬알림
               </Text>
