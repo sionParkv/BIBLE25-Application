@@ -208,7 +208,7 @@ export const FONT_LIST = [
   { name: 'NanumBarunpenR', origin: 'NanumBarunpenR' },
   { name: 'NanumPen', origin: 'NanumPen' },
   { name: 'ChosunCentennial_otf', origin: 'ChosunCentennial_otf' },
-  { name: 'IM_Hyemin-Regular', origin: 'IM_Hyemin-Regular' },
+  { name: 'IM혜민 Regular', origin: 'IM혜민 Regular' },
   { name: 'KCC-Chassam', origin: 'KCC-Chassam' },
   { name: 'KCCDodamdodam_OTF(MAC용)', origin: 'KCCDodamdodam_OTF(MAC용)' },
   { name: 'KyoboHandwriting2020pdy', origin: 'KyoboHandwriting2020pdy' },

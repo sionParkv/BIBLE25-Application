@@ -102,7 +102,7 @@ export const useWebview = ({
         {isNetWork ? (
           <WebView
             webRef={handleSetRef}
-            source={{ uri: realUrl }}
+            source={{ uri }}
             onMessage={onReadMessage}
             onLoadProgress={onLoadProgress}
             javaScriptEnabled={true}
