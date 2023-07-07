@@ -50,44 +50,47 @@ export default function SettingSidePage({ subComponent }: Props) {
         ...pre,
         start: dayjs(date).format('YYYY년 MM월DD일')
       }));
-
       if (mmkv) {
         const { end } = JSON.parse(mmkv);
-        end
-          ? defaultStorage.set(
-              'calender',
-              JSON.stringify({ start: new Date(date), end })
-            )
-          : defaultStorage.set(
-              'calender',
-              JSON.stringify({ start: new Date(date) })
-            );
+
+        const result = Object.assign({
+          start: new Date(date),
+          ...(end && { end })
+        });
+
+        defaultStorage.set('calender', JSON.stringify(result));
       } else {
-        defaultStorage.set(
-          'calender',
-          JSON.stringify({ start: new Date(date) })
-        );
+        const result = JSON.stringify({ start: new Date(date) });
+
+        defaultStorage.set('calender', JSON.stringify(result));
       }
     } else {
+      const formattedDate = calendarState.start.replace(
+        /(\d{4})\/(\d{2})\/(\d{2})/g,
+        '$1-$2-$3'
+      );
+      calendarState.start.replace(/[년월일]/g, "X")
+      console.log(new Date(Date.parse(calendarState.start)), new Date(date));
+
       setCalenderState((pre) => ({
         ...pre,
         end: dayjs(date).format('YYYY년 MM월DD일')
       }));
-    }
 
-    if (mmkv) {
-      const { start } = JSON.parse(mmkv);
-      start
-        ? defaultStorage.set(
-            'calender',
-            JSON.stringify({ end: new Date(date), start })
-          )
-        : defaultStorage.set(
-            'calender',
-            JSON.stringify({ end: new Date(date) })
-          );
-    } else {
-      defaultStorage.set('calender', JSON.stringify({ end: new Date(date) }));
+      if (mmkv) {
+        const { start } = JSON.parse(mmkv);
+
+        const result = Object.assign({
+          ...(start && { start }),
+          end: new Date(date)
+        });
+
+        defaultStorage.set('calender', JSON.stringify(result));
+      } else {
+        const result = JSON.stringify({ end: new Date(date) });
+
+        defaultStorage.set('calender', JSON.stringify(result));
+      }
     }
   };
 

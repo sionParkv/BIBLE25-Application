@@ -59,7 +59,12 @@ export default function BibleScreen() {
   useEffect(() => {
     setTrigger((pre) => pre + 1);
     route.params?.show && setMenuIndex(0);
+    route.params?.sound &&
+      dispatch(
+        menuSlice.actions.change({ option: { ...menuState, sound: true } })
+      );
   }, [route]);
+  console.log(menuState);
 
   useMemo(() => {
     const selectSql = `SELECT type, color, jul FROM 'bible_setting'
