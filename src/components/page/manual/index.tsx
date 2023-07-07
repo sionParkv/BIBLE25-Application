@@ -3,16 +3,11 @@ import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import { useState } from 'react';
 import FastImage from 'react-native-fast-image';
 import { Dimensions, Text } from 'react-native';
+import BackHeaderLayout from '../../layout/header/backHeader';
 export default function ManualScreen() {
   return (
     <>
-      <SectionHeaderLayout
-        {...{
-          name: '사용설명서',
-          type: 'drawer',
-          darkmode: false
-        }}
-      />
+      <BackHeaderLayout title="사용설명서" />
       <ScrollView>
         <FastImage
           style={{ width: Dimensions.get('window').width, height: 8000 }}
