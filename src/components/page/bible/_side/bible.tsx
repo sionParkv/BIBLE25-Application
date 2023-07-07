@@ -113,7 +113,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
           }}
         >
           <Text
-            style={{ color: color.bible }}
+            style={{ color: fontStyle?.julColor }}
             marginRight={1}
             fontWeight={900}
             fontSize={fontStyle?.size}

@@ -56,8 +56,9 @@ export default function SettingScreen() {
     setFontStyle((pre) => {
       const result = {
         ...pre,
-        backgroundColor: value ? '#30e2dc' : 'white',
-        fontColor: value ? 'white' : 'black'
+        backgroundColor: value ? color.bible : 'white',
+        fontColor: value ? 'white' : 'black',
+        julColor: value ? 'white' : color.bible
       };
 
       defaultStorage.set('fontStyle', JSON.stringify(result));
