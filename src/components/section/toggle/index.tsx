@@ -14,7 +14,7 @@ export default function ToggleSwitch({ toggle, onToggle }: Props) {
 
   return (
     <>
-      <Box marginTop={4} size={8} backgroundColor={'red.200'}>
+      <Box marginTop={4} size={8}>
         <Toggle
           value={toggle}
           thumbStyle={{
