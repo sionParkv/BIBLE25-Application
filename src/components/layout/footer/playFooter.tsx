@@ -56,9 +56,9 @@ function PlayFooterLayout({ chapterState, schecked }: Props) {
 
     return () => {
       console.log('언마운트 시점');
-      audio?.setSpeed(6);
+      audio?.setSpeed(1);
       setSpeed(1);
-      sound?.stop();
+      audio?.stop();
       setCurrentTime(0);
       setTotalDuration(0);
       setIsPlaying(false);

@@ -14,11 +14,14 @@ export default function BibleFlatList({ onPress }: Props) {
       <ScrollView>
         {BibleStep.map((data, index) => {
           return (
-            <TouchableOpacity key={index * 11} onPress={() => onPress(index, 1)}>
+            <TouchableOpacity
+              key={index * 11}
+              onPress={() => onPress(index, 1)}
+            >
               <Box
                 borderBottomWidth="1"
                 _dark={{
-                  borderColor: 'muted.50',
+                  borderColor: 'muted.50'
                 }}
                 borderColor={color.status}
                 bg={color.white}

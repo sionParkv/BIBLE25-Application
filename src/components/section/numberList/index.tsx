@@ -38,7 +38,6 @@ function NumberList({ count, bookNumber, setActive }: Props) {
             <Pressable
               key={index}
               margin={1}
-              size={17}
               w={7}
               h={7}
               borderRadius={'full'}
@@ -48,7 +47,9 @@ function NumberList({ count, bookNumber, setActive }: Props) {
               }}
               onPress={() => onPressJang(index + 1)}
             >
-              <Text style={{ textAlign: 'center' }}> {index + 1}</Text>
+              <Text style={{ textAlign: 'center', padding: 1, margin: 1 }}>
+                {index + 1}
+              </Text>
             </Pressable>
           );
         })}
