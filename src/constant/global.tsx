@@ -1,5 +1,4 @@
 export const gFontFamily = 'SCDream6';
-export const boldFontFamily = 'S-CoreDream-6Bold'
 export const gFontTitle = 'S-CoreDream-6Bold';
 
 export const gBibleTotal = [
