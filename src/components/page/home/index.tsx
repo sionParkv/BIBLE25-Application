@@ -84,13 +84,13 @@ export default function HomeScreen() {
   }; */
 
   useEffect(() => {
-    Promise.all(createSqls)
-      .then((res) => console.log(res, 'setting 테이블 생성'))
-      .catch(() => console.log('테이블이 이미 생성됨'))
-      .finally(() => {
-        onOpen();
-        SplashScreen.hide();
-      });
+    /*    Promise.all(createSqls)
+         .then((res) => console.log(res, 'setting 테이블 생성'))
+         .catch(() => console.log('테이블이 이미 생성됨'))
+         .finally(() => { */
+    onOpen();
+    SplashScreen.hide();
+    /*     }); */
 
     if (isEmpty(advertState)) {
       (async () => {

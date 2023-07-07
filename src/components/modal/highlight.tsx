@@ -51,8 +51,8 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
   useEffect(() => {
     Platform.OS == 'ios'
       ? StatusBarManager.getHeight((statusBarFrameData: any) => {
-          setStatusBarHeight(statusBarFrameData.height);
-        })
+        setStatusBarHeight(statusBarFrameData.height);
+      })
       : null;
   }, []);
 
@@ -91,44 +91,44 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
           );
           find
             ? bibleSetting.transaction((tx) => {
-                const updateSql = `${defineSQL(
-                  ['color', 'is_time'],
-                  'UPDATE',
-                  'bible_setting',
-                  {
-                    WHERE: chapterState
-                  }
-                )} and JUL=${jul} and type = 1`;
-                tx.executeSql(updateSql, [color[lightColor], `${new Date()}`]);
-              })
+              const updateSql = `${defineSQL(
+                ['color', 'is_time'],
+                'UPDATE',
+                'bible_setting',
+                {
+                  WHERE: chapterState
+                }
+              )} and JUL=${jul} and type = 1`;
+              tx.executeSql(updateSql, [color[lightColor], `${new Date()}`]);
+            })
             : bibleSetting.transaction((tx) => {
-                const insertSql = defineSQL(
-                  [
-                    'book',
-                    'jang',
-                    'jul',
-                    'bible',
-                    'title',
-                    'is_time',
-                    'color',
-                    'type'
-                  ],
-                  'INSERT',
-                  'bible_setting',
-                  {}
-                );
+              const insertSql = defineSQL(
+                [
+                  'book',
+                  'jang',
+                  'jul',
+                  'bible',
+                  'title',
+                  'is_time',
+                  'color',
+                  'type'
+                ],
+                'INSERT',
+                'bible_setting',
+                {}
+              );
 
-                tx.executeSql(insertSql, [
-                  BOOK,
-                  JANG,
-                  jul,
-                  BibleStep[Number(BOOK) - 1].name,
-                  content,
-                  `${new Date()}`,
-                  color[lightColor],
-                  1
-                ]);
-              });
+              tx.executeSql(insertSql, [
+                BOOK,
+                JANG,
+                jul,
+                BibleStep[Number(BOOK) - 1].name,
+                content,
+                `${new Date()}`,
+                color[lightColor],
+                1
+              ]);
+            });
         });
         onReset();
       } else {
@@ -139,48 +139,48 @@ function highLightModal({ type, markData, isOpen, onClose, onTrigger }: Props) {
 
           find
             ? bibleSetting.transaction((tx) => {
-                const updateSql = `${defineSQL(
-                  ['color', 'is_time', 'title'],
-                  'UPDATE',
-                  'bible_setting',
-                  {
-                    WHERE: chapterState
-                  }
-                )} and JUL=${jul} and type = 2`;
-                tx.executeSql(updateSql, [
-                  color[lightColor],
-                  `${new Date()}`,
-                  text
-                ]);
-              })
+              const updateSql = `${defineSQL(
+                ['color', 'is_time', 'title'],
+                'UPDATE',
+                'bible_setting',
+                {
+                  WHERE: chapterState
+                }
+              )} and JUL=${jul} and type = 2`;
+              tx.executeSql(updateSql, [
+                color[lightColor],
+                `${new Date()}`,
+                text
+              ]);
+            })
             : bibleSetting.transaction((tx) => {
-                const insertSql = defineSQL(
-                  [
-                    'book',
-                    'jang',
-                    'jul',
-                    'bible',
-                    'title',
-                    'is_time',
-                    'color',
-                    'type'
-                  ],
-                  'INSERT',
-                  'bible_setting',
-                  {}
-                );
+              const insertSql = defineSQL(
+                [
+                  'book',
+                  'jang',
+                  'jul',
+                  'bible',
+                  'title',
+                  'is_time',
+                  'color',
+                  'type'
+                ],
+                'INSERT',
+                'bible_setting',
+                {}
+              );
 
-                tx.executeSql(insertSql, [
-                  BOOK,
-                  JANG,
-                  jul,
-                  BibleStep[Number(BOOK) - 1].name,
-                  text,
-                  `${new Date()}`,
-                  color[lightColor],
-                  2
-                ]);
-              });
+              tx.executeSql(insertSql, [
+                BOOK,
+                JANG,
+                jul,
+                BibleStep[Number(BOOK) - 1].name,
+                text,
+                `${new Date()}`,
+                color[lightColor],
+                2
+              ]);
+            });
         });
         onReset();
       }

@@ -38,6 +38,8 @@ function PlayFooterLayout({ chapterState, schecked }: Props) {
     apiUrl: api.GET_BIBLE_AUDIO.replace('{book}', BOOK).replace('{jang}', JANG)
   });
 
+  const [go, setGo] = useState(false)
+
   const dispatch = useDispatch();
 
   const isFocused = useIsFocused();
@@ -175,6 +177,15 @@ function PlayFooterLayout({ chapterState, schecked }: Props) {
         return 1;
     }
   };
+
+  useEffect(() => {
+    if (currentTime === totalDuration) {
+      console.log('go next page :::');
+
+      isPlaying && onPressNext(Number(JANG) + 1);
+
+    }
+  }, [currentTime])
 
   return (
     <>
