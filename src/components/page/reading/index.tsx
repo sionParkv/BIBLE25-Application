@@ -39,18 +39,16 @@ export default function ReadingBibleScreen() {
         }}
       />
 
-      <ScrollView>
-        <Advertisting
-          data={imgData?.[0]}
-          isValidating={isValidating}
-          type="img"
-        />
-        {menuIndex === 2 ? (
-          <SettingSidePage />
-        ) : (
-          <ReadingSidePage testament={testament} />
-        )}
-      </ScrollView>
+      <Advertisting
+        data={imgData?.[0]}
+        isValidating={isValidating}
+        type="img"
+      />
+      {menuIndex === 2 ? (
+        <SettingSidePage />
+      ) : (
+        <ReadingSidePage testament={testament} />
+      )}
       <FooterLayout />
     </>
   );

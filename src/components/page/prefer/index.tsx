@@ -168,7 +168,7 @@ export default function PreferencesScreen() {
         </VStack> */}
         <VStack
           h={70}
-          borderBottomColor={color.status}
+          borderBottomColor={color.gray8}
           borderBottomWidth={1}
           bg={color.white}
         >
