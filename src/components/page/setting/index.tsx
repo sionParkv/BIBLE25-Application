@@ -56,9 +56,10 @@ export default function SettingScreen() {
     setFontStyle((pre) => {
       const result = {
         ...pre,
-        backgroundColor: value ? 'green' : 'white',
+        backgroundColor: value ? '#30e2dc' : 'white',
         fontColor: value ? 'white' : 'black'
       };
+
       defaultStorage.set('fontStyle', JSON.stringify(result));
 
       return result;
@@ -125,7 +126,7 @@ export default function SettingScreen() {
                     <Text
                       marginTop={3}
                       fontSize={20}
-                      style={{ color: color.gray8 }}
+                      style={{ color: color.bible }}
                       fontWeight={900}
                     >
                       작게
@@ -139,7 +140,7 @@ export default function SettingScreen() {
                     <Text
                       marginTop={3}
                       fontSize={20}
-                      style={{ color: color.gray8 }}
+                      style={{ color: color.bible }}
                       fontWeight={900}
                     >
                       크게
