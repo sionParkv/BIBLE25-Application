@@ -14,9 +14,12 @@ import Calender from '../../../section/calendar';
 import { useEffect, useState } from 'react';
 import dayjs from 'dayjs';
 import { defaultStorage } from '../../../../utils/mmkv';
+import { ScrollView } from 'react-native';
 
-interface Props {}
-export default function SettingSidePage({}: Props) {
+interface Props {
+  subComponent: any;
+}
+export default function SettingSidePage({ subComponent }: Props) {
   const { color } = useBaseStyle();
 
   const [open, setOpen] = useState<number>(0);
@@ -115,7 +118,7 @@ export default function SettingSidePage({}: Props) {
   };
 
   return (
-    <>
+    <ScrollView>
       <Calender isOpen={open} onClose={setOpen} onChange={onDateChange} />
       <Box bg={color.white}>
         <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
@@ -370,6 +373,6 @@ export default function SettingSidePage({}: Props) {
           </Button>
         </Center>
       </Box>
-    </>
+    </ScrollView>
   );
 }

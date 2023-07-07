@@ -1,6 +1,6 @@
 import { Center, Text } from 'native-base';
 
-import { memo, useEffect, useState } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
 import { isEmpty } from 'lodash';
 import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
 import { BibleStep, OldBible, bibleCount } from '../../../../utils/define';
@@ -12,19 +12,16 @@ import {
   ScrollView,
   NativeSyntheticEvent,
   NativeScrollEvent,
-  LayoutChangeEvent
+  LayoutChangeEvent,
+  Pressable
 } from 'react-native';
-import { ReturnEl } from '../element/number';
-import { ReturnE2 } from '../element/wrapper';
-import { AccessibilityInfo } from 'react-native';
 
 interface Props {
   testament: '구약' | '신약';
+  readState: any;
 }
-function ReadingSidePage({ testament }: Props) {
+function ReadingSidePage({ testament, readState }: Props) {
   const { color } = useBaseStyle();
-
-  const [readState, setReadState] = useState<any[]>([]);
 
   const { navigation } = useNativeNavigation();
 
@@ -39,35 +36,21 @@ function ReadingSidePage({ testament }: Props) {
       ? BibleStep.slice(0, 39)
       : BibleStep.slice(39, BibleStep.length);
 
-  useEffect(() => {
-    const settingSelectSql = `${defineSQL(
-      ['*'],
-      'SELECT',
-      'reading_table',
-      {}
-    )}`;
-
-    fetchSql(bibleSetting, settingSelectSql, []).then((res: any) => {
-      setReadState(res);
-    });
-
-    return () => {};
-  }, []);
+  useMemo(() => testament && setRenderIndex([0, 1, 2, 3, 4, 5]), [testament]);
 
   const onReadStyle = (book: number, jang: number) => {
     const checked =
       !isEmpty(readState) &&
-      readState.find((data) => data.book === book && data.jang === jang);
-
+      readState.find((data: any) => data.book === book && data.jang === jang);
     if (checked) {
       return {
-        bg: color.bible,
-        color: color.white
+        backgroundColor: color.bible,
+        color: 'black'
       };
     } else {
       return {
-        bg: color.white,
-        color: color.black
+        backgroundColor: color.white,
+        color: 'black'
       };
     }
   };
@@ -78,9 +61,11 @@ function ReadingSidePage({ testament }: Props) {
   };
 
   const RenderItems = ({
+    book,
     title,
     length
   }: {
+    book: number;
     title: string;
     length: number;
   }) => {
@@ -91,32 +76,60 @@ function ReadingSidePage({ testament }: Props) {
           fontWeight={'bold'}
           marginTop={5}
           marginBottom={5}
+          key={title}
         >
           {title}
         </Text>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+        <View
+          style={{
+            flexDirection: 'row',
+            flexWrap: 'wrap',
+            width: '100%'
+          }}
+        >
           {Array.from({ length }).map((_, index) => (
-            <Text key={index * 11} padding={3}>
-              {index + 1}
-            </Text>
+            <Pressable
+              key={index * 11}
+              style={{
+                width: 30,
+                height: 30,
+                ...onReadStyle(book, index + 1),
+                padding: 5,
+                margin: 2,
+                borderRadius: 30
+              }}
+              onPress={() => onNavigate(book, index + 1)}
+            >
+              <Text textAlign={'center'}>{index + 1}</Text>
+            </Pressable>
           ))}
         </View>
       </>
     );
   };
 
-  console.log(renderIndex.length);
-
   const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const { y } = event.nativeEvent.contentOffset;
     if (y > scrollViewHeight) {
-      renderIndex.length <= 38 &&
-        setRenderIndex((pre) => {
-          const plus = Array.from({ length: 6 }).map(
-            (_, index) => pre[pre.length - 1] + (index + 1)
-          );
-          return [...pre, ...plus];
-        });
+      if (testament === '구약') {
+        const count = renderIndex.length < 36 ? 6 : 3;
+        renderIndex.length <= 38 &&
+          setRenderIndex((pre) => {
+            const plus = Array.from({ length: count }).map(
+              (_, index) => pre[pre.length - 1] + (index + 1)
+            );
+            return [...pre, ...plus];
+          });
+      } else {
+        const count = renderIndex.length < 36 ? 6 : 3;
+        renderIndex.length <= 38 &&
+          setRenderIndex((pre) => {
+            const plus = Array.from({ length: count }).map(
+              (_, index) => pre[pre.length - 1] + (index + 1)
+            );
+            return [...pre, ...plus];
+          });
+      }
     }
   };
 
@@ -134,86 +147,14 @@ function ReadingSidePage({ testament }: Props) {
       >
         {renderIndex.map((data) => (
           <RenderItems
+            book={biblelist[data].index}
             length={biblelist[data].count}
             title={biblelist[data].name}
           />
         ))}
-        {/*    <RenderItems length={36} title={'민수기'} />
-        <RenderItems length={34} title={'신명기'} />
-        <RenderItems length={24} title={'여호수아'} />
-        <RenderItems length={21} title={'사사기'} />
-        <RenderItems length={4} title={'룻기'} />
-        <RenderItems length={31} title={'사무엘상'} />
-        <RenderItems length={24} title={'사무엘하'} />
-        <RenderItems length={22} title={'열왕기상'} />
-        <RenderItems length={25} title={'열왕기하'} />
-        <RenderItems length={29} title={'역대기상'} />
-        <RenderItems length={36} title={'역대기하'} />
-        <RenderItems length={10} title={'에스라'} />
-        <RenderItems length={13} title={'느헤미야'} />
-        <RenderItems length={10} title={'에스더'} />
-        <RenderItems length={42} title={'욥기'} />
-        <RenderItems length={150} title={'시편'} />
-        <RenderItems length={31} title={'잠언'} />
-        <RenderItems length={12} title={'전도서'} />
-        <RenderItems length={8} title={'아가'} />
-        <RenderItems length={66} title={'이사야'} />
-        <RenderItems length={52} title={'예레미야'} />
-        <RenderItems length={5} title={'예레미야 애가'} />
-        <RenderItems length={48} title={'에스겔'} />
-        <RenderItems length={12} title={'다니엘'} />
-        <RenderItems length={14} title={'호세아'} />
-        <RenderItems length={3} title={'요엘'} />
-        <RenderItems length={9} title={'아모스'} />
-        <RenderItems length={1} title={'오바댜'} />
-        <RenderItems length={4} title={'요나'} />
-        <RenderItems length={7} title={'미가'} />
-        <RenderItems length={3} title={'나훔'} />
-        <RenderItems length={3} title={'하박국'} />
-        <RenderItems length={3} title={'스바냐'} />
-        <RenderItems length={2} title={'학개'} />
-        <RenderItems length={14} title={'스가랴'} />
-        <RenderItems length={4} title={'말라기'} /> */}
-
-        {/*   {OldBible.map((i, d) => {
-        return <LaLaLa title={i.name} key={d} count={i.count} index={d} />;
-      })} */}
       </Center>
     </ScrollView>
   );
 }
-
-const LaLaLa = ({ title, count, index }: any) => {
-  const { color } = useBaseStyle();
-
-  return (
-    <Center
-      bg={'#fff'}
-      borderBottomColor={color.status}
-      borderBottomWidth={2}
-      paddingBottom={3}
-    >
-      <Text
-        fontSize={'18px'}
-        fontWeight={'bold'}
-        marginTop={5}
-        marginBottom={5}
-      >
-        {title}
-      </Text>
-
-      <View style={{ flexDirection: 'row' }}>
-        {Array.from({ length: count }).map((_, index) => (
-          <Text key={index * 11} padding={3}>
-            {index}
-          </Text>
-        ))}
-
-        {/* <ReturnEl count={count} index={index} />
-        {false && <ReturnE2 count={count} index={index} />} */}
-      </View>
-    </Center>
-  );
-};
 
 export default memo(ReadingSidePage);
