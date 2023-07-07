@@ -12,7 +12,7 @@ import { useDispatch } from 'react-redux';
 import { indexSlice } from '../../../provider/redux/slice';
 import { BibleStep } from '../../../utils/define';
 import { useIsFocused } from '@react-navigation/native';
-import { TouchableOpacity } from 'react-native';
+import { Alert, BackHandler, TouchableOpacity } from 'react-native';
 
 interface Props {
   chapterState: indexStateType;
@@ -30,7 +30,7 @@ function PlayFooterLayout({ chapterState, schecked }: Props) {
 
   const [isloading, setIsLoading] = useState<boolean>(false);
 
-  const { navigation } = useNativeNavigation();
+  const { navigation, route } = useNativeNavigation();
 
   const { BOOK, JANG } = chapterState;
 
@@ -50,11 +50,19 @@ function PlayFooterLayout({ chapterState, schecked }: Props) {
       } else {
         setSound(audio);
         setIsLoading(true);
-        console.log(audio.getDuration());
         setTotalDuration(audio.getDuration());
       }
     });
+
     return () => {
+      console.log('언마운트 시점');
+      audio?.setSpeed(6);
+      setSpeed(1);
+      sound?.stop();
+      setCurrentTime(0);
+      setTotalDuration(0);
+      setIsPlaying(false);
+
       if (sound) {
         sound.release();
         setSound(null);
@@ -154,8 +162,7 @@ function PlayFooterLayout({ chapterState, schecked }: Props) {
   useMemo(() => {
     const checked = BOOK && JANG;
     checked && onReset();
-    !isFocused && onReset();
-  }, [BOOK, JANG, isFocused]);
+  }, [BOOK, JANG]);
 
   const count = () => {
     switch (speed) {
