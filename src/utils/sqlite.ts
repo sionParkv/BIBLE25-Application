@@ -12,7 +12,7 @@ export const godtubeBibleDB = SQLite.openDatabase(
   {
     name: 'godtube_bible',
     location: 'default',
-    createFromLocation: '~www/godtube_bible.db',
+    createFromLocation: '~www/godtube_bible.db'
   },
   successLog,
   errorLog
@@ -22,7 +22,7 @@ export const BibleNewDB = SQLite.openDatabase(
   {
     name: 'bible_db',
     location: 'default',
-    createFromLocation: '~www/bible_db.db',
+    createFromLocation: '~www/bible_db.db'
   },
   successLog,
   errorLog
@@ -32,7 +32,7 @@ export const bibleSetting = SQLite.openDatabase(
   {
     name: 'seting_sql',
     location: 'default',
-    createFromLocation: '~www/seting_sql.db',
+    createFromLocation: '~www/seting_sql.db'
   },
   successLog,
   errorLog
@@ -46,9 +46,9 @@ export const createSqls = [
   ),
   fetchSql(
     bibleSetting,
-    'CREATE TABLE "bible_setting" ( "_id" integer PRIMARY KEY AUTOINCREMENT, "book" integer, "jang" integer, "jul" INTEGER , bible varchar(256) , title varchar(150), "is_time" Long, "color" varchar(6) ,"type" INTEGER)',
+    'CREATE TABLE "bible_setting" ( "id" integer PRIMARY KEY AUTOINCREMENT, "book" integer, "jang" integer, "jul" INTEGER , bible varchar(256) , title varchar(150), content varchar(150), "datetime" varchar(30), "color" varchar(6) ,"type" INTEGER)',
     []
-  ),
+  )
 ];
 
 export const defineSQL = (
@@ -78,8 +78,9 @@ export const defineSQL = (
       typeof columns === 'object' ? columns.map((_) => '?') : ''
     }) ${defineCondition()}`,
     ['UPDATE']:
-      `UPDATE ${name} SET  ${String(columns)} = ? `.replaceAll(',', ' = ? ,') + defineCondition(),
-    ['DELETE']: `DELETE FROM ${name}`,
+      `UPDATE ${name} SET  ${String(columns)} = ? `.replaceAll(',', ' = ? ,') +
+      defineCondition(),
+    ['DELETE']: `DELETE FROM ${name}`
   }[dmlType];
 };
 
