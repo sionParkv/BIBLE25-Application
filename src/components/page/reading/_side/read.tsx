@@ -3,7 +3,7 @@ import { Center, Text } from 'native-base';
 import { memo, useEffect, useMemo, useState } from 'react';
 import { isEmpty } from 'lodash';
 import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
-import { BibleStep, OldBible, bibleCount } from '../../../../utils/define';
+import { BibleStep } from '../../../../utils/define';
 import { bibleSetting, defineSQL, fetchSql } from '../../../../utils';
 import { useDispatch } from 'react-redux';
 import { indexSlice } from '../../../../provider/redux/slice';
@@ -18,9 +18,10 @@ import {
 
 interface Props {
   testament: '구약' | '신약';
-  readState: any;
+  readState?: any;
+  menuIndex: number;
 }
-function ReadingSidePage({ testament, readState }: Props) {
+function ReadingSidePage({ testament, readState, menuIndex }: Props) {
   const { color } = useBaseStyle();
 
   const { navigation } = useNativeNavigation();
@@ -39,6 +40,10 @@ function ReadingSidePage({ testament, readState }: Props) {
   useMemo(() => testament && setRenderIndex([0, 1, 2, 3, 4, 5]), [testament]);
 
   const onReadStyle = (book: number, jang: number) => {
+    if (menuIndex === 0) {
+      return;
+    }
+
     const checked =
       !isEmpty(readState) &&
       readState.find((data: any) => data.book === book && data.jang === jang);
@@ -57,7 +62,11 @@ function ReadingSidePage({ testament, readState }: Props) {
 
   const onNavigate = (book: number, jang: number) => {
     dispatch(indexSlice.actions.change({ BOOK: book, JANG: jang }));
-    navigation.navigate('BibleScreen', { show: true });
+
+    navigation.navigate(
+      'BibleScreen',
+      menuIndex === 1 ? { sound: true } : { show: true }
+    );
   };
 
   const RenderItems = ({
@@ -93,7 +102,7 @@ function ReadingSidePage({ testament, readState }: Props) {
               style={{
                 width: 30,
                 height: 30,
-                ...onReadStyle(book, index + 1),
+                ...(menuIndex === 0 && onReadStyle(book, index + 1)),
                 padding: 5,
                 margin: 2,
                 borderRadius: 30
@@ -121,8 +130,8 @@ function ReadingSidePage({ testament, readState }: Props) {
             return [...pre, ...plus];
           });
       } else {
-        const count = renderIndex.length < 36 ? 6 : 3;
-        renderIndex.length <= 38 &&
+        const count = renderIndex.length < 23 ? 6 : 3;
+        renderIndex.length <= 26 &&
           setRenderIndex((pre) => {
             const plus = Array.from({ length: count }).map(
               (_, index) => pre[pre.length - 1] + (index + 1)
@@ -147,9 +156,10 @@ function ReadingSidePage({ testament, readState }: Props) {
       >
         {renderIndex.map((data) => (
           <RenderItems
-            book={biblelist[data].index}
-            length={biblelist[data].count}
-            title={biblelist[data].name}
+            key={data}
+            book={biblelist[data]?.index}
+            length={biblelist[data]?.count}
+            title={biblelist[data]?.name}
           />
         ))}
       </Center>

@@ -9,6 +9,7 @@ import { api } from '../../../api/define';
 import FooterLayout from '../../layout/footer/footer';
 import { defaultStorage } from '../../../utils/mmkv';
 import { bibleSetting, defineSQL, fetchSql } from '../../../utils';
+import { useIsFocused } from '@react-navigation/native';
 
 export default function ReadingBibleScreen() {
   const [testament, setTestament] = useState<'구약' | '신약'>('구약');
@@ -17,6 +18,8 @@ export default function ReadingBibleScreen() {
   const [readState, setReadState] = useState<any[]>([]);
 
   const latlon = defaultStorage.getString('latlon')?.split('|');
+
+  const isFocused = useIsFocused();
 
   const { data: imgData, isValidating } = useSwrMutate({
     apiUrl: api.POST_MARKET_NATIVE_HOME,
@@ -41,7 +44,7 @@ export default function ReadingBibleScreen() {
     });
 
     return () => {};
-  }, []);
+  }, [isFocused]);
 
   return (
     <>
@@ -53,8 +56,17 @@ export default function ReadingBibleScreen() {
           onBibleChange: HandleTestamentChange
         }}
       />
-
-      {menuIndex === 2 ? (
+      {menuIndex === 0 && (
+        <ReadingSidePage
+          testament={testament}
+          readState={readState}
+          menuIndex={menuIndex}
+        />
+      )}
+      {menuIndex === 1 && (
+        <ReadingSidePage testament={testament} menuIndex={menuIndex} />
+      )}
+      {menuIndex === 2 && (
         <SettingSidePage
           subComponent={
             <Advertisting
@@ -64,8 +76,6 @@ export default function ReadingBibleScreen() {
             />
           }
         />
-      ) : (
-        <ReadingSidePage testament={testament} readState={readState} />
       )}
       <FooterLayout />
     </>
