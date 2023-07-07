@@ -7,6 +7,7 @@ import { useDispatch } from 'react-redux';
 import { gFontTitle } from '../../../constant/global';
 import { View } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import { convertRemToAbsolute } from 'native-base/lib/typescript/theme/v33x-theme/tools';
 
 interface Props {
   name: string;
@@ -92,6 +93,7 @@ function SectionBibleHeaderLayout({
     }
   };
 
+  const titleFontSize = name.length > 8 ? 14 : 16;
   return (
     <>
       <StatusBar barStyle="light-content" />
@@ -134,7 +136,7 @@ function SectionBibleHeaderLayout({
               style={{
                 color: darkmode ? color.white : color.black
               }}
-              fontSize={16}
+              fontSize={titleFontSize}
               fontFamily={gFontTitle}
               onPress={() => {
                 onChapNavigate();
@@ -152,7 +154,6 @@ function SectionBibleHeaderLayout({
             }}
           >
             <VerseListBtn />
-
             <BibleMenu />
           </View>
         </View>
