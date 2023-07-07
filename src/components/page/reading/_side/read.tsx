@@ -16,6 +16,7 @@ interface Props {
 }
 function ReadingSidePage({ testament }: Props) {
   const { color } = useBaseStyle();
+
   const [readState, setReadState] = useState<any[]>([]);
 
   const { navigation } = useNativeNavigation();

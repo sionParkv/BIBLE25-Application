@@ -73,7 +73,6 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
 
   const onTextBgStyles = (jul: number): any => {
     if (markData.length === 0) return {};
-
     const find = markData.find(
       (data: any) => data.jul === jul && data.type === 2
     );
@@ -122,6 +121,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
           >
             {item.jul}
           </Text>
+
           <TouchableOpacity
             style={{ marginLeft: 2 }}
             key={`biblekey_${item.jul}`}
@@ -129,8 +129,8 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
           >
             <Highlighter
               highlightStyle={{ ...onTextBgStyles(item.jul) }}
-              searchWords={[`${item.content}`]}
-              textToHighlight={`${item.content}`}
+              searchWords={[item.content]}
+              textToHighlight={item.content}
               style={{
                 padding: 4,
                 marginRight: 2,
