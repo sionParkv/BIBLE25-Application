@@ -134,6 +134,7 @@ export default function MenuListScreen() {
           fetchSql(bibleSetting, delSql, []).then(sucMessage).catch(errMessage);
         };
 
+        console.log(data);
         return (
           <>
             {Object.values(groupedbook)?.map((data: any, index) => (
