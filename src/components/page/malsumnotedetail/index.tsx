@@ -17,6 +17,7 @@ import { useIsFocused } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
 import { indexSlice } from '../../../provider/redux/slice';
 import BackHeaderLayout from '../../layout/header/backHeader';
+import { gBibleBook } from '../../../constant/global';
 
 export default function MalSumNoteDetailScreen() {
   const { color } = useBaseStyle();
@@ -43,7 +44,7 @@ export default function MalSumNoteDetailScreen() {
       fetchSql(bibleSetting, sqlQuery, [], 0).then(async (res) => {
         const { bible, title, content, book, jang } = res;
 
-        const dataSelectSql = `SELECT content, jul FROM bible_${book} WHERE type = "krv" and jang=${jang} and jul in (${title})`;
+        const dataSelectSql = `SELECT content, jul FROM bible_${book} WHERE type = '${gBibleBook}' and jang=${jang} and jul in (${title})`;
         const result = await fetchSql(BibleNewDB, dataSelectSql, []);
 
         setData({ ...res, contents: result });

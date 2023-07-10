@@ -10,6 +10,7 @@ import {
 import { useBaseStyle } from '../../hooks';
 import { StyleSheet } from 'react-native';
 import { isEmpty } from 'lodash';
+import { color } from '../../utils';
 
 interface Props {
   data: any;
@@ -50,17 +51,22 @@ export default function ExitModal({ data, isOpen, onCancel, onClose }: Props) {
               backgroundColor={'#2AC1BC'}
               onPress={onCancel}
             >
-              취소
+              <Text fontWeight={900} color={color.white} fontSize={14}>
+                취 소
+              </Text>
             </Button>
 
             <Button
               borderRadius={0}
               w={'50%'}
               height={'40px'}
+              fontWeight={900}
               backgroundColor={'#2AC1BC'}
               onPress={onClose}
             >
-              확인
+              <Text fontWeight={900} color={color.white} fontSize={14}>
+                종 료
+              </Text>
             </Button>
           </Box>
         </Modal.Content>

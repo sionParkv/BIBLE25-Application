@@ -77,6 +77,8 @@ export default function MalSumNoteScreen() {
       fetchSql(bibleSetting, delSql, []).then(sucMessage).catch(errMessage);
     };
 
+    console.log(data);
+
     return (
       <>
         {data.map(({ title, content, book, jang, datetime, id }, index) => (

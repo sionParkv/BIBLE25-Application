@@ -65,7 +65,7 @@ export default function FooterLayout() {
       borderTopRadius={10}
       bg="white"
       width="100%"
-      height={55}
+      height={45}
       alignSelf="center"
     >
       <HStack justifyContent={'space-around'}>
@@ -77,8 +77,8 @@ export default function FooterLayout() {
           >
             <Center>
               <Image
-                width={'38px'}
-                height={'38px'}
+                width={'24px'}
+                height={'24px'}
                 source={route === routeName ? open_img : off_img}
                 alt={name}
               />
@@ -88,7 +88,7 @@ export default function FooterLayout() {
                 }}
                 fontWeight={900}
                 fontFamily={gFontFamily}
-                fontSize={'11px'}
+                fontSize={'13px'}
                 textAlign={'center'}
               >
                 {name}
