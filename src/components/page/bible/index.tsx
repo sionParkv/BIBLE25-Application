@@ -40,9 +40,8 @@ export default function BibleScreen() {
   const mapState = (state: combineType) => ({
     menuState: state.menu as menuStateType,
     // chapterState: state.index as indexStateType,
-    textState: state.bible as bibleTextType
-    chapterState: state.index as indexStateType,
-
+    textState: state.bible as bibleTextType,
+    //chapterState: state.index as indexStateType,
   });
 
   const { menuState, textState } = useSelector(mapState);
@@ -59,8 +58,7 @@ export default function BibleScreen() {
   const { sound, vector } = menuState.option;
   const bibleName = `${BibleStep[BOOK - 1].name} ${JANG}장`;
 
-  const { BOOK, JANG } = chapterState;
-
+  /* const { BOOK, JANG } = chapterState; */
 
   const dispatch = useDispatch();
 
@@ -187,8 +185,7 @@ export default function BibleScreen() {
           pageName: '말씀 노트',
           menuState,
           textState,
-          verseName: bibleName
-
+          verseName: bibleName,
         }}
       />
       <SectionBibleHeaderLayout
@@ -211,7 +208,7 @@ export default function BibleScreen() {
       {menuIndex === 4 && <QaSubPage />}
       {menuIndex === 5 && <PhotoSubPage />} */}
 
-      <PlayFooterLayout {...{ chapterState, schecked: sound }} />
+      <PlayFooterLayout {...{ /* chapterState, */ schecked: sound }} />
       {!sound && <FooterLayout />}
     </>
   );

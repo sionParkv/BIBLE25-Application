@@ -1,9 +1,5 @@
 import { Box, Button, Slider, Text, VStack } from 'native-base';
-import {
-  useBaseStyle,
-  useNativeNavigation,
-  useSwrFetcher
-} from '../../../hooks';
+import { useBaseStyle, useNativeNavigation, useSwrFetcher } from '../../../hooks';
 import FontAwesomeIcons from 'react-native-vector-icons/FontAwesome';
 import { memo, useEffect, useMemo, useState } from 'react';
 import Sound from 'react-native-sound';
@@ -12,11 +8,10 @@ import { useDispatch } from 'react-redux';
 
 import { BibleStep } from '../../../utils/define';
 import { useIsFocused } from '@react-navigation/native';
-import { Alert, BackHandler, TouchableOpacity } from 'react-native';
+import { TouchableOpacity } from 'react-native';
 import { defaultStorage } from '../../../utils/mmkv';
 
 interface Props {
-  chapterState: indexStateType;
   schecked: boolean;
 }
 
@@ -40,7 +35,7 @@ function PlayFooterLayout({ schecked }: Props) {
     apiUrl: api.GET_BIBLE_AUDIO.replace('{book}', BOOK.toString()).replace(
       '{jang}',
       JANG.toString()
-    )
+    ),
   });
 
   const [go, setGo] = useState(false);
@@ -130,10 +125,7 @@ function PlayFooterLayout({ schecked }: Props) {
     if (Number(BOOK) === 1 && jang === 0) {
       onReset();
       mutate(
-        api.GET_BIBLE_AUDIO.replace('{book}', BOOK.toString()).replace(
-          '{jang}',
-          JANG.toString()
-        )
+        api.GET_BIBLE_AUDIO.replace('{book}', BOOK.toString()).replace('{jang}', JANG.toString())
       );
     } else if (jang === 0) {
       defaultStorage.set('bible_book', Number(BOOK) - 1);
@@ -162,10 +154,7 @@ function PlayFooterLayout({ schecked }: Props) {
       // dispatch(indexSlice.actions.change({ BOOK: BOOK + 1, JANG: 1 }));
     } else {
       mutate(
-        api.GET_BIBLE_AUDIO.replace('{book}', BOOK.toString()).replace(
-          '{jang}',
-          JANG.toString()
-        )
+        api.GET_BIBLE_AUDIO.replace('{book}', BOOK.toString()).replace('{jang}', JANG.toString())
       );
       onReset();
     }
@@ -223,11 +212,7 @@ function PlayFooterLayout({ schecked }: Props) {
                   <Slider.FilledTrack bg={color.bible} />
                 </Slider.Track>
               </Slider>
-              <Box
-                flexDirection={'row'}
-                justifyContent={'space-around'}
-                w={'100%'}
-              >
+              <Box flexDirection={'row'} justifyContent={'space-around'} w={'100%'}>
                 <Button
                   variant={'bibleoutlined'}
                   padding={1.4}
@@ -245,11 +230,7 @@ function PlayFooterLayout({ schecked }: Props) {
                   style={{ marginTop: 10 }}
                   onPress={() => onPressforward(Number(JANG) - 1)}
                 >
-                  <FontAwesomeIcons
-                    name="step-backward"
-                    size={30}
-                    color={color.bible}
-                  />
+                  <FontAwesomeIcons name="step-backward" size={30} color={color.bible} />
                 </TouchableOpacity>
 
                 <TouchableOpacity onPress={onPlayPausePressed}>
@@ -264,11 +245,7 @@ function PlayFooterLayout({ schecked }: Props) {
                   style={{ marginTop: 10 }}
                   onPress={() => onPressNext(Number(JANG) + 1)}
                 >
-                  <FontAwesomeIcons
-                    name="step-forward"
-                    size={30}
-                    color={color.bible}
-                  />
+                  <FontAwesomeIcons name="step-forward" size={30} color={color.bible} />
                 </TouchableOpacity>
                 <Button
                   variant={'bibleoutlined'}
