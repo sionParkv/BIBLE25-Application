@@ -16,10 +16,15 @@ import dayjs from 'dayjs';
 import { defaultStorage } from '../../../../utils/mmkv';
 import { ScrollView } from 'react-native';
 
+<<<<<<< HEAD
 interface Props {
   readState: any;
 }
 export default function SettingSidePage({ readState }: Props) {
+=======
+interface Props {}
+export default function SettingSidePage({}: Props) {
+>>>>>>> 4c899e2c (date mmkv input)
   const { color } = useBaseStyle();
 
   const [open, setOpen] = useState<number>(0);
@@ -28,6 +33,16 @@ export default function SettingSidePage({ readState }: Props) {
 
   const mmkv = defaultStorage.getString('calender');
 
+<<<<<<< HEAD
+=======
+  const s1Day = (cDay: Date, fDay: Date) => {
+    return dayjs(cDay).diff(fDay, 'day');
+  };
+  const s2Day = (lDay: Date, fDay: Date) => {
+    return dayjs(lDay).diff(fDay, 'day');
+  };
+  console.log(s1Day(JSON.parse(mmkv ?? '').start, JSON.parse(mmkv ?? '').end));
+>>>>>>> 4c899e2c (date mmkv input)
   // ! 시작, 끝 날짜 분리
   const [calendarState, setCalenderState] = useState<{
     start: string;
@@ -36,6 +51,7 @@ export default function SettingSidePage({ readState }: Props) {
     start: dayjs(new Date()).format('YYYY년MM월DD일'),
     end: dayjs(new Date()).format('YYYY년MM월DD일')
   });
+<<<<<<< HEAD
 
   const convertDate = (type: 'start' | 'end') => {
     const result: { [key: string]: string } = calendarState;
@@ -76,6 +92,8 @@ export default function SettingSidePage({ readState }: Props) {
     return result.toFixed(1);
   };
 
+=======
+>>>>>>> 4c899e2c (date mmkv input)
   const onDateChange = (date: string) => {
     if (open === 1) {
       const afterChecked = dayjs(date).isAfter(
@@ -105,6 +123,7 @@ export default function SettingSidePage({ readState }: Props) {
         defaultStorage.set('calender', JSON.stringify(result));
       }
     } else {
+<<<<<<< HEAD
       const beforeChecked = dayjs(date).isBefore(
         convertDate('end').format('YYYY-MM-DD')
       );
@@ -113,6 +132,8 @@ export default function SettingSidePage({ readState }: Props) {
         return;
       }
 
+=======
+>>>>>>> 4c899e2c (date mmkv input)
       setCalenderState((pre) => ({
         ...pre,
         end: dayjs(date).format('YYYY년MM월DD일')
