@@ -66,7 +66,6 @@ export default function BibleScreen() {
         menuSlice.actions.change({ option: { ...menuState, sound: true } })
       );
   }, [route]);
-  console.log(menuState);
 
   useMemo(() => {
     const selectSql = `SELECT type, color, jul FROM 'bible_setting'

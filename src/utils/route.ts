@@ -20,6 +20,7 @@ import VersionInfoScreen from '../components/page/version';
 import BookMarkScreen from '../components/page/bookmark';
 import LightPenScreen from '../components/page/lightpen';
 import MalSumNoteScreen from '../components/page/malsumnote';
+import MalSumNoteDetailScreen from '../components/page/malsumnotedetail';
 
 export const route = [
   {
@@ -109,5 +110,9 @@ export const route = [
   {
     name: 'MalSumNoteScreen',
     component: MalSumNoteScreen
+  },
+  {
+    name: 'MalSumNoteDetailScreen',
+    component: MalSumNoteDetailScreen
   }
 ];

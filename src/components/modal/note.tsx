@@ -1,13 +1,20 @@
-import { Button, KeyboardAvoidingView, Modal, Text, TextArea } from 'native-base';
+import {
+  Button,
+  KeyboardAvoidingView,
+  Modal,
+  Text,
+  TextArea
+} from 'native-base';
 import EntypoIcon from 'react-native-vector-icons/Entypo';
 import { useBaseStyle, useSqlite } from '../../hooks';
 import { memo, useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { bibleTextSlice, menuSlice } from '../../provider/redux/slice';
-import { bibleSetting, defineSQL } from '../../utils';
+import { bibleSetting, defineSQL, formatDate } from '../../utils';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import { Platform } from 'react-native';
 import { NativeModules } from 'react-native';
+import { BibleStep } from '../../utils/define';
 
 interface Props {
   pageName: string;
@@ -19,7 +26,14 @@ interface Props {
 export default memo(NoteModal);
 const { StatusBarManager } = NativeModules;
 
-function NoteModal({ pageName, verseName, textState, menuState, chapterState }: Props) {
+//notemodal
+function NoteModal({
+  pageName,
+  verseName,
+  textState,
+  menuState,
+  chapterState
+}: Props) {
   const { color } = useBaseStyle();
   const { BOOK, JANG } = chapterState;
   const [text, setText] = useState<string>('');
@@ -30,7 +44,11 @@ function NoteModal({ pageName, verseName, textState, menuState, chapterState }: 
 
   const onClose = () => {
     setText('');
-    dispatch(menuSlice.actions.change({ option: { ...menuState.option, ...{ note: !note } } }));
+    dispatch(
+      menuSlice.actions.change({
+        option: { ...menuState.option, ...{ note: !note } }
+      })
+    );
   };
 
   useEffect(() => {
@@ -44,35 +62,28 @@ function NoteModal({ pageName, verseName, textState, menuState, chapterState }: 
   const sucMessage = () => {
     Toast.show({
       type: 'success',
-      text1: '말씀노트 저장에 성공했습니다.',
+      text1: '말씀노트 저장에 성공했습니다.'
     });
   };
 
   const errMessage = () => {
     Toast.show({
       type: 'error',
-      text1: '말씀노트 저장에 실패했습니다.',
+      text1: '말씀노트 저장에 실패했습니다.'
     });
   };
 
   const onSave = () => {
     try {
+      const today = formatDate(new Date());
       bibleSetting.transaction((tx) => {
-        const insertSql = defineSQL(
-          ['book', 'jang', 'bible', 'title', 'is_time', 'type'],
-          'INSERT',
-          'bible_setting',
-          {}
-        );
+        const sqlQuery = `INSERT INTO bible_setting ('book', 'jang', 'bible', 'title', 'content', 'datetime', 'type') VALUES (${BOOK}, ${JANG},'${
+          BibleStep[Number(BOOK) - 1].name
+        }', '${String(
+          textState.value.map(({ jul }: any) => jul)
+        )}','${text}','${today}', 3);`;
 
-        tx.executeSql(insertSql, [
-          BOOK,
-          JANG,
-          `${textState.value.map((_, index) => index + 1)}`,
-          text,
-          `${new Date()}`,
-          3,
-        ]);
+        tx.executeSql(sqlQuery, []);
       });
       sucMessage();
     } catch (error) {
@@ -80,13 +91,15 @@ function NoteModal({ pageName, verseName, textState, menuState, chapterState }: 
     }
 
     dispatch(bibleTextSlice.actions.reset());
-
     onClose();
   };
 
   return (
     <Modal isOpen={note} onClose={onClose}>
-      <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={statusBarHeight + 44}>
+      <KeyboardAvoidingView
+        behavior="padding"
+        keyboardVerticalOffset={statusBarHeight + 44}
+      >
         <Modal.Content maxWidth="300px">
           <Modal.CloseButton />
           <Modal.Header borderBottomColor={'#F5F5F5'}>
@@ -110,7 +123,12 @@ function NoteModal({ pageName, verseName, textState, menuState, chapterState }: 
           </Modal.Body>
 
           <Modal.Footer borderTopColor={'#F5F5F5'} alignSelf={'baseline'}>
-            <Button bg={color.bible} width={'70px'} height={'40px'} onPress={onSave}>
+            <Button
+              bg={color.bible}
+              width={'70px'}
+              height={'40px'}
+              onPress={onSave}
+            >
               저장
             </Button>
             <Button
