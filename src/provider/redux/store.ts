@@ -3,13 +3,13 @@ import {
   advertSlice,
   bibleTextSlice,
   fontSlice,
-  indexSlice,
+  // indexSlice,
   menuSlice
 } from './slice';
 
 const rootReducer = combineReducers({
   menu: menuSlice.reducer,
-  index: indexSlice.reducer,
+  // index: indexSlice.reducer,
   bible: bibleTextSlice.reducer,
   advert: advertSlice.reducer,
   biblefont: fontSlice.reducer

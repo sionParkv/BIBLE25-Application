@@ -19,7 +19,7 @@ import { BibleStep, groupObjectsByTwoCriteria } from '../../../utils/define';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import dayjs from 'dayjs';
 import { useDispatch } from 'react-redux';
-import { indexSlice } from '../../../provider/redux/slice';
+// import { indexSlice } from '../../../provider/redux/slice';
 import BackHeaderLayout from '../../layout/header/backHeader';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 

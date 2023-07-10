@@ -19,9 +19,10 @@ import { BibleStep, groupObjectsByTwoCriteria } from '../../../utils/define';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import dayjs from 'dayjs';
 import { useDispatch } from 'react-redux';
-import { indexSlice } from '../../../provider/redux/slice';
+
 import BackHeaderLayout from '../../layout/header/backHeader';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
+import { defaultStorage } from '../../../utils/mmkv';
 
 export default function BookMarkScreen() {
   const { color } = useBaseStyle();
@@ -33,7 +34,10 @@ export default function BookMarkScreen() {
   const selectSql = `SELECT bible, book, color, content, datetime, id, jang, jul, title FROM bible_setting WHERE type = 1`;
 
   const onLightNavigate = (book: number, jang: number, jul: string) => {
-    dispatch(indexSlice.actions.change({ BOOK: book, JANG: jang }));
+    defaultStorage.set('bible_book', book);
+    defaultStorage.set('bible_jang', jang);
+
+    // dispatch(indexSlice.actions.change({ BOOK: book, JANG: jang }));
 
     navigation.navigate('BookMarkDetailScreen', { book, jang, jul });
   };

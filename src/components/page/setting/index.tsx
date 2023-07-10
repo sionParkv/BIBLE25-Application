@@ -57,7 +57,7 @@ export default function SettingScreen() {
       const result = {
         ...pre,
         backgroundColor: value ? color.bible : 'white',
-        fontColor: value ? 'white' : 'black',
+        fontColor: value ? 'white' : color.black,
         julColor: value ? 'white' : color.bible
       };
 

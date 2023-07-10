@@ -19,9 +19,10 @@ import { BibleStep, groupObjectsByTwoCriteria } from '../../../utils/define';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import dayjs from 'dayjs';
 import { useDispatch } from 'react-redux';
-import { indexSlice } from '../../../provider/redux/slice';
+
 import BackHeaderLayout from '../../layout/header/backHeader';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
+import { defaultStorage } from '../../../utils/mmkv';
 
 export default function MenuListScreen() {
   const { color } = useBaseStyle();
@@ -57,7 +58,10 @@ export default function MenuListScreen() {
   };
 
   const onLightNavigate = (book: number, jang: number) => {
-    dispatch(indexSlice.actions.change({ BOOK: book, JANG: jang }));
+    defaultStorage.set('bible_book', book);
+    defaultStorage.set('bible_jang', jang);
+
+    // dispatch(indexSlice.actions.change({ BOOK: book, JANG: jang }));
     navigation.navigate('BibleScreen', {});
   };
 

@@ -5,6 +5,7 @@ import Advertisting from '../../section/advertising';
 import { FlatList, FlatListProps, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import { useSelector } from 'react-redux';
 import PageBar from '../pagebar';
+import { defaultStorage } from '../../../utils/mmkv';
 
 interface Props extends FlatListProps<any> {
   style?: StyleProp<ViewStyle>;
@@ -17,18 +18,21 @@ const ContainerFlatList = ({ style, contentContainerStyle, onRefresh, ...rest }:
 
   const mapState = (state: combineType) => {
     return {
-      advertState: state.advert as advertType,
+      advertState: state.advert as advertType
+      //  chapterState: state.index as indexStateType
+
       chapterState: state.index as indexStateType,
     };
   };
 
-  const { chapterState, advertState } = useSelector(mapState);
+  const { advertState } = useSelector(mapState);
 
   useEffect(() => {
-    chapterState &&
-      scrollRef.current &&
+    scrollRef.current &&
       scrollRef.current.scrollToOffset({ offset: 0, animated: false });
-  }, [chapterState]);
+  }, []);
+
+  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
 
   return (
     <View style={[styles.container, style]}>
@@ -41,7 +45,7 @@ const ContainerFlatList = ({ style, contentContainerStyle, onRefresh, ...rest }:
         showsHorizontalScrollIndicator={false}
         ListHeaderComponent={
           <Advertisting
-            data={advertState[Number(chapterState.JANG) % 10] as any}
+            data={advertState[JANG % 10] as any}
             isValidating={false}
             type="img"
           />

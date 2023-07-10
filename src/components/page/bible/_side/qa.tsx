@@ -2,11 +2,13 @@ import WebView from 'react-native-webview';
 import useWebview from '../../../../hooks/webview/useWebview';
 import { useSelector } from 'react-redux';
 import { Linking } from 'react-native';
+import { defaultStorage } from '../../../../utils/mmkv';
 
 export default function QaSubPage() {
-  const states = useSelector((state: combineType) => state.index) as indexStateType;
+  const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
+  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
 
-  const uri = `${process.env.WEB_WIEW_BASE_URL}/bible/qa?book=${states.BOOK}&jang=${states.JANG}`;
+  const uri = `${process.env.WEB_WIEW_BASE_URL}/bible/qa?book=${BOOK}&jang=${JANG}`;
   const onMessage = (event: any) => {
     const { link, name } = event;
 

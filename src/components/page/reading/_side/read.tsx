@@ -6,7 +6,6 @@ import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
 import { BibleStep } from '../../../../utils/define';
 import { bibleSetting, defineSQL, fetchSql } from '../../../../utils';
 import { useDispatch } from 'react-redux';
-import { indexSlice } from '../../../../provider/redux/slice';
 import {
   View,
   ScrollView,
@@ -15,6 +14,7 @@ import {
   LayoutChangeEvent,
   Pressable
 } from 'react-native';
+import { defaultStorage } from '../../../../utils/mmkv';
 
 interface Props {
   testament: '구약' | '신약';
@@ -58,7 +58,9 @@ function ReadingSidePage({ testament, readState, menuIndex }: Props) {
   };
 
   const onNavigate = (book: number, jang: number) => {
-    dispatch(indexSlice.actions.change({ BOOK: book, JANG: jang }));
+    defaultStorage.set('bible_book', book);
+    defaultStorage.set('bible_jang', jang);
+    // dispatch(indexSlice.actions.change({ BOOK: book, JANG: jang }));
 
     navigation.navigate(
       'BibleScreen',

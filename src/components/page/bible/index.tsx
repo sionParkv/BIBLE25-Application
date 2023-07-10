@@ -22,6 +22,7 @@ import Clipboard from '@react-native-clipboard/clipboard';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import BookMarkModal from '../../modal/bookMarkModal';
 import BookLightModal from '../../modal/bookLightModal';
+import { defaultStorage } from '../../../utils/mmkv';
 import BibleList from '../../section/bibleList/index';
 
 export default function BibleScreen() {
@@ -38,11 +39,16 @@ export default function BibleScreen() {
 
   const mapState = (state: combineType) => ({
     menuState: state.menu as menuStateType,
+    // chapterState: state.index as indexStateType,
+    textState: state.bible as bibleTextType
     chapterState: state.index as indexStateType,
-    textState: state.bible as bibleTextType,
+
   });
 
-  const { menuState, chapterState, textState } = useSelector(mapState);
+  const { menuState, textState } = useSelector(mapState);
+
+  const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
+  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
 
   const { route } = useNativeNavigation();
 
@@ -51,10 +57,10 @@ export default function BibleScreen() {
   });
 
   const { sound, vector } = menuState.option;
+  const bibleName = `${BibleStep[BOOK - 1].name} ${JANG}장`;
 
   const { BOOK, JANG } = chapterState;
 
-  const bibleName = `${BibleStep[Number(BOOK) - 1].name} ${JANG}장`;
 
   const dispatch = useDispatch();
 
@@ -73,7 +79,7 @@ export default function BibleScreen() {
       fetchSql(bibleSetting, selectSql, []).then((res: any) => {
         setSetMarkData(res);
       });
-  }, [chapterState, tigger]);
+  }, [tigger]);
 
   const onMenuPress = useCallback(
     (index: number) => {
@@ -181,8 +187,8 @@ export default function BibleScreen() {
           pageName: '말씀 노트',
           menuState,
           textState,
-          verseName: bibleName,
-          chapterState,
+          verseName: bibleName
+
         }}
       />
       <SectionBibleHeaderLayout
@@ -191,6 +197,7 @@ export default function BibleScreen() {
           darkmode: false,
         }}
       />
+
       <BibleList
         vector={vector}
         menuIndex={menuIndex}

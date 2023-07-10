@@ -15,10 +15,11 @@ import { BibleStep } from '../../../utils/define';
 import { isEmpty } from 'lodash';
 import { useIsFocused } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
-import { indexSlice } from '../../../provider/redux/slice';
+
 import BackHeaderLayout from '../../layout/header/backHeader';
 import BibleBackHeaderLayout from '../../layout/header/bibleBackHeader';
 import { gBibleBook } from '../../../constant/global';
+import { defaultStorage } from '../../../utils/mmkv';
 
 export default function BookMarkDetailScreen() {
   const { color } = useBaseStyle();
@@ -31,7 +32,9 @@ export default function BookMarkDetailScreen() {
   const { book, jang, jul } = route.params as any;
 
   const onMainNavigate = (book: number, jang: number) => {
-    dispatch(indexSlice.actions.change({ BOOK: book, JANG: jang }));
+    defaultStorage.set('bible_book', book);
+    defaultStorage.set('bible_jang', jang);
+    // dispatch(indexSlice.actions.change({ BOOK: book, JANG: jang }));
     navigation.navigate('BibleScreen', {});
   };
 

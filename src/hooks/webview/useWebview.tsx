@@ -55,9 +55,6 @@ export const useWebview = ({
   const onReadMessage = (e: WebViewMessageEvent) => {
     const event = JSON.parse(e.nativeEvent.data);
 
-    //console.log('ss', event);
-    console.log('ss', event.name);
-
     if (event.name === 'share') {
       onShare({
         title: '바이블25\r\n',

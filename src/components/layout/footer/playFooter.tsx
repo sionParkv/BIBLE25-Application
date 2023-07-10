@@ -9,17 +9,18 @@ import { memo, useEffect, useMemo, useState } from 'react';
 import Sound from 'react-native-sound';
 import { api } from '../../../api/define';
 import { useDispatch } from 'react-redux';
-import { indexSlice } from '../../../provider/redux/slice';
+
 import { BibleStep } from '../../../utils/define';
 import { useIsFocused } from '@react-navigation/native';
 import { Alert, BackHandler, TouchableOpacity } from 'react-native';
+import { defaultStorage } from '../../../utils/mmkv';
 
 interface Props {
   chapterState: indexStateType;
   schecked: boolean;
 }
 
-function PlayFooterLayout({ chapterState, schecked }: Props) {
+function PlayFooterLayout({ schecked }: Props) {
   const { color } = useBaseStyle();
 
   const [sound, setSound] = useState<Sound | null>(null);
@@ -32,10 +33,14 @@ function PlayFooterLayout({ chapterState, schecked }: Props) {
 
   const { navigation, route } = useNativeNavigation();
 
-  const { BOOK, JANG } = chapterState;
+  const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
+  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
 
   const { data, mutate } = useSwrFetcher({
-    apiUrl: api.GET_BIBLE_AUDIO.replace('{book}', BOOK).replace('{jang}', JANG)
+    apiUrl: api.GET_BIBLE_AUDIO.replace('{book}', BOOK.toString()).replace(
+      '{jang}',
+      JANG.toString()
+    )
   });
 
   const [go, setGo] = useState(false);
@@ -121,31 +126,46 @@ function PlayFooterLayout({ chapterState, schecked }: Props) {
     setIsPlaying(false);
   };
 
-  const onPressforward = async (number: number) => {
-    if (Number(BOOK) === 1 && number === 0) {
+  const onPressforward = async (jang: number) => {
+    if (Number(BOOK) === 1 && jang === 0) {
       onReset();
       mutate(
-        api.GET_BIBLE_AUDIO.replace('{book}', BOOK).replace('{jang}', JANG)
+        api.GET_BIBLE_AUDIO.replace('{book}', BOOK.toString()).replace(
+          '{jang}',
+          JANG.toString()
+        )
       );
-    } else if (number === 0) {
-      dispatch(
-        indexSlice.actions.change({
-          BOOK: Number(BOOK) - 1,
-          JANG: BibleStep[Number(BOOK) - 2].count
-        })
-      );
+    } else if (jang === 0) {
+      defaultStorage.set('bible_book', Number(BOOK) - 1);
+      defaultStorage.set('bible_jang', BibleStep[Number(BOOK) - 2].count);
+
+      // dispatch(
+      //   indexSlice.actions.change({
+      //     BOOK: Number(BOOK) - 1,
+      //     JANG: BibleStep[Number(BOOK) - 2].count
+      //   })
+      // );
     } else {
-      dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
+      defaultStorage.set('bible_book', BOOK);
+      defaultStorage.set('bible_jang', jang);
+      //dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: jang }));
     }
   };
-  const onPressNext = (number: number) => {
-    if (number < BibleStep[Number(BOOK) - 1].count) {
-      dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
-    } else if (number >= BibleStep[Number(BOOK) - 1].count) {
-      dispatch(indexSlice.actions.change({ BOOK: BOOK + 1, JANG: 1 }));
+  const onPressNext = (jang: number) => {
+    if (jang < BibleStep[Number(BOOK) - 1].count) {
+      defaultStorage.set('bible_book', BOOK);
+      defaultStorage.set('bible_jang', jang);
+      // dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: jang }));
+    } else if (jang >= BibleStep[Number(BOOK) - 1].count) {
+      defaultStorage.set('bible_book', BOOK + 1);
+      defaultStorage.set('bible_jang', 1);
+      // dispatch(indexSlice.actions.change({ BOOK: BOOK + 1, JANG: 1 }));
     } else {
       mutate(
-        api.GET_BIBLE_AUDIO.replace('{book}', BOOK).replace('{jang}', JANG)
+        api.GET_BIBLE_AUDIO.replace('{book}', BOOK.toString()).replace(
+          '{jang}',
+          JANG.toString()
+        )
       );
       onReset();
     }
@@ -155,7 +175,7 @@ function PlayFooterLayout({ chapterState, schecked }: Props) {
     isPlaying &&
       setSpeed((pre) => {
         const up = pre === 1 ? pre + 1 : pre + 2;
-        console.log(up);
+        //  console.log(up);
         up < 5 ? sound?.setSpeed(up) : sound?.setSpeed(1);
         return up < 5 ? up : 1;
       });
