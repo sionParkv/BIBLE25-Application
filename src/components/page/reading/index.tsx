@@ -3,7 +3,6 @@ import ReadingHeaderLayout from '../../layout/header/readingHeader';
 import { useEffect, useState } from 'react';
 import ReadingSidePage from './_side/read';
 import SettingSidePage from './_side/setting';
-import Advertisting from '../../section/advertising';
 import { useSwrMutate } from '../../../hooks';
 import { api } from '../../../api/define';
 import FooterLayout from '../../layout/footer/footer';
@@ -66,17 +65,7 @@ export default function ReadingBibleScreen() {
       {menuIndex === 1 && (
         <ReadingSidePage testament={testament} menuIndex={menuIndex} />
       )}
-      {menuIndex === 2 && (
-        <SettingSidePage
-          subComponent={
-            <Advertisting
-              data={imgData?.[0]}
-              isValidating={isValidating}
-              type="img"
-            />
-          }
-        />
-      )}
+      {menuIndex === 2 && <SettingSidePage />}
       <FooterLayout />
     </>
   );

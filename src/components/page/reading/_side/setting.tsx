@@ -16,10 +16,8 @@ import dayjs from 'dayjs';
 import { defaultStorage } from '../../../../utils/mmkv';
 import { ScrollView } from 'react-native';
 
-interface Props {
-  subComponent: any;
-}
-export default function SettingSidePage({ subComponent }: Props) {
+interface Props {}
+export default function SettingSidePage({}: Props) {
   const { color } = useBaseStyle();
 
   const [open, setOpen] = useState<number>(0);
@@ -34,25 +32,23 @@ export default function SettingSidePage({ subComponent }: Props) {
   const s2Day = (lDay: Date, fDay: Date) => {
     return dayjs(lDay).diff(fDay, 'day');
   };
-
+  console.log(s1Day(JSON.parse(mmkv ?? '').start, JSON.parse(mmkv ?? '').end));
   // ! 시작, 끝 날짜 분리
   const [calendarState, setCalenderState] = useState<{
     start: string;
     end: string;
   }>({
-    start: dayjs(new Date()).format('YYYY년 MM월DD일'),
-    end: dayjs(new Date()).format('YYYY년 MM월DD일')
+    start: dayjs(new Date()).format('YYYY년MM월DD일'),
+    end: dayjs(new Date()).format('YYYY년MM월DD일')
   });
-
   const onDateChange = (date: string) => {
     if (open === 1) {
       setCalenderState((pre) => ({
         ...pre,
-        start: dayjs(date).format('YYYY년 MM월DD일')
+        start: dayjs(date).format('YYYY년MM월DD일')
       }));
       if (mmkv) {
         const { end } = JSON.parse(mmkv);
-
         const result = Object.assign({
           start: new Date(date),
           ...(end && { end })
@@ -60,21 +56,15 @@ export default function SettingSidePage({ subComponent }: Props) {
 
         defaultStorage.set('calender', JSON.stringify(result));
       } else {
-        const result = JSON.stringify({ start: new Date(date) });
-
+        const result = Object.assign({
+          start: new Date(date)
+        });
         defaultStorage.set('calender', JSON.stringify(result));
       }
     } else {
-      const formattedDate = calendarState.start.replace(
-        /(\d{4})\/(\d{2})\/(\d{2})/g,
-        '$1-$2-$3'
-      );
-      calendarState.start.replace(/[년월일]/g, "X")
-      console.log(new Date(Date.parse(calendarState.start)), new Date(date));
-
       setCalenderState((pre) => ({
         ...pre,
-        end: dayjs(date).format('YYYY년 MM월DD일')
+        end: dayjs(date).format('YYYY년MM월DD일')
       }));
 
       if (mmkv) {
@@ -87,8 +77,9 @@ export default function SettingSidePage({ subComponent }: Props) {
 
         defaultStorage.set('calender', JSON.stringify(result));
       } else {
-        const result = JSON.stringify({ end: new Date(date) });
-
+        const result = Object.assign({
+          end: new Date(date)
+        });
         defaultStorage.set('calender', JSON.stringify(result));
       }
     }
@@ -99,19 +90,8 @@ export default function SettingSidePage({ subComponent }: Props) {
       const result = JSON.parse(mmkv);
 
       setCalenderState({
-        start: dayjs(result.start ?? new Date()).format('YYYY년 MM월DD일'),
-        end: dayjs(result.end ?? new Date()).format('YYYY년 MM월DD일')
-      });
-    }
-  }, []);
-
-  useEffect(() => {
-    if (mmkv) {
-      const result = JSON.parse(mmkv);
-
-      setCalenderState({
-        start: dayjs(result.start ?? new Date()).format('YYYY년 MM월DD일'),
-        end: dayjs(result.end ?? new Date()).format('YYYY년 MM월DD일')
+        start: dayjs(result.start ?? new Date()).format('YYYY년MM월DD일'),
+        end: dayjs(result.end ?? new Date()).format('YYYY년MM월DD일')
       });
     }
   }, []);
