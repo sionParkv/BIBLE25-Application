@@ -1,4 +1,6 @@
-import { Box, HStack, Text, ScrollView } from 'native-base';
+//import { Box, HStack, Text, ScrollView } from 'native-base';
+
+import { Text, ScrollView, FlatList } from 'react-native';
 import { useBaseStyle } from '../../../hooks';
 import { BibleStep } from '../../../utils/define';
 import { TouchableOpacity } from 'react-native';
@@ -6,33 +8,105 @@ import { TouchableOpacity } from 'react-native';
 interface Props {
   onPress: (index: number, active: number) => void;
 }
+
+export const bibleList = [
+  '창세기',
+  '출애굽기',
+  '레위기',
+  '민수기',
+  '신명기',
+  '여호수아',
+  '사사기',
+  '룻기',
+  '사무엘상',
+  '사무엘하',
+  '열왕기상',
+  '열왕기하',
+  '역대상',
+  '역대하',
+  '에스라',
+  '느헤미야',
+  '에스더',
+  '욥기',
+  '시편',
+  '잠언',
+  '전도서',
+  '아가',
+  '이사야',
+  '예레미야',
+  '예레미야 애가',
+  '에스겔',
+  '다니엘',
+  '호세아',
+  '요엘',
+  '아모스',
+  '오바댜',
+  '요나',
+  '미가',
+  '나훔',
+  '하박국',
+  '스바냐',
+  '학개',
+  '스가랴',
+  '말라기',
+  '마태복음',
+  '마가복음',
+  '누가복음',
+  '요한복음',
+  '사도행전',
+  '로마서',
+  '고린도전서',
+  '고린도후서',
+  '갈라디아서',
+  '에베소서',
+  '빌립보서',
+  '골로새서',
+  '데살로니가전서',
+  '데살로니가후서',
+  '디모데전서',
+  '디모데후서',
+  '디도서',
+  '빌레몬서',
+  '히브리서',
+  '야고보서',
+  '베드로전서',
+  '베드로후서',
+  '요한일서',
+  '요한이서',
+  '요한삼서',
+  '유다서',
+  '요한계시록',
+  '',
+  '',
+  ''
+];
+
 export default function BibleFlatList({ onPress }: Props) {
   const { color } = useBaseStyle();
 
+  const ListItem = ({ item, index }: { item: any; index: any }) => {
+    return (
+      <TouchableOpacity onPress={() => onPress(index, 1)}>
+        <Text
+          style={{
+            fontSize: 24,
+            borderWidth: 1,
+            borderColor: color.status
+          }}
+        >
+          {item}
+        </Text>
+      </TouchableOpacity>
+    );
+  };
+
   return (
-    <Box paddingBottom={100}>
-      <ScrollView>
-        {BibleStep.filter((_, index) => index < 10).map((data, index) => {
-          return (
-            <TouchableOpacity
-              key={index * 11}
-              onPress={() => onPress(index, 1)}
-            >
-              <Box
-                borderBottomWidth="1"
-                borderColor={color.status}
-                bg={color.white}
-              >
-                <HStack space={[2, 3]} justifyContent="space-between">
-                  <Text fontSize="16px" paddingLeft={3} py={1} fontWeight="700">
-                    {data.name}
-                  </Text>
-                </HStack>
-              </Box>
-            </TouchableOpacity>
-          );
-        })}
-      </ScrollView>
-    </Box>
+    <FlatList
+      showsVerticalScrollIndicator={true}
+      showsHorizontalScrollIndicator={false}
+      data={bibleList}
+      keyExtractor={(item, index) => item + index}
+      renderItem={({ item, index }) => <ListItem item={item} index={index} />}
+    />
   );
 }
