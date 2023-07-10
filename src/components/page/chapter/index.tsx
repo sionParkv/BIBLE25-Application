@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
-import { Box } from 'native-base';
+import { Box, Button, HStack, Text } from 'native-base';
 import { useBaseStyle } from '../../../hooks';
 import { BibleStep } from '../../../utils/define';
 import BibleFlatList from '../../section/flatList';
@@ -32,19 +32,40 @@ export default function ChapterScreen() {
   return (
     <>
       <BackHeaderLayout title="목차 선택" />
-
-      {/* <SectionHeaderLayout
-        {...{
-          name: '목차 선택',
-          type: 'back',
-          darkmode: false,
-          list: ['성경', '장'],
-          index: menuIndex,
-          onPress: (index) => {
-            setMenuIndex(index);
-          }
-        }}
-      /> */}
+      <HStack alignItems="center">
+        <Button
+          w={`50%`}
+          borderRadius={'none'}
+          fontWeight={900}
+          bg={color.white}
+          fontSize={13}
+        >
+          <Text
+            style={{
+              color: color.black
+            }}
+            fontSize={13}
+          >
+            성경
+          </Text>
+        </Button>
+        <Button
+          w={`50%`}
+          borderRadius={'none'}
+          fontWeight={900}
+          bg={color.white}
+          fontSize={13}
+        >
+          <Text
+            style={{
+              color: color.black
+            }}
+            fontSize={13}
+          >
+            장
+          </Text>
+        </Button>
+      </HStack>
       <Box
         h={'100%'}
         bg={color.white}
@@ -52,7 +73,14 @@ export default function ChapterScreen() {
         borderColor={color.status}
         safeAreaBottom={true}
       >
-        {menuObject[menuIndex]}
+        {menuIndex === 0 && <BibleFlatList onPress={onPressBook} />}
+        {menuIndex === 1 && (
+          <NumberList
+            count={BibleStep[selectBook].count}
+            bookNumber={selectBook + 1}
+            setActive={setMenuIndex}
+          />
+        )}
       </Box>
     </>
   );

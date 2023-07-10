@@ -12,7 +12,7 @@ export default function BibleFlatList({ onPress }: Props) {
   return (
     <Box paddingBottom={100}>
       <ScrollView>
-        {BibleStep.map((data, index) => {
+        {BibleStep.filter((_, index) => index < 10).map((data, index) => {
           return (
             <TouchableOpacity
               key={index * 11}
@@ -20,14 +20,8 @@ export default function BibleFlatList({ onPress }: Props) {
             >
               <Box
                 borderBottomWidth="1"
-                _dark={{
-                  borderColor: 'muted.50'
-                }}
                 borderColor={color.status}
                 bg={color.white}
-                pl={['0', '4']}
-                pr={['0', '5']}
-                py="2"
               >
                 <HStack space={[2, 3]} justifyContent="space-between">
                   <Text fontSize="16px" paddingLeft={3} py={1} fontWeight="700">
