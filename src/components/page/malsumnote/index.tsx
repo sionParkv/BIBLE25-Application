@@ -1,0 +1,147 @@
+import {
+  Box,
+  Button,
+  Center,
+  Flex,
+  HStack,
+  ScrollView,
+  Text,
+  VStack
+} from 'native-base';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
+import FooterLayout from '../../layout/footer/footer';
+import SectionHeaderLayout from '../../layout/header/sectionHeader';
+import { TouchableOpacity } from 'react-native';
+import { bibleSetting, defineSQL, fetchSql } from '../../../utils';
+import { useEffect, useState } from 'react';
+import { isEmpty } from 'lodash';
+import { BibleStep, groupObjectsByTwoCriteria } from '../../../utils/define';
+import { Toast } from 'react-native-toast-message/lib/src/Toast';
+import dayjs from 'dayjs';
+import { useDispatch } from 'react-redux';
+import { indexSlice } from '../../../provider/redux/slice';
+import BackHeaderLayout from '../../layout/header/backHeader';
+import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
+
+export default function MalSumNoteScreen() {
+  const { color } = useBaseStyle();
+  const { navigation, route } = useNativeNavigation();
+  const dispatch = useDispatch();
+  const [data, setData] = useState<any[]>([]);
+  const [trigger, setTrigger] = useState<number>(1);
+
+  const selectSql = `SELECT bible, book, color, content, datetime, id, jang, jul, title FROM bible_setting WHERE type = 3`;
+
+  useEffect(() => {
+    fetchSql(bibleSetting, selectSql, []).then((res: any) => {
+      setData(res);
+    });
+  }, [route, trigger]);
+
+  const NotfoundComponent = () => {
+    return (
+      <Center marginTop={12}>
+        <Text color={color.gray8}>{`저장된 말씀노트가 없습니다.`}</Text>
+      </Center>
+    );
+  };
+
+  const RenderComponent = (): JSX.Element => {
+    const sucMessage = () => {
+      Toast.show({
+        type: 'success',
+        text1: '성공했습니다.'
+      });
+      setTrigger((pre) => pre + 1);
+    };
+
+    const errMessage = () => {
+      Toast.show({
+        type: 'error',
+        text1: '실패했습니다.'
+      });
+    };
+
+    const totalData = groupObjectsByTwoCriteria(data, 'book', 'jang', 'color');
+    const onDeleteNote = (book: string, jang: string) => {
+      const delSql = `DELETE FROM bible_setting WHERE book =${book} and jang =${jang} and type = 3;`;
+
+      fetchSql(bibleSetting, delSql, []).then(sucMessage).catch(errMessage);
+    };
+
+    return (
+      <>
+        {data.map(({ title, book, jang, datetime, id }, index) => (
+          <VStack
+            minH={'100px'}
+            w={'100%'}
+            borderBottomColor={color.status}
+            borderBottomWidth={1}
+            key={index * 11}
+          >
+            <HStack padding={1}>
+              <TouchableOpacity
+                style={{ width: '85%' }}
+                onPress={
+                  () => console.log('test')
+                  // onNavigate(
+                  //   '말씀노트',
+                  //   id,
+                  //   book,
+                  //   jang,
+                  //   dayjs(datetime).format('YYYY-MM-DD 작성')
+                  // )
+                }
+              >
+                <Box>
+                  <Flex>
+                    <Text fontSize={'16px'} margin={1} fontWeight={600}>
+                      {data[0].datetime} {jang}장
+                    </Text>
+                    <Text
+                      fontSize={'16px'}
+                      margin={1}
+                      fontWeight={200}
+                      color={'#464646'}
+                    >
+                      {title}
+                    </Text>
+                    <Text fontSize={'12px'} margin={1} color={'#BCBCBC'}>
+                      {data[0].datetime}
+                    </Text>
+                  </Flex>
+                </Box>
+              </TouchableOpacity>
+
+              <Button
+                bg={'#F68B87'}
+                w={'39px'}
+                h={'26px'}
+                padding={0}
+                marginTop={2}
+              >
+                <Text
+                  fontSize={'14px'}
+                  color={color.white}
+                  onPress={() => onDeleteNote(book, jang)}
+                >
+                  삭제
+                </Text>
+              </Button>
+            </HStack>
+          </VStack>
+        ))}
+      </>
+    );
+  };
+
+  return (
+    <>
+      <BackHeaderLayout title="말씀노트" />
+      <ScrollView bg={color.white}>
+        {isEmpty(data) ? <NotfoundComponent /> : <RenderComponent />}
+      </ScrollView>
+      <FooterLayout />
+    </>
+  );
+}

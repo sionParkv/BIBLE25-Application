@@ -10,6 +10,7 @@ import ContainerFlatList from '../../../section/containerFlatList';
 import Highlighter from 'react-native-highlight-words';
 import { defaultStorage } from '../../../../utils/mmkv';
 import { useIsFocused } from '@react-navigation/native';
+import { background } from 'native-base/lib/typescript/theme/styled-system';
 
 /**
  *
@@ -115,9 +116,11 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
           <Text
             style={{ color: fontStyle?.julColor }}
             marginRight={1}
+            marginTop={0.5}
             fontWeight={900}
             fontSize={fontStyle?.size}
             fontFamily={fontStyle?.fontName}
+            // backgroundColor="red.300"
           >
             {item.jul}
           </Text>

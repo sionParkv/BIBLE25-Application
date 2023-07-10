@@ -17,6 +17,9 @@ import TranslateScreen from '../components/page/translate';
 import AssociateScreen from '../components/page/associate';
 import SupportScreen from '../components/page/support';
 import VersionInfoScreen from '../components/page/version';
+import BookMarkScreen from '../components/page/bookmark';
+import LightPenScreen from '../components/page/lightpen';
+import MalSumNoteScreen from '../components/page/malsumnote';
 
 export const route = [
   {
@@ -94,5 +97,17 @@ export const route = [
   {
     name: 'VersionInfoScreen',
     component: VersionInfoScreen
+  },
+  {
+    name: 'BookMarkScreen',
+    component: BookMarkScreen
+  },
+  {
+    name: 'LightPenScreen',
+    component: LightPenScreen
+  },
+  {
+    name: 'MalSumNoteScreen',
+    component: MalSumNoteScreen
   }
 ];
