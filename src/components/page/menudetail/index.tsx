@@ -92,10 +92,14 @@ export default function MenuDetailScreen() {
   return (
     <>
 <<<<<<< HEAD
+<<<<<<< HEAD
       <BackHeaderLayout title="형광펜" />
 =======
       <BackHeaderLayout title="test" />
 >>>>>>> b150e51e (malsumnote screen)
+=======
+      <BackHeaderLayout title="형광펜" />
+>>>>>>> 97ca70d8 (bookmark)
 
       {!isEmpty(data) ? (
         <>
