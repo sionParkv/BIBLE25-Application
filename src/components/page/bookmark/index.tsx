@@ -32,9 +32,10 @@ export default function BookMarkScreen() {
 
   const selectSql = `SELECT bible, book, color, content, datetime, id, jang, jul, title FROM bible_setting WHERE type = 1`;
 
-  const onLightNavigate = (book: number, jang: number) => {
+  const onLightNavigate = (book: number, jang: number, jul: string) => {
     dispatch(indexSlice.actions.change({ BOOK: book, JANG: jang }));
     navigation.navigate('BibleScreen', {});
+    navigation.navigate('BookMarkDetailScreen', { book, jang, jul });
   };
 
   useEffect(() => {
@@ -87,7 +88,13 @@ export default function BookMarkScreen() {
             <HStack padding={1}>
               <TouchableOpacity
                 style={{ width: '85%' }}
-                onPress={() => onLightNavigate(data[0].book, data[0].jang)}
+                onPress={() =>
+                  onLightNavigate(
+                    data[0].book,
+                    data[0].jang,
+                    String(data.map(({ jul }: any) => jul))
+                  )
+                }
               >
                 <Box>
                   <Flex>
