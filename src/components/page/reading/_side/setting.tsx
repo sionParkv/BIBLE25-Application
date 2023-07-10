@@ -35,14 +35,20 @@ export default function SettingSidePage({}: Props) {
     end: dayjs(new Date()).format('YYYY년MM월DD일')
   });
 
-  const convertDate = (type: 'start' | 'end'): any => {
+  const convertDate = (type: 'start' | 'end') => {
     const result: { [key: string]: string } = calendarState;
 
-    dayjs(result[type].replace('년', '-').replace('월', '-').replace('일', ''));
+    return dayjs(
+      result[type].replace('년', '-').replace('월', '-').replace('일', '')
+    );
   };
 
   const s1Day = () => {
-    return dayjs(convertDate('start')).diff(convertDate('end'), 'day');
+    const result = dayjs(convertDate('start')).diff(convertDate('end'), 'day');
+
+    console.log(result, convertDate('start'), convertDate('end'));
+
+    return result;
   };
 
   console.log(s1Day());
@@ -50,15 +56,7 @@ export default function SettingSidePage({}: Props) {
   const s2Day = (lDay: Date, fDay: Date) => {
     return dayjs(lDay).diff(fDay, 'day');
   };
-  console.log(
-    dayjs(
-      calendarState.start
-        .replace('년', '-')
-        .replace('월', '-')
-        .replace('일', '')
-    ),
-    'sdfsdf'
-  );
+
   const onDateChange = (date: string) => {
     if (open === 1) {
       setCalenderState((pre) => ({

@@ -41,7 +41,7 @@ export const bibleSetting = SQLite.openDatabase(
 export const createSqls = [
   fetchSql(
     bibleSetting,
-    'CREATE TABLE reading_table ( book INTEGER, jang INTEGER, read TEXT )',
+    'CREATE TABLE reading_table ( book INTEGER, jang INTEGER, read TEXT ,time TEXT)',
     []
   ),
   fetchSql(
