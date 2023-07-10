@@ -22,7 +22,7 @@ export const bibleSetting = SQLite.openDatabase(
   {
     name: 'seting_sql',
     location: 'default',
-    createFromLocation: '~www/seting_sqls.db'
+    createFromLocation: '~www/seting_sql.db'
   },
   successLog,
   errorLog
