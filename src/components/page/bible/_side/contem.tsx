@@ -3,7 +3,9 @@ import useWebview from '../../../../hooks/webview/useWebview';
 import { Linking } from 'react-native';
 
 export default function ContemplationSubPage() {
-  const states = useSelector((state: combineType) => state.index) as indexStateType;
+  const states = useSelector(
+    (state: combineType) => state.index
+  ) as indexStateType;
 
   const uri = `${process.env.WEB_WIEW_BASE_URL}/bible/mook?book=${states.BOOK}&jang=${states.JANG}`;
 

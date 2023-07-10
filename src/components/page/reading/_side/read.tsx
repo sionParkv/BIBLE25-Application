@@ -18,7 +18,7 @@ import {
 
 interface Props {
   testament: '구약' | '신약';
-  readState?: any;
+  readState: any;
   menuIndex: number;
 }
 function ReadingSidePage({ testament, readState, menuIndex }: Props) {
@@ -40,13 +40,10 @@ function ReadingSidePage({ testament, readState, menuIndex }: Props) {
   useMemo(() => testament && setRenderIndex([0, 1, 2, 3, 4, 5]), [testament]);
 
   const onReadStyle = (book: number, jang: number) => {
-    if (menuIndex === 0) {
-      return;
-    }
-
     const checked =
       !isEmpty(readState) &&
       readState.find((data: any) => data.book === book && data.jang === jang);
+
     if (checked) {
       return {
         backgroundColor: color.bible,
@@ -102,7 +99,7 @@ function ReadingSidePage({ testament, readState, menuIndex }: Props) {
               style={{
                 width: 30,
                 height: 30,
-                ...(menuIndex === 0 && onReadStyle(book, index + 1)),
+                ...onReadStyle(book, index + 1),
                 padding: 5,
                 margin: 2,
                 borderRadius: 30

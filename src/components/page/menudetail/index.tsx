@@ -12,7 +12,6 @@ import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { useEffect, useState } from 'react';
 import { BibleNewDB, bibleSetting, defineSQL, fetchSql } from '../../../utils';
-import { BibleStep } from '../../../utils/define';
 import { isEmpty } from 'lodash';
 import { useIsFocused } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
@@ -93,7 +92,10 @@ export default function MenuDetailScreen() {
 
   return (
     <>
+
       <BackHeaderLayout title="형광펜" />
+
+
 
       {!isEmpty(data) ? (
         <>

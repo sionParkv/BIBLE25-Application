@@ -16,7 +16,12 @@ import dayjs from 'dayjs';
 import { defaultStorage } from '../../../../utils/mmkv';
 import { ScrollView } from 'react-native';
 
-interface Props {}
+
+interface Props {
+  readState: any;
+}
+export default function SettingSidePage({ readState }: Props) {
+
 export default function SettingSidePage({}: Props) {
   const { color } = useBaseStyle();
 
@@ -26,6 +31,14 @@ export default function SettingSidePage({}: Props) {
 
   const mmkv = defaultStorage.getString('calender');
 
+  const s1Day = (cDay: Date, fDay: Date) => {
+    return dayjs(cDay).diff(fDay, 'day');
+  };
+  const s2Day = (lDay: Date, fDay: Date) => {
+    return dayjs(lDay).diff(fDay, 'day');
+  };
+  console.log(s1Day(JSON.parse(mmkv ?? '').start, JSON.parse(mmkv ?? '').end));
+
   // ! 시작, 끝 날짜 분리
   const [calendarState, setCalenderState] = useState<{
     start: string;
@@ -34,6 +47,46 @@ export default function SettingSidePage({}: Props) {
     start: dayjs(new Date()).format('YYYY년MM월DD일'),
     end: dayjs(new Date()).format('YYYY년MM월DD일')
   });
+
+  const convertDate = (type: 'start' | 'end') => {
+    const result: { [key: string]: string } = calendarState;
+
+    return dayjs(
+      result[type].replace('년', '-').replace('월', '-').replace('일', '')
+    );
+  };
+
+  const s1Day = () => {
+    const result = dayjs(convertDate('end')).diff(convertDate('start'), 'day');
+
+    if (result >= 0) {
+      return result;
+    } else {
+      return 0;
+    }
+  };
+
+  const s2Day = () => {
+    const nowDate = dayjs(new Date());
+    const result = dayjs(nowDate).diff(convertDate('start'), 'day');
+
+    if (result >= 0) {
+      return result;
+    } else {
+      return 0;
+    }
+  };
+
+  const lapseDif = () => {
+    const result = (s2Day() / s1Day()) * 100;
+
+    return result.toFixed(1);
+  };
+  const sturdyDif = () => {
+    const result = (readState.length / 1189) * 100;
+    return result.toFixed(1);
+  };
+
 
   const convertDate = (type: 'start' | 'end') => {
     const result: { [key: string]: string } = calendarState;
@@ -59,6 +112,14 @@ export default function SettingSidePage({}: Props) {
 
   const onDateChange = (date: string) => {
     if (open === 1) {
+      const afterChecked = dayjs(date).isAfter(
+        convertDate('end').format('YYYY-MM-DD')
+      );
+
+      if (afterChecked) {
+        return;
+      }
+
       setCalenderState((pre) => ({
         ...pre,
         start: dayjs(date).format('YYYY년MM월DD일')
@@ -78,6 +139,15 @@ export default function SettingSidePage({}: Props) {
         defaultStorage.set('calender', JSON.stringify(result));
       }
     } else {
+
+      const beforeChecked = dayjs(date).isBefore(
+        convertDate('end').format('YYYY-MM-DD')
+      );
+
+      if (beforeChecked) {
+        return;
+      }
+
       setCalenderState((pre) => ({
         ...pre,
         end: dayjs(date).format('YYYY년MM월DD일')
@@ -196,20 +266,20 @@ export default function SettingSidePage({}: Props) {
           <HStack>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                {/* {'경과일수' s1Day()'/'s2Day()} */}
+                {`경과일수 ${s2Day()}/${s1Day()}`}
               </Text>
               <Progress
                 _filledTrack={{
                   bg: color.bible
                 }}
                 w={'60%'}
-                value={3}
+                value={Number(lapseDif())}
                 marginTop={3}
                 marginLeft={3}
               />
 
               <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
-                3
+                {s2Day()}
               </Text>
             </Box>
 
@@ -221,7 +291,7 @@ export default function SettingSidePage({}: Props) {
               alignSelf={'center'}
             >
               <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
-                70%
+                {`${lapseDif()}%`}
               </Text>
             </Box>
           </HStack>
@@ -235,10 +305,10 @@ export default function SettingSidePage({}: Props) {
           <HStack>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                학습장수 3/100
+                {`학습장수 ${readState.length ?? ''} / 1189`}
               </Text>
               <Progress
-                value={3}
+                value={Number(sturdyDif())}
                 w={'60%'}
                 _filledTrack={{
                   bg: color.bible
@@ -248,7 +318,7 @@ export default function SettingSidePage({}: Props) {
               />
 
               <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
-                3
+                {readState.length}
               </Text>
             </Box>
 
@@ -260,7 +330,7 @@ export default function SettingSidePage({}: Props) {
               alignSelf={'center'}
             >
               <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
-                70%
+                {`${sturdyDif()}%`}
               </Text>
             </Box>
           </HStack>
