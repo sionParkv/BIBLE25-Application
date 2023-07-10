@@ -54,6 +54,8 @@ export default function BibleScreen() {
 
   const { BOOK, JANG } = chapterState;
 
+  console.log('::bookjang', BOOK, JANG);
+
   const bibleName = `${BibleStep[Number(BOOK) - 1].name} ${JANG}장`;
 
   const dispatch = useDispatch();
