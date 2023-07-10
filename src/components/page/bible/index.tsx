@@ -21,6 +21,8 @@ import SectionBibleHeaderLayout from '../../layout/header/sectionBibleHeader';
 import { FlatList, Share } from 'react-native';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
+import BookMarkModal from '../../modal/bookMarkModal';
+import BookLightModal from '../../modal/bookLightModal';
 
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
@@ -138,13 +140,25 @@ export default function BibleScreen() {
   return (
     <>
       {Alert}
-      <HighLightModal
-        type={vectorType}
-        markData={markData}
-        isOpen={isOpen}
-        onClose={onClose}
-        onTrigger={() => setTrigger((pre) => pre + 1)}
-      />
+      {vectorType === '북마크' ? (
+        <BookMarkModal
+          BOOK={Number(BOOK)}
+          JANG={Number(JANG)}
+          markData={markData}
+          isOpen={isOpen}
+          onClose={onClose}
+          onTrigger={() => setTrigger((pre) => pre + 1)}
+        />
+      ) : (
+        <BookLightModal
+          BOOK={Number(BOOK)}
+          JANG={Number(JANG)}
+          markData={markData}
+          isOpen={isOpen}
+          onClose={onClose}
+          onTrigger={() => setTrigger((pre) => pre + 1)}
+        />
+      )}
       <NoteModal
         {...{
           pageName: '말씀 노트',

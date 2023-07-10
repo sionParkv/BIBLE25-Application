@@ -56,8 +56,9 @@ export default function SettingScreen() {
     setFontStyle((pre) => {
       const result = {
         ...pre,
-        backgroundColor: value ? '#30e2dc' : 'white',
-        fontColor: value ? 'white' : 'black'
+        backgroundColor: value ? color.bible : 'white',
+        fontColor: value ? 'white' : 'black',
+        julColor: value ? 'white' : color.bible
       };
 
       defaultStorage.set('fontStyle', JSON.stringify(result));
@@ -249,7 +250,8 @@ export default function SettingScreen() {
           <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
             <TouchableOpacity
               onPress={() =>
-                navigation.navigate('MenuListScreen', { name: '북마크' })
+                // navigation.navigate('MenuListScreen', { name: '북마크' })
+                navigation.navigate('BookMarkScreen', {})
               }
             >
               <HStack>
@@ -288,9 +290,7 @@ export default function SettingScreen() {
           </VStack>
           <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
             <TouchableOpacity
-              onPress={() =>
-                navigation.navigate('MenuListScreen', { name: '형광펜' })
-              }
+              onPress={() => navigation.navigate('LightPenScreen', {})}
             >
               <HStack>
                 <Box
@@ -329,7 +329,8 @@ export default function SettingScreen() {
           <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
             <TouchableOpacity
               onPress={() =>
-                navigation.navigate('MenuListScreen', { name: '말씀노트' })
+                // navigation.navigate('MenuListScreen', { name: '말씀노트' })
+                navigation.navigate('MalSumNoteScreen', {})
               }
             >
               <HStack>
@@ -367,8 +368,9 @@ export default function SettingScreen() {
           </VStack>
           <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
             <TouchableOpacity
-              onPress={() =>
-                navigation.navigate('ManualScreen', { name: '말씀노트' })
+              onPress={
+                () => navigation.navigate('ManualScreen', { name: '말씀노트' })
+                // navigation.navigate('MalsumNoteScreen'), {})
               }
             >
               <HStack>

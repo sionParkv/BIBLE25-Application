@@ -138,6 +138,21 @@ export const Navigator = () => {
           name={route[18].name}
           component={route[18].component}
         />
+        <Stack.Screen
+          key={route[19].name}
+          name={route[19].name}
+          component={route[19].component}
+        />
+        <Stack.Screen
+          key={route[20].name}
+          name={route[20].name}
+          component={route[20].component}
+        />
+        <Stack.Screen
+          key={route[21].name}
+          name={route[21].name}
+          component={route[21].component}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );
