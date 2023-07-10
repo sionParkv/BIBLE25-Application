@@ -2,14 +2,7 @@ import { useScrollToTop } from '@react-navigation/native';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Advertisting from '../../section/advertising';
 
-import {
-  FlatList,
-  FlatListProps,
-  StyleProp,
-  StyleSheet,
-  View,
-  ViewStyle
-} from 'react-native';
+import { FlatList, FlatListProps, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import { useSelector } from 'react-redux';
 import PageBar from '../pagebar';
 
@@ -19,18 +12,13 @@ interface Props extends FlatListProps<any> {
   onRefresh?: () => Promise<any>;
 }
 
-const ContainerFlatList = ({
-  style,
-  contentContainerStyle,
-  onRefresh,
-  ...rest
-}: Props) => {
+const ContainerFlatList = ({ style, contentContainerStyle, onRefresh, ...rest }: Props) => {
   const scrollRef = useRef<FlatList>(null);
 
   const mapState = (state: combineType) => {
     return {
       advertState: state.advert as advertType,
-      chapterState: state.index as indexStateType
+      chapterState: state.index as indexStateType,
     };
   };
 
@@ -68,14 +56,14 @@ const ContainerFlatList = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: 'white'
+    backgroundColor: 'white',
   },
   flexGrow: {
-    flexGrow: 1
+    flexGrow: 1,
   },
   flex: {
-    flex: 1
-  }
+    flex: 1,
+  },
 });
 
 export default ContainerFlatList;
