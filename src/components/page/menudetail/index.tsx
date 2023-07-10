@@ -17,6 +17,7 @@ import { isEmpty } from 'lodash';
 import { useIsFocused } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
 import { indexSlice } from '../../../provider/redux/slice';
+import BackHeaderLayout from '../../layout/header/backHeader';
 
 export default function MenuDetailScreen() {
   const { color } = useBaseStyle();
@@ -40,16 +41,16 @@ export default function MenuDetailScreen() {
     switch (route.params?.name ?? '') {
       case '북마크':
         (async () => {
-          const { book, jang, _id, jul } = route.params as any;
+          const { book, jang, id, jul } = route.params as any;
 
           const selectSql = `${defineSQL(['*'], 'SELECT', 'bible_setting', {
-            WHERE: { _id: '?', type: '?' }
+            WHERE: { id: '?', type: '?' }
           })}`;
 
           const dataSelectSql = `SELECT content, jul FROM bible_${book} WHERE type = "krv" and jang=${jang} and jul in (${jul})`;
 
           try {
-            const result = await fetchSql(bibleSetting, selectSql, [_id, 2], 0);
+            const result = await fetchSql(bibleSetting, selectSql, [id, 2], 0);
             const contents = await fetchSql(BibleNewDB, dataSelectSql, []);
 
             setData({ ...result, contents });
@@ -62,14 +63,14 @@ export default function MenuDetailScreen() {
         break;
       case '말씀노트':
         (async () => {
-          const { book, jang, _id } = route.params as any;
+          const { book, jang, id } = route.params as any;
 
           const selectSql = `${defineSQL(['*'], 'SELECT', 'bible_setting', {
-            WHERE: { _id: '?', type: '?' }
+            WHERE: { id: '?', type: '?' }
           })}`;
 
           try {
-            fetchSql(bibleSetting, selectSql, [_id, 3], 0).then(async (res) => {
+            fetchSql(bibleSetting, selectSql, [id, 3], 0).then(async (res) => {
               const { bible } = res;
               const dataSelectSql = `SELECT content, jul FROM bible_${book} WHERE type = "krv" and jang=${jang} and jul in (${bible})`;
               const result = await fetchSql(BibleNewDB, dataSelectSql, []);
@@ -91,13 +92,7 @@ export default function MenuDetailScreen() {
 
   return (
     <>
-      <SectionHeaderLayout
-        {...{
-          name: route.params?.dname ?? '',
-          type: 'back',
-          darkmode: false
-        }}
-      />
+      <BackHeaderLayout title="test" />
 
       {!isEmpty(data) ? (
         <>
@@ -119,7 +114,7 @@ export default function MenuDetailScreen() {
           </VStack>
           <ScrollView bg={color.white}>
             <Text fontSize={'16px'} margin={4} fontWeight={700}>
-              {BibleStep[data?.book - 1]?.name} {data?.jang}장
+              {data?.bible} {data?.jang}장
             </Text>
             {data?.contents?.map(
               ({ content, jul }: { content: string; jul: number }) => (

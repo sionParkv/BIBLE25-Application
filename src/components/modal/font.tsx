@@ -44,7 +44,7 @@ export default function FontSelectModal({ isOpen, onClose }: Props) {
       const index = FONT_LIST.findIndex(
         ({ name }) => name === JSON.parse(mmkv).name
       );
-      console.log(index);
+
       setIndex(index);
     }
     onClose();

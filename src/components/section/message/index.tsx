@@ -16,7 +16,7 @@ function SuccessMesssage({ open }: Props) {
         alignItems="center"
         justifyContent="center"
         _dark={{
-          bg: 'emerald.200',
+          bg: 'emerald.200'
         }}
         safeArea
       >
@@ -26,14 +26,14 @@ function SuccessMesssage({ open }: Props) {
             color="emerald.600"
             mt="1"
             _dark={{
-              color: 'emerald.700',
+              color: 'emerald.700'
             }}
           />
           <Text
             color="emerald.600"
             textAlign="center"
             _dark={{
-              color: 'emerald.700',
+              color: 'emerald.700'
             }}
             fontWeight="medium"
           >
@@ -46,8 +46,6 @@ function SuccessMesssage({ open }: Props) {
 }
 
 function ErrorMesssage({ open }: Props) {
-  console.log(open, '실패');
-
   return (
     <Slide in={open} placement="top">
       <Box
@@ -59,7 +57,7 @@ function ErrorMesssage({ open }: Props) {
         alignItems="center"
         justifyContent="center"
         _dark={{
-          bg: 'emerald.200',
+          bg: 'emerald.200'
         }}
         safeArea
       >
@@ -69,14 +67,14 @@ function ErrorMesssage({ open }: Props) {
             color="emerald.600"
             mt="1"
             _dark={{
-              color: 'emerald.700',
+              color: 'emerald.700'
             }}
           />
           <Text
             color="emerald.600"
             textAlign="center"
             _dark={{
-              color: 'error.600',
+              color: 'error.600'
             }}
             fontWeight="medium"
           >
