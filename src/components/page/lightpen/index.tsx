@@ -40,14 +40,16 @@ export default function LightPenScreen() {
     dname: string,
     jul?: string
   ) => {
-    navigation.navigate('MenuDetailScreen', {
-      name,
-      _id,
-      book,
-      jang,
-      dname,
-      jul
-    });
+    dispatch(indexSlice.actions.change({ BOOK: book, JANG: jang }));
+    navigation.navigate('BibleScreen', {});
+    // navigation.navigate('MenuDetailScreen', {
+    //   name,
+    //   _id,
+    //   book,
+    //   jang,
+    //   dname,
+    //   jul
+    // });
   };
 
   const onLightNavigate = (book: number, jang: number) => {

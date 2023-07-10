@@ -92,7 +92,7 @@ export default function MenuDetailScreen() {
 
   return (
     <>
-      <BackHeaderLayout title="test" />
+      <BackHeaderLayout title="형광펜" />
 
       {!isEmpty(data) ? (
         <>
