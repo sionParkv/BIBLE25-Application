@@ -40,14 +40,14 @@ export default function PageBar() {
     })}`;
 
     const settingInserttSql = `${defineSQL(
-      ['book', 'jang', 'read'],
+      ['book', 'jang', 'read', 'time'],
       'INSERT',
       'reading_table',
       {}
     )}`;
 
     const settingUpdatetSql = `${defineSQL(
-      ['read'],
+      ['read', 'time'],
       'UPDATE',
       'reading_table',
       {
@@ -63,11 +63,15 @@ export default function PageBar() {
     );
 
     result
-      ? await fetchSql(bibleSetting, settingUpdatetSql, [String(!read)])
+      ? await fetchSql(bibleSetting, settingUpdatetSql, [
+          String(!read),
+          String(new Date())
+        ])
       : await fetchSql(bibleSetting, settingInserttSql, [
           BOOK,
           JANG,
-          String(!read)
+          String(!read),
+          String(new Date())
         ]);
     setRead(!read);
   };
