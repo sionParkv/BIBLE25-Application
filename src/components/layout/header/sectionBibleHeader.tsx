@@ -40,6 +40,7 @@ function SectionBibleHeaderLayout({
   };
 
   const onGoBack = () => {
+    console.log('goback');
     navigation.goBack();
   };
 

@@ -42,7 +42,7 @@ export default function ChapterScreen() {
         >
           <Text
             style={{
-              color: color.black
+              color: menuIndex === 0 ? color.bible : color.black
             }}
             fontSize={13}
           >
@@ -58,7 +58,7 @@ export default function ChapterScreen() {
         >
           <Text
             style={{
-              color: color.black
+              color: menuIndex === 1 ? color.bible : color.black
             }}
             fontSize={13}
           >

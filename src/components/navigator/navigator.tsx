@@ -34,7 +34,7 @@ export const Navigator = () => {
   const Stack = createNativeStackNavigator();
 
   return (
-    <NavigationContainer>
+    <NavigationContainer independent={true}>
       <Stack.Navigator
         screenOptions={{
           header: () => {
@@ -169,7 +169,6 @@ export const Navigator = () => {
           name={route[24].name}
           component={route[24].component}
         />
-
       </Stack.Navigator>
     </NavigationContainer>
   );
