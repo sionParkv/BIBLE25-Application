@@ -18,6 +18,7 @@ import { useDispatch } from 'react-redux';
 import { indexSlice } from '../../../provider/redux/slice';
 import BackHeaderLayout from '../../layout/header/backHeader';
 import BibleBackHeaderLayout from '../../layout/header/bibleBackHeader';
+import { gBibleBook } from '../../../constant/global';
 
 export default function BookMarkDetailScreen() {
   const { color } = useBaseStyle();
@@ -36,7 +37,7 @@ export default function BookMarkDetailScreen() {
 
   useEffect(() => {
     try {
-      const dataSelectSql = `SELECT content, jul FROM bible_${book} WHERE type = "krv" and jang=${jang} and jul in (${jul})`;
+      const dataSelectSql = `SELECT content, jul FROM bible_${book} WHERE type = '${gBibleBook}' and jang=${jang} and jul in (${jul})`;
       fetchSql(BibleNewDB, dataSelectSql, []).then((res: any) => {
         setData(res);
       });

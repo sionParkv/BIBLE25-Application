@@ -18,6 +18,7 @@ import { useIsFocused } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
 import { indexSlice } from '../../../provider/redux/slice';
 import BackHeaderLayout from '../../layout/header/backHeader';
+import { gBibleBook } from '../../../constant/global';
 
 export default function MenuDetailScreen() {
   const { color } = useBaseStyle();
@@ -47,7 +48,7 @@ export default function MenuDetailScreen() {
             WHERE: { id: '?', type: '?' }
           })}`;
 
-          const dataSelectSql = `SELECT content, jul FROM bible_${book} WHERE type = "krv" and jang=${jang} and jul in (${jul})`;
+          const dataSelectSql = `SELECT content, jul FROM bible_${book} WHERE type = '${gBibleBook}' and jang=${jang} and jul in (${jul})`;
 
           try {
             const result = await fetchSql(bibleSetting, selectSql, [id, 2], 0);
@@ -72,7 +73,7 @@ export default function MenuDetailScreen() {
           try {
             fetchSql(bibleSetting, selectSql, [id, 3], 0).then(async (res) => {
               const { bible } = res;
-              const dataSelectSql = `SELECT content, jul FROM bible_${book} WHERE type = "krv" and jang=${jang} and jul in (${bible})`;
+              const dataSelectSql = `SELECT content, jul FROM bible_${book} WHERE type = '${gBibleBook}' and jang=${jang} and jul in (${bible})`;
               const result = await fetchSql(BibleNewDB, dataSelectSql, []);
 
               setData({ ...res, contents: result });

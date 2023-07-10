@@ -1,6 +1,8 @@
 export const gFontFamily = 'SCDream6';
 export const gFontTitle = 'S-CoreDream-6Bold';
 
+export const gBibleBook = 'nkrv';
+
 export const gBibleTotal = [
   { name: 'krv', display: '개역한글' },
   { name: 'nkrv', display: '개역한글' },

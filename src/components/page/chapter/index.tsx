@@ -5,6 +5,7 @@ import { useBaseStyle } from '../../../hooks';
 import { BibleStep } from '../../../utils/define';
 import BibleFlatList from '../../section/flatList';
 import NumberList from '../../section/numberList';
+import BackHeaderLayout from '../../layout/header/backHeader';
 
 export default function ChapterScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
@@ -30,7 +31,9 @@ export default function ChapterScreen() {
 
   return (
     <>
-      <SectionHeaderLayout
+      <BackHeaderLayout title="목차 선택" />
+
+      {/* <SectionHeaderLayout
         {...{
           name: '목차 선택',
           type: 'back',
@@ -41,7 +44,7 @@ export default function ChapterScreen() {
             setMenuIndex(index);
           }
         }}
-      />
+      /> */}
       <Box
         h={'100%'}
         bg={color.white}

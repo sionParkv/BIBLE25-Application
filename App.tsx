@@ -15,11 +15,11 @@ import { defaultStorage } from './src/utils/mmkv';
 
 function App(): JSX.Element {
   useEffect(() => {
-    const bibleNames = ['krv'];
+    const bibleNames = ['nkrv'];
 
     const fontStyle = {
-      name: 'SCDream6',
-      fontName: 'SCDream6',
+      name: 'S-CoreDream-6Bold',
+      fontName: 'S-CoreDream-6Bold',
       size: 16,
       backgroundColor: 'white',
       fontColor: 'black'
