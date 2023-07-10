@@ -90,7 +90,6 @@ export default function LightPenScreen() {
     const totalData = groupObjectsByTwoCriteria(data, 'book', 'jang', 'color');
 
     const onDeleteData = (book: string, jang: string, jul: string) => {
-      //console.log(book, jang, jul);
       const delSql = `DELETE FROM bible_setting WHERE book = ${book} and jang = ${jang} and jul in(${jul}) and type = 2;`;
       fetchSql(bibleSetting, delSql, []).then(sucMessage).catch(errMessage);
     };

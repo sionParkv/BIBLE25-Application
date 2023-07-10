@@ -71,8 +71,6 @@ function BookMarkModal({
       onClose();
     };
 
-    console.log('ssssss');
-
     const bibleSettingType = 1;
     const today = formatDate(new Date());
 
@@ -97,9 +95,7 @@ function BookMarkModal({
             color[lightColor]
           }', ${bibleSettingType})`;
 
-          const result = tx.executeSql(sqlQuery, []);
-
-          console.log(result, sqlQuery);
+          tx.executeSql(sqlQuery, []);
         });
       }
     });

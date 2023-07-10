@@ -23,6 +23,7 @@ export default function BibleMenu() {
   };
   const { menuState, bibleTextState } = useSelector(stateMap);
   const datas = menuState.option as { [key: string]: boolean };
+
   const { navigation } = useNativeNavigation();
   const { Alert, onOpen } = useAlert({ title: BIBLE_MESSAGE[0].kor });
   const dispatch = useDispatch();
@@ -30,14 +31,27 @@ export default function BibleMenu() {
   const onPress = (params: string) => {
     const change = { [params]: !datas[params] };
     const result = { ...datas, ...change };
-    params === 'setting'
-      ? navigation.navigate('SettingScreen', {})
-      : params === 'note'
-      ? isEmpty(bibleTextState.value)
-        ? onOpen()
-        : dispatch(menuSlice.actions.change({ option: result }))
-      : dispatch(menuSlice.actions.change({ option: result }));
+
+    if (params === 'setting') {
+      dispatch(menuSlice.actions.change({ option: result }));
+      navigation.navigate('SettingScreen', {});
+    } else {
+      if (isEmpty(bibleTextState.value)) {
+        onOpen();
+      } else {
+        dispatch(menuSlice.actions.change({ option: result }));
+      }
+    }
+
+    // params === 'setting'
+    //   ? navigation.navigate('SettingScreen', {})
+    //   : params === 'note'
+    //   ? isEmpty(bibleTextState.value)
+    //     ? onOpen()
+    //     : dispatch(menuSlice.actions.change({ option: result }))
+    //   : dispatch(menuSlice.actions.change({ option: result }));
   };
+
   const iconSize = 22;
   return (
     <>

@@ -220,7 +220,7 @@ export default function SettingScreen() {
                   marginLeft={5}
                   style={{ color: color.gray8 }}
                 >
-                  흰바탕에 녹색 글자
+                  기본 색상 바탕에 흰 글자
                 </Text>
               </Box>
 
