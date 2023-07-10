@@ -31,12 +31,6 @@ export default function PreferencesScreen() {
     const token = await FbGetFcmToken();
 
     const latlon = defaultStorage.getString('latlon')?.split('|');
-    baseAxios.post(api.POST_APP_PUSH_FCM_TOKEN, {
-      deviceId: token,
-      pushyn: popAlarm ? 1 : 0,
-      lat: latlon?.[0],
-      lon: latlon?.[1]
-    });
 
     if (Platform.OS === 'android') {
       try {
@@ -65,6 +59,13 @@ export default function PreferencesScreen() {
         console.log(error);
       }
     }
+
+    baseAxios.post(api.POST_APP_PUSH_FCM_TOKEN, {
+      deviceId: token,
+      pushyn: popAlarm ? 1 : 0,
+      lat: latlon?.[0],
+      lon: latlon?.[1]
+    });
   };
 
   const onPopAlarmPress = async () => {
