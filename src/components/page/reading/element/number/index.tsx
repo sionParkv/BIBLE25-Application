@@ -1,8 +1,9 @@
 import { Text, StyleSheet, View, Pressable } from 'react-native';
 
 import { useDispatch } from 'react-redux';
-import { indexSlice } from '../../../../../provider/redux/slice';
+// import { indexSlice } from '../../../../../provider/redux/slice';
 import { useNativeNavigation } from '../../../../../hooks';
+import { defaultStorage } from '../../../../../utils/mmkv';
 
 export const List1 = ({ count, index }: { count: number; index: number }) => {
   return (
@@ -632,7 +633,9 @@ const TenWrapper = ({ tensent, index }: { tensent: number; index: number }) => {
   const dispatch = useDispatch();
 
   const onMainNavigate = (book: number, jang: number) => {
-    dispatch(indexSlice.actions.change({ BOOK: book + 1, JANG: jang }));
+    defaultStorage.set('bible_book', book + 1);
+    defaultStorage.set('bible_jang', jang);
+    // dispatch(indexSlice.actions.change({ BOOK: book + 1, JANG: jang }));
 
     navigation.navigate('BibleScreen', { show: true });
   };

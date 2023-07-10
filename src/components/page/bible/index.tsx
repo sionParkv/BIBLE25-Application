@@ -23,6 +23,7 @@ import Clipboard from '@react-native-clipboard/clipboard';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import BookMarkModal from '../../modal/bookMarkModal';
 import BookLightModal from '../../modal/bookLightModal';
+import { defaultStorage } from '../../../utils/mmkv';
 
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
@@ -38,11 +39,14 @@ export default function BibleScreen() {
 
   const mapState = (state: combineType) => ({
     menuState: state.menu as menuStateType,
-    chapterState: state.index as indexStateType,
+    // chapterState: state.index as indexStateType,
     textState: state.bible as bibleTextType
   });
 
-  const { menuState, chapterState, textState } = useSelector(mapState);
+  const { menuState, textState } = useSelector(mapState);
+
+  const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
+  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
 
   const { route } = useNativeNavigation();
 
@@ -51,12 +55,7 @@ export default function BibleScreen() {
   });
 
   const { sound, vector } = menuState.option;
-
-  const { BOOK, JANG } = chapterState;
-
-  console.log('::bookjang', BOOK, JANG);
-
-  const bibleName = `${BibleStep[Number(BOOK) - 1].name} ${JANG}장`;
+  const bibleName = `${BibleStep[BOOK - 1].name} ${JANG}장`;
 
   const dispatch = useDispatch();
 
@@ -77,7 +76,7 @@ export default function BibleScreen() {
       fetchSql(bibleSetting, selectSql, []).then((res: any) => {
         setSetMarkData(res);
       });
-  }, [chapterState, tigger]);
+  }, [tigger]);
 
   const menuObject: { [key: string]: JSX.Element } = {
     ['성경']: <BibleSubPage {...{ BOOK, JANG, markData, scrollRef }} />,
@@ -165,8 +164,7 @@ export default function BibleScreen() {
           pageName: '말씀 노트',
           menuState,
           textState,
-          verseName: bibleName,
-          chapterState
+          verseName: bibleName
         }}
       />
       <SectionBibleHeaderLayout
@@ -185,7 +183,7 @@ export default function BibleScreen() {
         }}
       />
       {menuObject[Object.keys(menuObject)[menuIndex]]}
-      <PlayFooterLayout {...{ chapterState, schecked: sound }} />
+      <PlayFooterLayout {...{ schecked: sound }} />
       {!sound && <FooterLayout />}
     </>
   );

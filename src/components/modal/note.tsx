@@ -15,27 +15,24 @@ import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import { Platform } from 'react-native';
 import { NativeModules } from 'react-native';
 import { BibleStep } from '../../utils/define';
+import { defaultStorage } from '../../utils/mmkv';
 
 interface Props {
   pageName: string;
   verseName: string;
   textState: bibleTextType;
   menuState: menuStateType;
-  chapterState: indexStateType;
 }
 export default memo(NoteModal);
 const { StatusBarManager } = NativeModules;
 
 //notemodal
-function NoteModal({
-  pageName,
-  verseName,
-  textState,
-  menuState,
-  chapterState
-}: Props) {
+function NoteModal({ pageName, verseName, textState, menuState }: Props) {
   const { color } = useBaseStyle();
-  const { BOOK, JANG } = chapterState;
+
+  const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
+  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
+
   const [text, setText] = useState<string>('');
   const [statusBarHeight, setStatusBarHeight] = useState(0);
 

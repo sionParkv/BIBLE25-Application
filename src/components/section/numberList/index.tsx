@@ -2,8 +2,9 @@ import { memo, useState } from 'react';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { Flex, Text, View, Pressable, ScrollView } from 'native-base';
 import { useDispatch } from 'react-redux';
-import { bibleTextSlice, indexSlice } from '../../../provider/redux/slice';
+import { bibleTextSlice } from '../../../provider/redux/slice';
 import { convertAbsoluteToRem } from 'native-base/lib/typescript/theme/v33x-theme/tools';
+import { defaultStorage } from '../../../utils/mmkv';
 
 interface Props {
   count: number;
@@ -17,7 +18,8 @@ function NumberList({ count, bookNumber, setActive }: Props) {
   const { navigation, route } = useNativeNavigation();
 
   const onPressJang = (index: number) => {
-    dispatch(indexSlice.actions.change({ BOOK: bookNumber, JANG: index }));
+    defaultStorage.set('bible_jang', index);
+    // dispatch(indexSlice.actions.change({ BOOK: bookNumber, JANG: index }));
     navigation.navigate('BibleScreen', {});
     setActive(0);
     dispatch(bibleTextSlice.actions.reset());

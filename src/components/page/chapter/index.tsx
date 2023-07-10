@@ -6,6 +6,7 @@ import { BibleStep } from '../../../utils/define';
 import BibleFlatList from '../../section/flatList';
 import NumberList from '../../section/numberList';
 import BackHeaderLayout from '../../layout/header/backHeader';
+import { defaultStorage } from '../../../utils/mmkv';
 
 export default function ChapterScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
@@ -16,6 +17,7 @@ export default function ChapterScreen() {
   const onPressBook = (index: number, active: number) => {
     setSelectBook(index);
     setMenuIndex(active);
+    defaultStorage.set('bible_book', index + 1);
   };
 
   const menuObject = [
@@ -28,6 +30,8 @@ export default function ChapterScreen() {
   ];
 
   // ! 뒤로 가기 즉 캔슬 할 때 index 0 으로 수정 필요
+
+  const BOOK = defaultStorage.getNumber('bible_book');
 
   return (
     <>
@@ -74,10 +78,10 @@ export default function ChapterScreen() {
         safeAreaBottom={true}
       >
         {menuIndex === 0 && <BibleFlatList onPress={onPressBook} />}
-        {menuIndex === 1 && (
+        {menuIndex === 1 && BOOK && (
           <NumberList
             count={BibleStep[selectBook].count}
-            bookNumber={selectBook + 1}
+            bookNumber={BOOK}
             setActive={setMenuIndex}
           />
         )}

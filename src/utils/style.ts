@@ -204,6 +204,7 @@ export const FONT_LIST = [
   { name: 'SCDream6', origin: 'SCDream6' },
   { name: 'NanumMyeongjo', origin: 'NanumMyeongjo' },
   { name: 'NanumBarunGothic', origin: 'NanumBarunGothic' },
+  { name: 'NanumBarunGothicBold', origin: 'NanumBarunGothicBold' },
   { name: 'NanumGothic', origin: 'NanumGothic' },
   { name: 'NanumBarunpenR', origin: 'NanumBarunpenR' },
   { name: 'NanumPen', origin: 'NanumPen' },

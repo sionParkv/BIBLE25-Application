@@ -3,9 +3,10 @@ import { useEffect, useRef, useState } from 'react';
 import AntDesignIcon from 'react-native-vector-icons/AntDesign';
 import { useBaseStyle, useNativeNavigation, useSqlite } from '../../../hooks';
 import { useDispatch, useSelector } from 'react-redux';
-import { bibleTextSlice, indexSlice } from '../../../provider/redux/slice';
+import { bibleTextSlice } from '../../../provider/redux/slice';
 import { bibleSetting, defineSQL, fetchSql } from '../../../utils';
 import { BibleStep } from '../../../utils/define';
+import { defaultStorage } from '../../../utils/mmkv';
 
 export default function PageBar() {
   const { color } = useBaseStyle();
@@ -14,9 +15,8 @@ export default function PageBar() {
 
   const { route } = useNativeNavigation();
 
-  const { BOOK, JANG } = useSelector(
-    (state: combineType) => state.index
-  ) as indexStateType;
+  const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
+  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
 
   const dispatch = useDispatch();
 
@@ -76,30 +76,41 @@ export default function PageBar() {
     setRead(!read);
   };
 
-  const onPressforward = async (number: number) => {
-    if (Number(BOOK) === 1 && number === 0) {
+  const onPressforward = async (jang: number) => {
+    if (Number(BOOK) === 1 && jang === 0) {
       return;
-    } else if (number === 0) {
-      dispatch(
-        indexSlice.actions.change({
-          BOOK: Number(BOOK) - 1,
-          JANG: BibleStep[Number(BOOK) - 2].count
-        })
-      );
+    } else if (jang === 0) {
+      defaultStorage.set('bible_book', Number(BOOK) - 1);
+      defaultStorage.set('bible_jang', BibleStep[Number(BOOK) - 2].count);
+
+      // dispatch(
+      //   indexSlice.actions.change({
+      //     BOOK: Number(BOOK) - 1,
+      //     JANG: BibleStep[Number(BOOK) - 2].count
+      //   })
+      // );
       dispatch(bibleTextSlice.actions.reset());
     } else {
-      dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
+      defaultStorage.set('bible_book', BOOK);
+      defaultStorage.set('bible_jang', jang);
+      // dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: jang }));
 
       dispatch(bibleTextSlice.actions.reset());
     }
   };
-  const onPressNext = (number: number) => {
-    if (number < BibleStep[Number(BOOK) - 1].count) {
-      dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: number }));
+  const onPressNext = (jang: number) => {
+    if (jang < BibleStep[Number(BOOK) - 1].count) {
+      defaultStorage.set('bible_book', BOOK + 1);
+      defaultStorage.set('bible_jang', jang);
+
+      //dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: jang }));
 
       dispatch(bibleTextSlice.actions.reset());
-    } else if (number >= BibleStep[Number(BOOK) - 1].count) {
-      dispatch(indexSlice.actions.change({ BOOK: BOOK + 1, JANG: 1 }));
+    } else if (jang >= BibleStep[Number(BOOK) - 1].count) {
+      defaultStorage.set('bible_book', BOOK + 1);
+      defaultStorage.set('bible_jang', 1);
+
+      //dispatch(indexSlice.actions.change({ BOOK: BOOK + 1, JANG: 1 }));
 
       dispatch(bibleTextSlice.actions.reset());
     } else {

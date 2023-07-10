@@ -15,9 +15,9 @@ import { BibleStep } from '../../../utils/define';
 import { isEmpty } from 'lodash';
 import { useIsFocused } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
-import { indexSlice } from '../../../provider/redux/slice';
 import BackHeaderLayout from '../../layout/header/backHeader';
 import { gBibleBook } from '../../../constant/global';
+import { defaultStorage } from '../../../utils/mmkv';
 
 //사용안함
 export default function LightPenDetailScreen() {
@@ -33,7 +33,9 @@ export default function LightPenDetailScreen() {
   const isFocused = useIsFocused();
 
   const onMainNavigate = () => {
-    dispatch(indexSlice.actions.change({ BOOK: data?.book, JANG: data?.jang }));
+    defaultStorage.set('bible_book', data?.book);
+    defaultStorage.set('bible_jang', data?.jang);
+    // dispatch(indexSlice.actions.change({ BOOK: data?.book, JANG: data?.jang }));
     navigation.navigate('BibleScreen', {});
   };
 
