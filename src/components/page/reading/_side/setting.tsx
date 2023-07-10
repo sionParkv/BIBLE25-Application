@@ -16,13 +16,10 @@ import dayjs from 'dayjs';
 import { defaultStorage } from '../../../../utils/mmkv';
 import { ScrollView } from 'react-native';
 
-
 interface Props {
   readState: any;
 }
 export default function SettingSidePage({ readState }: Props) {
-
-export default function SettingSidePage({}: Props) {
   const { color } = useBaseStyle();
 
   const [open, setOpen] = useState<number>(0);
@@ -30,14 +27,6 @@ export default function SettingSidePage({}: Props) {
   const { navigation } = useNativeNavigation();
 
   const mmkv = defaultStorage.getString('calender');
-
-  const s1Day = (cDay: Date, fDay: Date) => {
-    return dayjs(cDay).diff(fDay, 'day');
-  };
-  const s2Day = (lDay: Date, fDay: Date) => {
-    return dayjs(lDay).diff(fDay, 'day');
-  };
-  console.log(s1Day(JSON.parse(mmkv ?? '').start, JSON.parse(mmkv ?? '').end));
 
   // ! 시작, 끝 날짜 분리
   const [calendarState, setCalenderState] = useState<{
@@ -87,29 +76,6 @@ export default function SettingSidePage({}: Props) {
     return result.toFixed(1);
   };
 
-
-  const convertDate = (type: 'start' | 'end') => {
-    const result: { [key: string]: string } = calendarState;
-
-    return dayjs(
-      result[type].replace('년', '-').replace('월', '-').replace('일', '')
-    );
-  };
-
-  const s1Day = () => {
-    const result = dayjs(convertDate('start')).diff(convertDate('end'), 'day');
-
-    console.log(result, convertDate('start'), convertDate('end'));
-
-    return result;
-  };
-
-  console.log(s1Day());
-
-  const s2Day = (lDay: Date, fDay: Date) => {
-    return dayjs(lDay).diff(fDay, 'day');
-  };
-
   const onDateChange = (date: string) => {
     if (open === 1) {
       const afterChecked = dayjs(date).isAfter(
@@ -139,7 +105,6 @@ export default function SettingSidePage({}: Props) {
         defaultStorage.set('calender', JSON.stringify(result));
       }
     } else {
-
       const beforeChecked = dayjs(date).isBefore(
         convertDate('end').format('YYYY-MM-DD')
       );
