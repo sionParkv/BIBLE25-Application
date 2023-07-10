@@ -52,7 +52,7 @@ export default function BibleMenu() {
     //   : dispatch(menuSlice.actions.change({ option: result }));
   };
 
-  const iconSize = 22;
+  const iconSize = 28;
   return (
     <>
       {Alert}
@@ -84,13 +84,13 @@ export default function BibleMenu() {
             <WithLocalSvg width={iconSize} height={iconSize} asset={star_off} />
           )}
         </Pressable>
-        <Pressable onPress={() => onPress('note')}>
+        {/* <Pressable onPress={() => onPress('note')}>
           {datas.note ? (
             <WithLocalSvg width={iconSize} height={iconSize} asset={note_on} />
           ) : (
             <WithLocalSvg width={iconSize} height={iconSize} asset={note_off} />
           )}
-        </Pressable>
+        </Pressable> */}
         <Pressable onPress={() => onPress('setting')}>
           <WithLocalSvg
             width={iconSize}

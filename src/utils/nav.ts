@@ -61,7 +61,7 @@ export const navigationData: navigationDataType = [
         sub: 'crosslist'
       },
       {
-        name: '축복기도문',
+        name: '축복기도',
         svg: m_01_07,
         route: 'CommonScreen',
         sub: 'kidolist'

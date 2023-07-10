@@ -34,7 +34,7 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
             <Modal.CloseButton />
             <Modal.Header borderBottomColor={'#F5F5F5'}>
               <Text fontSize={'18px'} fontWeight={500}>
-                바이블 25 광고
+                바이블 25 후원광고
               </Text>
             </Modal.Header>
             <View style={styles.container} /* padding={5} */>
@@ -49,14 +49,14 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
               />
             </View>
             {/* <Box bg={'#ffff'} height={'40px'} > */}
-            <Button
+            {/* <Button
               borderRadius={0}
               height={'40px'}
               backgroundColor={'#2AC1BC'}
               onPress={onClose}
             >
               닫기
-            </Button>
+            </Button> */}
             {/* </Box> */}
           </Modal.Content>
         </Modal>

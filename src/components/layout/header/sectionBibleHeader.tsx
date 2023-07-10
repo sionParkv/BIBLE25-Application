@@ -9,6 +9,7 @@ import { gFontTitle } from '../../../constant/global';
 import { View } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { convertRemToAbsolute } from 'native-base/lib/typescript/theme/v33x-theme/tools';
+import { background } from 'native-base/lib/typescript/theme/styled-system';
 
 interface Props {
   name: string;
@@ -99,12 +100,16 @@ function SectionBibleHeaderLayout({
     }
   };
 
-  const titleFontSize = name.length > 8 ? 14 : 16;
+  const onNavigate = () => {
+    navigation.navigate('TranslateScreen', {});
+  };
+
+  const titleFontSize = name.length > 8 ? 14 : 18;
   return (
     <>
-      <StatusBar barStyle="light-content" />
-      <Box safeAreaTop bg={color.status} />
-      <HStack
+      {/* <StatusBar barStyle="light-content" /> */}
+      {/* <Box safeAreaTop bg={color.status} /> */}
+      {/* <HStack
         color={color.white}
         bg={darkmode ? color.black : color.white}
         px="2"
@@ -115,55 +120,68 @@ function SectionBibleHeaderLayout({
         borderBottomColor={darkmode ? color.black : color.status}
         borderBottomWidth={1}
         borderBottomStyle={bibleMenu?.option.search ? 'solid' : 'none'}
+      > */}
+      <View
+        style={{
+          height: 40,
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          width: '100%',
+          // padding: 5
+          backgroundColor: color.white,
+          alignItems: 'center'
+        }}
       >
-        <View
+        {/* <View
           style={{
-            height: 40,
             flexDirection: 'row',
-            justifyContent: 'space-between',
-            width: '100%'
+            justifyContent: 'center',
+            alignItems: 'center',
+            marginLeft: 2
+            // backgroundColor: 'red'
+          }}
+        > */}
+        <Icon
+          name="arrow-back-ios"
+          color="black"
+          size={24}
+          style={{ paddingLeft: 10 }}
+          onPress={onGoBack}
+        />
+        <Text
+          marginLeft={-4}
+          style={{
+            color: darkmode ? color.white : color.black
+          }}
+          fontSize={titleFontSize}
+          fontFamily={gFontTitle}
+          onPress={() => {
+            onChapNavigate();
           }}
         >
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between'
-            }}
-          >
-            <Icon
-              name="arrow-back-ios"
-              color="black"
-              size={16}
-              style={{ paddingTop: 10 }}
-              onPress={onGoBack}
-            />
-            <Text
-              margin={2}
-              style={{
-                color: darkmode ? color.white : color.black
-              }}
-              fontSize={titleFontSize}
-              fontFamily={gFontTitle}
-              onPress={() => {
-                onChapNavigate();
-              }}
-            >
-              {name}
-            </Text>
-          </View>
+          {name}
+        </Text>
+        <Button
+          bg={color.status}
+          size={0}
+          w={'65px'}
+          h={8}
+          onPress={onNavigate}
+        >
+          <Text fontSize={14}>개역개정</Text>
+        </Button>
+        {/* <VerseListBtn /> */}
+        <BibleMenu />
+        {/* </View> */}
 
-          <View
+        {/* <View
             style={{
-              padding: 5,
-              flexDirection: 'row',
-              justifyContent: 'space-between'
+              flexDirection: 'row'
+              // justifyContent: 'space-between'
             }}
-          >
-            <VerseListBtn />
-            <BibleMenu />
-          </View>
-        </View>
-      </HStack>
+          ></View> */}
+      </View>
+      {/* </HStack> */}
       <SnbComponent />
     </>
   );
