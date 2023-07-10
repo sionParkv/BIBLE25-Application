@@ -71,6 +71,8 @@ function BookMarkModal({
       onClose();
     };
 
+    console.log('ssssss');
+
     const bibleSettingType = 1;
     const today = formatDate(new Date());
 

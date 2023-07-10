@@ -34,7 +34,7 @@ export default function BookMarkScreen() {
 
   const onLightNavigate = (book: number, jang: number, jul: string) => {
     dispatch(indexSlice.actions.change({ BOOK: book, JANG: jang }));
-    navigation.navigate('BibleScreen', {});
+    /*  navigation.navigate('BibleScreen', {}); */
     navigation.navigate('BookMarkDetailScreen', { book, jang, jul });
   };
 

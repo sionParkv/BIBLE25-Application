@@ -38,14 +38,6 @@ export default function MalSumNoteScreen() {
     });
   }, [route, trigger]);
 
-  const onNavigate = (id: string, title: string, content: string) => {
-    navigation.navigate('MalSumNoteDetailScreen', {
-      id,
-      title,
-      content
-    });
-  };
-
   const NotfoundComponent = () => {
     return (
       <Center marginTop={12}>
@@ -71,15 +63,15 @@ export default function MalSumNoteScreen() {
     };
 
     const totalData = groupObjectsByTwoCriteria(data, 'book', 'jang', 'color');
-    const onDeleteNote = (id: string) => {
-      const delSql = `DELETE FROM bible_setting WHERE id =${id} and type = 3;`;
+    const onDeleteNote = (book: string, jang: string) => {
+      const delSql = `DELETE FROM bible_setting WHERE book =${book} and jang =${jang} and type = 3;`;
 
       fetchSql(bibleSetting, delSql, []).then(sucMessage).catch(errMessage);
     };
 
     return (
       <>
-        {data.map(({ title, content, book, jang, datetime, id }, index) => (
+        {data.map(({ title, book, jang, datetime, id }, index) => (
           <VStack
             minH={'100px'}
             w={'100%'}
@@ -90,14 +82,21 @@ export default function MalSumNoteScreen() {
             <HStack padding={1}>
               <TouchableOpacity
                 style={{ width: '85%' }}
-                onPress={() => {
-                  onNavigate(id, title, content);
-                }}
+                onPress={
+                  () => console.log('test')
+                  // onNavigate(
+                  //   '말씀노트',
+                  //   id,
+                  //   book,
+                  //   jang,
+                  //   dayjs(datetime).format('YYYY-MM-DD 작성')
+                  // )
+                }
               >
                 <Box>
                   <Flex>
                     <Text fontSize={'16px'} margin={1} fontWeight={600}>
-                      {data[0].bible} {jang}장 ({title})
+                      {data[0].datetime} {jang}장
                     </Text>
                     <Text
                       fontSize={'16px'}
@@ -105,7 +104,7 @@ export default function MalSumNoteScreen() {
                       fontWeight={200}
                       color={'#464646'}
                     >
-                      {content}
+                      {title}
                     </Text>
                     <Text fontSize={'12px'} margin={1} color={'#BCBCBC'}>
                       {data[0].datetime}
@@ -124,7 +123,7 @@ export default function MalSumNoteScreen() {
                 <Text
                   fontSize={'14px'}
                   color={color.white}
-                  onPress={() => onDeleteNote(id)}
+                  onPress={() => onDeleteNote(book, jang)}
                 >
                   삭제
                 </Text>
