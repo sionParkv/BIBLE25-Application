@@ -32,10 +32,9 @@ export default function PreferencesScreen() {
 
     const latlon = defaultStorage.getString('latlon')?.split('|');
 
+    setAlarm(!alarm);
     if (Platform.OS === 'android') {
       try {
-        setAlarm(!alarm);
-
         if (alarm) {
           try {
             //openSettings();
@@ -48,13 +47,7 @@ export default function PreferencesScreen() {
       }
     } else {
       try {
-        if (alarm) {
-          await messaging().setAutoInitEnabled(false);
-          setPopAlarm(false);
-        } else {
-          await messaging().setAutoInitEnabled(true);
-          setPopAlarm(true);
-        }
+        await messaging().setAutoInitEnabled(!alarm);
       } catch (error) {
         console.log(error);
       }
@@ -62,7 +55,7 @@ export default function PreferencesScreen() {
 
     baseAxios.post(api.POST_APP_PUSH_FCM_TOKEN, {
       deviceId: token,
-      pushyn: popAlarm ? 1 : 0,
+      pushyn: alarm ? 1 : 0,
       lat: latlon?.[0],
       lon: latlon?.[1]
     });
