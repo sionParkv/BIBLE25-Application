@@ -180,8 +180,6 @@ function PlayFooterLayout({ chapterState, schecked }: Props) {
 
   useEffect(() => {
     if (currentTime === totalDuration) {
-      console.log('go next page :::');
-
       isPlaying && onPressNext(Number(JANG) + 1);
     }
   }, [currentTime]);

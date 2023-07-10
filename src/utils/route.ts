@@ -21,8 +21,11 @@ import BookMarkScreen from '../components/page/bookmark';
 import LightPenScreen from '../components/page/lightpen';
 import MalSumNoteScreen from '../components/page/malsumnote';
 import MalSumNoteDetailScreen from '../components/page/malsumnotedetail';
+<<<<<<< HEAD
 import BookMarkDetailScreen from '../components/page/bookmarkdetail';
 import LightPenDetailScreen from '../components/page/lightpendetail';
+=======
+>>>>>>> b150e51e (malsumnote screen)
 
 export const route = [
   {
@@ -116,6 +119,7 @@ export const route = [
   {
     name: 'MalSumNoteDetailScreen',
     component: MalSumNoteDetailScreen
+<<<<<<< HEAD
   },
   {
     name: 'BookMarkDetailScreen',
@@ -124,5 +128,7 @@ export const route = [
   {
     name: 'LightPenDetailScreen',
     component: LightPenDetailScreen
+=======
+>>>>>>> b150e51e (malsumnote screen)
   }
 ];
