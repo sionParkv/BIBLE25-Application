@@ -1,8 +1,9 @@
 import { memo, useState } from 'react';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
-import { Flex, Text, View, Pressable } from 'native-base';
+import { Flex, Text, View, Pressable, ScrollView } from 'native-base';
 import { useDispatch } from 'react-redux';
 import { bibleTextSlice, indexSlice } from '../../../provider/redux/slice';
+import { convertAbsoluteToRem } from 'native-base/lib/typescript/theme/v33x-theme/tools';
 
 interface Props {
   count: number;
@@ -22,39 +23,45 @@ function NumberList({ count, bookNumber, setActive }: Props) {
     dispatch(bibleTextSlice.actions.reset());
   };
 
+  console.log(count);
+
   return (
-    <View style={{ display: 'flex', justifyContent: 'center' }}>
-      <Flex
-        flexDirection={'row'}
-        flexWrap={'wrap'}
-        margin={4}
-        // h={'100%'}
-        marginTop={4}
-        justifyContent={'flex-start'}
-        // height={'auto'}
-      >
-        {Array.from({ length: count }).map((_, index) => {
-          return (
-            <Pressable
-              key={index}
-              margin={1}
-              w={7}
-              h={7}
-              borderRadius={'full'}
-              bg={color.white}
-              _pressed={{
-                bg: color.bible
-              }}
-              onPress={() => onPressJang(index + 1)}
-            >
-              <Text style={{ textAlign: 'center', padding: 1, margin: 1 }}>
-                {index + 1}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </Flex>
-    </View>
+    <ScrollView>
+      <View style={{ display: 'flex', justifyContent: 'center' }}>
+        <Flex
+          flexDirection={'row'}
+          flexWrap={'wrap'}
+          margin={4}
+          // h={'100%'}
+          marginTop={4}
+          marginBottom={100}
+          justifyContent={'flex-start'}
+
+          // height={'auto'}
+        >
+          {Array.from({ length: count }).map((_, index) => {
+            return (
+              <Pressable
+                key={index}
+                margin={1}
+                w={9}
+                h={7}
+                borderRadius={'full'}
+                bg={color.white}
+                _pressed={{
+                  bg: color.bible
+                }}
+                onPress={() => onPressJang(index + 1)}
+              >
+                <Text style={{ textAlign: 'center', padding: 1, margin: 1 }}>
+                  {index + 1}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </Flex>
+      </View>
+    </ScrollView>
   );
 }
 
