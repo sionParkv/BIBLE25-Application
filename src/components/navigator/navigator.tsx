@@ -158,10 +158,7 @@ export const Navigator = () => {
           name={route[22].name}
           component={route[22].component}
         />
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 97ca70d8 (bookmark)
+
         <Stack.Screen
           key={route[23].name}
           name={route[23].name}
@@ -172,11 +169,7 @@ export const Navigator = () => {
           name={route[24].name}
           component={route[24].component}
         />
-<<<<<<< HEAD
-=======
->>>>>>> b150e51e (malsumnote screen)
-=======
->>>>>>> 97ca70d8 (bookmark)
+
       </Stack.Navigator>
     </NavigationContainer>
   );

@@ -64,7 +64,7 @@ export default function ReadingBibleScreen() {
         />
       )}
       {menuIndex === 1 && (
-<<<<<<< HEAD
+
         <ReadingSidePage
           testament={testament}
           readState={readState}
@@ -72,11 +72,7 @@ export default function ReadingBibleScreen() {
         />
       )}
       {menuIndex === 2 && <SettingSidePage readState={readState} />}
-=======
-        <ReadingSidePage testament={testament} menuIndex={menuIndex} />
-      )}
-      {menuIndex === 2 && <SettingSidePage />}
->>>>>>> 4c899e2c (date mmkv input)
+
       <FooterLayout />
     </>
   );
