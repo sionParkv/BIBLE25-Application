@@ -34,6 +34,7 @@ export default function SettingSidePage({}: Props) {
   const mmkv = defaultStorage.getString('calender');
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
   const s1Day = (cDay: Date, fDay: Date) => {
     return dayjs(cDay).diff(fDay, 'day');
@@ -43,6 +44,8 @@ export default function SettingSidePage({}: Props) {
   };
   console.log(s1Day(JSON.parse(mmkv ?? '').start, JSON.parse(mmkv ?? '').end));
 >>>>>>> 4c899e2c (date mmkv input)
+=======
+>>>>>>> 0b7ad529 (as)
   // ! 시작, 끝 날짜 분리
   const [calendarState, setCalenderState] = useState<{
     start: string;
@@ -51,6 +54,7 @@ export default function SettingSidePage({}: Props) {
     start: dayjs(new Date()).format('YYYY년MM월DD일'),
     end: dayjs(new Date()).format('YYYY년MM월DD일')
   });
+<<<<<<< HEAD
 <<<<<<< HEAD
 
   const convertDate = (type: 'start' | 'end') => {
@@ -94,6 +98,33 @@ export default function SettingSidePage({}: Props) {
 
 =======
 >>>>>>> 4c899e2c (date mmkv input)
+=======
+
+  const convertDate = (type: 'start' | 'end'): any => {
+    const result: { [key: string]: string } = calendarState;
+
+    dayjs(result[type].replace('년', '-').replace('월', '-').replace('일', ''));
+  };
+
+  const s1Day = () => {
+    return dayjs(convertDate('start')).diff(convertDate('end'), 'day');
+  };
+
+  console.log(s1Day());
+
+  const s2Day = (lDay: Date, fDay: Date) => {
+    return dayjs(lDay).diff(fDay, 'day');
+  };
+  console.log(
+    dayjs(
+      calendarState.start
+        .replace('년', '-')
+        .replace('월', '-')
+        .replace('일', '')
+    ),
+    'sdfsdf'
+  );
+>>>>>>> 0b7ad529 (as)
   const onDateChange = (date: string) => {
     if (open === 1) {
       const afterChecked = dayjs(date).isAfter(
