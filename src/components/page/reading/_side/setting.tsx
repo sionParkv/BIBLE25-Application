@@ -100,14 +100,20 @@ export default function SettingSidePage({}: Props) {
 >>>>>>> 4c899e2c (date mmkv input)
 =======
 
-  const convertDate = (type: 'start' | 'end'): any => {
+  const convertDate = (type: 'start' | 'end') => {
     const result: { [key: string]: string } = calendarState;
 
-    dayjs(result[type].replace('년', '-').replace('월', '-').replace('일', ''));
+    return dayjs(
+      result[type].replace('년', '-').replace('월', '-').replace('일', '')
+    );
   };
 
   const s1Day = () => {
-    return dayjs(convertDate('start')).diff(convertDate('end'), 'day');
+    const result = dayjs(convertDate('start')).diff(convertDate('end'), 'day');
+
+    console.log(result, convertDate('start'), convertDate('end'));
+
+    return result;
   };
 
   console.log(s1Day());
@@ -115,6 +121,7 @@ export default function SettingSidePage({}: Props) {
   const s2Day = (lDay: Date, fDay: Date) => {
     return dayjs(lDay).diff(fDay, 'day');
   };
+<<<<<<< HEAD
   console.log(
     dayjs(
       calendarState.start
@@ -125,6 +132,9 @@ export default function SettingSidePage({}: Props) {
     'sdfsdf'
   );
 >>>>>>> 0b7ad529 (as)
+=======
+
+>>>>>>> 3fe5b93d (as)
   const onDateChange = (date: string) => {
     if (open === 1) {
       const afterChecked = dayjs(date).isAfter(
