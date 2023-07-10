@@ -12,7 +12,6 @@ import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { useEffect, useState } from 'react';
 import { BibleNewDB, bibleSetting, defineSQL, fetchSql } from '../../../utils';
-import { BibleStep } from '../../../utils/define';
 import { isEmpty } from 'lodash';
 import { useIsFocused } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';

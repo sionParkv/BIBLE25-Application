@@ -16,8 +16,10 @@ import dayjs from 'dayjs';
 import { defaultStorage } from '../../../../utils/mmkv';
 import { ScrollView } from 'react-native';
 
-interface Props {}
-export default function SettingSidePage({}: Props) {
+interface Props {
+  readState: any;
+}
+export default function SettingSidePage({ readState }: Props) {
   const { color } = useBaseStyle();
 
   const [open, setOpen] = useState<number>(0);
@@ -48,14 +50,26 @@ export default function SettingSidePage({}: Props) {
 
     console.log(result, convertDate('start'), convertDate('end'));
 
-    return result;
+    return result * -1;
   };
-
-  console.log(s1Day());
 
   const s2Day = (lDay: Date, fDay: Date) => {
     return dayjs(lDay).diff(fDay, 'day');
   };
+
+  const dateDif = () => {
+    const dateToCheck = dayjs('2023-07-05');
+
+    const isIncluded =
+      (dateToCheck.isAfter(convertDate('start')) &&
+        dateToCheck.isBefore(convertDate('end'))) ||
+      dateToCheck.isSame(convertDate('start')) ||
+      dateToCheck.isSame(convertDate('end'));
+
+    console.log(readState);
+  };
+
+  console.log(dateDif());
 
   const onDateChange = (date: string) => {
     if (open === 1) {
@@ -196,7 +210,7 @@ export default function SettingSidePage({}: Props) {
           <HStack>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                {/* {'경과일수' s1Day()'/'s2Day()} */}
+                {`경과일수 /${s1Day()}`}
               </Text>
               <Progress
                 _filledTrack={{

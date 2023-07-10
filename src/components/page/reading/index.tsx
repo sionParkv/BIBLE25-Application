@@ -39,6 +39,7 @@ export default function ReadingBibleScreen() {
     })}`;
 
     fetchSql(bibleSetting, settingSelectSql, ['true']).then((res: any) => {
+      console.log(res);
       setReadState(res);
     });
 
@@ -63,9 +64,13 @@ export default function ReadingBibleScreen() {
         />
       )}
       {menuIndex === 1 && (
-        <ReadingSidePage testament={testament} menuIndex={menuIndex} />
+        <ReadingSidePage
+          testament={testament}
+          readState={readState}
+          menuIndex={menuIndex}
+        />
       )}
-      {menuIndex === 2 && <SettingSidePage />}
+      {menuIndex === 2 && <SettingSidePage readState={readState} />}
       <FooterLayout />
     </>
   );
