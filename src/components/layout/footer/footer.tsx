@@ -1,9 +1,7 @@
 import { Box, Center, HStack, Image, Pressable, Text } from 'native-base';
-import React, { useState } from 'react';
+import React from 'react';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { Linking } from 'react-native';
-import { WithLocalSvg } from 'react-native-svg';
-import { defaultStorage } from '../../../utils/mmkv';
 import { gFontFamily } from '../../../constant/global';
 
 export default function FooterLayout() {

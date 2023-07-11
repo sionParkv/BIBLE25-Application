@@ -1,6 +1,6 @@
 import { Text, View } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
-import { useDispatch, useSelector } from 'react-redux';
+import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { BibleNewDB, fetchSql } from '../../../../utils';
 import { memo, useEffect, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
@@ -10,7 +10,6 @@ import ContainerFlatList from '../../../section/containerFlatList';
 import Highlighter from 'react-native-highlight-words';
 import { defaultStorage } from '../../../../utils/mmkv';
 import { useIsFocused } from '@react-navigation/native';
-import { background } from 'native-base/lib/typescript/theme/styled-system';
 
 /**
  *
@@ -29,11 +28,13 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
   const [data, setData] = useState<{ content: string; jul: number }[]>([]);
   const { route } = useNativeNavigation();
 
+  console.log(BOOK, JANG, markData);
+
   const mapState = (state: combineType) => ({
     textState: state.bible as bibleTextType
   });
 
-  const { textState } = useSelector(mapState);
+  const { textState } = useSelector(mapState, shallowEqual);
 
   const isFocused = useIsFocused();
 
