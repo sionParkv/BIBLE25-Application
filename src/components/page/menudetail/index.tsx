@@ -24,17 +24,17 @@ export default function MenuDetailScreen() {
 
   const { navigation, route } = useNativeNavigation();
 
-  const dispatch = useDispatch();
-
   const [data, setData] = useState<any>(null);
   const [trigger] = useState<boolean>(false);
 
   const isFocused = useIsFocused();
 
   const onMainNavigate = () => {
-    defaultStorage.set('bible_book', data?.book);
-    defaultStorage.set('bible_jang', data?.jang);
-    // dispatch(indexSlice.actions.change({ BOOK: data?.book, JANG: data?.jang }));
+    const { book, jang } = route.params as any;
+
+    defaultStorage.set('bible_book', Number(book));
+    defaultStorage.set('bible_jang', Number(jang));
+    /*  dispatch(indexSlice.actions.change({ BOOK: data?.book, JANG: data?.jang })); */
 
     navigation.navigate('BibleScreen', {});
   };

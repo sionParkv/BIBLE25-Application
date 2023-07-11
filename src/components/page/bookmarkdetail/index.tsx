@@ -16,7 +16,6 @@ import { isEmpty } from 'lodash';
 import { useIsFocused } from '@react-navigation/native';
 import { useDispatch } from 'react-redux';
 
-import BackHeaderLayout from '../../layout/header/backHeader';
 import BibleBackHeaderLayout from '../../layout/header/bibleBackHeader';
 import { gBibleBook } from '../../../constant/global';
 import { defaultStorage } from '../../../utils/mmkv';
@@ -32,8 +31,10 @@ export default function BookMarkDetailScreen() {
   const { book, jang, jul } = route.params as any;
 
   const onMainNavigate = (book: number, jang: number) => {
-    defaultStorage.set('bible_book', book);
-    defaultStorage.set('bible_jang', jang);
+    console.log(Number(book), Number(jang));
+
+    /*    defaultStorage.set('bible_book', Number(book));
+    defaultStorage.set('bible_jang', Number(jang)); */
     // dispatch(indexSlice.actions.change({ BOOK: book, JANG: jang }));
     navigation.navigate('BibleScreen', {});
   };
