@@ -1,6 +1,6 @@
 import { Box, HStack, Progress, VStack, Text } from 'native-base';
 import FooterLayout from '../../layout/footer/footer';
-import SectionHeaderLayout from '../../layout/header/sectionHeader';
+import BibleBackHeaderLayout from '../../layout/header/backHeader';
 import { useBaseStyle } from '../../../hooks';
 
 export default function ProgressScreen() {
@@ -8,16 +8,8 @@ export default function ProgressScreen() {
 
   return (
     <>
-      <SectionHeaderLayout
-        {...{
-          name: '진도현황',
-          type: 'back',
-          darkmode: false,
-          list: ['전체현황', '읽기현황', '듣기현황'],
-          index: 0,
-          onPress(index) {}
-        }}
-      />
+      <BibleBackHeaderLayout title={'진도현황'} />
+
       <Box bg={color.white} height={'80%'}>
         <VStack
           h={'90px'}

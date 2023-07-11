@@ -1,7 +1,6 @@
 import {
   Box,
   HStack,
-  IconButton,
   StatusBar,
   VStack,
   Text,
@@ -13,7 +12,7 @@ import {
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { memo, useState } from 'react';
-import { gFontFamily, gFontTitle } from '../../../constant/global';
+import { gFontTitle } from '../../../constant/global';
 
 interface Props {
   list: string[];
@@ -55,12 +54,12 @@ function ReadingHeaderLayout({
           borderBottomColor={color.status}
           borderBottomWidth={'1'}
         >
-          <Flex w={'80%'} flexDirection={'row'}>
+          <Flex w={'90%'} flexDirection={'row'}>
             <Icon
               name="arrow-back-ios"
               color="black"
-              size={16}
-              style={{ padding: 10 }}
+              size={26}
+              style={{ padding: 5, marginLeft: 5 }}
               onPress={onGoBack}
             />
 
@@ -78,7 +77,13 @@ function ReadingHeaderLayout({
             shouldOverlapWithTrigger={trigger}
             trigger={(triggerProps) => {
               return (
-                <Button bg={color.status} {...triggerProps}>
+                <Button
+                  bg={color.white}
+                  _pressed={{
+                    bg: color.white
+                  }}
+                  {...triggerProps}
+                >
                   <Image
                     size={5}
                     source={require('../../../assets/img/read_setting.png')}
