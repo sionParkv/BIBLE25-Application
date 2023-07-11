@@ -1,12 +1,4 @@
-import {
-  Button,
-  HStack,
-  IconButton,
-  Input,
-  KeyboardAvoidingView,
-  Modal,
-  Text
-} from 'native-base';
+import { Button, HStack, IconButton, Input, KeyboardAvoidingView, Modal, Text } from 'native-base';
 import EntypoIcon from 'react-native-vector-icons/Entypo';
 import { useBaseStyle } from '../../hooks';
 import { memo, useEffect, useState } from 'react';
@@ -27,18 +19,11 @@ interface Props {
 }
 const { StatusBarManager } = NativeModules;
 
-function BookLightModal({
-  BOOK,
-  JANG,
-  markData,
-  isOpen,
-  onClose,
-  onTrigger
-}: Props) {
+function BookLightModal({ BOOK, JANG, markData, isOpen, onClose, onTrigger }: Props) {
   const [lightColor, setLightColor] = useState<string>('');
 
   const mapState = (state: combineType) => ({
-    textState: state.bible as bibleTextType
+    textState: state.bible as bibleTextType,
   });
 
   const { textState } = useSelector(mapState);
@@ -69,7 +54,7 @@ function BookLightModal({
     padding: 0,
     w: 30,
     h: 30,
-    marginRight: 6
+    marginRight: 6,
   };
 
   const onSavePress = () => {
@@ -85,9 +70,7 @@ function BookLightModal({
     const today = formatDate(new Date());
 
     value.forEach(({ jul, content }) => {
-      const find = markData.find(
-        (data: any) => data.jul === jul && data.type === 1
-      );
+      const find = markData.find((data: any) => data.jul === jul && data.type === 1);
 
       if (find) {
         bibleSetting.transaction((tx) => {
@@ -100,9 +83,7 @@ function BookLightModal({
           const sqlQuery = `INSERT INTO bible_setting ('book','jang','jul','bible','content', 'datetime','color','type') 
           VALUES (${BOOK}, ${JANG}, ${jul}, '${
             BibleStep[Number(BOOK) - 1].name
-          }', '${content}', '${today}', '${
-            color[lightColor]
-          }', ${bibleSettingType})`;
+          }', '${content}', '${today}', '${color[lightColor]}', ${bibleSettingType})`;
 
           tx.executeSql(sqlQuery, []);
         });
@@ -120,10 +101,7 @@ function BookLightModal({
         setLightColor('');
       }}
     >
-      <KeyboardAvoidingView
-        behavior="padding"
-        keyboardVerticalOffset={statusBarHeight + 44}
-      >
+      <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={statusBarHeight + 44}>
         <Modal.Content>
           <Modal.CloseButton />
           <Modal.Header borderBottomColor={'#F5F5F5'}>형광펜</Modal.Header>
@@ -220,26 +198,19 @@ function BookLightModal({
                 {...style}
                 bg={'none'}
                 onPress={() => onPress('')}
-                icon={
-                  <EntypoIcon color={color.gray5} name={'block'} size={30} />
-                }
+                icon={<EntypoIcon color={color.gray5} name={'block'} size={30} />}
                 _hover={{
-                  bg: color.white
+                  bg: color.white,
                 }}
                 _pressed={{
-                  bg: color.white
+                  bg: color.white,
                 }}
               />
             </HStack>
           </Modal.Body>
 
           <Modal.Footer borderTopColor={'#F5F5F5'} alignSelf={'baseline'}>
-            <Button
-              bg={color.bible}
-              width={'70px'}
-              height={'40px'}
-              onPress={onSavePress}
-            >
+            <Button bg={color.bible} width={'70px'} height={'40px'} onPress={onSavePress}>
               저장
             </Button>
             <Button

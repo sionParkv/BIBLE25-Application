@@ -10,7 +10,6 @@ import Highlighter from 'react-native-highlight-words';
 import { defaultStorage } from '../../../../utils/mmkv';
 import { useIsFocused } from '@react-navigation/native';
 import FloatingButton from '../../../section/floating';
-import { isEmpty } from 'lodash';
 /**
  *
  * @link 성경 화면
@@ -68,6 +67,9 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
   const onTextBgStyles = (jul: number): any => {
     if (Array.isArray(markData)) {
       const find = markData?.find((data: any) => data.jul === jul && data.type === 2);
+      if (!find) {
+        return {};
+      }
       return { backgroundColor: find?.color };
     } else {
       return {};
@@ -77,6 +79,9 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
   const RenderBookmarkIcon = ({ jul }: { jul: number }) => {
     if (Array.isArray(markData)) {
       const find = markData?.find((data: any) => data.jul === jul && data.type === 1);
+      if (!find) {
+        return <></>;
+      }
       return <FontAwesomeIcon name="bookmark" style={{ marginLeft: 2 }} color={find?.color} />;
     } else {
       return <></>;
@@ -93,7 +98,6 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
             paddingBottom: 10,
             padding: 4,
             width: '95%',
-            // backgroundColor: 'red'
           }}
         >
           <Text
