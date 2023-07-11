@@ -10,9 +10,7 @@ import { defaultStorage } from '../../../utils/mmkv';
 
 export default function PageBar() {
   const { color } = useBaseStyle();
-
   const [read, setRead] = useState<boolean>(false);
-
   const { route } = useNativeNavigation();
 
   const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
@@ -77,45 +75,36 @@ export default function PageBar() {
   };
 
   const onPressforward = async (jang: number) => {
-    if (Number(BOOK) === 1 && jang === 0) {
-      return;
-    } else if (jang === 0) {
-      defaultStorage.set('bible_book', Number(BOOK) - 1);
-      defaultStorage.set('bible_jang', BibleStep[Number(BOOK) - 2].count);
+    const curJang = jang - 1;
 
-      // dispatch(
-      //   indexSlice.actions.change({
-      //     BOOK: Number(BOOK) - 1,
-      //     JANG: BibleStep[Number(BOOK) - 2].count
-      //   })
-      // );
-      dispatch(bibleTextSlice.actions.reset());
+    if (curJang === 0) {
+      if (BOOK > 1) {
+        defaultStorage.set('bible_book', BOOK - 1);
+        defaultStorage.set('bible_jang', BibleStep[BOOK - 2].count);
+      }
     } else {
-      defaultStorage.set('bible_book', BOOK);
-      defaultStorage.set('bible_jang', jang);
-      // dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: jang }));
-
-      dispatch(bibleTextSlice.actions.reset());
+      defaultStorage.set('bible_jang', curJang);
     }
+
+    dispatch(bibleTextSlice.actions.reset());
   };
+
   const onPressNext = (jang: number) => {
-    if (jang < BibleStep[Number(BOOK) - 1].count) {
-      defaultStorage.set('bible_book', BOOK + 1);
-      defaultStorage.set('bible_jang', jang);
-
-      //dispatch(indexSlice.actions.change({ BOOK: BOOK, JANG: jang }));
-
-      dispatch(bibleTextSlice.actions.reset());
-    } else if (jang >= BibleStep[Number(BOOK) - 1].count) {
-      defaultStorage.set('bible_book', BOOK + 1);
-      defaultStorage.set('bible_jang', 1);
-
-      //dispatch(indexSlice.actions.change({ BOOK: BOOK + 1, JANG: 1 }));
-
-      dispatch(bibleTextSlice.actions.reset());
+    const curJang = jang + 1;
+    const totalJang = BibleStep[BOOK - 1].count;
+    if (curJang > totalJang) {
+      if (BOOK === 66) {
+        return;
+      } else {
+        defaultStorage.set('bible_book', BOOK + 1);
+        defaultStorage.set('bible_jang', 1);
+      }
     } else {
+      defaultStorage.set('bible_jang', jang + 1);
     }
+    dispatch(bibleTextSlice.actions.reset());
   };
+
   return (
     <HStack
       w={'100%'}
@@ -127,7 +116,7 @@ export default function PageBar() {
       //opacity={0.5}
     >
       <IconButton
-        onPress={() => onPressforward(Number(JANG) - 1)}
+        onPress={() => onPressforward(JANG)}
         icon={<AntDesignIcon name="caretleft" size={20} color={color.black} />}
       />
       {route.params?.show && (
@@ -150,7 +139,7 @@ export default function PageBar() {
       )}
 
       <IconButton
-        onPress={() => onPressNext(Number(JANG) + 1)}
+        onPress={() => onPressNext(JANG)}
         icon={<AntDesignIcon name="caretright" size={20} color={color.black} />}
       />
     </HStack>

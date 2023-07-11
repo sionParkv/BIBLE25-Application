@@ -30,11 +30,10 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
   const { route } = useNativeNavigation();
 
   const mapState = (state: combineType) => ({
-    advertState: state.advert as advertType,
-    textState: state.bible as bibleTextType,
+    textState: state.bible as bibleTextType
   });
 
-  const { advertState, textState } = useSelector(mapState);
+  const { textState } = useSelector(mapState);
 
   const isFocused = useIsFocused();
 
@@ -44,7 +43,9 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     const mmkv = defaultStorage.getString('bibleNames');
 
     if (mmkv) {
-      const dataSelectSql = `SELECT content, jul FROM bible_${BOOK} WHERE type in(${JSON.parse(mmkv)
+      const dataSelectSql = `SELECT content, jul FROM bible_${BOOK} WHERE type in(${JSON.parse(
+        mmkv
+      )
         .map((val: string) => (val = "'" + val + "'"))
         .join(',')})  and jang =${JANG} order by jul ,sequence ASC`;
 
@@ -62,17 +63,19 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     const checked = textState.value.find((data: any) => data.jul === jul);
     if (checked) {
       return {
-        color: '#B23C0A',
+        color: '#B23C0A'
       };
     }
     return {
-      color: fontStyle?.fontColor,
+      color: fontStyle?.fontColor
     };
   };
 
   const onTextBgStyles = (jul: number): any => {
     if (markData.length === 0) return {};
-    const find = markData.find((data: any) => data.jul === jul && data.type === 2);
+    const find = markData.find(
+      (data: any) => data.jul === jul && data.type === 2
+    );
 
     if (!find) return {};
     return { backgroundColor: find.color };
@@ -81,11 +84,19 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
   const RenderBookmarkIcon = ({ jul }: { jul: number }) => {
     if (markData.length === 0) return <></>;
 
-    const find = markData.find((data: any) => data.jul === jul && data.type === 1);
+    const find = markData.find(
+      (data: any) => data.jul === jul && data.type === 1
+    );
 
     if (!find) return <></>;
 
-    return <FontAwesomeIcon name="bookmark" style={{ marginLeft: 2 }} color={find.color} />;
+    return (
+      <FontAwesomeIcon
+        name="bookmark"
+        style={{ marginLeft: 2 }}
+        color={find.color}
+      />
+    );
   };
 
   const ListItem = ({ item }: { item: PropsType }) => {
@@ -97,7 +108,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
             marginLeft: 4,
             paddingBottom: 10,
             padding: 4,
-            width: '95%',
+            width: '95%'
             // backgroundColor: 'red'
           }}
         >
@@ -127,7 +138,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
                 marginRight: 2,
                 ...onTextStyles(item.jul),
                 fontSize: fontStyle?.size,
-                fontFamily: fontStyle?.fontName,
+                fontFamily: fontStyle?.fontName
               }}
             />
           </TouchableOpacity>
