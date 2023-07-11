@@ -1,9 +1,8 @@
-import { IconButton, Text, View } from 'native-base';
-import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
+import { Text, View } from 'native-base';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { BibleNewDB, fetchSql } from '../../../../utils';
-import { memo, useEffect, useRef, useState } from 'react';
-import { TouchableOpacity, Dimensions, Animated } from 'react-native';
+import { memo, useEffect, useState } from 'react';
+import { TouchableOpacity } from 'react-native';
 import { bibleTextSlice } from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 import ContainerFlatList from '../../../section/containerFlatList';
@@ -11,6 +10,7 @@ import Highlighter from 'react-native-highlight-words';
 import { defaultStorage } from '../../../../utils/mmkv';
 import { useIsFocused } from '@react-navigation/native';
 import FloatingButton from '../../../section/floating';
+import { isEmpty } from 'lodash';
 /**
  *
  * @link 성경 화면
@@ -20,15 +20,13 @@ interface PropsType {
   jul: number;
   content: string;
 }
+
 function BibleSubPage({ BOOK, JANG, markData }: any) {
   const dispatch = useDispatch();
   const [data, setData] = useState<{ content: string; jul: number }[]>([]);
-  const { route } = useNativeNavigation();
-
-  const { color, opacity } = useBaseStyle();
 
   const mapState = (state: combineType) => ({
-    textState: state.bible as bibleTextType
+    textState: state.bible as bibleTextType,
   });
 
   const { textState } = useSelector(mapState, shallowEqual);
@@ -41,9 +39,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     const mmkv = defaultStorage.getString('bibleNames');
 
     if (mmkv) {
-      const dataSelectSql = `SELECT content, jul FROM bible_${BOOK} WHERE type in(${JSON.parse(
-        mmkv
-      )
+      const dataSelectSql = `SELECT content, jul FROM bible_${BOOK} WHERE type in(${JSON.parse(mmkv)
         .map((val: string) => (val = "'" + val + "'"))
         .join(',')})  and jang =${JANG} order by jul ,sequence ASC`;
 
@@ -61,40 +57,30 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     const checked = textState.value.find((data: any) => data.jul === jul);
     if (checked) {
       return {
-        color: '#B23C0A'
+        color: '#B23C0A',
       };
     }
     return {
-      color: fontStyle?.fontColor
+      color: fontStyle?.fontColor,
     };
   };
 
   const onTextBgStyles = (jul: number): any => {
-    if (markData.length === 0) return {};
-    const find = markData.find(
-      (data: any) => data.jul === jul && data.type === 2
-    );
-
-    if (!find) return {};
-    return { backgroundColor: find.color };
+    if (Array.isArray(markData)) {
+      const find = markData?.find((data: any) => data.jul === jul && data.type === 2);
+      return { backgroundColor: find?.color };
+    } else {
+      return {};
+    }
   };
 
   const RenderBookmarkIcon = ({ jul }: { jul: number }) => {
-    if (markData.length === 0) return <></>;
-
-    const find = markData.find(
-      (data: any) => data.jul === jul && data.type === 1
-    );
-
-    if (!find) return <></>;
-
-    return (
-      <FontAwesomeIcon
-        name="bookmark"
-        style={{ marginLeft: 2 }}
-        color={find.color}
-      />
-    );
+    if (Array.isArray(markData)) {
+      const find = markData?.find((data: any) => data.jul === jul && data.type === 1);
+      return <FontAwesomeIcon name="bookmark" style={{ marginLeft: 2 }} color={find?.color} />;
+    } else {
+      return <></>;
+    }
   };
 
   const ListItem = ({ item }: { item: PropsType }) => {
@@ -106,7 +92,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
             marginLeft: 4,
             paddingBottom: 10,
             padding: 4,
-            width: '95%'
+            width: '95%',
             // backgroundColor: 'red'
           }}
         >
@@ -136,7 +122,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
                 marginRight: 2,
                 ...onTextStyles(item.jul),
                 fontSize: fontStyle?.size,
-                fontFamily: fontStyle?.fontName
+                fontFamily: fontStyle?.fontName,
               }}
             />
           </TouchableOpacity>
@@ -157,9 +143,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
         showsHorizontalScrollIndicator={false}
       />
 
-      {textState.value.length !== 0 && (
-        <FloatingButton count={textState.value.length} />
-      )}
+      {textState.value.length !== 0 && <FloatingButton count={textState.value.length} />}
     </>
   );
 }

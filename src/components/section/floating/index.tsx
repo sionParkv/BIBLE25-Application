@@ -24,7 +24,7 @@ function FloatingButton({ count }: Props) {
       animationRef.current = Animated.timing(fadeAnim, {
         toValue: 100,
         duration: 5000,
-        useNativeDriver: true
+        useNativeDriver: true,
       });
 
       animationRef.current.start();
@@ -35,7 +35,7 @@ function FloatingButton({ count }: Props) {
       Animated.timing(fadeAnim, {
         toValue: 0,
         duration: 0,
-        useNativeDriver: true
+        useNativeDriver: true,
       }).start();
     }
   }, [count, fadeAnim]);

@@ -1,12 +1,7 @@
 import { useDisclose } from 'native-base';
 import FooterLayout from '../../layout/footer/footer';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import BibleSubPage from './_side/bible';
-import StudySubPage from './_side/study';
-import CoreSubPage from './_side/core';
-import ContemplationSubPage from './_side/contem';
-import QaSubPage from './_side/qa';
-import PhotoSubPage from './_side/photo';
 import { useDispatch, useSelector, shallowEqual } from 'react-redux';
 import PlayFooterLayout from '../../layout/footer/playFooter';
 import { bibleTextSlice, menuSlice } from '../../../provider/redux/slice';
@@ -17,29 +12,25 @@ import { bibleSetting, BIBLE_MESSAGE, fetchSql } from '../../../utils';
 import useAlert from '../../../hooks/modal/useAlert';
 import { isEmpty } from 'lodash';
 import SectionBibleHeaderLayout from '../../layout/header/sectionBibleHeader';
-import { FlatList, Share } from 'react-native';
+import { Share } from 'react-native';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import BookMarkModal from '../../modal/bookMarkModal';
 import BookLightModal from '../../modal/bookLightModal';
 import { defaultStorage } from '../../../utils/mmkv';
 import BibleList from '../../section/bibleList/index';
+import useSWR from 'swr';
+import OtherPage from './_side/other';
 
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
 
-  const scrollRef = useRef<FlatList>(null);
-
   const [vectorType, setVectorType] = useState<'형광펜' | '북마크'>('형광펜');
-  const [markData, setSetMarkData] = useState<any[]>([]);
   const { isOpen, onOpen, onClose } = useDisclose();
-
-  //형광펜 등 사용자 정보 변경시 다시 리플레쉬
-  const [tigger, setTrigger] = useState<number>(1);
 
   const mapState = (state: combineType) => ({
     menuState: state.menu as menuStateType,
-    textState: state.bible as bibleTextType
+    textState: state.bible as bibleTextType,
   });
 
   const { menuState, textState } = useSelector(mapState, shallowEqual);
@@ -50,31 +41,37 @@ export default function BibleScreen() {
   const { route } = useNativeNavigation();
 
   const { Alert, onOpen: onWarringOpen } = useAlert({
-    title: BIBLE_MESSAGE[0].kor
+    title: BIBLE_MESSAGE[0].kor,
   });
 
   const { sound, vector } = menuState.option;
+
   const bibleName = `${BibleStep[BOOK - 1].name} ${JANG}장`;
+
   const dispatch = useDispatch();
 
+  const selectSql = `SELECT type, color, jul FROM 'bible_setting'
+  WHERE book = ${BOOK} and jang = ${JANG}`;
+
+  const fetcher = async (url: string) => {
+    const data = await fetchSql(bibleSetting, url, []);
+
+    return data;
+  };
+
+  const { data: markData, mutate } = useSWR(selectSql, fetcher);
+
   useEffect(() => {
-    setTrigger((pre) => pre + 1);
     route.params?.show && setMenuIndex(0);
     route.params?.sound &&
-      dispatch(
-        menuSlice.actions.change({ option: { ...menuState, sound: true } })
-      );
+      dispatch(menuSlice.actions.change({ option: { ...menuState, sound: true } }));
   }, [route]);
 
-  useMemo(() => {
-    const selectSql = `SELECT type, color, jul FROM 'bible_setting'
-      WHERE book = ${BOOK} and jang = ${JANG}`;
+  const handleUpdateData = useCallback(async () => {
+    const data = await fetchSql(bibleSetting, selectSql, []);
 
-    tigger &&
-      fetchSql(bibleSetting, selectSql, []).then((res: any) => {
-        setSetMarkData(res);
-      });
-  }, [tigger]);
+    mutate(selectSql, data);
+  }, [BOOK, JANG]);
 
   const onMenuPress = useCallback(
     (index: number) => {
@@ -88,11 +85,9 @@ export default function BibleScreen() {
       switch (index) {
         case 0:
           const onShare = () => {
-            const copy = textState.value.map(
-              ({ content, jul }) => `${jul} ${content}`
-            );
+            const copy = textState.value.map(({ content, jul }) => `${jul} ${content}`);
             Share.share({
-              message: `${copy}`
+              message: `${copy}`,
             });
             dispatch(bibleTextSlice.actions.reset());
           };
@@ -102,19 +97,17 @@ export default function BibleScreen() {
         case 1:
           const onCopy = () => {
             try {
-              const copy = textState.value.map(
-                ({ content, jul }) => `${jul} ${content}`
-              );
+              const copy = textState.value.map(({ content, jul }) => `${jul} ${content}`);
               Clipboard.setString(`${copy}`);
               Toast.show({
                 type: 'success',
-                text1: '복사했습니다.'
+                text1: '복사했습니다.',
               });
               dispatch(bibleTextSlice.actions.reset());
             } catch (error) {
               Toast.show({
                 type: 'error',
-                text1: '실패했습니다.'
+                text1: '실패했습니다.',
               });
               console.log(error);
             }
@@ -139,24 +132,22 @@ export default function BibleScreen() {
     [menuIndex, textState]
   );
 
-  const MenusRenderComponent = useCallback(() => {
+  const MenusRenderIndex = useCallback(() => {
     switch (menuIndex) {
-      case 0:
-        return <BibleSubPage {...{ BOOK, JANG, markData }} />;
       case 1:
-        return <StudySubPage />;
+        return `${process.env.WEB_WIEW_BASE_URL}/bible/study?book=${BOOK}&jang=${JANG}`;
       case 2:
-        return <CoreSubPage />;
+        return `${process.env.WEB_WIEW_BASE_URL}/bible/note?book=${BOOK}&jang=${JANG}`;
       case 3:
-        return <ContemplationSubPage />;
+        return `${process.env.WEB_WIEW_BASE_URL}/bible/mook?book=${BOOK}&jang=${JANG}`;
       case 4:
-        return <QaSubPage />;
+        return `${process.env.WEB_WIEW_BASE_URL}/bible/qa?book=${BOOK}&jang=${JANG}`;
       case 5:
-        return <PhotoSubPage />;
+        return `${process.env.WEB_WIEW_BASE_URL}/bible/photo?book=${BOOK}&jang=${JANG}`;
       default:
-        return <></>;
+        return '';
     }
-  }, [menuIndex, BOOK, JANG, markData]);
+  }, [menuIndex, BOOK, JANG]);
   /* 어제 작업  */
   return (
     <>
@@ -168,7 +159,7 @@ export default function BibleScreen() {
           markData={markData}
           isOpen={isOpen}
           onClose={onClose}
-          onTrigger={() => setTrigger((pre) => pre + 1)}
+          onTrigger={() => handleUpdateData()}
         />
       ) : (
         <BookLightModal
@@ -177,7 +168,7 @@ export default function BibleScreen() {
           markData={markData}
           isOpen={isOpen}
           onClose={onClose}
-          onTrigger={() => setTrigger((pre) => pre + 1)}
+          onTrigger={() => handleUpdateData()}
         />
       )}
       <NoteModal
@@ -185,14 +176,14 @@ export default function BibleScreen() {
           pageName: '말씀 노트',
           menuState,
           textState,
-          verseName: bibleName
+          verseName: bibleName,
         }}
       />
 
       <SectionBibleHeaderLayout
         {...{
           name: bibleName,
-          darkmode: false
+          darkmode: false,
         }}
       />
 
@@ -202,7 +193,11 @@ export default function BibleScreen() {
         onPress={vector ? onVectorPress : onMenuPress}
       />
 
-      <MenusRenderComponent />
+      {menuIndex === 0 ? (
+        <BibleSubPage {...{ BOOK, JANG, markData }} />
+      ) : (
+        <OtherPage uri={MenusRenderIndex()} />
+      )}
 
       <PlayFooterLayout {...{ schecked: sound }} />
       {!sound && <FooterLayout />}

@@ -1,12 +1,6 @@
 import { Text, TextArea } from 'native-base';
 import { useEffect, useRef, useState } from 'react';
-import {
-  Platform,
-  NativeModules,
-  View,
-  Button,
-  ScrollView
-} from 'react-native';
+import { Platform, NativeModules, View, Button, ScrollView } from 'react-native';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -16,6 +10,7 @@ import { bibleSetting, formatDate } from '../../../utils';
 import { BibleStep } from '../../../utils/define';
 import { defaultStorage } from '../../../utils/mmkv';
 import BackHeaderLayout from '../../layout/header/backHeader';
+import { KeyboardAvoidingView } from 'react-native';
 
 export default function NoteScreen() {
   const { color } = useBaseStyle();
@@ -32,7 +27,7 @@ export default function NoteScreen() {
   const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
 
   const mapState = (state: combineType) => ({
-    textState: state.bible as bibleTextType
+    textState: state.bible as bibleTextType,
   });
 
   const { textState } = useSelector(mapState);
@@ -40,14 +35,14 @@ export default function NoteScreen() {
   const sucMessage = () => {
     Toast.show({
       type: 'success',
-      text1: '말씀노트 저장에 성공했습니다.'
+      text1: '말씀노트 저장에 성공했습니다.',
     });
   };
 
   const errMessage = () => {
     Toast.show({
       type: 'error',
-      text1: '말씀노트 저장에 실패했습니다.'
+      text1: '말씀노트 저장에 실패했습니다.',
     });
   };
   const onSave = () => {
@@ -56,9 +51,7 @@ export default function NoteScreen() {
       bibleSetting.transaction((tx) => {
         const sqlQuery = `INSERT INTO bible_setting ('book', 'jang', 'bible', 'title', 'content', 'datetime', 'type') VALUES (${BOOK}, ${JANG},'${
           BibleStep[Number(BOOK) - 1].name
-        }', '${String(
-          textState.value.map(({ jul }: any) => jul)
-        )}','${text}','${today}', 3);`;
+        }', '${String(textState.value.map(({ jul }: any) => jul))}','${text}','${today}', 3);`;
 
         tx.executeSql(sqlQuery, []);
       });
@@ -83,49 +76,21 @@ export default function NoteScreen() {
   return (
     <>
       <BackHeaderLayout title="말씀노트 작성" />
-
-      <TextArea
-        autoCompleteType={'off'}
-        placeholder="내용입력"
-        borderWidth={0}
-        w="100%"
-        h="85%"
-        value={text}
-        onChangeText={(text) => setText(text)}
-        bg={color.white}
-      />
-      {/*       </ScrollView>
-       */}
-      <View>
-        <Button title="적 용" color={color.bible} />
-      </View>
-      {/* <BackHeaderLayout title="말씀노트" />
-
-      <KeyboardAvoidingView
-        behavior="padding"
-        keyboardVerticalOffset={statusBarHeight}
-      >
+      <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={statusBarHeight}>
         <TextArea
           autoCompleteType={'off'}
           placeholder="내용입력"
           borderWidth={0}
           w="100%"
-          h="80%"
+          h="85%"
           value={text}
           onChangeText={(text) => setText(text)}
           bg={color.white}
         />
-
-        <Button
-          bg={color.bible}
-          width={'100%'}
-          height={'60px'}
-          size={6}
-          
-        >
-          <Text style={{ color: color.white, fontSize: 24 }}>적 용</Text>
-        </Button>
-      </KeyboardAvoidingView> */}
+      </KeyboardAvoidingView>
+      <View>
+        <Button title="저 장" color={color.bible} onPress={onSave} />
+      </View>
     </>
   );
 }
