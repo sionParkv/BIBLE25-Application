@@ -15,6 +15,7 @@ import { useEffect, useState } from 'react';
 import dayjs from 'dayjs';
 import { defaultStorage } from '../../../../utils/mmkv';
 import { ScrollView } from 'react-native';
+import { Toast } from 'react-native-toast-message/lib/src/Toast';
 
 interface Props {
   readState: any;
@@ -83,6 +84,10 @@ export default function SettingSidePage({ readState }: Props) {
       );
 
       if (afterChecked) {
+        Toast.show({
+          type: 'error',
+          text1: '날짜를 확인해주세요'
+        });
         return;
       }
 
@@ -106,10 +111,14 @@ export default function SettingSidePage({ readState }: Props) {
       }
     } else {
       const beforeChecked = dayjs(date).isBefore(
-        convertDate('end').format('YYYY-MM-DD')
+        convertDate('start').format('YYYY-MM-DD')
       );
 
       if (beforeChecked) {
+        Toast.show({
+          type: 'error',
+          text1: '날짜를 확인해주세요'
+        });
         return;
       }
 
