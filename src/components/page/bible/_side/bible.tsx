@@ -10,6 +10,9 @@ import ContainerFlatList from '../../../section/containerFlatList';
 import Highlighter from 'react-native-highlight-words';
 import { defaultStorage } from '../../../../utils/mmkv';
 import { useIsFocused } from '@react-navigation/native';
+import { background } from 'native-base/lib/typescript/theme/styled-system';
+import Swipeable from 'react-native-gesture-handler/Swipeable';
+
 
 /**
  *
@@ -149,8 +152,18 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     );
   };
 
+  const renderLeftActions = (progress, dragX) => {
+    // console.log('test');
+    // const trans = dragX.interpolate({
+    //   inputRange: [0, 50, 100, 101],
+    //   outputRange: [-20, 0, 0, 1]
+    // });
+    return <></>;
+  };
+
   return (
     <>
+      {/* <Swipeable renderLeftActions={renderLeftActions}> */}
       <ContainerFlatList
         style={{ backgroundColor: fontStyle?.backgroundColor }}
         data={data}
@@ -159,6 +172,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
       />
+      {/* </Swipeable> */}
     </>
   );
 }

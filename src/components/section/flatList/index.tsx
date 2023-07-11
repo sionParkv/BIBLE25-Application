@@ -4,6 +4,7 @@ import { Text, ScrollView, FlatList } from 'react-native';
 import { useBaseStyle } from '../../../hooks';
 import { BibleStep } from '../../../utils/define';
 import { TouchableOpacity } from 'react-native';
+import { FlashList } from '@shopify/flash-list';
 
 interface Props {
   onPress: (index: number, active: number) => void;
@@ -101,12 +102,13 @@ export default function BibleFlatList({ onPress }: Props) {
   };
 
   return (
-    <FlatList
-      showsVerticalScrollIndicator={true}
-      showsHorizontalScrollIndicator={false}
+    <FlashList
+      // showsVerticalScrollIndicator={true}
+      // showsHorizontalScrollIndicator={false}
       data={bibleList}
-      keyExtractor={(item, index) => item + index}
+      // keyExtractor={(item, index) => item + index}
       renderItem={({ item, index }) => <ListItem item={item} index={index} />}
+      estimatedItemSize={20}
     />
   );
 }

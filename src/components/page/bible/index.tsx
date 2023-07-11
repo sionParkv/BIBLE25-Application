@@ -55,9 +55,6 @@ export default function BibleScreen() {
 
   const { sound, vector } = menuState.option;
   const bibleName = `${BibleStep[BOOK - 1].name} ${JANG}장`;
-
-  /* const { BOOK, JANG } = chapterState; */
-
   const dispatch = useDispatch();
 
   useEffect(() => {
