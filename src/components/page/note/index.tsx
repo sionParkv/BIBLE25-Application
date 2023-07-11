@@ -1,11 +1,11 @@
-import { Button, Text, TextArea } from 'native-base';
+import { Text, TextArea } from 'native-base';
 import { useEffect, useRef, useState } from 'react';
 import {
-  KeyboardAvoidingView,
   Platform,
   NativeModules,
-  Dimensions,
-  View
+  View,
+  Button,
+  ScrollView
 } from 'react-native';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import { useDispatch, useSelector } from 'react-redux';
@@ -82,7 +82,24 @@ export default function NoteScreen() {
 
   return (
     <>
-      <BackHeaderLayout title="말씀노트" />
+      <BackHeaderLayout title="말씀노트 작성" />
+
+      <TextArea
+        autoCompleteType={'off'}
+        placeholder="내용입력"
+        borderWidth={0}
+        w="100%"
+        h="85%"
+        value={text}
+        onChangeText={(text) => setText(text)}
+        bg={color.white}
+      />
+      {/*       </ScrollView>
+       */}
+      <View>
+        <Button title="적 용" color={color.bible} />
+      </View>
+      {/* <BackHeaderLayout title="말씀노트" />
 
       <KeyboardAvoidingView
         behavior="padding"
@@ -93,25 +110,22 @@ export default function NoteScreen() {
           placeholder="내용입력"
           borderWidth={0}
           w="100%"
-          h={Dimensions.get('window').height - 120}
-          minH={200}
+          h="80%"
           value={text}
           onChangeText={(text) => setText(text)}
           bg={color.white}
         />
 
-        <View>
-          <Button
-            bg={color.bible}
-            width={'100%'}
-            height={'60px'}
-            size={6}
-            onPress={onSave}
-          >
-            <Text style={{ color: color.white, fontSize: 24 }}>적용</Text>
-          </Button>
-        </View>
-      </KeyboardAvoidingView>
+        <Button
+          bg={color.bible}
+          width={'100%'}
+          height={'60px'}
+          size={6}
+          
+        >
+          <Text style={{ color: color.white, fontSize: 24 }}>적 용</Text>
+        </Button>
+      </KeyboardAvoidingView> */}
     </>
   );
 }

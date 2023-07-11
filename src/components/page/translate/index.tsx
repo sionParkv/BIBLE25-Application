@@ -1,7 +1,7 @@
 import { useIsFocused } from '@react-navigation/native';
-import { Button, Checkbox } from 'native-base';
+import { Checkbox } from 'native-base';
 import { useEffect, useState } from 'react';
-import { View, ScrollView, Text } from 'react-native';
+import { View, ScrollView, Text, Button } from 'react-native';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { defaultStorage } from '../../../utils/mmkv';
 import BackHeaderLayout from '../../layout/header/backHeader';
@@ -117,15 +117,7 @@ export default function TranslateScreen() {
       </ScrollView>
 
       <View>
-        <Button
-          bg={color.bible}
-          width={'100%'}
-          height={'60px'}
-          size={6}
-          onPress={onPress}
-        >
-          <Text style={{ color: color.white, fontSize: 24 }}>적 용</Text>
-        </Button>
+        <Button title="적 용" color={color.bible} />
       </View>
     </>
   );
