@@ -10,28 +10,23 @@ import { defaultStorage } from '../../../utils/mmkv';
 
 export default function ChapterScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
-  const [selectBook, setSelectBook] = useState<number>(0);
-
   const { color } = useBaseStyle();
+  const BOOK = defaultStorage.getNumber('bible_book');
 
   const onPressBook = (index: number, active: number) => {
-    setSelectBook(index);
     setMenuIndex(active);
     defaultStorage.set('bible_book', index + 1);
   };
 
-  const menuObject = [
-    <BibleFlatList onPress={onPressBook} />,
-    <NumberList
-      count={BibleStep[selectBook].count}
-      bookNumber={selectBook + 1}
-      setActive={setMenuIndex}
-    />
-  ];
+  const pressBible = () => {
+    setMenuIndex(0);
+  };
+
+  const pressJang = () => {
+    setMenuIndex(1);
+  };
 
   // ! 뒤로 가기 즉 캔슬 할 때 index 0 으로 수정 필요
-
-  const BOOK = defaultStorage.getNumber('bible_book');
 
   return (
     <>
@@ -39,32 +34,41 @@ export default function ChapterScreen() {
       <HStack alignItems="center">
         <Button
           w={`50%`}
-          borderRadius={'none'}
-          fontWeight={900}
-          bg={color.white}
-          fontSize={13}
+          fontWeight={100}
+          _pressed={{ bg: color.white }}
+          bg={
+            menuIndex === 0
+              ? `${color.bible}:alpha.0`
+              : `${color.white}:alpha.0`
+          }
+          onPress={() => pressBible()}
         >
           <Text
             style={{
-              color: menuIndex === 0 ? color.bible : color.black
+              color: menuIndex === 0 ? color.white : color.gray1
             }}
-            fontSize={13}
+            fontSize={16}
+            fontWeight={100}
           >
             성경
           </Text>
         </Button>
         <Button
           w={`50%`}
-          borderRadius={'none'}
-          fontWeight={900}
-          bg={color.white}
-          fontSize={13}
+          _pressed={{ bg: color.white }}
+          bg={
+            menuIndex === 1
+              ? `${color.bible}:alpha.0`
+              : `${color.white}:alpha.0`
+          }
+          onPress={() => pressJang()}
         >
           <Text
             style={{
-              color: menuIndex === 1 ? color.bible : color.black
+              color: menuIndex === 1 ? color.white : color.gray1
             }}
-            fontSize={13}
+            fontSize={16}
+            fontWeight={100}
           >
             장
           </Text>
@@ -80,7 +84,7 @@ export default function ChapterScreen() {
         {menuIndex === 0 && <BibleFlatList onPress={onPressBook} />}
         {menuIndex === 1 && BOOK && (
           <NumberList
-            count={BibleStep[selectBook].count}
+            count={BibleStep[BOOK - 1].count}
             bookNumber={BOOK}
             setActive={setMenuIndex}
           />

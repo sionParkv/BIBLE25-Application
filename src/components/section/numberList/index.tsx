@@ -18,14 +18,12 @@ function NumberList({ count, bookNumber, setActive }: Props) {
   const { navigation, route } = useNativeNavigation();
 
   const onPressJang = (index: number) => {
+    defaultStorage.set('bible_book', bookNumber);
     defaultStorage.set('bible_jang', index);
-    // dispatch(indexSlice.actions.change({ BOOK: bookNumber, JANG: index }));
-    navigation.navigate('BibleScreen', {});
     setActive(0);
     dispatch(bibleTextSlice.actions.reset());
+    navigation.navigate('BibleScreen', {});
   };
-
-  console.log(count);
 
   return (
     <ScrollView>
