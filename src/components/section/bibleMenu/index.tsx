@@ -32,9 +32,13 @@ export default function BibleMenu() {
     const change = { [params]: !datas[params] };
     const result = { ...datas, ...change };
 
+    console.log(params);
+
     if (params === 'setting') {
       dispatch(menuSlice.actions.change({ option: result }));
       navigation.navigate('SettingScreen', {});
+    } else if (params === 'sound') {
+      dispatch(menuSlice.actions.change({ option: result }));
     } else {
       if (isEmpty(bibleTextState.value)) {
         onOpen();

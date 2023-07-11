@@ -1,30 +1,24 @@
 import { Box, Button, HStack, StatusBar, Text, VStack } from 'native-base';
 
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
-import VerseListBtn from '../../section/verseListBtn';
 import BibleMenu from '../../section/bibleMenu';
 import { memo } from 'react';
 import { useDispatch } from 'react-redux';
 import { gFontTitle } from '../../../constant/global';
 import { View } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import { convertRemToAbsolute } from 'native-base/lib/typescript/theme/v33x-theme/tools';
-import { background } from 'native-base/lib/typescript/theme/styled-system';
 
 interface Props {
   name: string;
   darkmode: boolean;
 }
-export default memo(SectionBibleHeaderLayout);
 
 function SectionBibleHeaderLayout({ name, darkmode }: Props) {
   const { color } = useBaseStyle();
-  const { navigation, route } = useNativeNavigation();
-  const dispatch = useDispatch();
 
-  const onToggle = () => {
-    navigation.toggleDrawer();
-  };
+  const { navigation, route } = useNativeNavigation();
+
+  const dispatch = useDispatch();
 
   const onGoBack = () => {
     console.log('goback');
@@ -40,6 +34,7 @@ function SectionBibleHeaderLayout({ name, darkmode }: Props) {
   };
 
   const titleFontSize = name.length > 8 ? 14 : 18;
+
   return (
     <>
       <View
@@ -49,7 +44,7 @@ function SectionBibleHeaderLayout({ name, darkmode }: Props) {
           justifyContent: 'space-between',
           width: '100%',
           backgroundColor: color.white,
-          alignItems: 'center',
+          alignItems: 'center'
         }}
       >
         <Icon
@@ -62,7 +57,7 @@ function SectionBibleHeaderLayout({ name, darkmode }: Props) {
         <Text
           marginLeft={-4}
           style={{
-            color: darkmode ? color.white : color.black,
+            color: darkmode ? color.white : color.black
           }}
           fontSize={titleFontSize}
           fontFamily={gFontTitle}
@@ -72,7 +67,13 @@ function SectionBibleHeaderLayout({ name, darkmode }: Props) {
         >
           {name}
         </Text>
-        <Button bg={color.status} size={0} w={'65px'} h={8} onPress={onNavigate}>
+        <Button
+          bg={color.status}
+          size={0}
+          w={'65px'}
+          h={8}
+          onPress={onNavigate}
+        >
           <Text fontSize={14}>개역개정</Text>
         </Button>
         <BibleMenu />
@@ -80,3 +81,4 @@ function SectionBibleHeaderLayout({ name, darkmode }: Props) {
     </>
   );
 }
+export default memo(SectionBibleHeaderLayout);

@@ -153,7 +153,6 @@ export default function BibleScreen() {
         return <QaSubPage />;
       case 5:
         return <PhotoSubPage />;
-
       default:
         return <></>;
     }
