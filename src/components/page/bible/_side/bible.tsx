@@ -10,19 +10,16 @@ import ContainerFlatList from '../../../section/containerFlatList';
 import Highlighter from 'react-native-highlight-words';
 import { defaultStorage } from '../../../../utils/mmkv';
 import { useIsFocused } from '@react-navigation/native';
-import { WithLocalSvg } from 'react-native-svg';
 import FloatingButton from '../../../section/floating';
 /**
  *
  * @link 성경 화면
  *
  */
-
 interface PropsType {
   jul: number;
   content: string;
 }
-
 function BibleSubPage({ BOOK, JANG, markData }: any) {
   const dispatch = useDispatch();
   const [data, setData] = useState<{ content: string; jul: number }[]>([]);
@@ -160,7 +157,9 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
         showsHorizontalScrollIndicator={false}
       />
 
-      <FloatingButton />
+      {textState.value.length !== 0 && (
+        <FloatingButton count={textState.value.length} />
+      )}
     </>
   );
 }

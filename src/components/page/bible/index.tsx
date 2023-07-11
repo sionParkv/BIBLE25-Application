@@ -142,7 +142,7 @@ export default function BibleScreen() {
   const MenusRenderComponent = useCallback(() => {
     switch (menuIndex) {
       case 0:
-        return <BibleSubPage {...{ BOOK, JANG, markData, scrollRef }} />;
+        return <BibleSubPage {...{ BOOK, JANG, markData }} />;
       case 1:
         return <StudySubPage />;
       case 2:

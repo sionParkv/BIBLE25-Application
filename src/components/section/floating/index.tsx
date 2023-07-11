@@ -1,24 +1,57 @@
 import { IconButton } from 'native-base';
-import { Dimensions } from 'react-native';
+import { memo, useEffect, useRef, useState } from 'react';
+import { Animated, Dimensions } from 'react-native';
 import { WithLocalSvg } from 'react-native-svg';
-import { useBaseStyle } from '../../../hooks';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 
-export default function FloatingButton() {
+interface Props {
+  count: number;
+}
+
+function FloatingButton({ count }: Props) {
   const { color, opacity } = useBaseStyle();
+  const { navigation } = useNativeNavigation();
+
+  const onNavigation = () => {
+    navigation.navigate('NoteScreen', {});
+  };
+
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const animationRef = useRef<any>(null);
+
+  useEffect(() => {
+    if (count) {
+      animationRef.current = Animated.timing(fadeAnim, {
+        toValue: 100,
+        duration: 5000,
+        useNativeDriver: true
+      });
+
+      animationRef.current.start();
+    } else {
+      if (animationRef.current) {
+        animationRef.current.stop();
+      }
+      Animated.timing(fadeAnim, {
+        toValue: 0,
+        duration: 0,
+        useNativeDriver: true
+      }).start();
+    }
+  }, [count, fadeAnim]);
 
   return (
-    <>
+    <Animated.View style={[{ opacity: fadeAnim, position: 'absolute' }]}>
       <IconButton
         m={'8px'}
         borderRadius="full"
         bg={color.bible}
         variant="solid"
         p="3"
-        ref={(ref) => console.log(ref)}
         opacity={opacity[80]}
-        position={'absolute'}
         left={Dimensions.get('window').width - 90}
         top={Dimensions.get('window').height - 180}
+        onPress={onNavigation}
         icon={
           <WithLocalSvg
             width={30}
@@ -27,6 +60,8 @@ export default function FloatingButton() {
           />
         }
       />
-    </>
+    </Animated.View>
   );
 }
+
+export default memo(FloatingButton);

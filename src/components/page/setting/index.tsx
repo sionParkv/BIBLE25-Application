@@ -328,10 +328,7 @@ export default function SettingScreen() {
 
           <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
             <TouchableOpacity
-              onPress={() =>
-                // navigation.navigate('MenuListScreen', { name: '말씀노트' })
-                navigation.navigate('MalSumNoteScreen', {})
-              }
+              onPress={() => navigation.navigate('MalSumNoteScreen', {})}
             >
               <HStack>
                 <Box

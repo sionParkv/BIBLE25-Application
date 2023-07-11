@@ -24,8 +24,7 @@ import MalSumNoteDetailScreen from '../components/page/malsumnotedetail';
 
 import BookMarkDetailScreen from '../components/page/bookmarkdetail';
 import LightPenDetailScreen from '../components/page/lightpendetail';
-
-
+import NoteScreen from '../components/page/note';
 
 export const route = [
   {
@@ -119,7 +118,6 @@ export const route = [
   {
     name: 'MalSumNoteDetailScreen',
     component: MalSumNoteDetailScreen
-
   },
   {
     name: 'BookMarkDetailScreen',
@@ -128,6 +126,9 @@ export const route = [
   {
     name: 'LightPenDetailScreen',
     component: LightPenDetailScreen
-
+  },
+  {
+    name: 'NoteScreen',
+    component: NoteScreen
   }
 ];

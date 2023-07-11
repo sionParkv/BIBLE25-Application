@@ -12,10 +12,8 @@ import {
 import { useSelector } from 'react-redux';
 import PageBar from '../pagebar';
 import { defaultStorage } from '../../../utils/mmkv';
-import { IconButton } from 'native-base';
-import { WithLocalSvg } from 'react-native-svg';
+
 import { useBaseStyle } from '../../../hooks';
-import FloatingButton from '../floating';
 
 interface Props extends FlatListProps<any> {
   style?: StyleProp<ViewStyle>;
