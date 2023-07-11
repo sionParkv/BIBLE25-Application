@@ -7,7 +7,7 @@ import CoreSubPage from './_side/core';
 import ContemplationSubPage from './_side/contem';
 import QaSubPage from './_side/qa';
 import PhotoSubPage from './_side/photo';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch, useSelector, shallowEqual } from 'react-redux';
 import PlayFooterLayout from '../../layout/footer/playFooter';
 import { bibleTextSlice, menuSlice } from '../../../provider/redux/slice';
 import NoteModal from '../../modal/note';
@@ -39,12 +39,10 @@ export default function BibleScreen() {
 
   const mapState = (state: combineType) => ({
     menuState: state.menu as menuStateType,
-    // chapterState: state.index as indexStateType,
     textState: state.bible as bibleTextType
-    //chapterState: state.index as indexStateType,
   });
 
-  const { menuState, textState } = useSelector(mapState);
+  const { menuState, textState } = useSelector(mapState, shallowEqual);
 
   const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
   const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
@@ -159,7 +157,7 @@ export default function BibleScreen() {
       default:
         return <></>;
     }
-  }, [menuIndex, BOOK, JANG, markData, scrollRef]);
+  }, [menuIndex, BOOK, JANG, markData]);
 
   return (
     <>
@@ -204,12 +202,6 @@ export default function BibleScreen() {
         onPress={vector ? onVectorPress : onMenuPress}
       />
       <MenusRenderComponent />
-      {/* {menuIndex === 0 && <BibleSubPage {...{ BOOK, JANG, markData, scrollRef }} />}
-      {menuIndex === 1 && <StudySubPage />}
-      {menuIndex === 2 && <CoreSubPage />}
-      {menuIndex === 3 && <ContemplationSubPage />}
-      {menuIndex === 4 && <QaSubPage />}
-      {menuIndex === 5 && <PhotoSubPage />} */}
 
       <PlayFooterLayout {...{ schecked: sound }} />
       {!sound && <FooterLayout />}
