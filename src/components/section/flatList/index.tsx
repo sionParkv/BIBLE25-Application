@@ -1,10 +1,11 @@
 //import { Box, HStack, Text, ScrollView } from 'native-base';
 
-import { Text, ScrollView, FlatList } from 'react-native';
+import { Text, ScrollView, FlatList, View, StyleSheet } from 'react-native';
 import { useBaseStyle } from '../../../hooks';
 import { BibleStep } from '../../../utils/define';
 import { TouchableOpacity } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
+import { color } from '../../../utils';
 
 interface Props {
   onPress: (index: number, active: number) => void;
@@ -85,19 +86,24 @@ export const bibleList = [
 export default function BibleFlatList({ onPress }: Props) {
   const { color } = useBaseStyle();
 
+  const Separator = () => <View style={styles.separator} />;
+
   const ListItem = ({ item, index }: { item: any; index: any }) => {
     return (
-      <TouchableOpacity onPress={() => onPress(index, 1)}>
-        <Text
-          style={{
-            fontSize: 24,
-            borderWidth: 1,
-            borderColor: color.status
-          }}
-        >
-          {item}
-        </Text>
-      </TouchableOpacity>
+      <>
+        <View style={{ padding: 8 }}>
+          <TouchableOpacity onPress={() => onPress(index, 1)}>
+            <Text
+              style={{
+                fontSize: 20
+              }}
+            >
+              {item}
+            </Text>
+          </TouchableOpacity>
+        </View>
+        <Separator />
+      </>
     );
   };
 
@@ -112,3 +118,13 @@ export default function BibleFlatList({ onPress }: Props) {
     />
   );
 }
+
+const styles = StyleSheet.create({
+  separator: {
+    height: 0.4,
+    backgroundColor: color.gray9,
+    paddingHorizontal: 0
+    // marginHorizontal: 5,
+    // marginBottom: 15
+  }
+});
