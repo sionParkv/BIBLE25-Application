@@ -71,9 +71,7 @@ export default function LightPenScreen() {
   const NotfoundComponent = () => {
     return (
       <Center marginTop={12}>
-        <Text
-          color={color.gray8}
-        >{`저장된 ${route.params?.name}가 없습니다.`}</Text>
+        <Text color={color.gray8}>{`저장된 형광펜이 없습니다.`}</Text>
       </Center>
     );
   };
