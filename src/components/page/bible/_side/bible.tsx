@@ -1,22 +1,20 @@
-import { Text, View } from 'native-base';
+import { IconButton, Text, View } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { BibleNewDB, fetchSql } from '../../../../utils';
-import { memo, useEffect, useState } from 'react';
-import { TouchableOpacity } from 'react-native';
+import { memo, useEffect, useRef, useState } from 'react';
+import { TouchableOpacity, Dimensions, Animated } from 'react-native';
 import { bibleTextSlice } from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 import ContainerFlatList from '../../../section/containerFlatList';
 import Highlighter from 'react-native-highlight-words';
 import { defaultStorage } from '../../../../utils/mmkv';
 import { useIsFocused } from '@react-navigation/native';
-import { background } from 'native-base/lib/typescript/theme/styled-system';
-import Swipeable from 'react-native-gesture-handler/Swipeable';
-
-
+import { WithLocalSvg } from 'react-native-svg';
+import FloatingButton from '../../../section/floating';
 /**
  *
- * 성경 화면
+ * @link 성경 화면
  *
  */
 
@@ -26,12 +24,11 @@ interface PropsType {
 }
 
 function BibleSubPage({ BOOK, JANG, markData }: any) {
-  const { color } = useBaseStyle();
   const dispatch = useDispatch();
   const [data, setData] = useState<{ content: string; jul: number }[]>([]);
   const { route } = useNativeNavigation();
 
-  console.log(BOOK, JANG, markData);
+  const { color, opacity } = useBaseStyle();
 
   const mapState = (state: combineType) => ({
     textState: state.bible as bibleTextType
@@ -152,18 +149,8 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     );
   };
 
-  const renderLeftActions = (progress, dragX) => {
-    // console.log('test');
-    // const trans = dragX.interpolate({
-    //   inputRange: [0, 50, 100, 101],
-    //   outputRange: [-20, 0, 0, 1]
-    // });
-    return <></>;
-  };
-
   return (
     <>
-      {/* <Swipeable renderLeftActions={renderLeftActions}> */}
       <ContainerFlatList
         style={{ backgroundColor: fontStyle?.backgroundColor }}
         data={data}
@@ -172,7 +159,8 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
       />
-      {/* </Swipeable> */}
+
+      <FloatingButton />
     </>
   );
 }

@@ -10,7 +10,6 @@ interface Props {
 }
 function BibleList({ vector, menuIndex, onPress }: Props) {
   const { color } = useBaseStyle();
-  console.log(vector);
   const list = vector
     ? ['공유', '복사', '북마크', '형광펜', '취소']
     : ['성경', '스터디', '핵심', '묵상', 'QA', '포토'];
@@ -37,7 +36,7 @@ function BibleList({ vector, menuIndex, onPress }: Props) {
                   : color.black
                 : index === menuIndex
                 ? color.bible
-                : color.black,
+                : color.black
             }}
             fontFamily={gFontTitle}
             fontSize={13}

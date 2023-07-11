@@ -157,7 +157,7 @@ export default function BibleScreen() {
         return <></>;
     }
   }, [menuIndex, BOOK, JANG, markData]);
-
+  /* 어제 작업  */
   return (
     <>
       {Alert}
@@ -188,6 +188,7 @@ export default function BibleScreen() {
           verseName: bibleName
         }}
       />
+
       <SectionBibleHeaderLayout
         {...{
           name: bibleName,
@@ -200,6 +201,7 @@ export default function BibleScreen() {
         menuIndex={menuIndex}
         onPress={vector ? onVectorPress : onMenuPress}
       />
+
       <MenusRenderComponent />
 
       <PlayFooterLayout {...{ schecked: sound }} />
