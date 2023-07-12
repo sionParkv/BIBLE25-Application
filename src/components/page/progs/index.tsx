@@ -2,15 +2,27 @@ import { Box, HStack, Progress, VStack, Text } from 'native-base';
 import FooterLayout from '../../layout/footer/footer';
 import BibleBackHeaderLayout from '../../layout/header/backHeader';
 import { useBaseStyle } from '../../../hooks';
+import { ScrollView } from 'react-native';
+import useSWR from 'swr';
+import { bibleSetting, fetchSql } from '../../../utils';
 
 export default function ProgressScreen() {
   const { color } = useBaseStyle();
 
+  const selectSql = `SELECT * FROM 'reading_table'`;
+
+  const fetcher = async (url: string) => {
+    const data = await fetchSql(bibleSetting, url, []);
+
+    return data;
+  };
+
+  const { data } = useSWR(selectSql, fetcher);
+
   return (
     <>
       <BibleBackHeaderLayout title={'진도현황'} />
-
-      <Box bg={color.white} height={'80%'}>
+      <ScrollView style={{ backgroundColor: color.white }}>
         <VStack
           h={'90px'}
           borderBottomColor={color.status}
@@ -19,7 +31,7 @@ export default function ProgressScreen() {
           <HStack>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                경과일수 3/100
+                경과일수 3/39
               </Text>
               <Progress
                 _filledTrack={{
@@ -57,7 +69,7 @@ export default function ProgressScreen() {
           <HStack>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                구약성경 3/100
+                구약성경 0/39
               </Text>
               <Progress
                 _filledTrack={{
@@ -95,7 +107,7 @@ export default function ProgressScreen() {
           <HStack>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                신약성경 3/100
+                신약성경 0/27
               </Text>
               <Progress
                 _filledTrack={{
@@ -125,7 +137,8 @@ export default function ProgressScreen() {
             </Box>
           </HStack>
         </VStack>
-      </Box>
+        {/*  </Box> */}
+      </ScrollView>
       <FooterLayout />
     </>
   );
