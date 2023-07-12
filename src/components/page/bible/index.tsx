@@ -205,7 +205,7 @@ export default function BibleScreen() {
         <OtherPage uri={MenusRenderIndex()} />
       )}
 
-      <PlayFooterLayout {...{ schecked: sound }} />
+      {sound && <PlayFooterLayout onTrigger={handleUpdateData} />}
       {!sound && <FooterLayout />}
     </>
   );
