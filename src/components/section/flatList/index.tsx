@@ -95,7 +95,10 @@ export default function BibleFlatList({ onPress }: Props) {
           <TouchableOpacity onPress={() => onPress(index, 1)}>
             <Text
               style={{
-                fontSize: 20
+                fontSize: 20,
+                color: 'black',
+                fontWeight: '700',
+                padding: 3
               }}
             >
               {item}
