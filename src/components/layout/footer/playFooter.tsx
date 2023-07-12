@@ -1,11 +1,5 @@
 import { Box, Button, Slider, Text, VStack } from 'native-base';
-import {
-  useBaseStyle,
-
-  useNativeNavigation,
-  useSwrFetcher
-
-} from '../../../hooks';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import FontAwesomeIcons from 'react-native-vector-icons/FontAwesome';
 import { memo, useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -85,10 +79,7 @@ export const bibleAudioList = [
   '2Jo',
   '3Jo',
   'Jud',
-  'Rev',
-  '',
-  '',
-  ''
+  'Rev'
 ];
 
 function useSetupPlayer() {
@@ -117,11 +108,11 @@ interface Props {
 const getAudioName = (book: number, jang: number) => {
   return bibleAudioList[book - 1] + jang.toString().padStart(3, '0') + '.mp3';
 };
+console.log(getAudioName(1, 1));
 
 function PlayFooterLayout({ onTrigger }: Props) {
   const { color } = useBaseStyle();
 
-  const trackName = 'bible';
   const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
   const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
 
@@ -129,52 +120,35 @@ function PlayFooterLayout({ onTrigger }: Props) {
   const [currentTime, setCurrentTime] = useState(0);
   const [totalDuration, setTotalDuration] = useState(0);
   const [soundSpeed, setSoundSpeed] = useState(1);
-  const url = getAudioName(BOOK, JANG);
+  const url = gAudioMainUrl + getAudioName(BOOK, JANG);
   const [audioUrl, setAudioUrl] = useState(url);
 
-  // const track = useActiveTrack();
-  // const isPlayerReady = useSetupPlayer();
-
-  const [isloading, setIsLoading] = useState<boolean>(false);
   const { navigation, route } = useNativeNavigation();
-  const [go, setGo] = useState(false);
+
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
 
   useEffect(() => {
-    // function deepLinkHandler(data: { url: string }) {
-    //   console.log('deepLinkHandler', data.url);
-    // }
-    // This event will be fired when the app is already open and the notification is clicked
-    // const subscription = Linking.addEventListener('url', deepLinkHandler);
-    // // When you launch the closed app from the notification or any other link
-    // Linking.getInitialURL().then((data?.name) => console.log('getInitialURL', data?.name));
-    // return () => {
-    //   subscription.remove();
-    // };
-    TrackPlayer.setupPlayer({});
-  }, []);
+    const soundUrl = `${gAudioMainUrl}${bibleAudioList[BOOK - 1]}${String(
+      JANG
+    ).padStart(3, '0')}.mp3`;
+
+    if (BOOK || JANG) {
+      
+      TrackPlayer.setupPlayer().then(() => {
+        TrackPlayer.add([
+          {
+            id: 'track1',
+            url: soundUrl
+          }
+        ]);
+      });
+    }
+  }, [BOOK, JANG]);
 
   const playSound = (url: string) => {
-    console.log(url);
-    // TrackPlayer.setupPlayer({}).then(() => {
-    //   TrackPlayer.remove(0);
-    //   TrackPlayer.add({
-    //     id: trackName,
-    //     url
-    //   });
-    //   TrackPlayer.play();
-    // });
-
-    TrackPlayer.setQueue([]);
-    TrackPlayer.add({
-      id: trackName,
-      url
-    });
     TrackPlayer.play();
     setIsPlaying(true);
-
-    //const position = await TrackPlayer.getPosition();
   };
 
   //최재익 확인 요청 하세요.
@@ -216,10 +190,13 @@ function PlayFooterLayout({ onTrigger }: Props) {
     //sound?.play();
   };
 
-  const callMutation = (book: number, jang: number) => {
+  /*   const callMutation = (book: number, jang: number) => {
     const url = gAudioMainUrl + getAudioName(book, jang);
+
+    console.log(url);
+
     setAudioUrl(url);
-  };
+  }; */
 
   const onPressforward = async (jang: number) => {
     const curJang = jang - 1;
@@ -229,11 +206,11 @@ function PlayFooterLayout({ onTrigger }: Props) {
         const curBook = BOOK + 1;
         defaultStorage.set('bible_book', curBook);
         defaultStorage.set('bible_jang', BibleStep[BOOK - 2].count);
-        callMutation(curBook, BibleStep[BOOK - 2].count);
+        /* callMutation(curBook, BibleStep[BOOK - 2].count); */
       }
     } else {
       defaultStorage.set('bible_jang', curJang);
-      callMutation(BOOK, curJang);
+      /* callMutation(BOOK, curJang); */
     }
     onTrigger();
     playSound(audioUrl);
@@ -250,11 +227,11 @@ function PlayFooterLayout({ onTrigger }: Props) {
         const curBook = BOOK + 1;
         defaultStorage.set('bible_book', curBook);
         defaultStorage.set('bible_jang', 1);
-        callMutation(curBook, 1);
+        /*  callMutation(curBook, 1); */
       }
     } else {
       defaultStorage.set('bible_jang', curJang);
-      callMutation(BOOK, curJang);
+      /*  callMutation(BOOK, curJang); */
     }
     playSound(audioUrl);
     onTrigger();

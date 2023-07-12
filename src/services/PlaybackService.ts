@@ -1,7 +1,4 @@
-import TrackPlayer, {
-  Event,
-  PlaybackStateEvent
-} from 'react-native-track-player';
+import TrackPlayer, { Event } from 'react-native-track-player';
 
 export async function PlaybackService() {
   TrackPlayer.addEventListener(Event.RemotePause, () => {
@@ -41,10 +38,6 @@ export async function PlaybackService() {
 
   TrackPlayer.addEventListener(Event.RemoteDuck, async (event) => {
     console.log('Event.RemoteDuck', event);
-  });
-
-  TrackPlayer.addEventListener(Event.PlaybackQueueEnded, (event) => {
-    console.log('Event.PlaybackQueueEnded', event);
   });
 
   TrackPlayer.addEventListener(Event.PlaybackActiveTrackChanged, (event) => {
