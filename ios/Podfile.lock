@@ -351,9 +351,9 @@ PODS:
     - React-Core
   - react-native-sqlite-storage (6.0.1):
     - React-Core
-  - react-native-track-player (3.2.0):
+  - react-native-track-player (3.2.0-af9003b72394ebac2608965b8467623291d96b3d):
     - React-Core
-    - SwiftAudioEx (= 0.15.3)
+    - SwiftAudioEx (= 1.0.0-rc.4)
   - react-native-version-check (3.4.7):
     - React-Core
   - react-native-webview (13.2.2):
@@ -514,7 +514,7 @@ PODS:
   - SDWebImageWebPCoder (0.8.5):
     - libwebp (~> 1.0)
     - SDWebImage/Core (~> 5.10)
-  - SwiftAudioEx (0.15.3)
+  - SwiftAudioEx (1.0.0-rc.4)
   - Yoga (1.14.0)
 
 DEPENDENCIES:
@@ -762,7 +762,7 @@ SPEC CHECKSUMS:
   react-native-safe-area-context: b8979f5eda6ed5903d4dbc885be3846ea3daa753
   react-native-splash-screen: 4312f786b13a81b5169ef346d76d33bc0c6dc457
   react-native-sqlite-storage: f6d515e1c446d1e6d026aa5352908a25d4de3261
-  react-native-track-player: 0c26d981b5097910486cbbeb6d8f5352d41be069
+  react-native-track-player: 616df3a0e48a82100443f065ab5c695c5342ea61
   react-native-version-check: 6cd36aad4e30b8e3216747e3b4ddeb09e0647af8
   react-native-webview: b8ec89966713985111a14d6e4bf98d8b54bced0d
   React-perflogger: d21f182895de9d1b077f8a3cd00011095c8c9100
@@ -794,7 +794,7 @@ SPEC CHECKSUMS:
   RNVectorIcons: fcc2f6cb32f5735b586e66d14103a74ce6ad61f8
   SDWebImage: a7f831e1a65eb5e285e3fb046a23fcfbf08e696d
   SDWebImageWebPCoder: 908b83b6adda48effe7667cd2b7f78c897e5111d
-  SwiftAudioEx: 83eabba2940924fc1c0d5cb0896049921365229c
+  SwiftAudioEx: f7f6dcce121133b6858012eec9a9ff4b1876f930
   Yoga: 065f0b74dba4832d6e328238de46eb72c5de9556
 
 PODFILE CHECKSUM: ed359617282d9bc2c03ad82f7aaa42d7dcca5268

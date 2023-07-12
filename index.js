@@ -6,6 +6,8 @@ import { AppRegistry, Platform } from 'react-native';
 import App from './App';
 import appName from './app.json';
 import { FbBackgrdMsgHandler } from './src/utils/firebase';
+import TrackPlayer from 'react-native-track-player';
+import { PlaybackService } from './src/services';
 
 function HeadlessCheck({ isHeadless }) {
   if (isHeadless) {
@@ -16,4 +18,7 @@ function HeadlessCheck({ isHeadless }) {
 }
 
 AppRegistry.registerComponent(appName[Platform.OS].name, () => HeadlessCheck);
-AppRegistry.registerHeadlessTask(appName[Platform.OS].name, () => FbBackgrdMsgHandler());
+AppRegistry.registerHeadlessTask(appName[Platform.OS].name, () =>
+  FbBackgrdMsgHandler()
+);
+TrackPlayer.registerPlaybackService(() => PlaybackService);
