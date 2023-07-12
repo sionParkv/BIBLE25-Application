@@ -199,6 +199,7 @@ function PlayFooterLayout({ onTrigger }: Props) {
     }
     onTrigger();
     setAutoPlay(true);
+    setIsPlaying(false);
   };
 
   const onPressNext = (jang: number) => {
@@ -217,6 +218,7 @@ function PlayFooterLayout({ onTrigger }: Props) {
     }
     onTrigger();
     setAutoPlay(true);
+    setIsPlaying(false);
   };
 
   const onSliderValueChanged = async (value: any) => {
