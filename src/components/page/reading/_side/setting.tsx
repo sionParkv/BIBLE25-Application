@@ -58,6 +58,7 @@ export default function SettingSidePage({ readState }: Props) {
 
   const s2Day = () => {
     const nowDate = dayjs(new Date());
+    // 날짜 편차 === number
     const result = dayjs(nowDate).diff(convertDate('start'), 'day');
 
     if (result >= 0) {
@@ -70,10 +71,16 @@ export default function SettingSidePage({ readState }: Props) {
   const lapseDif = () => {
     const result = (s2Day() / s1Day()) * 100;
 
-    return result.toFixed(1);
+    /*     console.group('start');
+    console.log(s1Day(), '1');
+    console.log(s2Day(), '2');
+    console.groupEnd(); */
+    return result ? result.toFixed(1) : 0;
   };
+
   const sturdyDif = () => {
     const result = (readState.length / 1189) * 100;
+
     return result.toFixed(1);
   };
 
@@ -111,7 +118,7 @@ export default function SettingSidePage({ readState }: Props) {
       }
     } else {
       const beforeChecked = dayjs(date).isBefore(
-        convertDate('start').format('YYYY-MM-DD')
+        dayjs(new Date()).format('YYYY-MM-DD')
       );
 
       if (beforeChecked) {
