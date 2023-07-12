@@ -134,7 +134,6 @@ function PlayFooterLayout({ onTrigger }: Props) {
     ).padStart(3, '0')}.mp3`;
 
     if (BOOK || JANG) {
-      
       TrackPlayer.setupPlayer().then(() => {
         TrackPlayer.add([
           {
