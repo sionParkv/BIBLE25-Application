@@ -28,7 +28,7 @@ export const bibleSetting = SQLite.openDatabase(
   errorLog
 );
 
-export const createSqls = [
+/* export const createSqls = [
   fetchSql(
     bibleSetting,
     'CREATE TABLE reading_table ( book INTEGER, jang INTEGER, read TEXT ,time TEXT)',
@@ -39,7 +39,7 @@ export const createSqls = [
     'CREATE TABLE "bible_setting" ( "id" integer PRIMARY KEY AUTOINCREMENT, "book" integer, "jang" integer, "jul" INTEGER , bible varchar(256) , title varchar(150), content varchar(150), "datetime" varchar(30), "color" varchar(6) ,"type" INTEGER)',
     []
   )
-];
+]; */
 
 export const defineSQL = (
   columns: string | string[],
