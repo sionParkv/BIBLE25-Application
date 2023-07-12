@@ -1,20 +1,17 @@
 import { Box, Button, Slider, Text, VStack } from 'native-base';
 import {
   useBaseStyle,
-  useNativeNavigation,
-  useSwrFetcher
+  useNativeNavigation
 } from '../../../hooks';
 import FontAwesomeIcons from 'react-native-vector-icons/FontAwesome';
-import { memo, useEffect, useMemo, useState } from 'react';
-import Sound from 'react-native-sound';
-import { api } from '../../../api/define';
+import { memo, useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { BibleStep } from '../../../utils/define';
 import { useIsFocused } from '@react-navigation/native';
-import { Platform, TouchableOpacity, Linking } from 'react-native';
+import { TouchableOpacity } from 'react-native';
 import { defaultStorage } from '../../../utils/mmkv';
-import TrackPlayer, { useActiveTrack } from 'react-native-track-player';
+import TrackPlayer from 'react-native-track-player';
 import { SetupService } from '../../../services';
 import { gAudioMainUrl } from '../../../constant/global';
 
