@@ -36,7 +36,6 @@ function ReadingHeaderLayout({
     navigation.goBack();
   };
 
-  console.log(list);
 
   return (
     <>

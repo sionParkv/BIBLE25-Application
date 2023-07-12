@@ -1,6 +1,6 @@
 import { ScrollView } from 'native-base';
 import ReadingHeaderLayout from '../../layout/header/readingHeader';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import ReadingSidePage from './_side/read';
 import SettingSidePage from './_side/setting';
 import { useSwrMutate } from '../../../hooks';
@@ -25,14 +25,28 @@ export default function ReadingBibleScreen() {
     res: { page: 301, lat: latlon?.[0], lon: latlon?.[1] }
   });
 
-  const HandleTestamentChange = (bible: '구약' | '신약') => {
-    setTestament(bible);
-  };
+  const HandleTestamentChange = useCallback(
+    (bible: '구약' | '신약') => {
+      setTestament(bible);
+    },
+    [testament]
+  );
 
-  const onMenuChange = (index: number) => {
+  /*  const HandleTestamentChange = (bible: '구약' | '신약') => {
+    setTestament(bible);
+  }; */
+
+  const onMenuChange = useCallback(
+    (index: number) => {
+      setMenuIndex(index);
+    },
+    [menuIndex]
+  );
+
+  /*   const onMenuChange = (index: number) => {
     setMenuIndex(index);
   };
-
+ */
   useEffect(() => {
     const settingSelectSql = `${defineSQL(['*'], 'SELECT', 'reading_table', {
       WHERE: { read: '?' }
@@ -64,7 +78,6 @@ export default function ReadingBibleScreen() {
         />
       )}
       {menuIndex === 1 && (
-
         <ReadingSidePage
           testament={testament}
           readState={readState}
