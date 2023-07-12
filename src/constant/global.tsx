@@ -20,3 +20,6 @@ export const gBibleTotal = [
 ];
 
 export const gSupportUrl = 'https://www.kpuri.co.kr/';
+
+export const gAudioMainUrl =
+  'https://ch2ho.bible25.co.kr/kviruslab/bible/audio_ver02/';
