@@ -1,23 +1,16 @@
 import { Box, Button, Slider, Text, VStack } from 'native-base';
-import {
-  useBaseStyle,
-
-  useNativeNavigation,
-  useSwrFetcher
-
-} from '../../../hooks';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import FontAwesomeIcons from 'react-native-vector-icons/FontAwesome';
-import { memo, useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { memo, useEffect, useMemo, useState } from 'react';
 
 import { BibleStep } from '../../../utils/define';
-import { useIsFocused } from '@react-navigation/native';
-import { Platform, TouchableOpacity, Linking } from 'react-native';
+import { TouchableOpacity } from 'react-native';
 import { defaultStorage } from '../../../utils/mmkv';
-import TrackPlayer, { useActiveTrack } from 'react-native-track-player';
-
-import { SetupService } from '../../../services';
-import { gAudioMainUrl } from '../../../constant/global';
+import { useIsFocused } from '@react-navigation/native';
+import TrackPlayer, {
+  useActiveTrack,
+  useProgress
+} from 'react-native-track-player';
 
 export const bibleAudioList = [
   'Gen',
@@ -85,140 +78,111 @@ export const bibleAudioList = [
   '2Jo',
   '3Jo',
   'Jud',
-  'Rev',
-  '',
-  '',
-  ''
+  'Rev'
 ];
-
-function useSetupPlayer() {
-  const [playerReady, setPlayerReady] = useState<boolean>(false);
-
-  useEffect(() => {
-    let unmounted = false;
-    (async () => {
-      await SetupService();
-      if (unmounted) return;
-      setPlayerReady(true);
-      const queue = await TrackPlayer.getQueue();
-      if (unmounted) return;
-    })();
-    return () => {
-      unmounted = true;
-    };
-  }, []);
-  return playerReady;
-}
 
 interface Props {
   onTrigger: () => void;
 }
 
-const getAudioName = (book: number, jang: number) => {
-  return bibleAudioList[book - 1] + jang.toString().padStart(3, '0') + '.mp3';
-};
-
 function PlayFooterLayout({ onTrigger }: Props) {
   const { color } = useBaseStyle();
 
-  const trackName = 'bible';
   const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
   const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
 
   const [isPlaying, setIsPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [totalDuration, setTotalDuration] = useState(0);
+
   const [soundSpeed, setSoundSpeed] = useState(1);
-  const url = getAudioName(BOOK, JANG);
-  const [audioUrl, setAudioUrl] = useState(url);
 
-  // const track = useActiveTrack();
-  // const isPlayerReady = useSetupPlayer();
+  const { navigation } = useNativeNavigation();
 
-  const [isloading, setIsLoading] = useState<boolean>(false);
-  const { navigation, route } = useNativeNavigation();
-  const [go, setGo] = useState(false);
-  const dispatch = useDispatch();
+  const [autoPlay, setAutoPlay] = useState<boolean>(false);
+
   const isFocused = useIsFocused();
 
-  useEffect(() => {
-    // function deepLinkHandler(data: { url: string }) {
-    //   console.log('deepLinkHandler', data.url);
-    // }
-    // This event will be fired when the app is already open and the notification is clicked
-    // const subscription = Linking.addEventListener('url', deepLinkHandler);
-    // // When you launch the closed app from the notification or any other link
-    // Linking.getInitialURL().then((data?.name) => console.log('getInitialURL', data?.name));
-    // return () => {
-    //   subscription.remove();
-    // };
-    TrackPlayer.setupPlayer({});
-  }, []);
+  const progress = useProgress();
 
-  const playSound = (url: string) => {
-    console.log(url);
-    // TrackPlayer.setupPlayer({}).then(() => {
-    //   TrackPlayer.remove(0);
-    //   TrackPlayer.add({
-    //     id: trackName,
-    //     url
-    //   });
-    //   TrackPlayer.play();
-    // });
-
-    TrackPlayer.setQueue([]);
-    TrackPlayer.add({
-      id: trackName,
-      url
-    });
-    TrackPlayer.play();
-    setIsPlaying(true);
-
-    //const position = await TrackPlayer.getPosition();
+  const soundUrl = (book: number, jang: number) => {
+    return `${process.env.AUDIO_BASE_URL}${bibleAudioList[book - 1]}${String(
+      jang
+    ).padStart(3, '0')}.mp3`;
   };
 
-  //최재익 확인 요청 하세요.
-  const changeBasuk = (baesok: number) => {
+  useEffect(() => {
+    if (isFocused) {
+      TrackPlayer.setupPlayer().then(() => {
+        TrackPlayer.add([
+          {
+            id: 'bible',
+            url: soundUrl(BOOK, JANG)
+          }
+        ]);
+      });
+    }
+
+    return () => {
+      TrackPlayer.stop();
+    };
+  }, [BOOK, JANG, isFocused]);
+
+  useMemo(() => {
+    const { buffered, position } = progress;
+    if (buffered === position) {
+      setAutoPlay(true);
+      onTrigger();
+    }
+  }, [progress.position]);
+
+  useMemo(async () => {
+    if (autoPlay) {
+      TrackPlayer.reset().then(() => {
+        TrackPlayer.add([
+          {
+            id: 'bible',
+            url: soundUrl(BOOK, JANG)
+          }
+        ]).then(() => TrackPlayer.play());
+      });
+      setAutoPlay(false);
+    }
+  }, [BOOK, JANG, autoPlay]);
+
+  const playSound = () => {
+    TrackPlayer.play();
+    setIsPlaying(true);
+  };
+
+  const changeBasuk = async (baesok: number) => {
     if (baesok === 1) {
+      baesok = 1.2;
+    } else if (baesok === 1.2) {
       baesok = 1.5;
     } else if (baesok === 1.5) {
-      baesok = 2;
-    } else if (baesok === 2) {
       baesok = 1;
     } else {
       baesok = 1;
     }
-
-    setSoundSpeed(baesok);
-
-    TrackPlayer.setRate(baesok)
-      .then(() => {
-        // Playback rate has been updated
-      })
-      .catch((error) => {
-        // An error occurred while setting the playback rate
-        console.log('Error setting playback rate: ', error);
-      });
+    try {
+      await TrackPlayer.setRate(baesok);
+      setSoundSpeed(baesok);
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   const getBaeSokName = (): string => {
     let name = '1';
     if (soundSpeed === 1) {
       name = '1';
-    } else if (soundSpeed === 1.5) {
+    } else if (soundSpeed === 1.2) {
       name = '2';
-    } else if (soundSpeed === 2) {
+    } else if (soundSpeed === 1.5) {
       name = '4';
     } else {
       name = '1';
     }
     return name;
-    //sound?.play();
-  };
-
-  const callMutation = (book: number, jang: number) => {
-    const url = gAudioMainUrl + getAudioName(book, jang);
-    setAudioUrl(url);
   };
 
   const onPressforward = async (jang: number) => {
@@ -229,18 +193,15 @@ function PlayFooterLayout({ onTrigger }: Props) {
         const curBook = BOOK + 1;
         defaultStorage.set('bible_book', curBook);
         defaultStorage.set('bible_jang', BibleStep[BOOK - 2].count);
-        callMutation(curBook, BibleStep[BOOK - 2].count);
       }
     } else {
       defaultStorage.set('bible_jang', curJang);
-      callMutation(BOOK, curJang);
     }
     onTrigger();
-    playSound(audioUrl);
+    setAutoPlay(true);
   };
 
   const onPressNext = (jang: number) => {
-    console.log(BOOK, jang);
     const curJang = jang + 1;
     const totalJang = BibleStep[BOOK - 1].count;
     if (curJang > totalJang) {
@@ -250,25 +211,23 @@ function PlayFooterLayout({ onTrigger }: Props) {
         const curBook = BOOK + 1;
         defaultStorage.set('bible_book', curBook);
         defaultStorage.set('bible_jang', 1);
-        callMutation(curBook, 1);
       }
     } else {
       defaultStorage.set('bible_jang', curJang);
-      callMutation(BOOK, curJang);
     }
-    playSound(audioUrl);
     onTrigger();
+    setAutoPlay(true);
   };
 
-  const onSliderValueChanged = (value: any) => {
-    setCurrentTime(value);
+  const onSliderValueChanged = async (value: any) => {
+    TrackPlayer.seekTo(value);
   };
 
   const onPlaySwitch = () => {
     if (isPlaying) {
       TrackPlayer.pause();
     } else {
-      playSound(audioUrl);
+      playSound();
     }
     setIsPlaying(!isPlaying);
   };
@@ -279,9 +238,9 @@ function PlayFooterLayout({ onTrigger }: Props) {
         <VStack>
           <Slider
             w="100%"
-            value={currentTime}
+            value={progress?.position}
             minValue={0}
-            maxValue={totalDuration}
+            maxValue={progress?.buffered}
             accessibilityLabel="sound"
             onChange={onSliderValueChanged}
             step={1}

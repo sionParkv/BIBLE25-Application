@@ -1,7 +1,6 @@
-import TrackPlayer, {
-  Event,
-  PlaybackStateEvent
-} from 'react-native-track-player';
+import TrackPlayer, { Event } from 'react-native-track-player';
+import { BibleStep } from '../utils/define';
+import { defaultStorage } from '../utils/mmkv';
 
 export async function PlaybackService() {
   TrackPlayer.addEventListener(Event.RemotePause, () => {
@@ -43,10 +42,6 @@ export async function PlaybackService() {
     console.log('Event.RemoteDuck', event);
   });
 
-  TrackPlayer.addEventListener(Event.PlaybackQueueEnded, (event) => {
-    console.log('Event.PlaybackQueueEnded', event);
-  });
-
   TrackPlayer.addEventListener(Event.PlaybackActiveTrackChanged, (event) => {
     console.log('Event.PlaybackActiveTrackChanged', event);
   });
@@ -57,9 +52,25 @@ export async function PlaybackService() {
 
   TrackPlayer.addEventListener(Event.PlaybackState, (event) => {
     console.log('Event.PlaybackState', event);
+    const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
+    const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
 
     if (event.state.toString() === 'ended') {
-      //플레이어의 끝을 알림
+      const curJang = JANG + 1;
+      const totalJang = BibleStep[BOOK - 1].count;
+
+      if (curJang > totalJang) {
+        if (BOOK === 66) {
+          return;
+        } else {
+          const curBook = BOOK + 1;
+          defaultStorage.set('bible_book', curBook);
+          defaultStorage.set('bible_jang', 1);
+        }
+      } else {
+        defaultStorage.set('bible_jang', curJang);
+      }
+
       TrackPlayer.reset();
     }
   });
