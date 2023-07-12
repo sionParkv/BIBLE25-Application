@@ -23,9 +23,9 @@ export default function HymnScreen() {
 
   const onMessage = (event: any) => {
     const { side, name } = event;
-
+    console.log(event);
     name && name === '성경' && navigation.navigate('BibleScreen', {});
-    side && navigation.toggleDrawer();
+    name && name === 'main' && navigation.goBack();
   };
 
   const { WebView, currentUrl } = useWebview({ uri, onMessage });
