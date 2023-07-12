@@ -62,11 +62,11 @@ export default function PreferencesScreen() {
 
   useEffect(() => {
     if (Platform.OS === 'android') {
-      (async () => {
-        const result = await check(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
-        const checked = result === 'granted';
-        setAlarm(checked);
-      })();
+      // (async () => {
+      //   const result = await check(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
+      //   const checked = result === 'granted';
+      //   setAlarm(checked);
+      // })();
       const pushSetting = defaultStorage.getBoolean('pushSetting');
       pushSetting ? setAlarm(true) : setAlarm(false);
     } else {
