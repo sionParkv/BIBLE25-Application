@@ -18,18 +18,16 @@ import { api } from '../../../api/define';
 import { baseAxios } from '../../../api';
 import BackHeaderLayout from '../../layout/header/backHeader';
 import { defaultStorage } from '../../../utils/mmkv';
+import { TextDecoderStream } from 'stream/web';
 
 export default function PreferencesScreen() {
   const { color } = useBaseStyle();
 
-  const [alarm, setAlarm] = useState<boolean>(false);
-  const [popAlarm, setPopAlarm] = useState<boolean>(false);
-
+  const [alarm, setAlarm] = useState<boolean>(true);
   const { navigation, route } = useNativeNavigation();
 
   const onAlarmPress = async () => {
     const token = await FbGetFcmToken();
-
     const latlon = defaultStorage.getString('latlon')?.split('|');
 
     setAlarm(!alarm);
@@ -37,7 +35,7 @@ export default function PreferencesScreen() {
       try {
         if (alarm) {
           try {
-            //openSettings();
+            //   openSettings();
           } catch (error) {
             console.log('Error requesting permission:', error);
           }
@@ -53,6 +51,7 @@ export default function PreferencesScreen() {
       }
     }
 
+    defaultStorage.set('pushSetting', !alarm);
     baseAxios.post(api.POST_APP_PUSH_FCM_TOKEN, {
       deviceId: token,
       pushyn: alarm ? 1 : 0,
@@ -61,17 +60,15 @@ export default function PreferencesScreen() {
     });
   };
 
-  const onPopAlarmPress = async () => {
-    setPopAlarm((pre) => !pre);
-  };
-
   useEffect(() => {
     if (Platform.OS === 'android') {
-      (async () => {
-        const result = await check(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
-        const checked = result === 'granted';
-        setAlarm(checked);
-      })();
+      // (async () => {
+      //   const result = await check(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
+      //   const checked = result === 'granted';
+      //   setAlarm(checked);
+      // })();
+      const pushSetting = defaultStorage.getBoolean('pushSetting');
+      pushSetting ? setAlarm(true) : setAlarm(false);
     } else {
       (async () => {
         const result = await messaging().requestPermission();
@@ -82,6 +79,12 @@ export default function PreferencesScreen() {
 
     return () => {};
   }, []);
+
+  // useEffect(() => {
+  // //   const pushSetting = defaultStorage.getBoolean('pushSetting');
+  // //   pushSetting ? setAlarm(true) : setAlarm(false);
+  // //   console.log('pushSetting', pushSetting);
+  // // }, []);
 
   return (
     <>
