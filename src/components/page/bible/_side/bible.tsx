@@ -1,6 +1,6 @@
 import { Text, View } from 'native-base';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
-import { BibleNewDB, fetchSql } from '../../../../utils';
+import { BibleNewDB, color, fetchSql } from '../../../../utils';
 import { memo, useEffect, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import { bibleTextSlice } from '../../../../provider/redux/slice';
@@ -33,7 +33,6 @@ function BibleSubPage({ markData }: any) {
   });
 
   const { textState } = useSelector(mapState, shallowEqual);
-
   const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
 
   useEffect(() => {
@@ -108,14 +107,19 @@ function BibleSubPage({ markData }: any) {
         <View
           style={{
             flexDirection: 'row',
-            marginLeft: 4,
+            // marginLeft: 4,
             paddingBottom: 10,
-            padding: 4,
+            // padding: 4,
             width: '95%'
           }}
         >
           <Text
-            style={{ color: fontStyle?.julColor }}
+            style={{
+              color:
+                fontStyle?.julColor === undefined
+                  ? color.bible
+                  : fontStyle?.julColor
+            }}
             marginRight={1}
             marginTop={0.5}
             fontWeight={900}
@@ -153,7 +157,10 @@ function BibleSubPage({ markData }: any) {
   return (
     <>
       <ContainerFlatList
-        style={{ backgroundColor: fontStyle?.backgroundColor }}
+        style={{
+          backgroundColor: fontStyle?.backgroundColor,
+          paddingHorizontal: 2
+        }}
         data={data}
         renderItem={({ item }) => <ListItem item={item} />}
         keyExtractor={(item, index) => item + index}

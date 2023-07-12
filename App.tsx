@@ -11,6 +11,7 @@ import messaging, {
 import { DisplayNotifee, SetBadgeNotifee } from './src/utils/notifee';
 import { defaultStorage } from './src/utils/mmkv';
 import { LogBox } from 'react-native';
+import { color } from './src/utils';
 
 // FbBackgrdMsgHandler();
 
@@ -23,11 +24,14 @@ function App(): JSX.Element {
       fontName: 'S-CoreDream-6Bold',
       size: 16,
       backgroundColor: 'white',
-      fontColor: 'black'
+      fontColor: 'black',
+      julColor: color.bible
     };
-    const mmkvKey = ['bibleNames', 'fontStyle'];
 
-    const mmkvValue = [bibleNames, fontStyle];
+    const pushSetting = true;
+    const mmkvKey = ['bibleNames', 'fontStyle', 'pushSetting'];
+
+    const mmkvValue = [bibleNames, fontStyle, pushSetting];
 
     const machingKey = defaultStorage.getAllKeys();
 
