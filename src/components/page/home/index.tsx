@@ -15,7 +15,6 @@ import {
   Share
 } from 'react-native';
 import SplashScreen from 'react-native-splash-screen';
-import { createSqls } from '../../../utils';
 import { useDispatch, useSelector } from 'react-redux';
 import { baseAxios } from '../../../api';
 import { advertSlice } from '../../../provider/redux/slice';
