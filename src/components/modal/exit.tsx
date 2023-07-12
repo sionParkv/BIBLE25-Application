@@ -8,18 +8,29 @@ import {
   useDisclose
 } from 'native-base';
 import { useBaseStyle } from '../../hooks';
-import { StyleSheet } from 'react-native';
+import { Linking, Pressable, StyleSheet, TouchableOpacity } from 'react-native';
 import { isEmpty } from 'lodash';
 import { color } from '../../utils';
+import { Link } from '@react-navigation/native';
 
 interface Props {
+  link: any;
   data: any;
   isOpen: boolean;
   onCancel: () => void;
   onClose: () => void;
 }
 
-export default function ExitModal({ data, isOpen, onCancel, onClose }: Props) {
+export default function ExitModal({
+  link,
+  data,
+  isOpen,
+  onCancel,
+  onClose
+}: Props) {
+  const onPressImage = () => {
+    Linking.openURL(link);
+  };
   return (
     <>
       <Modal isOpen={isOpen} onClose={onCancel} zIndex={20}>
@@ -30,17 +41,23 @@ export default function ExitModal({ data, isOpen, onCancel, onClose }: Props) {
               바이블 25
             </Text>
           </Modal.Header>
+
           <View style={styles.container}>
             {!isEmpty(data) && (
-              <Image
-                source={{
-                  uri: data
-                }}
-                style={styles.webview}
-                alt={'alt'}
-              />
+              <TouchableOpacity onPress={() => onPressImage()}>
+                <Image
+                  source={{
+                    uri: data
+                  }}
+                  // style={styles.webview}
+                  w={'100%'}
+                  h={'100%'}
+                  alt={'alt'}
+                />
+              </TouchableOpacity>
             )}
           </View>
+
           <Box flexDir={'row'}>
             <Button
               borderRadius={0}
@@ -78,8 +95,8 @@ export default function ExitModal({ data, isOpen, onCancel, onClose }: Props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1
-  },
-  webview: {
-    flex: 1
   }
+  // webview: {
+  //   flex: 1
+  // }
 });

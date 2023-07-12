@@ -1,16 +1,6 @@
-import {
-  Box,
-  Button,
-  Image,
-  Modal,
-  Text,
-  View,
-  useDisclose
-} from 'native-base';
-import { useBaseStyle } from '../../hooks';
-import { StyleSheet } from 'react-native';
+import { Image, Modal, Text, View } from 'native-base';
+import { Linking, StyleSheet, TouchableOpacity } from 'react-native';
 import { isEmpty } from 'lodash';
-import { useDispatch, useSelector } from 'react-redux';
 
 interface Props {
   data: any;
@@ -19,9 +9,9 @@ interface Props {
 }
 
 export default function FirstModal({ data, isOpen, onClose }: Props) {
-  const { opacity } = useBaseStyle();
-
-  const dispatch = useDispatch();
+  const onPressImage = () => {
+    Linking.openURL(data?.[0]?.link);
+  };
 
   return (
     <>
@@ -38,15 +28,15 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
               </Text>
             </Modal.Header>
             <View style={styles.container} /* padding={5} */>
-              <Image
-                // width={'100%'}
-                height={'100%'}
-                source={{
-                  uri: data?.[0]?.image
-                }}
-                // style={styles.webview}
-                alt={'alt'}
-              />
+              <TouchableOpacity onPress={() => onPressImage()}>
+                <Image
+                  height={'100%'}
+                  source={{
+                    uri: data?.[0]?.image
+                  }}
+                  alt={'alt'}
+                />
+              </TouchableOpacity>
             </View>
             {/* <Box bg={'#ffff'} height={'40px'} > */}
             {/* <Button
@@ -67,9 +57,6 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1
-  },
-  webview: {
     flex: 1
   }
 });

@@ -145,6 +145,7 @@ export default function HomeScreen() {
       />
       {route.name === 'HomeScreen' && (
         <ExitModal
+          link={data?.[2]?.data?.data?.[0]?.link}
           data={data?.[2]?.data?.data?.[0]?.image}
           isOpen={exit}
           onCancel={() => setExit(false)}
