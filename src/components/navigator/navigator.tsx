@@ -44,8 +44,8 @@ export const Navigator = () => {
         }}
       >
         <Stack.Screen
-          key={route[0].name}
-          name={route[0].name}
+          key={'DrawerScreens'}
+          name={'DrawerScreens'}
           component={DrawerNavigator}
         />
         <Stack.Screen
