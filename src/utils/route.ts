@@ -25,111 +25,116 @@ import MalSumNoteDetailScreen from '../components/page/malsumnotedetail';
 import BookMarkDetailScreen from '../components/page/bookmarkdetail';
 import LightPenDetailScreen from '../components/page/lightpendetail';
 import NoteScreen from '../components/page/note';
+import CopyRightScreen from '../components/page/copyright';
 
 export const route = [
   {
     name: 'HomeScreen',
-    component: HomeScreen,
+    component: HomeScreen
   },
   {
     name: 'BibleScreen',
-    component: BibleScreen,
+    component: BibleScreen
   },
 
   {
     name: 'PhotoDetailScreen',
-    component: PhotoDetailScreen,
+    component: PhotoDetailScreen
   },
   {
     name: 'ChapterScreen',
-    component: ChapterScreen,
+    component: ChapterScreen
   },
   {
     name: 'SettingScreen',
-    component: SettingSrceen,
+    component: SettingSrceen
   },
   {
     name: 'HymnScreen',
-    component: HymnScreen,
+    component: HymnScreen
   },
   {
     name: 'BibleStudyScreen',
-    component: BibleStudyScreen,
+    component: BibleStudyScreen
   },
   {
     name: 'WordScreen',
-    component: WordScreen,
+    component: WordScreen
   },
   {
     name: 'CommonScreen',
-    component: CommonScreen,
+    component: CommonScreen
   },
   {
     name: 'ReadingBibleScreen',
-    component: ReadingBibleScreen,
+    component: ReadingBibleScreen
   },
   {
     name: 'ProgressScreen',
-    component: ProgressScreen,
+    component: ProgressScreen
   },
   {
     name: 'MenuListScreen',
-    component: MenuListScreen,
+    component: MenuListScreen
   },
   {
     name: 'MenuDetailScreen',
-    component: MenuDetailScreen,
+    component: MenuDetailScreen
   },
   {
     name: 'PreferencesScreen',
-    component: PreferencesScreen,
+    component: PreferencesScreen
   },
   {
     name: 'ManualScreen',
-    component: ManualScreen,
+    component: ManualScreen
   },
   {
     name: 'TranslateScreen',
-    component: TranslateScreen,
+    component: TranslateScreen
   },
   {
     name: 'AssociateScreen',
-    component: AssociateScreen,
+    component: AssociateScreen
   },
   {
     name: 'SupportScreen',
-    component: SupportScreen,
+    component: SupportScreen
   },
   {
     name: 'VersionInfoScreen',
-    component: VersionInfoScreen,
+    component: VersionInfoScreen
   },
   {
     name: 'BookMarkScreen',
-    component: BookMarkScreen,
+    component: BookMarkScreen
   },
   {
     name: 'LightPenScreen',
-    component: LightPenScreen,
+    component: LightPenScreen
   },
   {
     name: 'MalSumNoteScreen',
-    component: MalSumNoteScreen,
+    component: MalSumNoteScreen
   },
   {
     name: 'MalSumNoteDetailScreen',
-    component: MalSumNoteDetailScreen,
+    component: MalSumNoteDetailScreen
   },
   {
     name: 'BookMarkDetailScreen',
-    component: BookMarkDetailScreen,
+    component: BookMarkDetailScreen
   },
   {
     name: 'LightPenDetailScreen',
-    component: LightPenDetailScreen,
+    component: LightPenDetailScreen
   },
   {
     name: 'NoteScreen',
-    component: NoteScreen,
+    component: NoteScreen
   },
+  {
+    name: 'CopyRightScreen',
+    component: CopyRightScreen
+  }
 ];
