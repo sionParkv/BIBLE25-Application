@@ -31,4 +31,5 @@ type fontStateType = {
   size: number;
   backgroundColor: string;
   fontColor: string;
+  julColor: string;
 };

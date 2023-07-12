@@ -37,7 +37,8 @@ export default function SettingScreen() {
     fontName: gFontTitle,
     size: 16,
     backgroundColor: 'white',
-    fontColor: 'black'
+    fontColor: 'black',
+    julColor: color.bible
   });
 
   const mmkv = defaultStorage.getString('fontStyle');
@@ -62,7 +63,6 @@ export default function SettingScreen() {
       };
 
       defaultStorage.set('fontStyle', JSON.stringify(result));
-
       return result;
     });
   };
@@ -126,7 +126,7 @@ export default function SettingScreen() {
                   >
                     <Text
                       marginTop={3}
-                      fontSize={20}
+                      fontSize={18}
                       style={{ color: color.bible }}
                       fontWeight={900}
                     >
@@ -140,7 +140,7 @@ export default function SettingScreen() {
                   >
                     <Text
                       marginTop={3}
-                      fontSize={20}
+                      fontSize={18}
                       style={{ color: color.bible }}
                       fontWeight={900}
                     >
