@@ -52,7 +52,6 @@
     "react-native-screens": "^3.20.0",
     "react-native-simple-modal": "^9.0.1",
     "react-native-snap-carousel": "^4.0.0-beta.6",
-    "react-native-sound": "^0.11.2",
     "react-native-splash-screen": "^3.3.0",
     "react-native-sqlite-storage": "^6.0.1",
     "react-native-svg": "^13.9.0",
