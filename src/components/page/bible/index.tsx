@@ -46,7 +46,7 @@ export default function BibleScreen() {
 
   const { sound, vector } = menuState.option;
 
-  const bibleName = `${BibleStep[BOOK - 1].name} ${JANG}장`;
+  const bibleName = `${BibleStep?.[BOOK - 1]?.name} ${JANG}장` ?? '';
 
   const dispatch = useDispatch();
 
@@ -200,12 +200,14 @@ export default function BibleScreen() {
       />
 
       {menuIndex === 0 ? (
-        <BibleSubPage {...{ BOOK, JANG, markData }} />
+        <>
+          <BibleSubPage {...{ BOOK, JANG, markData }} />
+          {sound && <PlayFooterLayout onTrigger={handleUpdateData} />}
+        </>
       ) : (
         <OtherPage uri={MenusRenderIndex()} />
       )}
 
-      {sound && <PlayFooterLayout onTrigger={handleUpdateData} />}
       {!sound && <FooterLayout />}
     </>
   );

@@ -10,6 +10,7 @@ import Highlighter from 'react-native-highlight-words';
 import { defaultStorage } from '../../../../utils/mmkv';
 import { useIsFocused } from '@react-navigation/native';
 import FloatingButton from '../../../section/floating';
+import TrackPlayer from 'react-native-track-player';
 /**
  *
  * @link 성경 화면
@@ -20,17 +21,18 @@ interface PropsType {
   content: string;
 }
 
-function BibleSubPage({ BOOK, JANG, markData }: any) {
+function BibleSubPage({ markData }: any) {
   const dispatch = useDispatch();
   const [data, setData] = useState<{ content: string; jul: number }[]>([]);
 
+  const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
+  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
+
   const mapState = (state: combineType) => ({
-    textState: state.bible as bibleTextType,
+    textState: state.bible as bibleTextType
   });
 
   const { textState } = useSelector(mapState, shallowEqual);
-
-  const isFocused = useIsFocused();
 
   const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
 
@@ -38,7 +40,9 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     const mmkv = defaultStorage.getString('bibleNames');
 
     if (mmkv) {
-      const dataSelectSql = `SELECT content, jul FROM bible_${BOOK} WHERE type in(${JSON.parse(mmkv)
+      const dataSelectSql = `SELECT content, jul FROM bible_${BOOK} WHERE type in(${JSON.parse(
+        mmkv
+      )
         .map((val: string) => (val = "'" + val + "'"))
         .join(',')})  and jang =${JANG} order by jul ,sequence ASC`;
 
@@ -46,7 +50,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
         setData(res);
       });
     }
-  }, [BOOK, JANG, isFocused]);
+  }, [BOOK, JANG, TrackPlayer]);
 
   const onTextSelect = (jul: number, content: string) => {
     dispatch(bibleTextSlice.actions.innerData({ jul, content }));
@@ -56,17 +60,19 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
     const checked = textState.value.find((data: any) => data.jul === jul);
     if (checked) {
       return {
-        color: '#B23C0A',
+        color: '#B23C0A'
       };
     }
     return {
-      color: fontStyle?.fontColor,
+      color: fontStyle?.fontColor
     };
   };
 
   const onTextBgStyles = (jul: number): any => {
     if (Array.isArray(markData)) {
-      const find = markData?.find((data: any) => data.jul === jul && data.type === 2);
+      const find = markData?.find(
+        (data: any) => data.jul === jul && data.type === 2
+      );
       if (!find) {
         return {};
       }
@@ -78,11 +84,19 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
 
   const RenderBookmarkIcon = ({ jul }: { jul: number }) => {
     if (Array.isArray(markData)) {
-      const find = markData?.find((data: any) => data.jul === jul && data.type === 1);
+      const find = markData?.find(
+        (data: any) => data.jul === jul && data.type === 1
+      );
       if (!find) {
         return <></>;
       }
-      return <FontAwesomeIcon name="bookmark" style={{ marginLeft: 2 }} color={find?.color} />;
+      return (
+        <FontAwesomeIcon
+          name="bookmark"
+          style={{ marginLeft: 2 }}
+          color={find?.color}
+        />
+      );
     } else {
       return <></>;
     }
@@ -97,7 +111,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
             marginLeft: 4,
             paddingBottom: 10,
             padding: 4,
-            width: '95%',
+            width: '95%'
           }}
         >
           <Text
@@ -126,7 +140,7 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
                 marginRight: 2,
                 ...onTextStyles(item.jul),
                 fontSize: fontStyle?.size,
-                fontFamily: fontStyle?.fontName,
+                fontFamily: fontStyle?.fontName
               }}
             />
           </TouchableOpacity>
@@ -147,7 +161,9 @@ function BibleSubPage({ BOOK, JANG, markData }: any) {
         showsHorizontalScrollIndicator={false}
       />
 
-      {textState.value.length !== 0 && <FloatingButton count={textState.value.length} />}
+      {textState.value.length !== 0 && (
+        <FloatingButton count={textState.value.length} />
+      )}
     </>
   );
 }

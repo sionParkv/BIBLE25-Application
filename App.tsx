@@ -10,6 +10,7 @@ import messaging, {
 } from '@react-native-firebase/messaging';
 import { DisplayNotifee, SetBadgeNotifee } from './src/utils/notifee';
 import { defaultStorage } from './src/utils/mmkv';
+import { LogBox } from 'react-native';
 
 // FbBackgrdMsgHandler();
 
@@ -24,7 +25,6 @@ function App(): JSX.Element {
       backgroundColor: 'white',
       fontColor: 'black'
     };
-
     const mmkvKey = ['bibleNames', 'fontStyle'];
 
     const mmkvValue = [bibleNames, fontStyle];
