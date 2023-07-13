@@ -28,7 +28,7 @@ function ReadingSidePage({ testament, readState, menuIndex }: Props) {
 
   const [scrollViewHeight, setScrollViewHeight] = useState(0);
 
-  const [renderIndex, setRenderIndex] = useState([0, 1, 2, 3, 4, 5]);
+  const [renderIndex, setRenderIndex] = useState([0, 1, 2]);
 
   const dispatch = useDispatch();
 
@@ -37,7 +37,7 @@ function ReadingSidePage({ testament, readState, menuIndex }: Props) {
       ? BibleStep.slice(0, 39)
       : BibleStep.slice(39, BibleStep.length);
 
-  useMemo(() => testament && setRenderIndex([0, 1, 2, 3, 4, 5]), [testament]);
+  useMemo(() => testament && setRenderIndex([0, 1, 2]), [testament]);
 
   const onReadStyle = (book: number, jang: number) => {
     const checked =
@@ -153,13 +153,8 @@ function ReadingSidePage({ testament, readState, menuIndex }: Props) {
         borderBottomWidth={2}
         paddingBottom={3}
       >
-        {renderIndex.map((data) => (
-          <RenderItems
-            key={data}
-            book={biblelist[data]?.index}
-            length={biblelist[data]?.count}
-            title={biblelist[data]?.name}
-          />
+        {BibleStep.map(({ name, index, count }) => (
+          <RenderItems key={name} book={index} length={count} title={name} />
         ))}
       </Center>
     </ScrollView>
