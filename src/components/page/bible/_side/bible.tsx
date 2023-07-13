@@ -11,6 +11,7 @@ import { defaultStorage } from '../../../../utils/mmkv';
 import { useIsFocused } from '@react-navigation/native';
 import FloatingButton from '../../../section/floating';
 import TrackPlayer from 'react-native-track-player';
+import { useNativeNavigation } from '../../../../hooks';
 /**
  *
  * @link 성경 화면
@@ -25,6 +26,7 @@ function BibleSubPage({ markData }: any) {
   const dispatch = useDispatch();
   const [data, setData] = useState<{ content: string; jul: number }[]>([]);
 
+  const { route } = useNativeNavigation();
   const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
   const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
 
@@ -34,6 +36,8 @@ function BibleSubPage({ markData }: any) {
 
   const { textState } = useSelector(mapState, shallowEqual);
   const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
+
+  const isFocused = useIsFocused();
 
   useEffect(() => {
     const mmkv = defaultStorage.getString('bibleNames');
@@ -49,7 +53,8 @@ function BibleSubPage({ markData }: any) {
         setData(res);
       });
     }
-  }, [BOOK, JANG, TrackPlayer]);
+    return () => {};
+  }, [BOOK, JANG, TrackPlayer, isFocused]);
 
   const onTextSelect = (jul: number, content: string) => {
     dispatch(bibleTextSlice.actions.innerData({ jul, content }));
@@ -107,9 +112,7 @@ function BibleSubPage({ markData }: any) {
         <View
           style={{
             flexDirection: 'row',
-            // marginLeft: 4,
             paddingBottom: 10,
-            // padding: 4,
             width: '95%'
           }}
         >
@@ -120,6 +123,7 @@ function BibleSubPage({ markData }: any) {
                   ? color.bible
                   : fontStyle?.julColor
             }}
+            paddingLeft={2}
             marginRight={1}
             marginTop={0.5}
             fontWeight={900}
