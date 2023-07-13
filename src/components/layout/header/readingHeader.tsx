@@ -18,14 +18,8 @@ interface Props {
   list: string[];
   menuIndex: number;
   onMenuChange: (index: number) => void;
-  onBibleChange: (bible: '구약' | '신약') => void;
 }
-function ReadingHeaderLayout({
-  list,
-  menuIndex,
-  onMenuChange,
-  onBibleChange
-}: Props) {
+function ReadingHeaderLayout({ list, menuIndex, onMenuChange }: Props) {
   const { color } = useBaseStyle();
   const { navigation } = useNativeNavigation();
   const [trigger] = useState(false);
@@ -35,7 +29,6 @@ function ReadingHeaderLayout({
   const onGoBack = () => {
     navigation.goBack();
   };
-
 
   return (
     <>
@@ -71,30 +64,6 @@ function ReadingHeaderLayout({
               성경일독
             </Text>
           </Flex>
-          <Menu
-            w="100"
-            shouldOverlapWithTrigger={trigger}
-            trigger={(triggerProps) => {
-              return (
-                <Button
-                  bg={color.white}
-                  _pressed={{
-                    bg: color.white
-                  }}
-                  {...triggerProps}
-                >
-                  <Image
-                    size={5}
-                    source={require('../../../assets/img/read_setting.png')}
-                    alt="setting"
-                  />
-                </Button>
-              );
-            }}
-          >
-            <Menu.Item onPress={() => onBibleChange('구약')}>구약</Menu.Item>
-            <Menu.Item onPress={() => onBibleChange('신약')}>신약</Menu.Item>
-          </Menu>
         </HStack>
         <HStack alignItems="center">
           {list.map((name, index) => (

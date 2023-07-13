@@ -63,10 +63,8 @@ export default function BibleScreen() {
 
   useEffect(() => {
     route.params?.show && setMenuIndex(0);
-    route.params?.sound &&
-      dispatch(
-        menuSlice.actions.change({ option: { ...menuState, sound: true } })
-      );
+    /* defaultStorage.set('bible_book', 1);
+    defaultStorage.set('bible_jang', 1); */
   }, [route]);
 
   const handleUpdateData = useCallback(async () => {

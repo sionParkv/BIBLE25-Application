@@ -18,25 +18,6 @@ export const menuSlice = createSlice({
   }
 });
 
-// export const indexSlice = createSlice({
-//   name: 'index',
-//   initialState: {
-//     BOOK: 1,
-//     JANG: 1
-//   },
-//   reducers: {
-//     change: (state, action) => {
-//       return { ...state, ...action.payload };
-//     },
-//     reset: () => {
-//       return {
-//         BOOK: 1,
-//         JANG: 1
-//       };
-//     }
-//   }
-// });
-
 export const bibleTextSlice = createSlice({
   name: 'bible',
   initialState: { value: [] } as bibleTextType,

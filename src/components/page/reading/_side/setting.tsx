@@ -168,7 +168,7 @@ export default function SettingSidePage({ readState }: Props) {
   };
 
   return (
-    <ScrollView>
+    <ScrollView style={{ backgroundColor: color.white }}>
       <Calender isOpen={open} onClose={setOpen} onChange={onDateChange} />
       <Box bg={color.white}>
         <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
@@ -317,88 +317,6 @@ export default function SettingSidePage({ readState }: Props) {
           </HStack>
         </VStack>
 
-        <Box w={'100%'} h={38} bg={color.status}>
-          <Text marginTop={2} marginLeft={3} color={color.gray1}>
-            듣기 현황
-          </Text>
-        </Box>
-
-        <VStack
-          h={'90px'}
-          borderBottomColor={color.status}
-          borderBottomWidth={1}
-        >
-          <HStack>
-            <Box w={'75%'} bg={color.white}>
-              <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                경과일수 0/0
-              </Text>
-              <Progress
-                value={0}
-                w={'60%'}
-                _filledTrack={{
-                  bg: color.bible
-                }}
-                marginTop={3}
-                marginLeft={3}
-              />
-
-              <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
-                0
-              </Text>
-            </Box>
-
-            <Box
-              w={'15%'}
-              height={'100%'}
-              flex={1}
-              justifyContent={'center'}
-              alignSelf={'center'}
-            >
-              <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
-                0%
-              </Text>
-            </Box>
-          </HStack>
-        </VStack>
-        <VStack
-          h={'90px'}
-          borderBottomColor={color.status}
-          borderBottomWidth={1}
-        >
-          <HStack>
-            <Box w={'75%'} bg={color.white}>
-              <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                학습장수 0/0
-              </Text>
-              <Progress
-                value={0}
-                w={'60%'}
-                _filledTrack={{
-                  bg: color.bible
-                }}
-                marginTop={3}
-                marginLeft={3}
-              />
-
-              <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
-                0
-              </Text>
-            </Box>
-
-            <Box
-              w={'15%'}
-              height={'100%'}
-              flex={1}
-              justifyContent={'center'}
-              alignSelf={'center'}
-            >
-              <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
-                0%
-              </Text>
-            </Box>
-          </HStack>
-        </VStack>
         <Center mt={5}>
           <Button
             w={'80%'}

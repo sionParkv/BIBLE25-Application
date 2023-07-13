@@ -9,32 +9,24 @@ import FooterLayout from '../../layout/footer/footer';
 import { defaultStorage } from '../../../utils/mmkv';
 import { bibleSetting, defineSQL, fetchSql } from '../../../utils';
 import { useIsFocused } from '@react-navigation/native';
+import useSWR from 'swr';
 
 export default function ReadingBibleScreen() {
   const [testament, setTestament] = useState<'구약' | '신약'>('구약');
   const [menuIndex, setMenuIndex] = useState<number>(0);
 
-  const [readState, setReadState] = useState<any[]>([]);
-
+  /*   const [readState, setReadState] = useState<any[]>([]);
+   */
   const latlon = defaultStorage.getString('latlon')?.split('|');
 
   const isFocused = useIsFocused();
 
-  const { data: imgData, isValidating } = useSwrMutate({
+  console.log(testament);
+
+  /* const { data: imgData, isValidating } = useSwrMutate({
     apiUrl: api.POST_MARKET_NATIVE_HOME,
     res: { page: 301, lat: latlon?.[0], lon: latlon?.[1] }
-  });
-
-  const HandleTestamentChange = useCallback(
-    (bible: '구약' | '신약') => {
-      setTestament(bible);
-    },
-    [testament]
-  );
-
-  /*  const HandleTestamentChange = (bible: '구약' | '신약') => {
-    setTestament(bible);
-  }; */
+  }); */
 
   const onMenuChange = useCallback(
     (index: number) => {
@@ -43,48 +35,37 @@ export default function ReadingBibleScreen() {
     [menuIndex]
   );
 
-  /*   const onMenuChange = (index: number) => {
-    setMenuIndex(index);
+  const settingSelectSql = `${defineSQL(['*'], 'SELECT', 'reading_table', {
+    WHERE: { read: '?' }
+  })}`;
+
+  const fetcher = async (url: string) => {
+    const data = await fetchSql(bibleSetting, url, []);
+
+    return data;
   };
- */
-  useEffect(() => {
-    const settingSelectSql = `${defineSQL(['*'], 'SELECT', 'reading_table', {
-      WHERE: { read: '?' }
-    })}`;
 
-    fetchSql(bibleSetting, settingSelectSql, ['true']).then((res: any) => {
-      console.log(res);
-      setReadState(res);
-    });
-
-    return () => {};
-  }, [isFocused]);
+  const { data, mutate } = useSWR(settingSelectSql, fetcher);
+  console.log(data);
 
   return (
     <>
       <ReadingHeaderLayout
         {...{
-          list: ['읽기표', '듣기표', '설정'],
+          list: ['읽기표', '설정'],
           menuIndex,
-          onMenuChange,
-          onBibleChange: HandleTestamentChange
+          onMenuChange
         }}
       />
-      {menuIndex === 0 && (
+      {menuIndex === 0 ? (
         <ReadingSidePage
           testament={testament}
-          readState={readState}
+          readState={data}
           menuIndex={menuIndex}
         />
+      ) : (
+        <SettingSidePage readState={data} />
       )}
-      {menuIndex === 1 && (
-        <ReadingSidePage
-          testament={testament}
-          readState={readState}
-          menuIndex={menuIndex}
-        />
-      )}
-      {menuIndex === 2 && <SettingSidePage readState={readState} />}
 
       <FooterLayout />
     </>
