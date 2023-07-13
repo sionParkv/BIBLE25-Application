@@ -117,7 +117,9 @@ export default function HomeHeaderLayout() {
           <Button
             variant={'unstyled'}
             height={'auto'}
-            onPress={() => navigation.navigate('AssociateScreen', {})}
+            onPress={() => {
+              navigation.navigate('CommonScreen', { data: `border?type=2` });
+            }}
             paddingTop={1}
             size={8}
           >
@@ -133,7 +135,9 @@ export default function HomeHeaderLayout() {
           <Button
             variant={'unstyled'}
             height={'auto'}
-            onPress={() => navigation.navigate('SupportScreen', {})}
+            onPress={() =>
+              navigation.navigate('CommonScreen', { data: `border?type=1` })
+            }
             paddingTop={1}
             size={8}
           >

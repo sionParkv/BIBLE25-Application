@@ -12,6 +12,7 @@ import {
   BackHandler,
   Linking,
   PermissionsAndroid,
+  Platform,
   Share
 } from 'react-native';
 import SplashScreen from 'react-native-splash-screen';
@@ -143,7 +144,7 @@ export default function HomeScreen() {
         isOpen={isOpen}
         onClose={onClose}
       />
-      {route.name === 'HomeScreen' && (
+      {route.name === 'HomeScreen' && Platform.OS === 'android' && (
         <ExitModal
           id={data?.[2]?.data?.data?.[0]?.id}
           link={data?.[2]?.data?.data?.[0]?.link}
