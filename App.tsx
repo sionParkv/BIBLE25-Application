@@ -12,6 +12,7 @@ import { DisplayNotifee, SetBadgeNotifee } from './src/utils/notifee';
 import { defaultStorage } from './src/utils/mmkv';
 import { LogBox } from 'react-native';
 import { color } from './src/utils';
+import TrackPlayer from 'react-native-track-player';
 
 // FbBackgrdMsgHandler();
 
@@ -46,7 +47,7 @@ function App(): JSX.Element {
       DisplayNotifee(MessageParams(remoteMessage));
       await SetBadgeNotifee();
     });
-
+    TrackPlayer.setupPlayer();
     return unsubscribe;
   }, []);
 
