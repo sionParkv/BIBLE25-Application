@@ -5,6 +5,7 @@ import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { Box, StatusBar } from 'native-base';
 import { useIsFocused } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
+import { Linking } from 'react-native';
 
 export default function HymnScreen() {
   const [uri, setUri] = useState<string>('');
@@ -22,10 +23,10 @@ export default function HymnScreen() {
   }, [isFocused]);
 
   const onMessage = (event: any) => {
-    const { side, name } = event;
-    console.log(event);
+    const { name, link } = event;
     name && name === '성경' && navigation.navigate('BibleScreen', {});
     name && name === 'main' && navigation.goBack();
+    name && name === '광고' && Linking.openURL(link);
   };
 
   const { WebView, currentUrl } = useWebview({ uri, onMessage });
