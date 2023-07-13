@@ -19,4 +19,4 @@ export const gBibleTotal = [
   { name: 'swe', display: '스웨덴어' }
 ];
 
-export const gSupportUrl = 'https://www.kpuri.co.kr/';
+export const gSupportUrl = 'https://www.ihappynanum.com/Nanum/B/L7Y849VB0V';
