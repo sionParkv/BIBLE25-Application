@@ -1,4 +1,4 @@
-import { Image, Modal, Text, View } from 'native-base';
+import { Box, Button, Image, Modal, Text, View } from 'native-base';
 import { Linking, StyleSheet, TouchableOpacity } from 'react-native';
 import { isEmpty } from 'lodash';
 import { api } from '../../api/define';
@@ -30,12 +30,12 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
             minHeight={600}
             width={'100%'} /* paddingX={2} */ /* zIndex={20} */
           >
-            <Modal.CloseButton />
+            {/*<Modal.CloseButton />
             <Modal.Header borderBottomColor={'#F5F5F5'}>
               <Text fontSize={'18px'} fontWeight={500}>
                 바이블 25 후원광고
               </Text>
-            </Modal.Header>
+            </Modal.Header> */}
             <View style={styles.container} /* padding={5} */>
               <TouchableOpacity onPress={() => onPressImage()}>
                 <Image
@@ -47,16 +47,16 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
                 />
               </TouchableOpacity>
             </View>
-            {/* <Box bg={'#ffff'} height={'40px'} > */}
-            {/* <Button
-              borderRadius={0}
-              height={'40px'}
-              backgroundColor={'#2AC1BC'}
-              onPress={onClose}
-            >
-              닫기
-            </Button> */}
-            {/* </Box> */}
+            <Box bg={'#ffff'} height={'40px'}>
+              <Button
+                borderRadius={0}
+                height={'40px'}
+                backgroundColor={'#2AC1BC'}
+                onPress={onClose}
+              >
+                닫기
+              </Button>
+            </Box>
           </Modal.Content>
         </Modal>
       )}

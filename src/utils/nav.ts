@@ -28,6 +28,7 @@ export type navigationDataType = {
   name: string;
   svg: ImageSourcePropType;
   route: string;
+  type?: string;
   menu?: '말씀노트' | '북마크' | '형광펜' | '즐겨찾기';
   sub?: {
     name: string;
@@ -147,6 +148,12 @@ export const navigationData: navigationDataType = [
     name: '저작권',
     svg: m_12,
     route: 'CopyRightScreen'
+  },
+  {
+    name: '커뮤니티',
+    svg: m_12,
+    route: 'CommonScreen',
+    type: 'border?type=3'
   }
 ];
 
