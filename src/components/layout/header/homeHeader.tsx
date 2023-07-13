@@ -45,7 +45,8 @@ export default function HomeHeaderLayout() {
     data: string,
     setInputValue: Dispatch<SetStateAction<string>>
   ) => {
-    !!data && navigation.navigate('CommonScreen', { data: `search/${data}` });
+    !!data &&
+      navigation.navigate('CommonScreen', { data: `search/${data.trim()}` });
     setInputValue('');
   };
 
