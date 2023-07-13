@@ -7,13 +7,15 @@ import {
   View,
   useDisclose
 } from 'native-base';
-import { useBaseStyle } from '../../hooks';
+import { useBaseStyle, useSwrMutate } from '../../hooks';
 import { Linking, Pressable, StyleSheet, TouchableOpacity } from 'react-native';
 import { isEmpty } from 'lodash';
 import { color } from '../../utils';
 import { Link } from '@react-navigation/native';
+import { api } from '../../api/define';
 
 interface Props {
+  id: any;
   link: any;
   data: any;
   isOpen: boolean;
@@ -22,13 +24,20 @@ interface Props {
 }
 
 export default function ExitModal({
+  id,
   link,
   data,
   isOpen,
   onCancel,
   onClose
 }: Props) {
+  const { mutate } = useSwrMutate({
+    apiUrl: api.POST_BANNER_CLICK,
+    res: { id }
+  });
+
   const onPressImage = () => {
+    mutate();
     Linking.openURL(link);
   };
   return (
