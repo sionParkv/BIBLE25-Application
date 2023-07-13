@@ -1,6 +1,9 @@
 import { Image, Modal, Text, View } from 'native-base';
 import { Linking, StyleSheet, TouchableOpacity } from 'react-native';
 import { isEmpty } from 'lodash';
+import { api } from '../../api/define';
+import { moveMessagePortToContext } from 'worker_threads';
+import { useSwrMutate } from '../../hooks';
 
 interface Props {
   data: any;
@@ -9,7 +12,13 @@ interface Props {
 }
 
 export default function FirstModal({ data, isOpen, onClose }: Props) {
+  const { mutate } = useSwrMutate({
+    apiUrl: api.POST_BANNER_CLICK,
+    res: { id: data?.[0]?.id }
+  });
+
   const onPressImage = () => {
+    mutate();
     Linking.openURL(data?.[0]?.link);
   };
 

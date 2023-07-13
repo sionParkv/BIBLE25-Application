@@ -19,6 +19,8 @@ import { baseAxios } from '../../../api';
 import BackHeaderLayout from '../../layout/header/backHeader';
 import { defaultStorage } from '../../../utils/mmkv';
 import { TextDecoderStream } from 'stream/web';
+import { Linking } from 'react-native';
+import { gSupportUrl } from '../../../constant/global';
 
 export default function PreferencesScreen() {
   const { color } = useBaseStyle();
@@ -211,28 +213,28 @@ export default function PreferencesScreen() {
           borderBottomWidth={1}
           bg={color.white}
         >
-          <HStack>
-            <Box
-              w={'15%'}
-              flexDirection={'row'}
-              justifyContent={'center'}
-              alignSelf={'center'}
-            >
-              <WithLocalSvg
-                width={22}
-                height={22}
-                asset={require('../../../assets/svg/heart.svg')}
-              />
-            </Box>
-            <TouchableOpacity
-              onPress={() => navigation.navigate('SupportScreen', {})}
-            >
-              <Box w={'100%'} bg={color.white}>
+          <TouchableOpacity onPress={() => Linking.openURL(gSupportUrl)}>
+            <HStack>
+              <Box
+                w={'15%'}
+                flexDirection={'row'}
+                justifyContent={'center'}
+                alignSelf={'center'}
+              >
+                <WithLocalSvg
+                  width={22}
+                  height={22}
+                  asset={require('../../../assets/svg/heart.svg')}
+                />
+              </Box>
+
+              <Box>
                 <Text
                   fontSize={16}
                   marginTop={3}
                   marginLeft={3}
                   fontWeight={600}
+                  width={100}
                 >
                   후원하기
                 </Text>
@@ -244,8 +246,8 @@ export default function PreferencesScreen() {
                   성도님들과 함께
                 </Text>
               </Box>
-            </TouchableOpacity>
-          </HStack>
+            </HStack>
+          </TouchableOpacity>
         </VStack>
       </ScrollView>
       <FooterLayout />
