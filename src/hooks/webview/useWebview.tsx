@@ -99,7 +99,6 @@ export const useWebview = ({
     ? uri + '&lat=' + lat + '&lon=' + lon
     : uri + '?lat=' + lat + '&lon=' + lon;
 
-  console.log(realUrl);
   return {
     WebView: (
       <>
