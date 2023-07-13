@@ -92,10 +92,14 @@ export const useWebview = ({
   }, []);
 
   const latlon = defaultStorage.getString('latlon')?.split('|');
+  const lat = latlon?.[0] ? latlon?.[0] : 0;
+  const lon = latlon?.[1] ? latlon?.[1] : 0;
 
   const realUrl = uri.includes('?')
-    ? uri + '&lat=' + latlon?.[0] + '&lon=' + latlon?.[1]
-    : uri + '?lat=' + latlon?.[0] + '&lon=' + latlon?.[1];
+    ? uri + '&lat=' + lat + '&lon=' + lon
+    : uri + '?lat=' + lat + '&lon=' + lon;
+
+  console.log(realUrl);
   return {
     WebView: (
       <>

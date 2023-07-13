@@ -110,31 +110,33 @@ function PlayFooterLayout({ onTrigger }: Props) {
   };
 
   useEffect(() => {
-    if (isFocused) {
-      TrackPlayer.setupPlayer().then(() => {
-        TrackPlayer.add([
-          {
-            id: 'bible',
-            url: soundUrl(BOOK, JANG)
-          }
-        ]);
-      });
-    }
+    TrackPlayer.add([
+      {
+        id: 'bible',
+        url: soundUrl(BOOK, JANG)
+      }
+    ]);
 
     return () => {
-      TrackPlayer.stop();
-      setIsPlaying(false);
-      setAutoPlay(false);
+      TrackPlayer.reset();
+      TrackPlayer.remove([]);
+      onTrigger();
     };
   }, [BOOK, JANG, isFocused]);
 
-  useMemo(() => {
-    const { buffered, position } = progress;
-    if (buffered === position) {
-      setAutoPlay(true);
-      onTrigger();
+  const { buffered, position } = progress;
+
+  useMemo(async () => {
+    const state = await TrackPlayer.getPlaybackState();
+
+    if (state.state === 'ready') {
+      console.log(isPlaying);
+      if (isPlaying) {
+        setAutoPlay(true);
+        onTrigger();
+      }
     }
-  }, [progress.position]);
+  }, [buffered, position]);
 
   useMemo(async () => {
     if (autoPlay) {
@@ -144,7 +146,10 @@ function PlayFooterLayout({ onTrigger }: Props) {
             id: 'bible',
             url: soundUrl(BOOK, JANG)
           }
-        ]).then(() => TrackPlayer.play());
+        ]).then(() => {
+          TrackPlayer.play();
+          setIsPlaying(true);
+        });
       });
       setAutoPlay(false);
     }
