@@ -123,6 +123,8 @@ function PlayFooterLayout({ onTrigger }: Props) {
 
     return () => {
       TrackPlayer.stop();
+      setIsPlaying(false);
+      setAutoPlay(false);
     };
   }, [BOOK, JANG, isFocused]);
 
