@@ -39,17 +39,18 @@ export default function ExitModal({
   const onPressImage = () => {
     mutate();
     Linking.openURL(link);
+    onClose();
   };
   return (
     <>
       <Modal isOpen={isOpen} onClose={onCancel} zIndex={20}>
         <Modal.Content minHeight={600} width={'100%'}>
-          <Modal.CloseButton />
+          {/* <Modal.CloseButton />
           <Modal.Header borderBottomColor={'#F5F5F5'}>
             <Text fontSize={'18px'} fontWeight={500}>
               바이블 25
             </Text>
-          </Modal.Header>
+          </Modal.Header> */}
 
           <View style={styles.container}>
             {!isEmpty(data) && (
@@ -68,7 +69,7 @@ export default function ExitModal({
           </View>
 
           <Box flexDir={'row'}>
-            <Button
+            {/* <Button
               borderRadius={0}
               borderRightWidth={1}
               borderRightColor={'white'}
@@ -80,11 +81,11 @@ export default function ExitModal({
               <Text fontWeight={900} color={color.white} fontSize={14}>
                 취 소
               </Text>
-            </Button>
+            </Button> */}
 
             <Button
               borderRadius={0}
-              w={'50%'}
+              w={'100%'}
               height={'40px'}
               fontWeight={900}
               backgroundColor={'#2AC1BC'}

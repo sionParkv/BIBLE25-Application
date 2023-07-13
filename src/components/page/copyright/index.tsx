@@ -1,10 +1,12 @@
-import { ScrollView } from 'native-base';
+import { Box, Button, HStack, ScrollView, Text } from 'native-base';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import FastImage from 'react-native-fast-image';
-import { Dimensions, StyleSheet, Text, View } from 'react-native';
+import { Dimensions, StyleSheet, View } from 'react-native';
 import BackHeaderLayout from '../../layout/header/backHeader';
 import { FlashList } from '@shopify/flash-list';
 import { color } from '../../../utils';
+import { useCallback, useState } from 'react';
+import ReadingHeaderLayout from '../../layout/header/readingHeader';
 
 export const copyRight = [
   { name: 'S-CoreDream-6Bold', origin: '에스코어 주식회사' },
@@ -33,7 +35,23 @@ export const copyRight = [
 ];
 
 export default function CopyRightScreen() {
+  const [menuIndex, setMenuIndex] = useState<number>(0);
   const Separator = () => <View style={styles.separator} />;
+
+  const onMenuChange = useCallback(
+    (index: number) => {
+      setMenuIndex(index);
+    },
+    [menuIndex]
+  );
+
+  const pressRight = () => {
+    setMenuIndex(1);
+  };
+
+  const pressOpenLibrary = () => {
+    setMenuIndex(2);
+  };
 
   const ListItem = ({ item, index }: { item: any; index: any }) => {
     return (
@@ -68,20 +86,28 @@ export default function CopyRightScreen() {
   };
   return (
     <>
-      <BackHeaderLayout title={'서체 라이선스 정보'} />
-      <ScrollView>
-        <FlashList
-          // showsVerticalScrollIndicator={true}
-          // showsHorizontalScrollIndicator={false}
-          data={copyRight}
-          // keyExtractor={(item, index) => item + index}
-          renderItem={({ item, index }) => (
-            <ListItem item={item} index={index} />
-          )}
-          estimatedItemSize={20}
-        />
-      </ScrollView>
+      <ReadingHeaderLayout
+        {...{
+          list: ['폰트', '설정'],
+          menuIndex,
+          onMenuChange
+        }}
+      />
     </>
+
+    // <ScrollView>
+    //   <FlashList
+    //     // showsVerticalScrollIndicator={true}
+    //     // showsHorizontalScrollIndicator={false}
+    //     data={copyRight}
+    //     // keyExtractor={(item, index) => item + index}
+    //     renderItem={({ item, index }) => (
+    //       <ListItem item={item} index={index} />
+    //     )}
+    //     estimatedItemSize={20}
+    //   />
+    // </ScrollView>
+    // </>
   );
 }
 
