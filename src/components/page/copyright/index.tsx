@@ -1,12 +1,9 @@
-import { Box, Button, HStack, ScrollView, Text } from 'native-base';
-import SectionHeaderLayout from '../../layout/header/sectionHeader';
-import FastImage from 'react-native-fast-image';
-import { Dimensions, StyleSheet, View } from 'react-native';
-import BackHeaderLayout from '../../layout/header/backHeader';
-import { FlashList } from '@shopify/flash-list';
+import { Text } from 'native-base';
+import { StyleSheet, View } from 'react-native';
 import { color } from '../../../utils';
 import { useCallback, useState } from 'react';
 import ReadingHeaderLayout from '../../layout/header/readingHeader';
+import { FlashList } from '@shopify/flash-list';
 
 export const copyRight = [
   { name: 'S-CoreDream-6Bold', origin: '에스코어 주식회사' },
@@ -32,6 +29,11 @@ export const copyRight = [
   { name: 'The Jamsil OTF 3 Regular', origin: '롯데마트' },
   { name: 'KOTRA HOPE', origin: 'KOTRA' },
   { name: '휴먼범석체', origin: '이범석' }
+];
+
+export const openLibrary = [
+  { name: 'test', origin: 'github' },
+  { name: 'lib', origin: 'kkk' }
 ];
 
 export default function CopyRightScreen() {
@@ -88,26 +90,21 @@ export default function CopyRightScreen() {
     <>
       <ReadingHeaderLayout
         {...{
-          list: ['폰트', '설정'],
+          list: ['폰트', '오픈라이브러리'],
           menuIndex,
           onMenuChange
         }}
       />
-    </>
 
-    // <ScrollView>
-    //   <FlashList
-    //     // showsVerticalScrollIndicator={true}
-    //     // showsHorizontalScrollIndicator={false}
-    //     data={copyRight}
-    //     // keyExtractor={(item, index) => item + index}
-    //     renderItem={({ item, index }) => (
-    //       <ListItem item={item} index={index} />
-    //     )}
-    //     estimatedItemSize={20}
-    //   />
-    // </ScrollView>
-    // </>
+      <FlashList
+        // showsVerticalScrollIndicator={true}
+        // showsHorizontalScrollIndicator={false}
+        data={!menuIndex ? copyRight : openLibrary}
+        keyExtractor={(item, index) => String(item) + index}
+        renderItem={({ item, index }) => <ListItem item={item} index={index} />}
+        estimatedItemSize={20}
+      />
+    </>
   );
 }
 
@@ -116,7 +113,5 @@ const styles = StyleSheet.create({
     height: 0.4,
     backgroundColor: color.gray5,
     paddingHorizontal: 0
-    // marginHorizontal: 5,
-    // marginBottom: 15
   }
 });
