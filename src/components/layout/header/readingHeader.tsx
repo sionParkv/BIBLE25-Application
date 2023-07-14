@@ -22,7 +22,6 @@ interface Props {
 function ReadingHeaderLayout({ list, menuIndex, onMenuChange }: Props) {
   const { color } = useBaseStyle();
   const { navigation } = useNativeNavigation();
-  const [trigger] = useState(false);
 
   const width = 100 / list.length;
 
