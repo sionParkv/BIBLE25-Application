@@ -21,6 +21,8 @@ import { defaultStorage } from '../../../utils/mmkv';
 import BibleList from '../../section/bibleList/index';
 import useSWR from 'swr';
 import OtherPage from './_side/other';
+import { FloatingAction } from 'react-native-floating-action';
+import { actions } from '../../../constant/global';
 
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
@@ -207,6 +209,12 @@ export default function BibleScreen() {
       )}
 
       {!sound && <FooterLayout />}
+      <FloatingAction
+        actions={actions}
+        onPressItem={(name) => {
+          console.log(`selected button: ${name}`);
+        }}
+      />
     </>
   );
 }
