@@ -8,6 +8,33 @@ import NumberList from '../../section/numberList';
 import BackHeaderLayout from '../../layout/header/backHeader';
 import { defaultStorage } from '../../../utils/mmkv';
 
+export function ChapterScreen2() {
+  const [menuIndex, setMenuIndex] = useState<number>(0);
+  const { color } = useBaseStyle();
+  const BOOK = defaultStorage.getNumber('bible_book');
+
+  const onPressBook = (index: number, active: number) => {
+    setMenuIndex(active);
+    defaultStorage.set('bible_book', index + 1);
+  };
+
+  const pressBible = () => {
+    setMenuIndex(0);
+  };
+
+  const pressJang = () => {
+    setMenuIndex(1);
+  };
+
+  // ! 뒤로 가기 즉 캔슬 할 때 index 0 으로 수정 필요
+
+  return (
+    <>
+      <BibleFlatList onPress={onPressBook} />
+    </>
+  );
+}
+
 export default function ChapterScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
   const { color } = useBaseStyle();

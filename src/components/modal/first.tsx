@@ -4,6 +4,8 @@ import { isEmpty } from 'lodash';
 import { api } from '../../api/define';
 import { moveMessagePortToContext } from 'worker_threads';
 import { useSwrMutate } from '../../hooks';
+import axios from 'axios';
+import { baseAxios } from '../../api';
 
 interface Props {
   data: any;
@@ -12,13 +14,9 @@ interface Props {
 }
 
 export default function FirstModal({ data, isOpen, onClose }: Props) {
-  const { mutate } = useSwrMutate({
-    apiUrl: api.POST_BANNER_CLICK,
-    res: { id: data?.[0]?.id }
-  });
-
   const onPressImage = () => {
-    mutate();
+    console.log('image press', data?.[0]?.id);
+    baseAxios.post(api.POST_BANNER_CLICK, { id: data?.[0]?.id });
     Linking.openURL(data?.[0]?.link);
   };
 
@@ -47,10 +45,10 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
                 />
               </TouchableOpacity>
             </View>
-            <Box bg={'#ffff'} height={'40px'}>
+            <Box bg={'#ffff'} height={'50px'}>
               <Button
                 borderRadius={0}
-                height={'40px'}
+                height={'50px'}
                 backgroundColor={'#2AC1BC'}
                 onPress={onClose}
               >

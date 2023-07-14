@@ -117,17 +117,17 @@ export const navigationData: navigationDataType = [
   {
     name: '말씀노트',
     svg: note_off,
-    route: 'MenuListScreen'
+    route: 'MalSumNoteScreen'
   },
   {
     name: '북마크',
     svg: m_10,
-    route: 'MenuListScreen'
+    route: 'BookMarkScreen'
   },
   {
     name: '형광펜',
     svg: m_11,
-    route: 'MenuListScreen'
+    route: 'LightPenScreen'
   },
   // {
   //   name: '즐겨찾기',
