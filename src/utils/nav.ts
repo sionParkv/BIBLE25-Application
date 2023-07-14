@@ -153,7 +153,7 @@ export const navigationData: navigationDataType = [
     name: '커뮤니티',
     svg: m_12,
     route: 'CommonScreen',
-    type: 'border?type=3'
+    type: 'board?type=3'
   }
 ];
 

@@ -28,6 +28,9 @@ export default function HomeScreen() {
   const [exit, setExit] = useState<boolean>(false);
 
   const latlon = defaultStorage.getString('latlon')?.split('|');
+
+  console.log('latlon', latlon);
+
   const { data } = useSwrMutate({
     apiUrl: [
       api.POST_MARKET_NATIVE_HOME,
