@@ -6,6 +6,7 @@ import Carousel from 'react-native-reanimated-carousel';
 import { OpenMarketUrl } from '../../../utils';
 import { api } from '../../../api/define';
 import { useSwrMutate } from '../../../hooks';
+import { baseAxios } from '../../../api';
 interface Props {
   data: AdvertistingDataType & {
     id: number;
@@ -21,13 +22,8 @@ function Advertisting({ data, type, isValidating }: Props) {
   // 해당 파트는 Api로 대체
   const windowWidth = Dimensions.get('window').width;
 
-  const { mutate } = useSwrMutate({
-    apiUrl: api.POST_BANNER_CLICK,
-    res: { id: data?.id ?? 0 }
-  });
-
   const CallOpenUrl = (id: number, url: string) => {
-    mutate();
+    baseAxios.post(api.POST_BANNER_CLICK, { id: data?.id });
     OpenMarketUrl(id, url);
   };
 

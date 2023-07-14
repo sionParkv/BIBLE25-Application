@@ -13,6 +13,8 @@ import { isEmpty } from 'lodash';
 import { color } from '../../utils';
 import { Link } from '@react-navigation/native';
 import { api } from '../../api/define';
+import { baseAxios } from '../../api';
+import { useCallback } from 'react';
 
 interface Props {
   id: any;
@@ -31,16 +33,12 @@ export default function ExitModal({
   onCancel,
   onClose
 }: Props) {
-  const { mutate } = useSwrMutate({
-    apiUrl: api.POST_BANNER_CLICK,
-    res: { id }
-  });
-
-  const onPressImage = () => {
-    mutate();
+  const onPressImage = async () => {
+    await baseAxios.post(api.POST_BANNER_CLICK, { id: id });
     Linking.openURL(link);
-    onClose();
+    return onClose();
   };
+
   return (
     <>
       <Modal isOpen={isOpen} onClose={onCancel} zIndex={20}>
@@ -68,32 +66,14 @@ export default function ExitModal({
             )}
           </View>
 
-          <Box flexDir={'row'}>
-            {/* <Button
-              borderRadius={0}
-              borderRightWidth={1}
-              borderRightColor={'white'}
-              w={'50%'}
-              height={'40px'}
-              backgroundColor={'#2AC1BC'}
-              onPress={onCancel}
-            >
-              <Text fontWeight={900} color={color.white} fontSize={14}>
-                취 소
-              </Text>
-            </Button> */}
-
+          <Box bg={'#ffff'} height={'50px'}>
             <Button
               borderRadius={0}
-              w={'100%'}
-              height={'40px'}
-              fontWeight={900}
+              height={'50px'}
               backgroundColor={'#2AC1BC'}
               onPress={onClose}
             >
-              <Text fontWeight={900} color={color.white} fontSize={14}>
-                종 료
-              </Text>
+              종료
             </Button>
           </Box>
         </Modal.Content>
