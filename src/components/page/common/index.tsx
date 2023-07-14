@@ -12,7 +12,6 @@ export default function CommonScreen() {
 
   const isFocused = useIsFocused();
 
-
   useEffect(() => {
     const routeUri = `${process.env.WEB_WIEW_BASE_URL}/${SUB_URL?.data}`;
     console.log('route url', routeUri);

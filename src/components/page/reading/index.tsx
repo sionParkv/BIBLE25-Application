@@ -15,8 +15,6 @@ export default function ReadingBibleScreen() {
   const [testament, setTestament] = useState<'구약' | '신약'>('구약');
   const [menuIndex, setMenuIndex] = useState<number>(0);
 
-  /*   const [readState, setReadState] = useState<any[]>([]);
-   */
   const latlon = defaultStorage.getString('latlon')?.split('|');
 
   const isFocused = useIsFocused();
@@ -47,6 +45,12 @@ export default function ReadingBibleScreen() {
 
   const { data, mutate } = useSWR(settingSelectSql, fetcher);
   console.log(data);
+
+  const handleUpdateData = useCallback(async () => {
+    const data = await fetchSql(bibleSetting, settingSelectSql, []);
+
+    mutate(settingSelectSql, data);
+  }, [isFocused]);
 
   return (
     <>
