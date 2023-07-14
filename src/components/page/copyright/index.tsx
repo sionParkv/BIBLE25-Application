@@ -38,7 +38,15 @@ export const openLibrary = [
 
 export default function CopyRightScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
-  const Separator = () => <View style={styles.separator} />;
+  const Separator = () => (
+    <View
+      style={{
+        height: 0.4,
+        backgroundColor: color.gray5,
+        paddingHorizontal: 0
+      }}
+    />
+  );
 
   const onMenuChange = useCallback(
     (index: number) => {
@@ -107,11 +115,3 @@ export default function CopyRightScreen() {
     </>
   );
 }
-
-const styles = StyleSheet.create({
-  separator: {
-    height: 0.4,
-    backgroundColor: color.gray5,
-    paddingHorizontal: 0
-  }
-});
