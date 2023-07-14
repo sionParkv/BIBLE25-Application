@@ -86,7 +86,15 @@ export const bibleList = [
 export default function BibleFlatList({ onPress }: Props) {
   const { color } = useBaseStyle();
 
-  const Separator = () => <View style={styles.separator} />;
+  const Separator = () => (
+    <View
+      style={{
+        height: 0.4,
+        backgroundColor: color.gray9,
+        paddingHorizontal: 0
+      }}
+    />
+  );
 
   const ListItem = ({ item, index }: { item: any; index: any }) => {
     return (
@@ -121,13 +129,3 @@ export default function BibleFlatList({ onPress }: Props) {
     />
   );
 }
-
-const styles = StyleSheet.create({
-  separator: {
-    height: 0.4,
-    backgroundColor: color.gray9,
-    paddingHorizontal: 0
-    // marginHorizontal: 5,
-    // marginBottom: 15
-  }
-});
