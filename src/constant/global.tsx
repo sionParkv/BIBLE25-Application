@@ -21,6 +21,33 @@ export const gBibleTotal = [
 
 export const gSupportUrl = 'https://www.ihappynanum.com/Nanum/B/L7Y849VB0V';
 
+export const actions = [
+  {
+    text: 'Accessibility',
+    icon: require('../assets/img/main_m_12.png'),
+    name: 'bt_accessibility',
+    position: 2
+  },
+  {
+    text: 'Language',
+    icon: require('../assets/img/main_m_12.png'),
+    name: 'bt_language',
+    position: 1
+  },
+  {
+    text: 'Location',
+    icon: require('../assets/img/main_m_12.png'),
+    name: 'bt_room',
+    position: 3
+  },
+  {
+    text: 'Video',
+    icon: require('../assets/img/main_m_12.png'),
+    name: 'bt_videocam',
+    position: 4
+  }
+];
+
 export const data_mockup = [
   {
     count: 50,
