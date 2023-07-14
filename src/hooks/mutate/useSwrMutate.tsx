@@ -7,7 +7,6 @@ interface Props {
 export const useSwrMutate = ({ apiUrl, res }: Props) => {
   const fetcher = async (url: string) => {
     if (typeof apiUrl === 'object') {
-      console.log('ssss', apiUrl, res?.[0]);
       const promiss = apiUrl.map((name, index) =>
         baseAxios.post(name, res?.[index])
       );

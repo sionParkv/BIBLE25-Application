@@ -29,7 +29,8 @@ export default function HomeScreen() {
 
   const latlon = defaultStorage.getString('latlon')?.split('|');
 
-  console.log('latlon', latlon);
+  const latData = latlon?.[0] ?? 0;
+  const lonData = latlon?.[1] ?? 0;
 
   const { data } = useSwrMutate({
     apiUrl: [
@@ -38,9 +39,9 @@ export default function HomeScreen() {
       api.POST_MARKET_NATIVE_HOME
     ],
     res: [
-      { page: 1, lat: latlon?.[0], lon: latlon?.[1] },
-      { page: 2, lat: latlon?.[0], lon: latlon?.[1] },
-      { page: 3, lat: latlon?.[0], lon: latlon?.[1] }
+      { page: 1, lat: latData, lon: lonData },
+      { page: 2, lat: latData, lon: lonData },
+      { page: 3, lat: latData, lon: lonData }
     ]
   });
 
@@ -97,7 +98,9 @@ export default function HomeScreen() {
 
     if (isEmpty(advertState)) {
       (async () => {
-        const result = await baseAxios.get(api.GET_MARKET_NATIVE_BIBLE);
+        const url =
+          api.GET_MARKET_NATIVE_BIBLE + `?lat=${latData}&lon=${lonData}`;
+        const result = await baseAxios.get(url);
         dispatch(advertSlice.actions.in(result.data.data));
       })();
     }
