@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import { FrameProvider } from './src/provider/baseFrame/FrameProvider';
-import { Navigator } from './src/components/navigator';
+import { AppNavigator } from './src/components/navigator';
 import ReduxProvider from './src/provider/redux/ReduxProvider';
 import { MessageParams, requestUserPermission } from './src/utils/firebase';
 import Toast from 'react-native-toast-message';
@@ -13,6 +13,7 @@ import { defaultStorage } from './src/utils/mmkv';
 import { LogBox } from 'react-native';
 import { color } from './src/utils';
 import TrackPlayer from 'react-native-track-player';
+import { NavigationContainer } from '@react-navigation/native';
 
 // FbBackgrdMsgHandler();
 
@@ -51,14 +52,22 @@ function App(): JSX.Element {
     return unsubscribe;
   }, []);
 
+  const onNavigatorReady = useCallback(() => {
+    // socket.on('connect', () => {
+    //   //  console.log(socket.id);
+    // });
+  }, []);
+
   return (
     <>
-      <FrameProvider>
-        <ReduxProvider>
-          <Navigator />
-        </ReduxProvider>
-      </FrameProvider>
-      <Toast />
+      <NavigationContainer onReady={onNavigatorReady}>
+        <FrameProvider>
+          <ReduxProvider>
+            <AppNavigator />
+          </ReduxProvider>
+        </FrameProvider>
+        <Toast />
+      </NavigationContainer>
     </>
   );
 }
