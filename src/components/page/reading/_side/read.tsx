@@ -1,11 +1,10 @@
 import { Center, Text } from 'native-base';
 
-import { memo, useEffect, useMemo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { isEmpty } from 'lodash';
 import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
 import { BibleStep } from '../../../../utils/define';
-import { bibleSetting, defineSQL, fetchSql } from '../../../../utils';
-import { useDispatch } from 'react-redux';
+
 import {
   View,
   ScrollView,
@@ -29,13 +28,6 @@ function ReadingSidePage({ testament, readState, menuIndex }: Props) {
   const [scrollViewHeight, setScrollViewHeight] = useState(0);
 
   const [renderIndex, setRenderIndex] = useState([0, 1, 2]);
-
-  const dispatch = useDispatch();
-
-  const biblelist =
-    testament === '구약'
-      ? BibleStep.slice(0, 39)
-      : BibleStep.slice(39, BibleStep.length);
 
   useMemo(() => testament && setRenderIndex([0, 1, 2]), [testament]);
 
@@ -118,27 +110,13 @@ function ReadingSidePage({ testament, readState, menuIndex }: Props) {
 
   const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const { y } = event.nativeEvent.contentOffset;
-    if (y > scrollViewHeight) {
-      if (testament === '구약') {
-        const count = renderIndex.length < 36 ? 6 : 3;
-        renderIndex.length <= 38 &&
-          setRenderIndex((pre) => {
-            const plus = Array.from({ length: count }).map(
-              (_, index) => pre[pre.length - 1] + (index + 1)
-            );
-            return [...pre, ...plus];
-          });
-      } else {
-        const count = renderIndex.length < 23 ? 6 : 3;
-        renderIndex.length <= 26 &&
-          setRenderIndex((pre) => {
-            const plus = Array.from({ length: count }).map(
-              (_, index) => pre[pre.length - 1] + (index + 1)
-            );
-            return [...pre, ...plus];
-          });
-      }
-    }
+    renderIndex.length <= 65 &&
+      setRenderIndex((pre) => {
+        const plus = Array.from({ length: 3 }).map(
+          (_, index) => pre[pre.length - 1] + (index + 1)
+        );
+        return [...pre, ...plus];
+      });
   };
 
   const handleLayout = (event: LayoutChangeEvent) => {
@@ -153,8 +131,13 @@ function ReadingSidePage({ testament, readState, menuIndex }: Props) {
         borderBottomWidth={2}
         paddingBottom={3}
       >
-        {BibleStep.map(({ name, index, count }) => (
-          <RenderItems key={name} book={index} length={count} title={name} />
+        {renderIndex.map((index) => (
+          <RenderItems
+            key={BibleStep[index].name}
+            book={BibleStep[index].index}
+            length={BibleStep[index].count}
+            title={BibleStep[index].name}
+          />
         ))}
       </Center>
     </ScrollView>
