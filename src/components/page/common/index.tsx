@@ -6,11 +6,12 @@ import { useIsFocused } from '@react-navigation/native';
 import HomeHeaderLayout from '../../layout/header/homeHeader';
 
 export default function CommonScreen() {
-  const { navigation, route } = useNativeNavigation();
+  const { route } = useNativeNavigation();
   const SUB_URL = route.params as any;
   const [uri, setUri] = useState<string>('');
 
   const isFocused = useIsFocused();
+
 
   useEffect(() => {
     const routeUri = `${process.env.WEB_WIEW_BASE_URL}/${SUB_URL?.data}`;
@@ -19,7 +20,7 @@ export default function CommonScreen() {
 
   const onMessage = (event: any) => {
     const { side } = event;
-    side && navigation.toggleDrawer();
+    console.log(event);
   };
 
   const { WebView } = useWebview({

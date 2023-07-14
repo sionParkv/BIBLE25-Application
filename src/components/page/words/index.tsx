@@ -4,6 +4,7 @@ import useWebview from '../../../hooks/webview/useWebview';
 import FooterLayout from '../../layout/footer/footer';
 import { useIsFocused } from '@react-navigation/native';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
+import { Linking } from 'react-native';
 
 export default function WordScreen() {
   const [uri, setUri] = useState<string>(``);
@@ -15,6 +16,8 @@ export default function WordScreen() {
   useEffect(() => {
     const data = route.params as any;
     const routeUri = data?.data?.uri;
+
+    console.log(route.params);
 
     routeUri
       ? isFocused
@@ -28,8 +31,11 @@ export default function WordScreen() {
   }, [route, isFocused]);
 
   const onMessage = (event: any) => {
-    const { side, name } = event;
+    const { side, name, link } = event;
+    console.log(event);
     name && name === 'main' && navigation.navigate('HomeScreen', {});
+    name && name === '광고' && Linking.openURL(link);
+
     side && navigation.toggleDrawer();
   };
 
