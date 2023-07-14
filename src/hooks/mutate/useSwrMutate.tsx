@@ -7,7 +7,10 @@ interface Props {
 export const useSwrMutate = ({ apiUrl, res }: Props) => {
   const fetcher = async (url: string) => {
     if (typeof apiUrl === 'object') {
-      const promiss = apiUrl.map((name, index) => baseAxios.post(name, res?.[index]));
+      console.log('ssss', apiUrl, res?.[0]);
+      const promiss = apiUrl.map((name, index) =>
+        baseAxios.post(name, res?.[index])
+      );
       const data = await Promise.all(promiss);
       return data;
     } else {
@@ -23,7 +26,9 @@ export const useSwrMutate = ({ apiUrl, res }: Props) => {
    */
   const handleUpdateData = async (newRes: any) => {
     if (typeof apiUrl === 'object') {
-      const promiss = apiUrl.map((name, index) => baseAxios.post(name, newRes?.[index]));
+      const promiss = apiUrl.map((name, index) =>
+        baseAxios.post(name, newRes?.[index])
+      );
       const data = await Promise.all(promiss);
 
       data.map((obj, index) => {

@@ -118,7 +118,7 @@ export default function HomeHeaderLayout() {
             variant={'unstyled'}
             height={'auto'}
             onPress={() => {
-              navigation.navigate('CommonScreen', { data: `border?type=2` });
+              navigation.navigate('CommonScreen', { data: `board?type=2` });
             }}
             paddingTop={1}
             size={8}
@@ -136,7 +136,7 @@ export default function HomeHeaderLayout() {
             variant={'unstyled'}
             height={'auto'}
             onPress={() =>
-              navigation.navigate('CommonScreen', { data: `border?type=1` })
+              navigation.navigate('CommonScreen', { data: `board?type=1` })
             }
             paddingTop={1}
             size={8}
