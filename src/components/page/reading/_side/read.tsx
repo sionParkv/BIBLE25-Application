@@ -1,37 +1,42 @@
 import { Center, Text } from 'native-base';
 
-import { memo, useMemo, useState } from 'react';
+import { memo, useCallback } from 'react';
 import { isEmpty } from 'lodash';
 import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
 import { BibleStep } from '../../../../utils/define';
 
-import {
-  View,
-  ScrollView,
-  NativeSyntheticEvent,
-  NativeScrollEvent,
-  LayoutChangeEvent,
-  Pressable
-} from 'react-native';
+import { View } from 'react-native';
 import { defaultStorage } from '../../../../utils/mmkv';
+import { FlashList } from '@shopify/flash-list';
+import { TouchableOpacity } from 'react-native';
+import { bibleSetting, defineSQL, fetchSql } from '../../../../utils';
+import useSWR from 'swr';
 
 interface Props {
-  testament: '구약' | '신약';
   readState: any;
   menuIndex: number;
 }
-function ReadingSidePage({ testament, readState, menuIndex }: Props) {
+function ReadingSidePage({ readState, menuIndex }: Props) {
   const { color } = useBaseStyle();
 
   const { navigation } = useNativeNavigation();
 
-  const [scrollViewHeight, setScrollViewHeight] = useState(0);
+  const fetcher = async (url: string) => {
+    const data = await fetchSql(bibleSetting, url, ['true']);
 
-  const [renderIndex, setRenderIndex] = useState([0, 1, 2]);
+    return data;
+  };
 
-  useMemo(() => testament && setRenderIndex([0, 1, 2]), [testament]);
+  const settingSelectSql = `${defineSQL(['*'], 'SELECT', 'reading_table', {
+    WHERE: { read: '?' }
+  })}`;
+
+  const { data, mutate } = useSWR(settingSelectSql, fetcher);
 
   const onReadStyle = (book: number, jang: number) => {
+    if (!isEmpty(readState)) {
+      return {};
+    }
     const checked =
       !isEmpty(readState) &&
       readState.find((data: any) => data.book === book && data.jang === jang);
@@ -49,10 +54,27 @@ function ReadingSidePage({ testament, readState, menuIndex }: Props) {
     }
   };
 
+  /*  const onReadStyle = (book: number, jang: number) => {
+    const checked =
+      !isEmpty(readState) &&
+      readState.find((data: any) => data.book === book && data.jang === jang);
+
+    if (checked) {
+      return {
+        backgroundColor: color.bible,
+        color: 'black'
+      };
+    } else {
+      return {
+        backgroundColor: color.white,
+        color: 'black'
+      };
+    }
+  }; */
+
   const onNavigate = (book: number, jang: number) => {
     defaultStorage.set('bible_book', book);
     defaultStorage.set('bible_jang', jang);
-    // dispatch(indexSlice.actions.change({ BOOK: book, JANG: jang }));
 
     navigation.navigate(
       'BibleScreen',
@@ -71,15 +93,17 @@ function ReadingSidePage({ testament, readState, menuIndex }: Props) {
   }) => {
     return (
       <>
-        <Text
-          fontSize={'18px'}
-          fontWeight={'bold'}
-          marginTop={5}
-          marginBottom={5}
-          key={title}
-        >
-          {title}
-        </Text>
+        <Center>
+          <Text
+            fontSize={'18px'}
+            fontWeight={'bold'}
+            marginTop={5}
+            marginBottom={5}
+            key={title}
+          >
+            {title}
+          </Text>
+        </Center>
         <View
           style={{
             flexDirection: 'row',
@@ -88,8 +112,9 @@ function ReadingSidePage({ testament, readState, menuIndex }: Props) {
           }}
         >
           {Array.from({ length }).map((_, index) => (
-            <Pressable
+            <TouchableOpacity
               key={index * 11}
+              activeOpacity={0.1}
               style={{
                 width: 30,
                 height: 30,
@@ -101,46 +126,28 @@ function ReadingSidePage({ testament, readState, menuIndex }: Props) {
               onPress={() => onNavigate(book, index + 1)}
             >
               <Text textAlign={'center'}>{index + 1}</Text>
-            </Pressable>
+            </TouchableOpacity>
           ))}
         </View>
       </>
     );
   };
 
-  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const { y } = event.nativeEvent.contentOffset;
-    renderIndex.length <= 65 &&
-      setRenderIndex((pre) => {
-        const plus = Array.from({ length: 3 }).map(
-          (_, index) => pre[pre.length - 1] + (index + 1)
-        );
-        return [...pre, ...plus];
-      });
-  };
-
-  const handleLayout = (event: LayoutChangeEvent) => {
-    setScrollViewHeight(event.nativeEvent.layout.y);
-  };
-
   return (
-    <ScrollView onScroll={handleScroll} onLayout={handleLayout}>
-      <Center
-        bg={'#fff'}
-        borderBottomColor={color.status}
-        borderBottomWidth={2}
-        paddingBottom={3}
-      >
-        {renderIndex.map((index) => (
+    <FlashList
+      renderItem={({ item }) => {
+        return (
           <RenderItems
-            key={BibleStep[index].name}
-            book={BibleStep[index].index}
-            length={BibleStep[index].count}
-            title={BibleStep[index].name}
+            key={item.name}
+            book={item.index}
+            length={item.count}
+            title={item.name}
           />
-        ))}
-      </Center>
-    </ScrollView>
+        );
+      }}
+      estimatedItemSize={50}
+      data={BibleStep}
+    />
   );
 }
 

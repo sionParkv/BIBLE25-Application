@@ -16,12 +16,9 @@ interface Props {
 function SectionBibleHeaderLayout({ name, darkmode }: Props) {
   const { color } = useBaseStyle();
 
-  const { navigation, route } = useNativeNavigation();
-
-  const dispatch = useDispatch();
+  const { navigation } = useNativeNavigation();
 
   const onGoBack = () => {
-    console.log('goback');
     navigation.goBack();
   };
 
