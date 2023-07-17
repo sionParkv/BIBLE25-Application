@@ -12,10 +12,10 @@ import { useIsFocused } from '@react-navigation/native';
 import Advertisting from '../../section/advertising';
 
 import useSWR from 'swr';
-import { Button } from 'react-native';
 
 export default function ReadingBibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
+  const [mark, setmark] = useState<any[]>([]);
 
   const { route } = useNativeNavigation();
 
@@ -46,21 +46,26 @@ export default function ReadingBibleScreen() {
   })}`;
 
   const { data, mutate } = useSWR(settingSelectSql, fetcher);
+  useEffect(() => {
+    if (isFocused) {
+      fetchSql(bibleSetting, settingSelectSql, ['true']).then((res) => {
+        setmark(res);
+      });
+    }
+  }, [isFocused]);
 
-
-  const handleChangeUpdateData = useCallback(
+  /*   const handleChangeUpdateData = useCallback(
     async() => {
       const data = await fetchSql(bibleSetting, settingSelectSql, ['true']);
       mutate(settingSelectSql, data);
     },
     [],
-  )
-  
+  ) */
 
-/*   const handleChangeUpdateData = async () => {
+  const handleChangeUpdateData = async () => {
     const data = await fetchSql(bibleSetting, settingSelectSql, ['true']);
-    mutate(settingSelectSql, data);
-  }; */
+    setmark(data);
+  };
 
   return (
     <>
@@ -73,9 +78,9 @@ export default function ReadingBibleScreen() {
       />
 
       {menuIndex === 0 ? (
-        <ReadingSidePage readState={data} menuIndex={menuIndex} />
+        <ReadingSidePage readState={mark} menuIndex={menuIndex} />
       ) : (
-        <SettingSidePage readState={data} onTrigger={handleChangeUpdateData} />
+        <SettingSidePage readState={mark} onTrigger={handleChangeUpdateData} />
       )}
 
       <FooterLayout />
