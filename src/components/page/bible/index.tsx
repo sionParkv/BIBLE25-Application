@@ -37,6 +37,8 @@ export default function BibleScreen() {
 
   const { menuState, textState } = useSelector(mapState, shallowEqual);
 
+  console.log(textState, 'ddddd');
+
   const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
   const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
 
@@ -46,7 +48,9 @@ export default function BibleScreen() {
     title: BIBLE_MESSAGE[0].kor
   });
 
-  const { sound, vector } = menuState.option;
+  const { vector } = menuState.option;
+
+  const [sound, setSound] = useState(false);
 
   const bibleName = `${BibleStep?.[BOOK - 1]?.name} ${JANG}장` ?? '';
 
@@ -188,6 +192,8 @@ export default function BibleScreen() {
 
       <SectionBibleHeaderLayout
         {...{
+          open: sound,
+          setOpen: setSound,
           name: bibleName,
           darkmode: false
         }}
@@ -209,12 +215,14 @@ export default function BibleScreen() {
       )}
 
       {!sound && <FooterLayout />}
-      <FloatingAction
-        actions={actions}
-        onPressItem={(name) => {
-          console.log(`selected button: ${name}`);
-        }}
-      />
+      {textState.value.length > 0 && (
+        <FloatingAction
+          actions={actions}
+          onPressItem={(name) => {
+            console.log(`selected button: ${name}`);
+          }}
+        />
+      )}
     </>
   );
 }
