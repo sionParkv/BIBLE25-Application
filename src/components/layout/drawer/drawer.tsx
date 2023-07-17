@@ -8,8 +8,9 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Pressable, TouchableOpacity } from 'react-native';
 import { WithLocalSvg } from 'react-native-svg';
 import { navigationData, upDownIcon } from '../../../utils/nav';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { gFontFamily } from '../../../constant/global';
+
 interface Props {
   props: DrawerContentComponentProps;
 }
@@ -130,7 +131,9 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
                   justifyContent={'flex-start'}
                   alignItems={'center'}
                 >
-                  <WithLocalSvg width={18} height={18} asset={svg} />
+                  {/* <WithLocalSvg width={18} height={18} asset= */}
+                  {svg}
+                  {/*  /> */}
                   <Text fontWeight={'medium'} fontSize={16}>
                     {subName}
                   </Text>
