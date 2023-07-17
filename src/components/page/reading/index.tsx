@@ -15,7 +15,7 @@ import useSWR from 'swr';
 
 export default function ReadingBibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
-  const [mark, setmark] = useState<any[]>([]);
+  const [mark, setmark] = useState<any>(null);
   const { route } = useNativeNavigation();
 
   const latlon = defaultStorage.getString('latlon')?.split('|');
@@ -79,7 +79,7 @@ export default function ReadingBibleScreen() {
 
       {menuIndex === 0 ? (
         <>
-          {isFocused && (
+          {isFocused && mark && (
             <ReadingSidePage readState={mark} menuIndex={menuIndex} />
           )}
         </>
