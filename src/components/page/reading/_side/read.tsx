@@ -31,7 +31,6 @@ function ReadingSidePage({ readState, menuIndex }: Props) {
     WHERE: { read: '?' }
   })}`;
 
-  const { data, mutate } = useSWR(settingSelectSql, fetcher);
 
   const onReadStyle = (book: number, jang: number) => {
     if (!isEmpty(readState)) {

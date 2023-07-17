@@ -1,13 +1,15 @@
 import { Box, HStack, Progress, VStack, Text } from 'native-base';
 import FooterLayout from '../../layout/footer/footer';
 import BibleBackHeaderLayout from '../../layout/header/backHeader';
-import { useBaseStyle } from '../../../hooks';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { ScrollView } from 'react-native';
 import useSWR from 'swr';
 import { bibleSetting, fetchSql } from '../../../utils';
 
 export default function ProgressScreen() {
   const { color } = useBaseStyle();
+
+  const { route } = useNativeNavigation();
 
   const selectSql = `SELECT * FROM 'reading_table'`;
 
@@ -18,6 +20,14 @@ export default function ProgressScreen() {
   };
 
   const { data } = useSWR(selectSql, fetcher);
+
+  const oldChapther = data?.filter((d: any) => d?.book <= 39).length;
+  const oldPercent = (oldChapther / 39) * 100;
+
+  const newChapther = data?.filter((d: any) => d?.book > 39).length;
+  const newPercent = (newChapther / 27) * 100;
+
+  const dayPercent = (route.params?.parcent / route.params?.total) * 100;
 
   return (
     <>
@@ -31,20 +41,20 @@ export default function ProgressScreen() {
           <HStack>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                경과일수 3/39
+                경과일수 {route.params?.parcent}/{route.params?.total}
               </Text>
               <Progress
                 _filledTrack={{
                   bg: color.bible
                 }}
                 w={'60%'}
-                value={3}
+                value={dayPercent ? dayPercent : 0}
                 marginTop={3}
                 marginLeft={3}
               />
 
               <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
-                3
+                {dayPercent ? dayPercent : 0}
               </Text>
             </Box>
 
@@ -56,7 +66,7 @@ export default function ProgressScreen() {
               alignSelf={'center'}
             >
               <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
-                0%
+                {(dayPercent ? dayPercent : 0).toFixed(1)}%
               </Text>
             </Box>
           </HStack>
@@ -69,20 +79,20 @@ export default function ProgressScreen() {
           <HStack>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                구약성경 0/39
+                구약성경 {oldChapther}/39
               </Text>
               <Progress
                 _filledTrack={{
                   bg: color.bible
                 }}
                 w={'60%'}
-                value={3}
+                value={oldPercent}
                 marginTop={3}
                 marginLeft={3}
               />
 
               <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
-                3
+                {oldChapther}
               </Text>
             </Box>
 
@@ -94,7 +104,7 @@ export default function ProgressScreen() {
               alignSelf={'center'}
             >
               <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
-                0%
+                {oldPercent.toFixed(1)}%
               </Text>
             </Box>
           </HStack>
@@ -107,20 +117,20 @@ export default function ProgressScreen() {
           <HStack>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                신약성경 0/27
+                신약성경 {newChapther}/27
               </Text>
               <Progress
                 _filledTrack={{
                   bg: color.bible
                 }}
                 w={'60%'}
-                value={3}
+                value={newPercent}
                 marginTop={3}
                 marginLeft={3}
               />
 
               <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
-                3
+                {newChapther}
               </Text>
             </Box>
 
@@ -132,7 +142,7 @@ export default function ProgressScreen() {
               alignSelf={'center'}
             >
               <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
-                0%
+                {newPercent.toFixed(1)}%
               </Text>
             </Box>
           </HStack>

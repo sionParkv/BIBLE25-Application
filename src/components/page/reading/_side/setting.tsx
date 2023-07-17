@@ -73,10 +73,6 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
   const lapseDif = () => {
     const result = (s2Day() / s1Day()) * 100;
 
-    /*     console.group('start');
-    console.log(s1Day(), '1');
-    console.log(s2Day(), '2');
-    console.groupEnd(); */
     return result ? result.toFixed(1) : 0;
   };
 
@@ -166,7 +162,7 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
   }, []);
 
   const onNavigate = () => {
-    navigation.navigate('ProgressScreen', {});
+    navigation.navigate('ProgressScreen', { parcent: s2Day(), total: s1Day() });
   };
 
   const onReset = async () => {
