@@ -26,6 +26,7 @@ import BookMarkDetailScreen from '../components/page/bookmarkdetail';
 import LightPenDetailScreen from '../components/page/lightpendetail';
 import NoteScreen from '../components/page/note';
 import CopyRightScreen from '../components/page/copyright';
+import BibleConectionScreen from '../components/page/bible/connection';
 
 export const route = [
   {
@@ -36,7 +37,10 @@ export const route = [
     name: 'BibleScreen',
     component: BibleScreen
   },
-
+  {
+    name: 'BibleConectionScreen',
+    component: BibleConectionScreen
+  },
   {
     name: 'PhotoDetailScreen',
     component: PhotoDetailScreen

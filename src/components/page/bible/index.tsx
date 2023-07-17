@@ -37,8 +37,6 @@ export default function BibleScreen() {
 
   const { menuState, textState } = useSelector(mapState, shallowEqual);
 
-  console.log(textState, 'ddddd');
-
   const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
   const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
 
@@ -69,8 +67,6 @@ export default function BibleScreen() {
 
   useEffect(() => {
     route.params?.show && setMenuIndex(0);
-    /* defaultStorage.set('bible_book', 1);
-    defaultStorage.set('bible_jang', 1); */
   }, [route]);
 
   const handleUpdateData = useCallback(async () => {

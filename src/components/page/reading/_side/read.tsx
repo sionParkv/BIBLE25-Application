@@ -24,23 +24,21 @@ function ReadingSidePage({ readState, menuIndex }: Props) {
 
     if (checked) {
       return {
-        backgroundColor: color.bible,
-        color: 'black'
+        color: color.bible
       };
     } else {
       return {
-        backgroundColor: color.white,
-        color: 'black'
+        color: color.black
       };
     }
   };
 
   const onNavigate = (book: number, jang: number) => {
-    defaultStorage.set('bible_book', book);
-    defaultStorage.set('bible_jang', jang);
+    defaultStorage.set('bible_book_connec', book);
+    defaultStorage.set('bible_jang_connec', jang);
 
     navigation.navigate(
-      'BibleScreen',
+      'BibleConectionScreen',
       menuIndex === 1 ? { sound: true } : { show: true }
     );
   };
@@ -72,7 +70,8 @@ function ReadingSidePage({ readState, menuIndex }: Props) {
             style={{
               flexDirection: 'row',
               flexWrap: 'wrap',
-              width: '100%'
+              width: '100%',
+              padding: 12
             }}
           >
             {Array.from({ length }).map((_, index) => (
@@ -80,16 +79,17 @@ function ReadingSidePage({ readState, menuIndex }: Props) {
                 key={index * 11}
                 activeOpacity={0.1}
                 style={{
-                  width: 30,
+                  width: 40,
                   height: 30,
-                  ...onReadStyle(book, index + 1),
-                  padding: 5,
-                  margin: 2,
                   borderRadius: 30
                 }}
                 onPress={() => onNavigate(book, index + 1)}
               >
-                <Text textAlign={'center'} fontSize={15}>
+                <Text
+                  textAlign={'center'}
+                  style={onReadStyle(book, index + 1)}
+                  fontSize={15}
+                >
                   {index + 1}
                 </Text>
               </TouchableOpacity>
