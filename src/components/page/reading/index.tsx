@@ -47,12 +47,12 @@ export default function ReadingBibleScreen() {
   const { data, mutate } = useSWR(settingSelectSql, fetcher);
   useEffect(() => {
     if (isFocused) {
+      console.log(isFocused);
       fetchSql(bibleSetting, settingSelectSql, ['true']).then((res) => {
         setmark(res);
       });
     }
   }, [isFocused]);
-
   /*   const handleChangeUpdateData = useCallback(
     async() => {
       const data = await fetchSql(bibleSetting, settingSelectSql, ['true']);

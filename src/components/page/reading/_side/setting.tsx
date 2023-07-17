@@ -5,8 +5,7 @@ import {
   HStack,
   Progress,
   Text,
-  VStack,
-  useDisclose
+  VStack
 } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
 import Calender from '../../../section/calendar';
@@ -168,7 +167,6 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
   const onReset = () => {
     const deleteSql = `DELETE FROM reading_table`;
     fetchSql(bibleSetting, deleteSql, []).then(() => {
-      console.log('dsfsdfgdf');
       onTrigger();
     });
   };
@@ -341,9 +339,11 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
             borderColor={color.bible}
             borderWidth={'1'}
             padding={2}
-            onPress={() => onReset()}
+            onPress={() => {}}
           >
-            <Text color={color.bible}>설정초기화</Text>
+            <Text color={color.bible} onPress={onReset}>
+              설정초기화
+            </Text>
           </Button>
         </Center>
       </Box>
