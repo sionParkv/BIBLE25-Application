@@ -8,11 +8,11 @@ import { bibleTextSlice, menuSlice } from '../../../provider/redux/slice';
 import NoteModal from '../../modal/note';
 import { BibleStep } from '../../../utils/define';
 import { useNativeNavigation } from '../../../hooks';
-import { bibleSetting, BIBLE_MESSAGE, fetchSql } from '../../../utils';
+import { bibleSetting, BIBLE_MESSAGE, color, fetchSql } from '../../../utils';
 import useAlert from '../../../hooks/modal/useAlert';
 import { isEmpty } from 'lodash';
 import SectionBibleHeaderLayout from '../../layout/header/sectionBibleHeader';
-import { Share } from 'react-native';
+import { Share, StyleSheet, View } from 'react-native';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import BookMarkModal from '../../modal/bookMarkModal';
@@ -217,6 +217,8 @@ export default function BibleScreen() {
       {!sound && <FooterLayout />}
       {textState.value.length > 0 && (
         <FloatingAction
+          position="right"
+          color={color.bible}
           actions={actions}
           onPressItem={(name) => {
             console.log(`selected button: ${name}`);
