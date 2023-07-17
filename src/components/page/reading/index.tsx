@@ -47,6 +47,21 @@ export default function ReadingBibleScreen() {
 
   const { data, mutate } = useSWR(settingSelectSql, fetcher);
 
+
+  const handleChangeUpdateData = useCallback(
+    async() => {
+      const data = await fetchSql(bibleSetting, settingSelectSql, ['true']);
+      mutate(settingSelectSql, data);
+    },
+    [],
+  )
+  
+
+/*   const handleChangeUpdateData = async () => {
+    const data = await fetchSql(bibleSetting, settingSelectSql, ['true']);
+    mutate(settingSelectSql, data);
+  }; */
+
   return (
     <>
       <ReadingHeaderLayout
@@ -60,7 +75,7 @@ export default function ReadingBibleScreen() {
       {menuIndex === 0 ? (
         <ReadingSidePage readState={data} menuIndex={menuIndex} />
       ) : (
-        <SettingSidePage readState={data} />
+        <SettingSidePage readState={data} onTrigger={handleChangeUpdateData} />
       )}
 
       <FooterLayout />
