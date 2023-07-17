@@ -89,7 +89,9 @@ function ReadingSidePage({ readState, menuIndex }: Props) {
                 }}
                 onPress={() => onNavigate(book, index + 1)}
               >
-                <Text textAlign={'center'}>{index + 1}</Text>
+                <Text textAlign={'center'} fontSize={15}>
+                  {index + 1}
+                </Text>
               </TouchableOpacity>
             ))}
           </View>
