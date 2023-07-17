@@ -2,7 +2,7 @@ import { Box, Button, HStack, StatusBar, Text, VStack } from 'native-base';
 
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import BibleMenu from '../../section/bibleMenu';
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { gFontTitle } from '../../../constant/global';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
@@ -17,7 +17,7 @@ interface Props {
   darkmode: boolean;
 }
 
-function SectionBibleHeaderLayout({ name, darkmode }: Props) {
+function SectionBibleHeaderLayout({ name, darkmode, ...props }: any) {
   const { color } = useBaseStyle();
 
   const { navigation } = useNativeNavigation();
@@ -84,9 +84,11 @@ function SectionBibleHeaderLayout({ name, darkmode }: Props) {
             </Text>
             {/* </TouchableOpacity> */}
           </Button>
-          <TouchableOpacity onPress={() => onPressSound()}>
+          <TouchableOpacity
+            onPress={() => props.setOpen((pre: boolean) => !pre)}
+          >
             <View style={styles.soundIcon}>
-              <SoundOn />
+              {props.open ? <SoundOn /> : <SoundOff />}
             </View>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => onPressSetting()}>
