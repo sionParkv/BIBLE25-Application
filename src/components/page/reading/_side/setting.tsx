@@ -165,14 +165,11 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
     navigation.navigate('ProgressScreen', { parcent: s2Day(), total: s1Day() });
   };
 
-  const onReset = async () => {
+  const onReset = () => {
     const deleteSql = `DELETE FROM reading_table`;
-    try {
-      await fetchSql(bibleSetting, deleteSql, []);
+    fetchSql(bibleSetting, deleteSql, []).then(() => {
       onTrigger();
-    } catch (error) {
-      console.log(error);
-    }
+    });
   };
 
   return (

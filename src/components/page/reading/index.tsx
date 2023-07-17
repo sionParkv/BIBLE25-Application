@@ -16,7 +16,6 @@ import useSWR from 'swr';
 export default function ReadingBibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
   const [mark, setmark] = useState<any[]>([]);
-
   const { route } = useNativeNavigation();
 
   const latlon = defaultStorage.getString('latlon')?.split('|');
@@ -64,6 +63,7 @@ export default function ReadingBibleScreen() {
 
   const handleChangeUpdateData = async () => {
     const data = await fetchSql(bibleSetting, settingSelectSql, ['true']);
+    console.log(data);
     setmark(data);
   };
 
@@ -78,7 +78,11 @@ export default function ReadingBibleScreen() {
       />
 
       {menuIndex === 0 ? (
-        <ReadingSidePage readState={mark} menuIndex={menuIndex} />
+        <>
+          {isFocused && (
+            <ReadingSidePage readState={mark} menuIndex={menuIndex} />
+          )}
+        </>
       ) : (
         <SettingSidePage readState={mark} onTrigger={handleChangeUpdateData} />
       )}
