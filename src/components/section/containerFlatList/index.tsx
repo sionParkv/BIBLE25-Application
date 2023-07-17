@@ -29,8 +29,6 @@ const ContainerFlatList = ({
 }: Props) => {
   const scrollRef = useRef<FlatList>(null);
 
-  const { color } = useBaseStyle();
-
   const mapState = (state: combineType) => {
     return {
       advertState: state.advert as advertType
@@ -39,12 +37,14 @@ const ContainerFlatList = ({
 
   const { advertState } = useSelector(mapState);
 
+  const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
+
+  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
+
   useEffect(() => {
     scrollRef.current &&
       scrollRef.current.scrollToOffset({ offset: 0, animated: false });
-  }, []);
-
-  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
+  }, [BOOK, JANG]);
 
   return (
     <View style={[styles.container, style]}>

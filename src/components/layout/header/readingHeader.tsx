@@ -4,10 +4,8 @@ import {
   StatusBar,
   VStack,
   Text,
-  Image,
   Flex,
-  Button,
-  Menu
+  Button
 } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
@@ -69,14 +67,21 @@ function ReadingHeaderLayout({ list, menuIndex, onMenuChange }: Props) {
             <Button
               w={`${width}%`}
               borderRadius={'none'}
-              bg={index === menuIndex ? color.bible : color.white}
+              bg={
+                index === menuIndex
+                  ? `${color.bible}:alpha.0`
+                  : `${color.white}:alpha.0`
+              }
+              _pressed={{
+                bg: color.white
+              }}
               fontSize={13}
               key={name}
               onPress={() => onMenuChange(index)}
             >
               <Text
+                color={index === menuIndex ? color.white : color.gray1}
                 style={{
-                  color: index === menuIndex ? color.white : color.black,
                   fontWeight: '900'
                 }}
               >

@@ -3,7 +3,7 @@ import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { Flex, Text, View, Pressable, ScrollView } from 'native-base';
 import { useDispatch } from 'react-redux';
 import { bibleTextSlice } from '../../../provider/redux/slice';
-import { convertAbsoluteToRem } from 'native-base/lib/typescript/theme/v33x-theme/tools';
+
 import { defaultStorage } from '../../../utils/mmkv';
 
 interface Props {
