@@ -37,6 +37,8 @@ export default function BibleScreen() {
 
   const { menuState, textState } = useSelector(mapState, shallowEqual);
 
+  console.log(textState, 'ddddd');
+
   const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
   const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
 
@@ -188,14 +190,14 @@ export default function BibleScreen() {
         }}
       />
 
-      {/*  <SectionBibleHeaderLayout
+      <SectionBibleHeaderLayout
         {...{
           open: sound,
           setOpen: setSound,
           name: bibleName,
           darkmode: false
         }}
-      /> */}
+      />
 
       <BibleList
         vector={vector}
