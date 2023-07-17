@@ -49,23 +49,14 @@ export default function SettingScreen() {
     if (mmkv) {
       const result = JSON.parse(mmkv);
       setFontStyle(result);
-      setFontChecked(result.fontColor === 'black' ? false : true);
+      setFontChecked(result.fontColor === '#000' ? false : true);
     }
 
   }, [isFocused, mmkv]);
 
   const setCheckBoxData = (value: boolean) => {
     setFontChecked(value);
-
-    setFontStyle((pre) => {
-      const result = {
-        ...pre,
-        ...activeCheckStyle[value ? 'bible' : 'white']
-      };
-
-      defaultStorage.set('fontStyle', JSON.stringify(result));
-      return result;
-    });
+    defaultStorage.set('fontStyle', JSON.stringify({ ...fontStyle, ...activeCheckStyle[value ? 'bible' : 'white'] }));
   };
 
   const findSvg = (name: string) => {
