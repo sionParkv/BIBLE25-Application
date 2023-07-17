@@ -10,7 +10,9 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 import SoundOn from '../../../assets/svg/SoundOn.svg';
 import SoundOff from '../../../assets/svg/SoundOff.svg';
 import SettingOff from '../../../assets/svg/SettingOff.svg';
+
 import { color } from '../../../utils';
+import { WithLocalSvg } from 'react-native-svg';
 
 interface Props {
   name: string;
@@ -88,12 +90,16 @@ function SectionBibleHeaderLayout({ name, darkmode, ...props }: any) {
             onPress={() => props.setOpen((pre: boolean) => !pre)}
           >
             <View style={styles.soundIcon}>
-              {props.open ? <SoundOn /> : <SoundOff />}
+              {props.open ? (
+                <WithLocalSvg width={24} height={24} asset={SoundOn} />
+              ) : (
+                <WithLocalSvg width={24} height={24} asset={SoundOff} />
+              )}
             </View>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => onPressSetting()}>
             <View style={styles.settingIcon}>
-              <SettingOff />
+              <WithLocalSvg width={24} height={24} asset={SettingOff} />
             </View>
           </TouchableOpacity>
         </View>
