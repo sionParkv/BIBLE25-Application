@@ -9,8 +9,6 @@ import { View } from 'react-native';
 import { defaultStorage } from '../../../../utils/mmkv';
 import { FlashList } from '@shopify/flash-list';
 import { TouchableOpacity } from 'react-native';
-import { bibleSetting, defineSQL, fetchSql } from '../../../../utils';
-import useSWR from 'swr';
 
 interface Props {
   readState: any;
@@ -21,37 +19,31 @@ function ReadingSidePage({ readState, menuIndex }: Props) {
 
   const { navigation } = useNativeNavigation();
 
-  const fetcher = async (url: string) => {
-    const data = await fetchSql(bibleSetting, url, ['true']);
+  console.log(readState, 'sadds');
 
-    return data;
-  };
+  /*  const onReadStyle = useCallback(
+    (book: number, jang: number) => {
+      if (!isEmpty(readState)) {
+        return {};
+      }
+      const checked = readState.find(
+        (data: any) => data.book === book && data.jang === jang
+      );
 
-  const settingSelectSql = `${defineSQL(['*'], 'SELECT', 'reading_table', {
-    WHERE: { read: '?' }
-  })}`;
-
-
-  const onReadStyle = (book: number, jang: number) => {
-    if (!isEmpty(readState)) {
-      return {};
-    }
-    const checked =
-      !isEmpty(readState) &&
-      readState.find((data: any) => data.book === book && data.jang === jang);
-
-    if (checked) {
-      return {
-        backgroundColor: color.bible,
-        color: 'black'
-      };
-    } else {
-      return {
-        backgroundColor: color.white,
-        color: 'black'
-      };
-    }
-  };
+      if (checked) {
+        return {
+          backgroundColor: color.bible,
+          color: 'black'
+        };
+      } else {
+        return {
+          backgroundColor: color.white,
+          color: 'black'
+        };
+      }
+    },
+    [readState]
+  ); */
 
   /*  const onReadStyle = (book: number, jang: number) => {
     const checked =
@@ -81,7 +73,82 @@ function ReadingSidePage({ readState, menuIndex }: Props) {
     );
   };
 
-  const RenderItems = ({
+  const RenderItems = useCallback(
+    ({
+      book,
+      title,
+      length
+    }: {
+      book: number;
+      title: string;
+      length: number;
+    }) => {
+      const onReadStyle = (book: number, jang: number) => {
+        if (!isEmpty(readState)) {
+          return {};
+        }
+
+        const checked = readState.find(
+          (data: any) => data.book === book && data.jang === jang
+        );
+
+        if (checked) {
+          return {
+            backgroundColor: color.bible,
+            color: 'black'
+          };
+        } else {
+          return {
+            backgroundColor: color.white,
+            color: 'black'
+          };
+        }
+      };
+      return (
+        <>
+          <Center>
+            <Text
+              fontSize={'18px'}
+              fontWeight={'bold'}
+              marginTop={5}
+              marginBottom={5}
+              key={title}
+            >
+              {title}
+            </Text>
+          </Center>
+          <View
+            style={{
+              flexDirection: 'row',
+              flexWrap: 'wrap',
+              width: '100%'
+            }}
+          >
+            {Array.from({ length }).map((_, index) => (
+              <TouchableOpacity
+                key={index * 11}
+                activeOpacity={0.1}
+                style={{
+                  width: 30,
+                  height: 30,
+                  ...onReadStyle(book, index + 1),
+                  padding: 5,
+                  margin: 2,
+                  borderRadius: 30
+                }}
+                onPress={() => onNavigate(book, index + 1)}
+              >
+                <Text textAlign={'center'}>{index + 1}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </>
+      );
+    },
+    [readState]
+  );
+
+  /*   const RenderItems = ({
     book,
     title,
     length
@@ -130,23 +197,25 @@ function ReadingSidePage({ readState, menuIndex }: Props) {
         </View>
       </>
     );
-  };
+  }; */
 
   return (
-    <FlashList
-      renderItem={({ item }) => {
-        return (
-          <RenderItems
-            key={item.name}
-            book={item.index}
-            length={item.count}
-            title={item.name}
-          />
-        );
-      }}
-      estimatedItemSize={50}
-      data={BibleStep}
-    />
+    <>
+      <FlashList
+        renderItem={({ item }) => {
+          return (
+            <RenderItems
+              key={item.name}
+              book={item.index}
+              length={item.count}
+              title={item.name}
+            />
+          );
+        }}
+        estimatedItemSize={50}
+        data={BibleStep}
+      />
+    </>
   );
 }
 
