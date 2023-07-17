@@ -16,11 +16,13 @@ import dayjs from 'dayjs';
 import { defaultStorage } from '../../../../utils/mmkv';
 import { ScrollView } from 'react-native';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
+import { bibleSetting, fetchSql } from '../../../../utils';
 
 interface Props {
   readState: any;
+  onTrigger: () => void;
 }
-export default function SettingSidePage({ readState }: Props) {
+export default function SettingSidePage({ readState, onTrigger }: Props) {
   const { color } = useBaseStyle();
 
   const [open, setOpen] = useState<number>(0);
@@ -165,6 +167,16 @@ export default function SettingSidePage({ readState }: Props) {
 
   const onNavigate = () => {
     navigation.navigate('ProgressScreen', {});
+  };
+
+  const onReset = async () => {
+    const deleteSql = `DELETE FROM reading_table`;
+    try {
+      await fetchSql(bibleSetting, deleteSql, []);
+      onTrigger();
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (
@@ -337,7 +349,9 @@ export default function SettingSidePage({ readState }: Props) {
             padding={2}
             onPress={() => {}}
           >
-            <Text color={color.bible}>설정초기화</Text>
+            <Text color={color.bible} onPress={onReset}>
+              설정초기화
+            </Text>
           </Button>
         </Center>
       </Box>
