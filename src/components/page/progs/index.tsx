@@ -22,10 +22,10 @@ export default function ProgressScreen() {
   const { data } = useSWR(selectSql, fetcher);
 
   const oldChapther = data?.filter((d: any) => d?.book <= 39).length;
-  const oldPercent = (oldChapther / 39) * 100;
+  const oldPercent = (oldChapther / 929) * 100;
 
   const newChapther = data?.filter((d: any) => d?.book > 39).length;
-  const newPercent = (newChapther / 27) * 100;
+  const newPercent = (newChapther / 260) * 100;
 
   const dayPercent = (route.params?.parcent / route.params?.total) * 100;
 
@@ -79,7 +79,7 @@ export default function ProgressScreen() {
           <HStack>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                구약성경 {oldChapther}/39
+                구약성경 {oldChapther}/929
               </Text>
               <Progress
                 _filledTrack={{
@@ -117,7 +117,7 @@ export default function ProgressScreen() {
           <HStack>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                신약성경 {newChapther}/27
+                신약성경 {newChapther}/260
               </Text>
               <Progress
                 _filledTrack={{
