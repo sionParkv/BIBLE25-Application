@@ -5,8 +5,12 @@ import BibleMenu from '../../section/bibleMenu';
 import { memo } from 'react';
 import { useDispatch } from 'react-redux';
 import { gFontTitle } from '../../../constant/global';
-import { View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import SoundOn from '../../../assets/svg/SoundOn.svg';
+import SoundOff from '../../../assets/svg/SoundOff.svg';
+import SettingOff from '../../../assets/svg/SettingOff.svg';
+import { color } from '../../../utils';
 
 interface Props {
   name: string;
@@ -22,60 +26,110 @@ function SectionBibleHeaderLayout({ name, darkmode }: Props) {
     navigation.goBack();
   };
 
-  const onChapNavigate = () => {
-    navigation.navigate('ChapterScreen', {});
-  };
-
   const onNavigate = () => {
     navigation.navigate('TranslateScreen', {});
   };
 
-  const titleFontSize = name.length > 8 ? 14 : 18;
+  const onPressSound = () => {
+    // dispatch(menuSlice.actions.change({ option: result }));
+  };
+  const onPressSetting = () => {
+    // dispatch(menuSlice.actions.change({ option: result }));
+    navigation.navigate('SettingScreen', {});
+  };
+
+  const onPressTitle = () => {
+    navigation.navigate('ChapterScreen', {});
+  };
 
   return (
     <>
-      <View
-        style={{
-          height: 40,
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          width: '100%',
-          backgroundColor: color.white,
-          alignItems: 'center'
-        }}
-      >
-        <Icon
-          name="arrow-back-ios"
-          color="black"
-          size={24}
-          style={{ paddingLeft: 10 }}
-          onPress={onGoBack}
-        />
-        <Text
-          marginLeft={-4}
-          style={{
-            color: darkmode ? color.white : color.black
-          }}
-          fontSize={titleFontSize}
-          fontFamily={gFontTitle}
-          onPress={() => {
-            onChapNavigate();
-          }}
-        >
-          {name}
-        </Text>
-        <Button
-          bg={color.status}
-          size={0}
-          w={'65px'}
-          h={8}
-          onPress={onNavigate}
-        >
-          <Text fontSize={14}>개역개정</Text>
-        </Button>
-        <BibleMenu />
+      <View style={styles.container}>
+        <View style={styles.firstView}>
+          <TouchableOpacity onPress={() => onGoBack()}>
+            <Icon
+              name="arrow-back-ios"
+              color="black"
+              size={24}
+              style={{ paddingLeft: 15 }}
+            />
+          </TouchableOpacity>
+
+          <TouchableOpacity onPress={() => onPressTitle()}>
+            <Text
+              marginLeft={2}
+              style={{
+                color: darkmode ? color.white : color.black
+              }}
+              fontSize={18}
+              fontFamily={gFontTitle}
+            >
+              {name}
+            </Text>
+          </TouchableOpacity>
+        </View>
+
+        <View style={styles.secondView}>
+          <Button
+            bg={color.status}
+            size={0}
+            w={'65px'}
+            h={8}
+            onPress={onNavigate}
+            _pressed={{ bg: color.white }}
+          >
+            {/* <TouchableOpacity onPress={() => onNavigate()}> */}
+            <Text fontSize={14} color={color.bile}>
+              개역개정
+            </Text>
+            {/* </TouchableOpacity> */}
+          </Button>
+          <TouchableOpacity onPress={() => onPressSound()}>
+            <View style={styles.soundIcon}>
+              <SoundOn />
+            </View>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => onPressSetting()}>
+            <View style={styles.settingIcon}>
+              <SettingOff />
+            </View>
+          </TouchableOpacity>
+        </View>
       </View>
     </>
   );
 }
 export default memo(SectionBibleHeaderLayout);
+
+const styles = StyleSheet.create({
+  container: {
+    height: 40,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    backgroundColor: color.white,
+    alignItems: 'center'
+  },
+
+  firstView: {
+    height: 40,
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  secondView: {
+    height: 40,
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  soundIcon: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 10
+    // flexDirection: 'row'
+  },
+  settingIcon: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingRight: 10
+  }
+});
