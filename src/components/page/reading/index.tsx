@@ -82,6 +82,7 @@ export default function ReadingBibleScreen() {
           {isFocused && mark && (
             <ReadingSidePage readState={mark} menuIndex={menuIndex} />
           )}
+          {!mark && <ReadingSidePage readState={mark} menuIndex={menuIndex} />}
         </>
       ) : (
         <SettingSidePage readState={mark} onTrigger={handleChangeUpdateData} />
