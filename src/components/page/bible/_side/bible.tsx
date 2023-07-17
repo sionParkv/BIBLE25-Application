@@ -180,3 +180,39 @@ function BibleSubPage({ markData }: any) {
 }
 
 export default memo(BibleSubPage);
+
+// const JulTxt = () => {
+//   const [active, setActive] = useState(false)
+
+//   useEffect(() => {
+//     active && useDispatch()
+//   }, [active])
+
+//   return (
+//     <View
+//           style={{
+//             flexDirection: 'row',
+//             paddingBottom: 10,
+//             width: '95%'
+//           }}
+//         >
+//           <Text
+//             style={{
+//               color:
+//                 fontStyle?.julColor === undefined
+//                   ? color.bible
+//                   : fontStyle?.julColor
+//             }}
+//             paddingLeft={2}
+//             marginRight={1}
+//             marginTop={0.5}
+//             fontWeight={900}
+//             fontSize={fontStyle?.size}
+//             fontFamily={fontStyle?.fontName}
+//             // backgroundColor="red.300"
+//           >
+//             {item.jul}
+//           </Text>
+//           </View>
+//   )
+// }
