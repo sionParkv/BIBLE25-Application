@@ -11,7 +11,7 @@ export default function ProgressScreen() {
 
   const { route } = useNativeNavigation();
 
-  const selectSql = `SELECT * FROM 'reading_table' where type = true`;
+  const selectSql = `SELECT * FROM 'reading_table' where read = 'true'`;
 
   const fetcher = async (url: string) => {
     const data = await fetchSql(bibleSetting, url, []);
@@ -20,6 +20,8 @@ export default function ProgressScreen() {
   };
 
   const { data } = useSWR(selectSql, fetcher);
+
+  console.log(data);
 
   const oldChapther = data?.filter((d: any) => d?.book <= 39).length;
   const oldPercent = (oldChapther / 929) * 100;

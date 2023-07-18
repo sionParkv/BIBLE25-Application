@@ -111,7 +111,7 @@ export const useWebview = ({
             javaScriptEnabled={true}
             onError={handleWebViewError}
             onNavigationStateChange={handleNavigationStateChange}
-            scrollEnabled={route.name === 'HomeScreen' ? false : true}
+            /*   scrollEnabled={route.name === 'HomeScreen' ? false : true} */
           />
         ) : (
           <ScrollView />
