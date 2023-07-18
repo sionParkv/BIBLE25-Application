@@ -21,8 +21,6 @@ export default function ProgressScreen() {
 
   const { data } = useSWR(selectSql, fetcher);
 
-  console.log(data);
-
   const oldChapther = data?.filter((d: any) => d?.book <= 39).length;
   const oldPercent = (oldChapther / 929) * 100;
 

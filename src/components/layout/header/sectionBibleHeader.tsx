@@ -2,6 +2,7 @@ import { Box, Button, StatusBar, Text } from 'native-base';
 
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { memo } from 'react';
+
 import { gFontTitle } from '../../../constant/global';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
@@ -45,6 +46,7 @@ function SectionBibleHeaderLayout({ name, darkmode, ...props }: any) {
     <>
       <StatusBar barStyle="light-content" />
       <Box safeAreaTop bg={color.status} />
+
       <View style={styles.container}>
         <View style={styles.firstView}>
           <TouchableOpacity onPress={() => onGoBack()}>
