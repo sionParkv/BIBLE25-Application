@@ -9,7 +9,7 @@ import { Pressable, TouchableOpacity } from 'react-native';
 import { WithLocalSvg } from 'react-native-svg';
 import { navigationData, upDownIcon } from '../../../utils/nav';
 import { useState } from 'react';
-import { gFontFamily } from '../../../constant/global';
+import { gFontTitle } from '../../../constant/global';
 
 interface Props {
   props: DrawerContentComponentProps;
@@ -45,7 +45,7 @@ export default function DrawerLayout({ props }: Props) {
             fontSize="24"
             marginTop={'18px'}
             marginBottom={'12px'}
-            fontFamily={gFontFamily}
+            fontFamily={gFontTitle}
             style={{ color: color.white, textAlignVertical: 'top' }}
           >
             바이블 25

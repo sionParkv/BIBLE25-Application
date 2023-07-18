@@ -2,7 +2,7 @@ import { Box, Center, HStack, Image, Pressable, Text } from 'native-base';
 import React from 'react';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { Linking } from 'react-native';
-import { gFontFamily } from '../../../constant/global';
+import { gFontTitle } from '../../../constant/global';
 import { shallowEqual, useSelector } from 'react-redux';
 
 export default function FooterLayout() {
@@ -91,7 +91,7 @@ export default function FooterLayout() {
                   color: route === routeName ? color.bible : color.gray9
                 }}
                 fontWeight={900}
-                fontFamily={gFontFamily}
+                fontFamily={gFontTitle}
                 fontSize={'13px'}
                 textAlign={'center'}
               >

@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { gFontFamily } from '../../constant/global';
+import { gFontFamily, gFontTitle } from '../../constant/global';
 
 export const menuSlice = createSlice({
   name: 'menu',
@@ -50,7 +50,7 @@ export const fontSlice = createSlice({
   name: 'biblefont',
   initialState: {
     name: gFontFamily,
-    fontName: gFontFamily,
+    fontName: gFontTitle,
     size: 16,
     backgroundColor: 'white',
     fontColor: 'black'

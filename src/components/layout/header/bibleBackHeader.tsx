@@ -2,7 +2,7 @@ import { Box, HStack, StatusBar, VStack, Text, Flex } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { memo, useState } from 'react';
-import { gFontFamily, gFontTitle } from '../../../constant/global';
+import { gFontTitle } from '../../../constant/global';
 
 interface Props {
   title: string;

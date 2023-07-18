@@ -18,7 +18,7 @@ import BackHeaderLayout from '../../layout/header/backHeader';
 import { useEffect, useState } from 'react';
 import { defaultStorage } from '../../../utils/mmkv';
 import { useIsFocused } from '@react-navigation/native';
-import { gFontFamily, gFontTitle } from '../../../constant/global';
+import { gFontTitle } from '../../../constant/global';
 import { TouchableOpacity } from 'react-native';
 
 export default function SettingScreen() {
