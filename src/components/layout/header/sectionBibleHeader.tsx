@@ -1,9 +1,7 @@
 import { Box, Button, HStack, StatusBar, Text, VStack } from 'native-base';
 
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
-import BibleMenu from '../../section/bibleMenu';
 import { memo, useState } from 'react';
-import { useDispatch } from 'react-redux';
 import { gFontTitle } from '../../../constant/global';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
@@ -11,7 +9,6 @@ import SoundOn from '../../../assets/svg/SoundOn.svg';
 import SoundOff from '../../../assets/svg/SoundOff.svg';
 import SettingOff from '../../../assets/svg/SettingOff.svg';
 
-import { color } from '../../../utils';
 import { WithLocalSvg } from 'react-native-svg';
 
 interface Props {
@@ -113,7 +110,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     width: '100%',
-    backgroundColor: color.white,
+    backgroundColor: '#ffff',
     alignItems: 'center'
   },
 
