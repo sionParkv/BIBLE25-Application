@@ -127,11 +127,6 @@ export default function HomeScreen() {
       } else if (event?.name === '성경일독') {
         navigation.navigate('ReadingBibleScreen', {});
       } else if (event?.name === 'share') {
-        /* onShare({
-          title: '바이블25\r\n',
-          message: event?.content + '\r\n' + event?.url,
-          url: event?.url
-        }); */
       } else {
         navigation.navigate('WordScreen', { data: { uri: event?.url } });
       }
