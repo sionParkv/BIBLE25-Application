@@ -72,3 +72,16 @@ export const fontSlice = createSlice({
     }
   }
 });
+
+export const linkSlice = createSlice({
+  name: 'link',
+  initialState: [
+    { id: 4, link: '' },
+    { id: 5, link: '' }
+  ],
+  reducers: {
+    in: (_, action) => {
+      return action.payload;
+    }
+  }
+});

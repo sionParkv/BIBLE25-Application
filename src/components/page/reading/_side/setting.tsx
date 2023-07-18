@@ -21,6 +21,7 @@ interface Props {
   readState: any;
   onTrigger: () => void;
 }
+
 export default function SettingSidePage({ readState, onTrigger }: Props) {
   const { color } = useBaseStyle();
 

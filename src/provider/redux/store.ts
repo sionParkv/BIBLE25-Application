@@ -3,16 +3,16 @@ import {
   advertSlice,
   bibleTextSlice,
   fontSlice,
-  // indexSlice,
-  menuSlice
+  menuSlice,
+  linkSlice
 } from './slice';
 
 const rootReducer = combineReducers({
   menu: menuSlice.reducer,
-  // index: indexSlice.reducer,
   bible: bibleTextSlice.reducer,
   advert: advertSlice.reducer,
-  biblefont: fontSlice.reducer
+  biblefont: fontSlice.reducer,
+  link: linkSlice.reducer
 });
 
 export const store = configureStore({

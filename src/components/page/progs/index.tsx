@@ -11,7 +11,7 @@ export default function ProgressScreen() {
 
   const { route } = useNativeNavigation();
 
-  const selectSql = `SELECT * FROM 'reading_table'`;
+  const selectSql = `SELECT * FROM 'reading_table' where type = true`;
 
   const fetcher = async (url: string) => {
     const data = await fetchSql(bibleSetting, url, []);
@@ -104,7 +104,7 @@ export default function ProgressScreen() {
               alignSelf={'center'}
             >
               <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
-                {oldPercent.toFixed(1)}%
+                {oldPercent ? oldPercent.toFixed(1) : 0}%
               </Text>
             </Box>
           </HStack>
@@ -142,7 +142,7 @@ export default function ProgressScreen() {
               alignSelf={'center'}
             >
               <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
-                {newPercent.toFixed(1)}%
+                {newPercent ? newPercent.toFixed(1) : 0}%
               </Text>
             </Box>
           </HStack>
