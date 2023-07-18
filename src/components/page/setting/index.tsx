@@ -41,9 +41,7 @@ export default function SettingScreen() {
     julColor: color.bible
   });
 
-  const mmkv = defaultStorage.getString('fontStyle') ?? ''
-
-  console.log(JSON.parse(mmkv))
+  const mmkv = defaultStorage.getString('fontStyle') ?? '';
 
   useEffect(() => {
     if (mmkv) {
@@ -51,12 +49,17 @@ export default function SettingScreen() {
       setFontStyle(result);
       setFontChecked(result.fontColor === '#000' ? false : true);
     }
-
   }, [isFocused, mmkv]);
 
   const setCheckBoxData = (value: boolean) => {
     setFontChecked(value);
-    defaultStorage.set('fontStyle', JSON.stringify({ ...fontStyle, ...activeCheckStyle[value ? 'bible' : 'white'] }));
+    defaultStorage.set(
+      'fontStyle',
+      JSON.stringify({
+        ...fontStyle,
+        ...activeCheckStyle[value ? 'bible' : 'white']
+      })
+    );
   };
 
   const findSvg = (name: string) => {
@@ -74,8 +77,16 @@ export default function SettingScreen() {
               일반 설정
             </Text>
           </Box>
-          <SizeChangeArea color={color} defaultFont={JSON.parse(mmkv)} font={JSON.parse(mmkv).fontName} />
-          <FamilyChangeArea setOpen={onOpen} name={fontStyle.name} color={color} />
+          <SizeChangeArea
+            color={color}
+            defaultFont={JSON.parse(mmkv)}
+            font={JSON.parse(mmkv).fontName}
+          />
+          <FamilyChangeArea
+            setOpen={onOpen}
+            name={fontStyle.name}
+            color={color}
+          />
           <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
             <HStack>
               <Box w={'86%'} bg={color.white}>
@@ -283,27 +294,17 @@ export default function SettingScreen() {
   );
 }
 
-// !!!!!!!!!!!!!!!!!!! 폰트 페밀리 설정 영역 
+// !!!!!!!!!!!!!!!!!!! 폰트 페밀리 설정 영역
 
 const FamilyChangeArea = ({ color, setOpen, name }: any) => {
-
   return (
     <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
       <HStack>
         <Box w={'75%'} bg={color.white}>
-          <Text
-            fontSize={16}
-            marginTop={3}
-            marginLeft={3}
-            fontWeight={600}
-          >
+          <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
             글꼴
           </Text>
-          <Text
-            fontSize={14}
-            marginLeft={5}
-            style={{ color: color.gray8 }}
-          >
+          <Text fontSize={14} marginLeft={5} style={{ color: color.gray8 }}>
             {name}
           </Text>
         </Box>
@@ -328,23 +329,30 @@ const FamilyChangeArea = ({ color, setOpen, name }: any) => {
         </Box>
       </HStack>
     </VStack>
+  );
+};
 
-  )
-}
+// !!!!!!!!!!!!!!!!!!! 폰트 사이즈 설정 영역
 
-
-// !!!!!!!!!!!!!!!!!!! 폰트 사이즈 설정 영역 
-
-const SizeChangeArea = ({ color, font, defaultFont }: { color: any, font: any, defaultFont: any }) => {
+const SizeChangeArea = ({
+  color,
+  font,
+  defaultFont
+}: {
+  color: any;
+  font: any;
+  defaultFont: any;
+}) => {
   const [fSize, setFSize] = useState(Number(defaultFont?.size) ?? 16);
 
   useEffect(() => {
-    defaultStorage.set('fontStyle', JSON.stringify({ ...defaultFont, size: fSize }));
-
-  }, [fSize])
+    defaultStorage.set(
+      'fontStyle',
+      JSON.stringify({ ...defaultFont, size: fSize })
+    );
+  }, [fSize]);
 
   return (
-
     <VStack h={90} borderBottomColor={color.status} borderBottomWidth={1}>
       <HStack>
         <Box w={'50%'} bg={color.white}>
@@ -369,8 +377,9 @@ const SizeChangeArea = ({ color, font, defaultFont }: { color: any, font: any, d
             justifyContent={'space-between'}
           >
             <TouchableOpacity
-              onPress={() => { fSize > 16 && setFSize((pre: number) => pre - 1) }
-              }
+              onPress={() => {
+                fSize > 16 && setFSize((pre: number) => pre - 1);
+              }}
             >
               <Text
                 marginTop={3}
@@ -382,8 +391,9 @@ const SizeChangeArea = ({ color, font, defaultFont }: { color: any, font: any, d
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
-              onPress={() => { fSize < 30 && setFSize((pre: number) => pre + 2) }
-              }
+              onPress={() => {
+                fSize < 30 && setFSize((pre: number) => pre + 2);
+              }}
             >
               <Text
                 marginTop={3}
@@ -412,53 +422,8 @@ const SizeChangeArea = ({ color, font, defaultFont }: { color: any, font: any, d
         </Box>
       </HStack>
     </VStack>
-  )
-}
-
-// const ColorChangeArea = ({color}:any) => {
-
-//   return (
-//     <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
-//             <HStack>
-//               <Box w={'86%'} bg={color.white}>
-//                 <Text
-//                   fontSize={16}
-//                   marginTop={3}
-//                   marginLeft={3}
-//                   fontWeight={600}
-//                 >
-//                   조명선택
-//                 </Text>
-//                 <Text
-//                   fontSize={14}
-//                   marginLeft={5}
-//                   style={{ color: color.gray8 }}
-//                 >
-//                   기본 색상 바탕에 흰 글자
-//                 </Text>
-//               </Box>
-
-//               <Box
-//                 w={'14%'}
-//                 h={'100%'}
-//                 flex={1}
-//                 justifyContent={'center'}
-//                 alignSelf={'baseline'}
-//               >
-//                 <Checkbox
-//                   value=""
-//                   onChange={(event) => setCheckBoxData(event)}
-//                   isChecked={fontChecked}
-//                   colorScheme="info"
-//                 >
-//                   {'     '}
-//                 </Checkbox>
-//               </Box>
-//             </HStack>
-//           </VStack>
-
-//   )
-// }
+  );
+};
 
 const activeCheckStyle = {
   white: {
@@ -471,4 +436,4 @@ const activeCheckStyle = {
     fontColor: '#fff',
     julColor: '#fff'
   }
-}
+};

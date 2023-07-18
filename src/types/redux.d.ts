@@ -5,6 +5,7 @@ type combineType = {
   advert: advertType;
   biblefont: fontStateType;
   translate: stirng[];
+  link: linkStateType[];
 };
 
 type menuStateType = {
@@ -33,3 +34,5 @@ type fontStateType = {
   fontColor: string;
   julColor: string;
 };
+
+type linkStateType = { id: number; link: string };

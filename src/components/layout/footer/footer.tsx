@@ -3,11 +3,17 @@ import React from 'react';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { Linking } from 'react-native';
 import { gFontFamily } from '../../../constant/global';
+import { shallowEqual, useSelector } from 'react-redux';
 
 export default function FooterLayout() {
   const { color } = useBaseStyle();
 
   const { route, navigation } = useNativeNavigation();
+
+  const linkState = useSelector(
+    (state: combineType) => state.link,
+    shallowEqual
+  );
 
   const { name: routeName } = route;
 
@@ -34,13 +40,13 @@ export default function FooterLayout() {
       name: '후원상품',
       open_img: require(`../../../assets/img/navbar_m04_on.png`),
       off_img: require(`../../../assets/img/navbar_m04_off.png`),
-      url: 'https://kpuri.co.kr'
+      url: linkState[0].link ?? ''
     },
     {
       name: '후원마트',
       open_img: require(`../../../assets/img/navbar_m05_on.png`),
       off_img: require(`../../../assets/img/navbar_m05_off.png`),
-      url: 'https://www.by1004.co.kr'
+      url: linkState[1].link ?? ''
     }
   ];
 

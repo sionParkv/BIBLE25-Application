@@ -2,9 +2,7 @@ import { Box, Button, Image, Modal, Text, View } from 'native-base';
 import { Linking, StyleSheet, TouchableOpacity } from 'react-native';
 import { isEmpty } from 'lodash';
 import { api } from '../../api/define';
-import { moveMessagePortToContext } from 'worker_threads';
-import { useSwrMutate } from '../../hooks';
-import axios from 'axios';
+
 import { baseAxios } from '../../api';
 
 interface Props {

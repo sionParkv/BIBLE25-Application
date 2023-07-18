@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import { Box, Button, HStack, Text } from 'native-base';
 import { useBaseStyle } from '../../../hooks';
 import { BibleStep } from '../../../utils/define';

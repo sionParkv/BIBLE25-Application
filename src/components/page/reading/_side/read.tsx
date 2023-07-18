@@ -7,6 +7,7 @@ import { View } from 'react-native';
 import { defaultStorage } from '../../../../utils/mmkv';
 import { FlashList } from '@shopify/flash-list';
 import { TouchableOpacity } from 'react-native';
+import { isEmpty } from 'lodash';
 
 interface Props {
   readState: any;
@@ -18,7 +19,11 @@ function ReadingSidePage({ readState, menuIndex }: Props) {
   const { navigation } = useNativeNavigation();
 
   const onReadStyle = (book: number, jang: number) => {
-    const checked = readState.find(
+    if (isEmpty(readState)) {
+      return {};
+    }
+
+    const checked = readState?.find(
       (data: any) => data.book === book && data.jang === jang
     );
 
