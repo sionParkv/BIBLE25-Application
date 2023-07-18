@@ -11,7 +11,7 @@ export default function ProgressScreen() {
 
   const { route } = useNativeNavigation();
 
-  const selectSql = `SELECT * FROM 'reading_table' where type = true`;
+  const selectSql = `SELECT * FROM 'reading_table' where read = 'true'`;
 
   const fetcher = async (url: string) => {
     const data = await fetchSql(bibleSetting, url, []);

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Button, useDisclose } from 'native-base';
+import { useDisclose } from 'native-base';
 import Navigation from '../../section/snb';
 import HomeHeaderLayout from '../../layout/header/homeHeader';
 import FooterLayout from '../../layout/footer/footer';
@@ -16,6 +16,7 @@ import { isEmpty } from 'lodash';
 import ExitModal from '../../modal/exit';
 import RNExitApp from 'react-native-exit-app';
 import { defaultStorage } from '../../../utils/mmkv';
+import { ScrollView } from 'react-native';
 
 export default function HomeScreen() {
   const [exit, setExit] = useState<boolean>(false);
@@ -138,14 +139,6 @@ export default function HomeScreen() {
 
   return (
     <>
-      <HomeHeaderLayout />
-      {!isNetWork && <Navigation />}
-      {WebView}
-      <FirstModal
-        data={data?.[1]?.data?.data}
-        isOpen={isOpen}
-        onClose={onClose}
-      />
       {route.name === 'HomeScreen' && Platform.OS === 'android' && (
         <ExitModal
           id={data?.[2]?.data?.data?.[0]?.id}
@@ -156,6 +149,15 @@ export default function HomeScreen() {
           onClose={exitApp}
         />
       )}
+      <HomeHeaderLayout />
+      {!isNetWork && <Navigation />}
+      {WebView}
+      <FirstModal
+        data={data?.[1]?.data?.data}
+        isOpen={isOpen}
+        onClose={onClose}
+      />
+
       <FooterLayout />
     </>
   );
