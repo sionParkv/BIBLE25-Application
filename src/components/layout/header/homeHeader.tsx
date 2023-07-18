@@ -16,7 +16,7 @@ import { menuSlice } from '../../../provider/redux/slice';
 
 import { Share, TouchableOpacity } from 'react-native';
 import { APP_STORE_URL } from '../../../utils';
-import { gFontFamily, gFontTitle } from '../../../constant/global';
+import { gFontTitle } from '../../../constant/global';
 
 export default function HomeHeaderLayout() {
   const { navigation, route } = useNativeNavigation();

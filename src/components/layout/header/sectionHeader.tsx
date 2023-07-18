@@ -16,7 +16,7 @@ import SearchBar from '../../section/search';
 import { memo, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { menuSlice } from '../../../provider/redux/slice';
-import { gFontFamily } from '../../../constant/global';
+import { gFontTitle } from '../../../constant/global';
 
 interface Props {
   name: string;
@@ -155,7 +155,7 @@ function SectionHeaderLayout({
                 color: darkmode ? color.white : color.black
               }}
               fontSize="24"
-              fontFamily={gFontFamily}
+              fontFamily={gFontTitle}
               onPress={() => {
                 route.name === 'BibleScreen' && onChapNavigate();
               }}

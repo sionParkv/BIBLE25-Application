@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
-import { useNativeNavigation } from '../../../hooks';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import useWebview from '../../../hooks/webview/useWebview';
 import FooterLayout from '../../layout/footer/footer';
 import { useIsFocused } from '@react-navigation/native';
 import HomeHeaderLayout from '../../layout/header/homeHeader';
+import { Box, StatusBar } from 'native-base';
 
 export default function CommonScreen() {
+  const { color } = useBaseStyle();
+
   const { route } = useNativeNavigation();
   const SUB_URL = route.params as any;
   const [uri, setUri] = useState<string>('');
@@ -30,6 +33,8 @@ export default function CommonScreen() {
 
   return (
     <>
+      <StatusBar barStyle="light-content" />
+      <Box safeAreaTop bg={color.status} />
       {String(SUB_URL?.data).includes('search') && <HomeHeaderLayout />}
       {WebView}
       <FooterLayout />

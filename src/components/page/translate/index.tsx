@@ -5,7 +5,7 @@ import { View, ScrollView, Text, Button } from 'react-native';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { defaultStorage } from '../../../utils/mmkv';
 import BackHeaderLayout from '../../layout/header/backHeader';
-import { gFontFamily } from '../../../constant/global';
+import { gFontTitle } from '../../../constant/global';
 import { TouchableOpacity } from 'react-native';
 
 export default function TranslateScreen() {
@@ -57,7 +57,7 @@ export default function TranslateScreen() {
         >
           <Text
             style={{
-              fontFamily: gFontFamily,
+              fontFamily: gFontTitle,
               padding: 10,
               color: 'black',
               fontSize: 20,
