@@ -1,7 +1,7 @@
 import { Box, Center, HStack, Image, Pressable, Text } from 'native-base';
 import React from 'react';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
-import { Linking } from 'react-native';
+import { Linking, Platform } from 'react-native';
 import { gFontTitle } from '../../../constant/global';
 import { shallowEqual, useSelector } from 'react-redux';
 
@@ -69,7 +69,7 @@ export default function FooterLayout() {
       borderTopRadius={10}
       bg="white"
       width="100%"
-      height={45}
+      height={Platform.OS === 'android' ? 45 : 70}
       alignSelf="center"
     >
       <HStack justifyContent={'space-around'}>
