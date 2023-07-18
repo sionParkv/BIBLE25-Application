@@ -80,11 +80,9 @@ function SectionBibleHeaderLayout({ name, darkmode, ...props }: any) {
             onPress={onNavigate}
             _pressed={{ bg: color.white }}
           >
-            {/* <TouchableOpacity onPress={() => onNavigate()}> */}
             <Text fontSize={14} color={color.bible}>
               개역개정
             </Text>
-            {/* </TouchableOpacity> */}
           </Button>
           <TouchableOpacity
             onPress={() => props.setOpen((pre: boolean) => !pre)}

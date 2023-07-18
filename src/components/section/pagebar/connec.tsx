@@ -111,9 +111,7 @@ export default function ConectionPageBar() {
       h={'10'}
       flexDirection={'row'}
       justifyContent={'space-between'}
-      //bg={color.white}
       bg={'rgba(255, 255, 255, 0.1)'}
-      //opacity={0.5}
     >
       <IconButton
         onPress={() => onPressforward(JANG)}
