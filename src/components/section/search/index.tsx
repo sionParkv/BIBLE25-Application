@@ -31,6 +31,7 @@ export default function SearchBar({ placeholder, onPress }: Props) {
       <TextInput
         placeholder={placeholder}
         style={{
+          height: 40,
           width: '85%',
           borderWidth: 0,
           fontSize: 16,
