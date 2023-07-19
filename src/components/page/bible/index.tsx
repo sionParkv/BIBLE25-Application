@@ -263,8 +263,7 @@ const getBibleSettingData = async (book: number, jang: number, totaljul: number[
   const sqlQuery = `SELECT jul, content FROM bible_${book} WHERE jang = ${jang} and jul in (${totaljul.join(',')}) order by jul;`
   try {
     const result = await fetchSql(BibleNewDB, sqlQuery, [])
-    return String(result.map(({ jul, content }: any) => `${jul} ${content}`))
-
+    return String(result.map(({ jul, content }: any) => `${jul} ${content}`));
   } catch (err) {
     return console.log(err);
   }
@@ -286,8 +285,8 @@ const onCopy = async (txt: string | any) => {
   }
 };
 
-const onShare = (txt: string | any) => {
+const onShare = async (txt: string | any) => {
   Share.share({
-    message: `${txt}`
+    message: `${await txt}`
   });
 };
