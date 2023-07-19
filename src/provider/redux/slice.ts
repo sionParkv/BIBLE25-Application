@@ -1,5 +1,21 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { gFontFamily, gFontTitle } from '../../constant/global';
+import { bibleSetting, formatDate } from '../../utils';
+import { BibleStep } from '../../utils/define';
+
+type StateType = {
+  jul: Array<number>,
+  book: number,
+  jang: number,
+  firstRead: boolean
+}
+
+const initialState: StateType = {
+  jul: [],
+  book: 1,
+  jang: 1,
+  firstRead: false
+}
 
 export const menuSlice = createSlice({
   name: 'menu',
@@ -18,12 +34,57 @@ export const menuSlice = createSlice({
   }
 });
 
+export const bibleSelectSlice = createSlice({
+  name: 'bibleSelectSlice',
+  initialState,
+  reducers: {
+    activeBookJang: (state: StateType, action: PayloadAction<number | any>) => {
+      state.book = action.payload.book;
+      state.jang = action.payload.jang;
+    },
+    addJul(state: StateType, action: PayloadAction<number | any>) {
+      state.jul = Array.from(new Set([...state.jul, ...action.payload]));
+      state.firstRead = true
+    },
+    deleteJul(state: StateType, action: PayloadAction<number>) {
+      state.jul = state.jul.filter(item => item !== action.payload);
+      (state.jul.length === 0) && (state.firstRead = false)
+    },
+    reset: (state: StateType) => {
+      state.book = 1;
+      state.jang = 1;
+      state.jul = [];
+    },
+    mQuery(state: StateType, action: PayloadAction<any>) {
+      const { title, content, color, type } = action.payload
+
+      const today = formatDate(new Date());
+      state.jul.map(i => {
+        bibleSetting.transaction((tx) => {
+          const sqlQuery = `INSERT INTO bible_setting ('book', 'jang', 'jul', 'bible', 'title', 'content', 'datetime', 'color', 'type') VALUES (${state.book}, ${state.jang},
+            ${i},
+            '${BibleStep[Number(state.book) - 1].name} ${state.jang}장',
+            '${title}',
+            '${content}',
+            '${today}',
+            '${color}', 
+            ${type});`;
+          tx.executeSql(sqlQuery, []);
+        })
+      })
+    },
+  }
+});
+
+
+
+
 // TODO : 성경 위치 정보 값 저장 후 sql 저장 용 
 export const bibleTextSlice = createSlice({
   name: 'bible',
   initialState: { value: [] } as bibleTextType,
   reducers: {
-    innerData: (state, action) => {
+    innerData: (state, action: PayloadAction<any>) => {
       const { jul, content } = action.payload;
 
       const checked = state.value.find((data) => data.jul === jul);

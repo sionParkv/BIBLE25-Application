@@ -21,35 +21,31 @@ export const gBibleTotal = [
 
 export const gSupportUrl = 'https://www.ihappynanum.com/Nanum/B/L7Y849VB0V';
 
-export const actions = [
-  {
-    text: '공유',
-    icon: require('../assets/img/main_m_12.png'),
-    name: 'bt_accessibility',
-    position: 2
-  },
+export const gFloating = [
   {
     text: '복사',
     icon: require('../assets/img/main_m_12.png'),
-    name: 'bt_language',
-    position: 1
+    name: '복사',
   },
+  {
+    text: '공유',
+    icon: require('../assets/img/main_m_12.png'),
+    name: '공유',
+  },
+
   {
     text: '북마크',
     icon: require('../assets/img/main_m_12.png'),
-    name: 'bt_room',
-    position: 3
+    name: '북마크',
   },
   {
     text: '형광펜',
     icon: require('../assets/img/main_m_12.png'),
-    name: 'bt_videocam',
-    position: 4
+    name: '형광펜',
   },
   {
     text: '말씀노트',
     icon: require('../assets/img/main_m_12.png'),
-    name: 'bt_videocam',
-    position: 4
+    name: '말씀노트',
   }
 ];

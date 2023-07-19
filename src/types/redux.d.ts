@@ -6,7 +6,14 @@ type combineType = {
   biblefont: fontStateType;
   translate: stirng[];
   link: linkStateType[];
+  bibleMenu: bibleMenuType;
 };
+
+type bibleMenuType = {
+  jul: Array<number>,
+  book: number,
+  jang: number
+}
 
 type menuStateType = {
   option: { sound: boolean; vector: boolean; note: boolean; search: boolean };
