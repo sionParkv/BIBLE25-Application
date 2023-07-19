@@ -5,11 +5,13 @@ import {
 import { Box, HStack, IconButton, StatusBar, Text } from 'native-base';
 import { useBaseStyle } from '../../../hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import { Pressable, TouchableOpacity } from 'react-native';
+import { Linking, Pressable, TouchableOpacity } from 'react-native';
 import { WithLocalSvg } from 'react-native-svg';
 import { navigationData, upDownIcon } from '../../../utils/nav';
 import { useState } from 'react';
 import { gFontTitle } from '../../../constant/global';
+import { baseAxios } from '../../../api';
+import { api } from '../../../api/define';
 
 interface Props {
   props: DrawerContentComponentProps;
@@ -65,7 +67,13 @@ export default function DrawerLayout({ props }: Props) {
 const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
   const [active, setActive] = useState(false);
 
+  const onPressCommunity = async (url: string) => {
+    const data = await baseAxios.get(url, {});
+    Linking.openURL(data.data.data.link);
+  };
+
   const onMenuPress = (route: string, name: string, sub?: string) => {
+    console.log(name, '::name');
     if (
       name === '북마크' ||
       name === '형광펜' ||
@@ -73,6 +81,8 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
       name === '말씀노트'
     ) {
       navigate(route, { name });
+    } else if (name === '커뮤니티') {
+      onPressCommunity(sub ?? '');
     } else if (sub) {
       navigate(route, { data: sub });
     } else {
