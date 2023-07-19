@@ -1,6 +1,6 @@
 import { Actionsheet } from 'native-base';
 import { Calendar, LocaleConfig } from 'react-native-calendars';
-
+import AntDesignIcons from 'react-native-vector-icons/AntDesign';
 import { memo } from 'react';
 import { Dimensions } from 'react-native';
 
@@ -63,9 +63,15 @@ function Calender({ isOpen, onClose, onChange }: Props) {
           style={{ width, height: 500 }}
           onDayPress={(day) => {
             onChange(day.dateString);
-
             onClose(0);
           }}
+          renderArrow={(direction) =>
+            direction === 'left' ? (
+              <AntDesignIcons name="left" size={30} />
+            ) : (
+              <AntDesignIcons name="right" size={30} />
+            )
+          }
           /*  markedDates={{
           [selected]: { selected: true, disableTouchEvent: true },
         }} */
