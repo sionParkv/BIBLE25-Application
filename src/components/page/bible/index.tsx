@@ -138,8 +138,6 @@ export default function BibleScreen() {
     [menuIndex, textState]
   );
 
-  const isFloating = useSelector((state: any) => state.bibleMenu.firstRead, (left, right) => left.firstRead !== right.firstRead);
-
   const MenusRenderIndex = useCallback(() => {
     switch (menuIndex) {
       case 1:
@@ -156,7 +154,8 @@ export default function BibleScreen() {
         return '';
     }
   }, [menuIndex, BOOK, JANG]);
-  /* 어제 작업  */
+
+
   return (
     <>
       {Alert}
@@ -227,7 +226,12 @@ const FloatingActionContainer = ({ BOOK, JANG }: any) => {
       {isFloating && (
         <FloatingAction
           position="right"
-          color={color.bible}
+          distanceToEdge={{ vertical: 80, horizontal: 30 }}
+          // actionsPaddingTopBottom={}
+          tintColor={color.bible}
+          // visible={false}
+          showBackground={false}
+          color={'rgba(42,193,188,0.6)'}
           actions={gFloating}
           onPressItem={(text) => {
             usebibleFloating(text as string, BOOK, JANG, totaljul)
@@ -238,7 +242,6 @@ const FloatingActionContainer = ({ BOOK, JANG }: any) => {
     </>
   )
 }
-
 
 const usebibleFloating = (text: string, book: any, jang: any, totaljul: any) => {
 
@@ -255,7 +258,6 @@ const usebibleFloating = (text: string, book: any, jang: any, totaljul: any) => 
   }
 
 }
-
 
 //const sqlQuery = `SELECT jul,  FROM bible_1 WHERE jang = ${jang} jul in (1, 2) order by jul ;  //북장에서 북마크 형광펜 둘다 가져오기
 //const sqlQuery = `SELECT jul, title, color, bible FROM bible_setting WHERE type in (1, 2) and book =${book} and jang = ${jang};`;  //북장에서 북마크 형광펜 둘다 가져오기
