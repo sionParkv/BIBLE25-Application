@@ -1,4 +1,4 @@
-import { Box, Button, StatusBar, Text } from 'native-base';
+import { Box, Button, IconButton, StatusBar, Text } from 'native-base';
 
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { memo } from 'react';
@@ -49,14 +49,17 @@ function SectionBibleHeaderLayout({ name, darkmode, ...props }: any) {
 
       <View style={styles.container}>
         <View style={styles.firstView}>
-          <TouchableOpacity onPress={() => onGoBack()}>
-            <Icon
-              name="arrow-back-ios"
-              color="black"
-              size={24}
-              style={{ paddingLeft: 15 }}
-            />
-          </TouchableOpacity>
+          <IconButton
+            icon={
+              <Icon
+                name="arrow-back-ios"
+                color="black"
+                size={24}
+                style={{ paddingLeft: 15 }}
+              />
+            }
+            onPress={() => onGoBack()}
+          />
 
           <TouchableOpacity onPress={() => onPressTitle()}>
             <Text
