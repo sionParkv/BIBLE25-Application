@@ -1,10 +1,10 @@
 import { Box, Button, Slider, Text, VStack } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import FontAwesomeIcons from 'react-native-vector-icons/FontAwesome';
-import { memo, useEffect, useMemo, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
 import { BibleStep } from '../../../utils/define';
-import { TouchableOpacity } from 'react-native';
+import { AppState, TouchableOpacity } from 'react-native';
 import { defaultStorage } from '../../../utils/mmkv';
 import { useIsFocused } from '@react-navigation/native';
 import TrackPlayer, {
@@ -116,13 +116,26 @@ function PlayFooterLayout({ onTrigger }: Props) {
         url: soundUrl(BOOK, JANG)
       }
     ]);
+    const handleAppStateChange = (nextAppState: any) => {
+      if (
+        appState.current.match(/inactive|active/) &&
+        nextAppState === 'background'
+      ) {
+        TrackPlayer.pause();
+        setIsPlaying(false);
+      }
+      appState.current = nextAppState;
+    };
+
+    AppState.addEventListener('change', handleAppStateChange);
 
     return () => {
       TrackPlayer.reset();
-      TrackPlayer.remove([]);
-      onTrigger();
+      TrackPlayer.stop();
     };
   }, [BOOK, JANG, isFocused]);
+
+  const appState = useRef(AppState.currentState);
 
   const { buffered, position } = progress;
 

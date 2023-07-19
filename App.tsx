@@ -14,6 +14,7 @@ import { LogBox } from 'react-native';
 import { color } from './src/utils';
 import TrackPlayer from 'react-native-track-player';
 import { NavigationContainer } from '@react-navigation/native';
+import { SetupService } from './src/services';
 
 // FbBackgrdMsgHandler();
 
@@ -43,12 +44,12 @@ function App(): JSX.Element {
     });
 
     requestUserPermission();
+    TrackPlayer.setupPlayer();
 
     const unsubscribe = messaging().onMessage(async (remoteMessage) => {
       DisplayNotifee(MessageParams(remoteMessage));
       await SetBadgeNotifee();
     });
-    TrackPlayer.setupPlayer();
     return unsubscribe;
   }, []);
 
