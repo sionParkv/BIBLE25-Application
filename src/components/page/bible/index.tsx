@@ -8,7 +8,7 @@ import { bibleTextSlice, menuSlice } from '../../../provider/redux/slice';
 import NoteModal from '../../modal/note';
 import { BibleStep } from '../../../utils/define';
 import { useNativeNavigation } from '../../../hooks';
-import { bibleSetting, BIBLE_MESSAGE, color, fetchSql } from '../../../utils';
+import { bibleSetting, BIBLE_MESSAGE, color, fetchSql, BibleNewDB } from '../../../utils';
 import useAlert from '../../../hooks/modal/useAlert';
 import { isEmpty } from 'lodash';
 import SectionBibleHeaderLayout from '../../layout/header/sectionBibleHeader';
@@ -22,7 +22,7 @@ import BibleList from '../../section/bibleList/index';
 import useSWR from 'swr';
 import OtherPage from './_side/other';
 import { FloatingAction } from 'react-native-floating-action';
-import { actions } from '../../../constant/global';
+import { gFloating } from '../../../constant/global';
 
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
@@ -138,6 +138,8 @@ export default function BibleScreen() {
     [menuIndex, textState]
   );
 
+  const isFloating = useSelector((state: any) => state.bibleMenu.firstRead, (left, right) => left.firstRead !== right.firstRead);
+
   const MenusRenderIndex = useCallback(() => {
     switch (menuIndex) {
       case 1:
@@ -211,16 +213,81 @@ export default function BibleScreen() {
       )}
 
       {!sound && <FooterLayout />}
-      {textState.value.length > 0 && (
+      <FloatingActionContainer BOOK={BOOK} JANG={JANG} />
+    </>
+  );
+}
+
+const FloatingActionContainer = ({ BOOK, JANG }: any) => {
+  const isFloating = useSelector((state: any) => state.bibleMenu.firstRead, (left, right) => left.firstRead !== right.firstRead);
+  const totaljul = useSelector((state: any) => state.bibleMenu.jul, (left, right) => left.jul !== right.jul);
+
+  return (
+    <>
+      {isFloating && (
         <FloatingAction
           position="right"
           color={color.bible}
-          actions={actions}
-          onPressItem={(name) => {
-            console.log(`selected button: ${name}`);
+          actions={gFloating}
+          onPressItem={(text) => {
+            usebibleFloating(text as string, BOOK, JANG, totaljul)
+            console.log(`selected button: ${text}`);
           }}
         />
       )}
     </>
-  );
+  )
 }
+
+
+const usebibleFloating = (text: string, book: any, jang: any, totaljul: any) => {
+
+  switch (text) {
+    case '복사':
+      onCopy(getBibleSettingData(book, jang, totaljul))
+      break;
+    case '공유':
+      onShare(getBibleSettingData(book, jang, totaljul))
+      break;
+    default:
+
+      break;
+  }
+
+}
+
+
+//const sqlQuery = `SELECT jul,  FROM bible_1 WHERE jang = ${jang} jul in (1, 2) order by jul ;  //북장에서 북마크 형광펜 둘다 가져오기
+//const sqlQuery = `SELECT jul, title, color, bible FROM bible_setting WHERE type in (1, 2) and book =${book} and jang = ${jang};`;  //북장에서 북마크 형광펜 둘다 가져오기
+const getBibleSettingData = async (book: number, jang: number, totaljul: number[]) => {
+  const sqlQuery = `SELECT jul, content FROM bible_${book} WHERE jang = ${jang} and jul in (${totaljul.join(',')}) order by jul;`
+  try {
+    const result = await fetchSql(BibleNewDB, sqlQuery, [])
+    return String(result.map(({ jul, content }: any) => `${jul} ${content}`))
+
+  } catch (err) {
+    return console.log(err);
+  }
+}
+
+const onCopy = async (txt: string | any) => {
+  try {
+    Clipboard.setString(`${await txt}`);
+    return Toast.show({
+      type: 'success',
+      text1: '복사했습니다.'
+    });
+    // dispatch(bibleTextSlice.actions.reset());
+  } catch (error) {
+    return Toast.show({
+      type: 'error',
+      text1: '실패했습니다.'
+    });
+  }
+};
+
+const onShare = (txt: string | any) => {
+  Share.share({
+    message: `${txt}`
+  });
+};

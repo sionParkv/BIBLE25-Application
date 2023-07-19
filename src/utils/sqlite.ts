@@ -20,9 +20,9 @@ export const BibleNewDB = SQLite.openDatabase(
 
 export const bibleSetting = SQLite.openDatabase(
   {
-    name: 'seting_sql',
+    name: 'settingDB',
     location: 'default',
-    createFromLocation: '~www/seting_sql.db'
+    createFromLocation: '~www/settingDB.db'
   },
   successLog,
   errorLog
@@ -64,9 +64,8 @@ export const defineSQL = (
 
   return {
     ['SELECT']: `SELECT ${String(columns)} FROM ${name} ${defineCondition()}`,
-    ['INSERT']: `INSERT INTO ${name} (${String(columns)}) VALUES (${
-      typeof columns === 'object' ? columns.map((_) => '?') : ''
-    }) ${defineCondition()}`,
+    ['INSERT']: `INSERT INTO ${name} (${String(columns)}) VALUES (${typeof columns === 'object' ? columns.map((_) => '?') : ''
+      }) ${defineCondition()}`,
     ['UPDATE']:
       `UPDATE ${name} SET  ${String(columns)} = ? `.replaceAll(',', ' = ? ,') +
       defineCondition(),

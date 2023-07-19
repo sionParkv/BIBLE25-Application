@@ -3,7 +3,7 @@ import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { BibleNewDB, color, fetchSql } from '../../../../utils';
 import { memo, useEffect, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
-import { bibleTextSlice } from '../../../../provider/redux/slice';
+import { bibleSelectSlice, bibleTextSlice } from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 import ContainerFlatList from '../../../section/containerFlatList';
 import Highlighter from 'react-native-highlight-words';
@@ -22,22 +22,45 @@ interface PropsType {
   content: string;
 }
 
+
+//const sqlQuery = `SELECT jul,  FROM bible_1 WHERE jang = ${jang} jul in (1, 2) order by jul ;  //북장에서 북마크 형광펜 둘다 가져오기
+//const sqlQuery = `SELECT jul, title, color, bible FROM bible_setting WHERE type in (1, 2) and book =${book} and jang = ${jang};`;  //북장에서 북마크 형광펜 둘다 가져오기
+// const getBibleSettingData = ({ book, jang, type }: { book: number, jang: number, type: number }) => {
+//   const sqlQuery = `SELECT jul, bjible, title, color, datetime FROM bible_setting WHERE type = ${type} and book =${book} and jang = ${jang};`;  // 북장에서 타입에 따른 데이터만 가져오기
+
+//   try {
+//     fetchSql(bibleSetting, sqlQuery, [], 0).then(async (res) => {
+//       const { jul, bible, title, color, datetime } = res;
+
+//     })
+//   } catch (err) {
+//     console.log(err);
+//   }
+// }
+
+
+
+
 function BibleSubPage({ markData }: any) {
+  // !! 필 x
   const dispatch = useDispatch();
   const [data, setData] = useState<{ content: string; jul: number }[]>([]);
 
-  const { route } = useNativeNavigation();
-  const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
-  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
+  // const { route } = useNativeNavigation();
 
+
+  // ! 필없
   const mapState = (state: combineType) => ({
     textState: state.bible as bibleTextType
   });
-
   const { textState } = useSelector(mapState, shallowEqual);
-  const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
 
+  //! 필함
+  const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
+  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
+  const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
   const isFocused = useIsFocused();
+
 
   useEffect(() => {
     const mmkv = defaultStorage.getString('bibleNames');
@@ -56,22 +79,23 @@ function BibleSubPage({ markData }: any) {
     return () => { };
   }, [BOOK, JANG, TrackPlayer, isFocused]);
 
+  // ! 필없
   const onTextSelect = (jul: number, content: string) => {
     dispatch(bibleTextSlice.actions.innerData({ jul, content }));
   };
+  // const onTextStyles = (jul: number): any => {
+  //   const checked = textState.value.find((data: any) => data.jul === jul);
+  //   if (checked) {
+  //     return {
+  //       color: '#B23C0A'
+  //     };
+  //   }
+  //   return {
+  //     color: fontStyle?.fontColor
+  //   };
+  // };
 
-  const onTextStyles = (jul: number): any => {
-    const checked = textState.value.find((data: any) => data.jul === jul);
-    if (checked) {
-      return {
-        color: '#B23C0A'
-      };
-    }
-    return {
-      color: fontStyle?.fontColor
-    };
-  };
-
+  // ! 수정
   const onTextBgStyles = (jul: number): any => {
     if (Array.isArray(markData)) {
       const find = markData?.find(
@@ -86,6 +110,7 @@ function BibleSubPage({ markData }: any) {
     }
   };
 
+  // ! 교체 
   const RenderBookmarkIcon = ({ jul }: { jul: number }) => {
     if (Array.isArray(markData)) {
       const find = markData?.find(
@@ -120,10 +145,6 @@ function BibleSubPage({ markData }: any) {
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
       />
-
-      {/* {textState.value.length !== 0 && (
-        <FloatingButton count={textState.value.length} />
-      )} */}
     </>
   );
 }
@@ -135,10 +156,17 @@ export default memo(BibleSubPage);
 //! 절 정보 밖으로 뺌
 const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles }: { item: PropsType, fontStyle: any, onTextSelect: any, onTextBgStyles: any }) => {
 
+  const dispatch = useDispatch()
   const [active, setActive] = useState(false)
+  // const abc = useSelector((state: any) => state.bibleMenu.jul, shallowEqual);
+
 
   useEffect(() => {
-    onTextSelect(item.jul, item.content)
+    active && dispatch(bibleSelectSlice.actions.addJul([item.jul]));
+    !active && dispatch(bibleSelectSlice.actions.deleteJul(item.jul));
+
+    // ! 교체 
+    // onTextSelect(item.jul, item.content)
   }, [active])
 
   return (
@@ -169,7 +197,7 @@ const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles }: { item: Pro
 
         <TouchableOpacity
           style={{ marginLeft: 2 }}
-          key={`biblekey_${item.jul}`}
+          // key={`biblekey_${item.jul}`}
           onPress={() => setActive(pre => !pre)}
         >
           <Highlighter
@@ -180,7 +208,6 @@ const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles }: { item: Pro
               padding: 4,
               marginRight: 2,
               color: active ? '#B23C0A' : fontStyle.fontColor,
-              // ...onTextStyles(item.jul),
               fontSize: fontStyle?.size,
               fontFamily: fontStyle?.fontName
             }}
