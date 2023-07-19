@@ -54,7 +54,7 @@ export default function ProgressScreen() {
               />
 
               <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
-                {dayPercent ? dayPercent : 0}
+                {dayPercent ? dayPercent.toFixed(1) : 0}
               </Text>
             </Box>
 

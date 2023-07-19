@@ -1,4 +1,12 @@
-import { Box, HStack, StatusBar, VStack, Text, Flex } from 'native-base';
+import {
+  Box,
+  HStack,
+  StatusBar,
+  VStack,
+  Text,
+  Flex,
+  IconButton
+} from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { memo, useState } from 'react';

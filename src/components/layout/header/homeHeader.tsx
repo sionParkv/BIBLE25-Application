@@ -7,7 +7,6 @@ import {
   StatusBar,
   Text
 } from 'native-base';
-import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import SearchBar from '../../section/search';
 import { useDispatch } from 'react-redux';

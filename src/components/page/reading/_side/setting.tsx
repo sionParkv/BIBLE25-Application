@@ -169,6 +169,11 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
     const deleteSql = `DELETE FROM reading_table`;
     fetchSql(bibleSetting, deleteSql, []).then(() => {
       onTrigger();
+      setCalenderState({
+        start: dayjs(new Date()).format('YYYY년MM월DD일'),
+        end: dayjs(new Date()).format('YYYY년MM월DD일')
+      });
+      defaultStorage.delete('calender');
     });
   };
 
@@ -200,8 +205,11 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
                 h={10}
                 bg={color.bible}
                 onPress={() => setOpen(1)}
+                _pressed={{
+                  bg: color.white
+                }}
               >
-                날짜 선택
+                시작일 선택
               </Button>
             </Box>
           </HStack>
@@ -231,8 +239,11 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
                 h={10}
                 bg={color.bible}
                 onPress={() => setOpen(2)}
+                _pressed={{
+                  bg: color.white
+                }}
               >
-                날짜 선택
+                목표일 선택
               </Button>
             </Box>
           </HStack>
@@ -329,6 +340,9 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
             bg={color.bible}
             marginBottom={2}
             onPress={onNavigate}
+            _pressed={{
+              bg: color.white
+            }}
           >
             진도현황
           </Button>
@@ -340,11 +354,12 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
             borderColor={color.bible}
             borderWidth={'1'}
             padding={2}
-            onPress={() => {}}
+            onPress={onReset}
+            _pressed={{
+              bg: color.white
+            }}
           >
-            <Text color={color.bible} onPress={onReset}>
-              설정초기화
-            </Text>
+            <Text color={color.bible}>설정초기화</Text>
           </Button>
         </Center>
       </Box>

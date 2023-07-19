@@ -16,7 +16,6 @@ import { isEmpty } from 'lodash';
 import ExitModal from '../../modal/exit';
 import RNExitApp from 'react-native-exit-app';
 import { defaultStorage } from '../../../utils/mmkv';
-import { ScrollView } from 'react-native';
 
 export default function HomeScreen() {
   const [exit, setExit] = useState<boolean>(false);
