@@ -73,13 +73,13 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
   const lapseDif = () => {
     const result = (s2Day() / s1Day()) * 100;
 
-    return result ? result.toFixed(1) : 0;
+    return result ? result?.toFixed(1) : 0;
   };
 
   const sturdyDif = () => {
-    const result = (readState.length / 1189) * 100;
+    const result = (readState?.length / 1189) * 100;
 
-    return result.toFixed(1);
+    return result ? result?.toFixed(1) : 0;
   };
 
   const onDateChange = (date: string) => {
@@ -302,7 +302,7 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
           <HStack>
             <Box w={'75%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                {`학습장수 ${readState.length ?? ''} / 1189`}
+                {`학습장수 ${readState?.length ?? 0} / 1189`}
               </Text>
               <Progress
                 value={Number(sturdyDif())}
@@ -315,7 +315,7 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
               />
 
               <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
-                {readState.length}
+                {readState?.length ?? 0}
               </Text>
             </Box>
 
@@ -358,6 +358,7 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
             _pressed={{
               bg: color.white
             }}
+
           >
             <Text color={color.bible}>설정초기화</Text>
           </Button>

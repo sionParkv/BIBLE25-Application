@@ -18,6 +18,7 @@ export const menuSlice = createSlice({
   }
 });
 
+// TODO : 성경 위치 정보 값 저장 후 sql 저장 용 
 export const bibleTextSlice = createSlice({
   name: 'bible',
   initialState: { value: [] } as bibleTextType,
