@@ -53,7 +53,7 @@ function BibleSubPage({ markData }: any) {
         setData(res);
       });
     }
-    return () => {};
+    return () => { };
   }, [BOOK, JANG, TrackPlayer, isFocused]);
 
   const onTextSelect = (jul: number, content: string) => {
@@ -106,56 +106,6 @@ function BibleSubPage({ markData }: any) {
     }
   };
 
-  const ListItem = ({ item }: { item: PropsType }) => {
-    return (
-      <>
-        <View
-          style={{
-            flexDirection: 'row',
-            paddingBottom: 10,
-            width: '95%'
-          }}
-        >
-          <Text
-            style={{
-              color:
-                fontStyle?.julColor === undefined
-                  ? color.bible
-                  : fontStyle?.julColor
-            }}
-            paddingLeft={2}
-            marginRight={1}
-            marginTop={0.5}
-            fontWeight={900}
-            fontSize={fontStyle?.size}
-            fontFamily={fontStyle?.fontName}
-          >
-            {item.jul}
-          </Text>
-
-          <TouchableOpacity
-            style={{ marginLeft: 2 }}
-            key={`biblekey_${item.jul}`}
-            onPress={() => onTextSelect(item.jul, item.content)}
-          >
-            <Highlighter
-              highlightStyle={{ ...onTextBgStyles(item.jul) }}
-              searchWords={[item.content]}
-              textToHighlight={item.content}
-              style={{
-                padding: 4,
-                marginRight: 2,
-                ...onTextStyles(item.jul),
-                fontSize: fontStyle?.size,
-                fontFamily: fontStyle?.fontName
-              }}
-            />
-          </TouchableOpacity>
-          <RenderBookmarkIcon jul={item.jul} />
-        </View>
-      </>
-    );
-  };
 
   return (
     <>
@@ -165,17 +115,79 @@ function BibleSubPage({ markData }: any) {
           paddingHorizontal: 2
         }}
         data={data}
-        renderItem={({ item }) => <ListItem item={item} />}
+        renderItem={({ item }) => <ListItem item={item} fontStyle={fontStyle} onTextSelect={onTextSelect} onTextBgStyles={onTextBgStyles} />}
         keyExtractor={(item, index) => item + index}
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
       />
 
-      {textState.value.length !== 0 && (
+      {/* {textState.value.length !== 0 && (
         <FloatingButton count={textState.value.length} />
-      )}
+      )} */}
     </>
   );
 }
 
 export default memo(BibleSubPage);
+
+
+
+//! 절 정보 밖으로 뺌
+const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles }: { item: PropsType, fontStyle: any, onTextSelect: any, onTextBgStyles: any }) => {
+
+  const [active, setActive] = useState(false)
+
+  useEffect(() => {
+    onTextSelect(item.jul, item.content)
+  }, [active])
+
+  return (
+    <>
+      <View
+        style={{
+          flexDirection: 'row',
+          paddingBottom: 10,
+          width: '95%'
+        }}
+      >
+        <Text
+          style={{
+            color:
+              fontStyle?.julColor === undefined
+                ? color.bible
+                : fontStyle?.julColor
+          }}
+          paddingLeft={2}
+          marginRight={1}
+          marginTop={0.5}
+          fontWeight={900}
+          fontSize={fontStyle?.size}
+          fontFamily={fontStyle?.fontName}
+        >
+          {item.jul}
+        </Text>
+
+        <TouchableOpacity
+          style={{ marginLeft: 2 }}
+          key={`biblekey_${item.jul}`}
+          onPress={() => setActive(pre => !pre)}
+        >
+          <Highlighter
+            highlightStyle={{ ...onTextBgStyles(item.jul) }}
+            searchWords={[item.content]}
+            textToHighlight={item.content}
+            style={{
+              padding: 4,
+              marginRight: 2,
+              color: active ? '#B23C0A' : fontStyle.fontColor,
+              // ...onTextStyles(item.jul),
+              fontSize: fontStyle?.size,
+              fontFamily: fontStyle?.fontName
+            }}
+          />
+        </TouchableOpacity>
+        {/* <RenderBookmarkIcon jul={item.jul} /> */}
+      </View>
+    </>
+  );
+};
