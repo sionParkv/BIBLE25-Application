@@ -24,7 +24,7 @@ export const gSupportUrl = 'https://www.ihappynanum.com/Nanum/B/L7Y849VB0V';
 export const gFloating = [
   {
     text: '복사',
-    icon: require('../assets/img/main_m_12.png'),
+    icon: require('../assets/svg/note_on.svg'),
     name: '복사',
   },
   {
