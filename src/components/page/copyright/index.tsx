@@ -105,8 +105,7 @@ export const openLibrary = [
   { name: 'dayjs', origin: 'https://github.com/iamkun/dayjs' },
   {
     name: 'deprecated-react-native-prop-types',
-    origin:
-      'https://github.com/sueLan/react-native-deprecated-custom-prop-types'
+    origin: 'https://github.com/facebook/react-native-deprecated-modules'
   },
   { name: 'lodash', origin: 'https://github.com/lodash/lodash' },
   { name: 'native-base', origin: 'https://github.com/GeekyAnts/NativeBase' },
@@ -146,7 +145,7 @@ export const openLibrary = [
   },
   {
     name: 'react-native-image-layout',
-    origin: 'https://github.com/anantha-raju/react-native-image-layout'
+    origin: 'https://github.com/Luehang/react-native-image-layout'
   },
   {
     name: 'react-native-linear-gradient',
@@ -159,12 +158,7 @@ export const openLibrary = [
   },
   {
     name: 'react-native-permissions',
-    origin:
-      'https://github.com/react-native-permissions/react-native-permissions'
-  },
-  {
-    name: 'react-native-public-ip',
-    origin: 'https://github.com/darkmidnight/react-native-public-ip'
+    origin: 'https://github.com/zoontek/react-native-permissions'
   },
   {
     name: 'react-native-reanimated',
@@ -172,7 +166,7 @@ export const openLibrary = [
   },
   {
     name: 'react-native-reanimated-carousel',
-    origin: 'https://github.com/mihnsen/react-native-reanimated-carousel'
+    origin: 'https://github.com/dohooo/react-native-reanimated-carousel'
   },
   {
     name: 'react-native-safe-area-context',
@@ -184,7 +178,7 @@ export const openLibrary = [
   },
   {
     name: 'react-native-simple-modal',
-    origin: 'https://github.com/magicismight/react-native-simple-modal'
+    origin: 'https://github.com/maxjvh/react-native-simple-modal'
   },
   {
     name: 'react-native-snap-carousel',
@@ -208,7 +202,7 @@ export const openLibrary = [
   },
   {
     name: 'react-native-toggle-element',
-    origin: 'https://github.com/alekhurst/react-native-toggle-element'
+    origin: 'https://github.com/mymai91/react-native-toggle-element'
   },
   {
     name: 'react-native-track-player',
@@ -220,7 +214,7 @@ export const openLibrary = [
   },
   {
     name: 'react-native-version-check',
-    origin: 'https://github.com/zoontek/react-native-version-check'
+    origin: 'https://github.com/kimxogus/react-native-version-check'
   },
   {
     name: 'react-native-webview',
