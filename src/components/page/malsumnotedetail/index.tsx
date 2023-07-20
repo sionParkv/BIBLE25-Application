@@ -34,15 +34,13 @@ export default function MalSumNoteDetailScreen() {
   const onMainNavigate = () => {
     defaultStorage.set('bible_book', data?.book);
     defaultStorage.set('bible_jang', data?.jang);
-
-    //dispatch(indexSlice.actions.change({ BOOK: data?.book, JANG: data?.jang }));
     navigation.navigate('BibleScreen', {});
   };
 
-  const { id, title, content } = route.params as any;
+  const { book, jang, title, content } = route.params as any;
 
   useEffect(() => {
-    const sqlQuery = `SELECT bible, content, title, book, jang, title FROM bible_setting WHERE id = ${id};`;
+    const sqlQuery = `SELECT bible, content, title, book, jang, title FROM bible_setting WHERE book = ${book} and jang =${jang} and type = 3;`;
     try {
       fetchSql(bibleSetting, sqlQuery, [], 0).then(async (res) => {
         const { bible, title, content, book, jang } = res;
@@ -82,7 +80,7 @@ export default function MalSumNoteDetailScreen() {
           </VStack>
           <ScrollView bg={color.white}>
             <Text fontSize={'16px'} margin={4} fontWeight={700}>
-              {data?.bible} {data?.jang}장( {data?.title} )
+              {data?.bible}( {data?.title} )
             </Text>
             {data?.contents?.map(
               ({ content, jul }: { content: string; jul: number }) => (

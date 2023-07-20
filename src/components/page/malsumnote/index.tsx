@@ -30,7 +30,7 @@ export default function MalSumNoteScreen() {
   const [data, setData] = useState<any[]>([]);
   const [trigger, setTrigger] = useState<number>(1);
 
-  const selectSql = `SELECT bible, book, color, content, datetime, id, jang, jul, title FROM bible_setting WHERE type = 3`;
+  const selectSql = `SELECT bible, book, color, content, datetime, jang, jul, title FROM bible_setting WHERE type = 3`;
 
   useEffect(() => {
     fetchSql(bibleSetting, selectSql, []).then((res: any) => {
@@ -38,9 +38,15 @@ export default function MalSumNoteScreen() {
     });
   }, [route, trigger]);
 
-  const onNavigate = (id: string, title: string, content: string) => {
+  const onNavigate = (
+    book: number,
+    jang: number,
+    title: string,
+    content: string
+  ) => {
     navigation.navigate('MalSumNoteDetailScreen', {
-      id,
+      book,
+      jang,
       title,
       content
     });
@@ -71,17 +77,21 @@ export default function MalSumNoteScreen() {
     };
 
     const totalData = groupObjectsByTwoCriteria(data, 'book', 'jang', 'color');
-    const onDeleteNote = (id: string) => {
-      const delSql = `DELETE FROM bible_setting WHERE id =${id} and type = 3;`;
+
+    const onDeleteNote = (
+      book: number,
+      jang: number,
+      title: string,
+      content: string
+    ) => {
+      const delSql = `DELETE FROM bible_setting WHERE book =${book} and jang=${jang} and title ='${title}' and content = '${content}' and type = 3;`;
 
       fetchSql(bibleSetting, delSql, []).then(sucMessage).catch(errMessage);
     };
 
-    console.log(data);
-
     return (
       <>
-        {data.map(({ title, content, book, jang, datetime, id }, index) => (
+        {data.map(({ title, bible, content, book, jang, datetime }, index) => (
           <VStack
             minH={'100px'}
             w={'100%'}
@@ -93,13 +103,13 @@ export default function MalSumNoteScreen() {
               <TouchableOpacity
                 style={{ width: '85%' }}
                 onPress={() => {
-                  onNavigate(id, title, content);
+                  onNavigate(book, jang, title, content);
                 }}
               >
                 <Box>
                   <Flex>
                     <Text fontSize={'16px'} margin={1} fontWeight={600}>
-                      {data[0].bible} {jang}장 ({title})
+                      {bible}({title})
                     </Text>
                     <Text
                       fontSize={'16px'}
@@ -110,7 +120,7 @@ export default function MalSumNoteScreen() {
                       {content}
                     </Text>
                     <Text fontSize={'12px'} margin={1} color={'#BCBCBC'}>
-                      {data[0].datetime}
+                      {datetime}
                     </Text>
                   </Flex>
                 </Box>
@@ -126,7 +136,7 @@ export default function MalSumNoteScreen() {
                 <Text
                   fontSize={'14px'}
                   color={color.white}
-                  onPress={() => onDeleteNote(id)}
+                  onPress={() => onDeleteNote(book, jang, title, content)}
                 >
                   삭제
                 </Text>
