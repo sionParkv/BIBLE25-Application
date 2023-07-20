@@ -29,23 +29,23 @@ export const gFloating = [
   },
   {
     text: '공유',
-    icon: require('../assets/img/navbar_m01_off.png'),
+    icon: require('../assets/img/navbar_m02_off.png'),
     name: '공유',
   },
 
   {
     text: '북마크',
-    icon: require('../assets/img/navbar_m01_off.png'),
+    icon: require('../assets/img/navbar_m03_off.png'),
     name: '북마크',
   },
   {
     text: '형광펜',
-    icon: require('../assets/img/navbar_m01_off.png'),
+    icon: require('../assets/img/navbar_m04_off.png'),
     name: '형광펜',
   },
   {
     text: '말씀노트',
-    icon: require('../assets/img/navbar_m01_off.png'),
+    icon: require('../assets/img/navbar_m05_off.png'),
     name: '말씀노트',
   }
 ];
