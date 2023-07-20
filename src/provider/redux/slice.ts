@@ -56,6 +56,9 @@ export const bibleSelectSlice = createSlice({
       state.jang = 1;
       state.jul = [];
     },
+    resetAction: (state: StateType) => {
+      state.jul = [];
+    },
 
     deleteQuery(state: StateType, action: PayloadAction<any>) {
       const { book, jang, jul, type } = action.payload;
@@ -67,10 +70,25 @@ export const bibleSelectSlice = createSlice({
       });
     },
 
+    mMalSumQuery(state: StateType, action: PayloadAction<any>) {
+      const { title, content, type, book, jang } = action.payload;
+
+      const today = formatDate(new Date());
+
+      bibleSetting.transaction(async (tx) => {
+        const sqlQuery = `INSERT INTO bible_setting ('book', 'jang', 'bible', 'title', 'content', 'datetime',  'type') VALUES (${book}, ${jang},
+        '${BibleStep[book - 1].name} ${jang}장',
+          '${title}',
+          '${content}',
+          '${today}',
+          ${type});`;
+
+        await tx.executeSql(sqlQuery, []);
+      });
+    },
+
     mQuery(state: StateType, action: PayloadAction<any>) {
       const { title, content, color, type, book, jang } = action.payload;
-
-      console.log(color, type, 'what ? :::')
 
       const today = formatDate(new Date());
 
@@ -86,7 +104,6 @@ export const bibleSelectSlice = createSlice({
         type: number;
       }) => {
         const sqlQuery = `SELECT jul FROM bible_setting WHERE book = ${book} and jang =  ${jang} and jul = ${jul} and type = ${type} ; `;
-        console.log(sqlQuery, '첫진입 ')
         const data = await fetchSql(bibleSetting, sqlQuery, []);
         return data;
       };
@@ -100,7 +117,7 @@ export const bibleSelectSlice = createSlice({
         });
         if (result.length === 0) {
           bibleSetting.transaction((tx) => {
-            console.log('진입 :::')
+            console.log('진입 :::');
             const sqlQuery = `INSERT INTO bible_setting ('book', 'jang', 'jul', 'bible', 'title', 'content', 'datetime', 'color', 'type') VALUES (${book}, ${jang},
             ${i},
             '${BibleStep[book - 1].name} ${jang}장',
@@ -110,13 +127,13 @@ export const bibleSelectSlice = createSlice({
               '${color}',
               ${type});`;
 
-            console.log(sqlQuery, 'query1111 :::')
+            console.log(sqlQuery, 'query1111 :::');
             tx.executeSql(sqlQuery, []);
           });
         } else {
           bibleSetting.transaction((tx) => {
             const sqlQuery = `UPDATE bible_setting SET color = '${color}' , datetime = '${today}' , title = '${title}', content = '${content}' WHERE book = ${book} and jang = ${jang} and jul=${i} and type = ${type};`;
-            console.log('후퇴 :::')
+            console.log('후퇴 :::');
             tx.executeSql(sqlQuery, []);
           });
         }
