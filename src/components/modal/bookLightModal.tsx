@@ -12,7 +12,7 @@ import { useBaseStyle } from '../../hooks';
 import { memo, useEffect, useState } from 'react';
 import { bibleSetting, defineSQL, formatDate } from '../../utils';
 import { useDispatch, useSelector } from 'react-redux';
-import { bibleTextSlice } from '../../provider/redux/slice';
+import { bibleSelectSlice, bibleTextSlice } from '../../provider/redux/slice';
 import { BibleStep } from '../../utils/define';
 import { Platform } from 'react-native';
 import { NativeModules } from 'react-native';
@@ -54,8 +54,8 @@ function BookLightModal({
   useEffect(() => {
     Platform.OS == 'ios'
       ? StatusBarManager.getHeight((statusBarFrameData: any) => {
-          setStatusBarHeight(statusBarFrameData.height);
-        })
+        setStatusBarHeight(statusBarFrameData.height);
+      })
       : null;
   }, []);
 
@@ -82,33 +82,15 @@ function BookLightModal({
       onClose();
     };
 
-    const bibleSettingType = 2;
-    const today = formatDate(new Date());
-
-    value.forEach(({ jul, content }) => {
-      const find = markData.find(
-        (data: any) => data.jul === jul && data.type === 1
-      );
-
-      if (find) {
-        bibleSetting.transaction((tx) => {
-          const sqlQuery = `UPDATE bible_setting SET color ='${color[lightColor]}' , datetime = '${today}' 
-          WHERE book = ${BOOK} and jang ${JANG} and jul=${jul} and type = ${bibleSettingType}`;
-          tx.executeSql(sqlQuery, []);
-        });
-      } else {
-        bibleSetting.transaction((tx) => {
-          const sqlQuery = `INSERT INTO bible_setting ('book','jang','jul','bible','content', 'datetime','color','type') 
-          VALUES (${BOOK}, ${JANG}, ${jul}, '${
-            BibleStep[Number(BOOK) - 1].name
-          }', '${content}', '${today}', '${
-            color[lightColor]
-          }', ${bibleSettingType})`;
-
-          tx.executeSql(sqlQuery, []);
-        });
-      }
-    });
+    dispatch(
+      bibleSelectSlice.actions.mQuery({
+        book: BOOK,
+        jang: JANG,
+        title: text,
+        content: '',
+        color: color[lightColor],
+        type: 2
+      }))
 
     onReset();
   };
