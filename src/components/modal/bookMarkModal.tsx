@@ -37,6 +37,8 @@ function BookMarkModal({
 }: Props) {
   const [lightColor, setLightColor] = useState<string>('');
 
+  console.log('start :::')
+
   const mapState = (state: combineType) => ({
     textState: state.bible as bibleTextType
   });
@@ -53,8 +55,8 @@ function BookMarkModal({
   useEffect(() => {
     Platform.OS === 'ios'
       ? StatusBarManager.getHeight((statusBarFrameData: any) => {
-          setStatusBarHeight(statusBarFrameData.height);
-        })
+        setStatusBarHeight(statusBarFrameData.height);
+      })
       : null;
   }, []);
 
@@ -89,11 +91,9 @@ function BookMarkModal({
       } else {
         bibleSetting.transaction((tx) => {
           const sqlQuery = `INSERT INTO bible_setting ('book','jang','jul','bible', 'title','content', 'datetime','color','type') 
-        VALUES (${BOOK}, ${JANG}, ${jul}, '${
-            BibleStep[Number(BOOK) - 1].name
-          }', '${text}', '${content}', '${today}', '${
-            color[lightColor]
-          }', ${bibleSettingType})`;
+        VALUES (${BOOK}, ${JANG}, ${jul}, '${BibleStep[Number(BOOK) - 1].name
+            }', '${text}', '${content}', '${today}', '${color[lightColor]
+            }', ${bibleSettingType})`;
 
           tx.executeSql(sqlQuery, []);
         });
