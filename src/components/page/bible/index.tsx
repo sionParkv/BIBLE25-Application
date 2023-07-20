@@ -224,6 +224,14 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
 
   return (
     <>
+      <BookMarkModal
+        BOOK={Number(BOOK)}
+        JANG={Number(JANG)}
+        markData={totaljul}
+        isOpen={disClose.isOpen}
+        onClose={disClose.onClose}
+        onTrigger={() => handleUpdateData()}
+      />
       {isFloating && (
         <FloatingAction
           position="right"
@@ -235,6 +243,7 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
           color={'rgba(42,193,188,0.6)'}
           actions={gFloating}
           onPressItem={(text) => {
+            text === '북마크' && disClose.onOpen()
             usebibleFloating(text as string, BOOK, JANG, totaljul, handleUpdateData, disClose)
             console.log(`selected button: ${text}`);
           }}
@@ -248,6 +257,8 @@ const usebibleFloating = (text: string, book: any, jang: any, totaljul: any, han
 
   const { isOpen, onOpen, onClose } = disClose;
 
+
+
   switch (text) {
     case '복사':
       onCopy(getBibleSettingData(book, jang, totaljul))
@@ -256,6 +267,7 @@ const usebibleFloating = (text: string, book: any, jang: any, totaljul: any, han
       onShare(getBibleSettingData(book, jang, totaljul))
       break;
     case '북마크':
+      console.log('active :::')
       return (<BookMarkModal
         BOOK={Number(book)}
         JANG={Number(jang)}
@@ -264,7 +276,6 @@ const usebibleFloating = (text: string, book: any, jang: any, totaljul: any, han
         onClose={onClose}
         onTrigger={() => handleUpdateData()}
       />)
-      break;
     case '형광펜':
       return (
         <BookLightModal
@@ -276,8 +287,17 @@ const usebibleFloating = (text: string, book: any, jang: any, totaljul: any, han
           onTrigger={() => handleUpdateData()}
         />
       )
-    case '말씀노트':
-      break;
+    // case '말씀노트':
+    //   return (
+    //     <NoteModal
+    //       {...{
+    //         pageName: '말씀 노트',
+    //         menuState,
+    //         textState,
+    //         verseName: bibleName
+    //       }}
+    //     />
+    //   )
     default:
 
       break;
