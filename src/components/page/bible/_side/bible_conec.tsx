@@ -3,7 +3,10 @@ import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { BibleNewDB, color, fetchSql } from '../../../../utils';
 import { memo, useEffect, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
-import { bibleSelectSlice, bibleTextSlice } from '../../../../provider/redux/slice';
+import {
+  bibleSelectSlice,
+  bibleTextSlice
+} from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 import ContainerFlatList from '../../../section/containerFlatList';
 import Highlighter from 'react-native-highlight-words';
@@ -27,17 +30,17 @@ function BibleConectionSubPage({ markData }: any) {
   const dispatch = useDispatch();
   const [data, setData] = useState<{ content: string; jul: number }[]>([]);
 
-  const { route } = useNativeNavigation();
+  //const { route } = useNativeNavigation();
+
+  // const mapState = (state: combineType) => ({
+  //   textState: state.bible as bibleTextType
+  // });
+
+  // const { textState } = useSelector(mapState, shallowEqual);
+
   const BOOK = defaultStorage.getNumber('bible_book_connec') ?? 1;
   const JANG = defaultStorage.getNumber('bible_jang_connec') ?? 1;
-
-  const mapState = (state: combineType) => ({
-    textState: state.bible as bibleTextType
-  });
-
-  const { textState } = useSelector(mapState, shallowEqual);
   const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
-
   const isFocused = useIsFocused();
 
   useEffect(() => {
@@ -54,24 +57,24 @@ function BibleConectionSubPage({ markData }: any) {
         setData(res);
       });
     }
-    return () => { };
+    return () => {};
   }, [BOOK, JANG, TrackPlayer, isFocused]);
 
   const onTextSelect = (jul: number, content: string) => {
     dispatch(bibleTextSlice.actions.innerData({ jul, content }));
   };
 
-  const onTextStyles = (jul: number): any => {
-    const checked = textState.value.find((data: any) => data.jul === jul);
-    if (checked) {
-      return {
-        color: '#B23C0A'
-      };
-    }
-    return {
-      color: fontStyle?.fontColor
-    };
-  };
+  // const onTextStyles = (jul: number): any => {
+  //   const checked = textState.value.find((data: any) => data.jul === jul);
+  //   if (checked) {
+  //     return {
+  //       color: '#B23C0A'
+  //     };
+  //   }
+  //   return {
+  //     color: fontStyle?.fontColor
+  //   };
+  // };
 
   const onTextBgStyles = (jul: number): any => {
     if (Array.isArray(markData)) {
@@ -98,7 +101,7 @@ function BibleConectionSubPage({ markData }: any) {
       return (
         <FontAwesomeIcon
           name="bookmark"
-          style={{ marginLeft: 2 }}
+          style={{ marginLeft: 5 }}
           color={find?.color}
         />
       );
@@ -115,7 +118,16 @@ function BibleConectionSubPage({ markData }: any) {
           paddingHorizontal: 2
         }}
         data={data}
-        renderItem={({ item }) => <ListItem item={item} fontStyle={fontStyle} onTextSelect={onTextSelect} onTextBgStyles={onTextBgStyles} changePage={{ BOOK, JANG }} />}
+        renderItem={({ item }) => (
+          <ListItem
+            item={item}
+            fontStyle={fontStyle}
+            onTextSelect={onTextSelect}
+            onTextBgStyles={onTextBgStyles}
+            changePage={{ BOOK, JANG }}
+            components={<RenderBookmarkIcon jul={item.jul} />}
+          />
+        )}
         keyExtractor={(item, index) => item + index}
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
@@ -126,31 +138,44 @@ function BibleConectionSubPage({ markData }: any) {
 
 export default memo(BibleConectionSubPage);
 
-const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles, changePage }: { item: PropsType, fontStyle: any, onTextSelect: any, onTextBgStyles: any, changePage: any }) => {
-
-  const dispatch = useDispatch()
-  const [active, setActive] = useState(false)
-
+const ListItem = ({
+  item,
+  fontStyle,
+  onTextSelect,
+  onTextBgStyles,
+  changePage,
+  components
+}: {
+  item: PropsType;
+  fontStyle: any;
+  onTextSelect: any;
+  onTextBgStyles: any;
+  changePage: any;
+  components: any;
+}) => {
+  const dispatch = useDispatch();
+  const [active, setActive] = useState(false);
 
   useEffect(() => {
-    setActive(false)
-  }, [changePage.BOOK, changePage.JANG])
+    setActive(false);
+  }, [changePage.BOOK, changePage.JANG]);
 
   useEffect(() => {
     active && dispatch(bibleSelectSlice.actions.addJul([item.jul]));
     !active && dispatch(bibleSelectSlice.actions.deleteJul(item.jul));
 
-    // ! 교체 
+    // ! 교체
     // onTextSelect(item.jul, item.content)
-  }, [active])
+  }, [active]);
 
   return (
     <>
       <View
         style={{
+          display: 'flex',
           flexDirection: 'row',
-          paddingBottom: 10,
-          width: '95%'
+          paddingHorizontal: 6,
+          paddingBottom: 10
         }}
       >
         <Text
@@ -171,9 +196,14 @@ const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles, changePage }:
         </Text>
 
         <TouchableOpacity
-          style={{ marginLeft: 2 }}
-          // key={`biblekey_${item.jul}`}
-          onPress={() => setActive(pre => !pre)}
+          style={{
+            marginLeft: 2,
+            position: 'relative',
+            flexGrow: 1,
+            flexShrink: 1,
+            flexBasis: '0%'
+          }}
+          onPress={() => setActive((pre) => !pre)}
         >
           <Highlighter
             highlightStyle={{ ...onTextBgStyles(item.jul) }}
@@ -187,8 +217,8 @@ const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles, changePage }:
               fontFamily: fontStyle?.fontName
             }}
           />
+          {components}
         </TouchableOpacity>
-        {/* <RenderBookmarkIcon jul={item.jul} /> */}
       </View>
     </>
   );

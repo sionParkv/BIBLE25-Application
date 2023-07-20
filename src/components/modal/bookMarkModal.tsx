@@ -51,8 +51,8 @@ function BookMarkModal({
   useEffect(() => {
     Platform.OS === 'ios'
       ? StatusBarManager.getHeight((statusBarFrameData: any) => {
-        setStatusBarHeight(statusBarFrameData.height);
-      })
+          setStatusBarHeight(statusBarFrameData.height);
+        })
       : null;
   }, []);
 
@@ -257,6 +257,7 @@ function BookMarkModal({
               width={'70px'}
               height={'40px'}
               onPress={onSavePress}
+              _pressed={{ bg: color.white }}
             >
               저장
             </Button>
