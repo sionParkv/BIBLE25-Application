@@ -5,7 +5,7 @@ import BibleSubPage from './_side/bible';
 import { useDispatch, useSelector, shallowEqual } from 'react-redux';
 import PlayFooterLayout from '../../layout/footer/playFooter';
 import { bibleTextSlice, menuSlice } from '../../../provider/redux/slice';
-import NoteModal from '../../modal/note';
+import NoteModal, { MalsumNoteModal } from '../../modal/note';
 import { BibleStep } from '../../../utils/define';
 import { useNativeNavigation } from '../../../hooks';
 import { bibleSetting, BIBLE_MESSAGE, color, fetchSql, BibleNewDB } from '../../../utils';
@@ -159,25 +159,7 @@ export default function BibleScreen() {
   return (
     <>
       {Alert}
-      {vectorType === '북마크' ? (
-        <BookMarkModal
-          BOOK={Number(BOOK)}
-          JANG={Number(JANG)}
-          markData={markData}
-          isOpen={isOpen}
-          onClose={onClose}
-          onTrigger={() => handleUpdateData()}
-        />
-      ) : (
-        <BookLightModal
-          BOOK={Number(BOOK)}
-          JANG={Number(JANG)}
-          markData={markData}
-          isOpen={isOpen}
-          onClose={onClose}
-          onTrigger={() => handleUpdateData()}
-        />
-      )}
+
       <NoteModal
         {...{
           pageName: '말씀 노트',
@@ -196,11 +178,11 @@ export default function BibleScreen() {
         }}
       />
 
-      <BibleList
+      {/* <BibleList
         vector={vector}
         menuIndex={menuIndex}
         onPress={vector ? onVectorPress : onMenuPress}
-      />
+      /> */}
 
       {menuIndex === 0 ? (
         <>
@@ -220,17 +202,14 @@ export default function BibleScreen() {
 const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
   const isFloating = useSelector((state: any) => state.bibleMenu.firstRead, (left, right) => left.firstRead !== right.firstRead);
   const totaljul = useSelector((state: any) => state.bibleMenu.jul, (left, right) => left.jul !== right.jul);
-  const disClose = useDisclose();
+  const menuState = useSelector((state: any) => state.menu, shallowEqual);
+
+  const [open, setOpen] = useState(false)
 
   return (
     <>
-      <BookMarkModal
-        BOOK={Number(BOOK)}
-        JANG={Number(JANG)}
-        markData={totaljul}
-        isOpen={disClose.isOpen}
-        onClose={disClose.onClose}
-        onTrigger={() => handleUpdateData()}
+      <MalsumNoteModal
+        open={open} close={() => setOpen(false)} BOOK={BOOK} JANG={JANG}
       />
       {isFloating && (
         <FloatingAction
@@ -243,8 +222,9 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
           color={'rgba(42,193,188,0.6)'}
           actions={gFloating}
           onPressItem={(text) => {
-            text === '북마크' && disClose.onOpen()
-            usebibleFloating(text as string, BOOK, JANG, totaljul, handleUpdateData, disClose)
+            text === '말씀노트' && setOpen(true)
+
+            usebibleFloating(text as string, BOOK, JANG, totaljul, handleUpdateData)
             console.log(`selected button: ${text}`);
           }}
         />
@@ -253,11 +233,7 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
   )
 }
 
-const usebibleFloating = (text: string, book: any, jang: any, totaljul: any, handleUpdateData: any, disClose: any) => {
-
-  const { isOpen, onOpen, onClose } = disClose;
-
-
+const usebibleFloating = (text: string, book: any, jang: any, totaljul: any, handleUpdateData: any) => {
 
   switch (text) {
     case '복사':
@@ -267,37 +243,11 @@ const usebibleFloating = (text: string, book: any, jang: any, totaljul: any, han
       onShare(getBibleSettingData(book, jang, totaljul))
       break;
     case '북마크':
-      console.log('active :::')
-      return (<BookMarkModal
-        BOOK={Number(book)}
-        JANG={Number(jang)}
-        markData={totaljul}
-        isOpen={isOpen}
-        onClose={onClose}
-        onTrigger={() => handleUpdateData()}
-      />)
+      break;
     case '형광펜':
-      return (
-        <BookLightModal
-          BOOK={Number(book)}
-          JANG={Number(jang)}
-          markData={totaljul}
-          isOpen={isOpen}
-          onClose={onClose}
-          onTrigger={() => handleUpdateData()}
-        />
-      )
-    // case '말씀노트':
-    //   return (
-    //     <NoteModal
-    //       {...{
-    //         pageName: '말씀 노트',
-    //         menuState,
-    //         textState,
-    //         verseName: bibleName
-    //       }}
-    //     />
-    //   )
+      break;
+    case '말씀노트':
+      break;
     default:
 
       break;
