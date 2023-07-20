@@ -120,11 +120,14 @@ function BibleSubPage({ markData }: any) {
         return <></>;
       }
       return (
-        <FontAwesomeIcon
-          name="bookmark"
-          style={{ marginLeft: 2 }}
-          color={find?.color}
-        />
+        <>
+          <FontAwesomeIcon
+            size={20}
+            name="bookmark"
+            style={{ marginLeft: 5, /* position: 'absolute', bottom: 0, right: 20 */ }}
+            color={find?.color}
+          />
+        </>
       );
     } else {
       return <></>;
@@ -140,7 +143,7 @@ function BibleSubPage({ markData }: any) {
           paddingHorizontal: 2
         }}
         data={data}
-        renderItem={({ item }) => <ListItem item={item} fontStyle={fontStyle} onTextSelect={onTextSelect} onTextBgStyles={onTextBgStyles} changePage={{ BOOK, JANG }} />}
+        renderItem={({ item }) => <ListItem item={item} fontStyle={fontStyle} onTextSelect={onTextSelect} onTextBgStyles={onTextBgStyles} changePage={{ BOOK, JANG }} components={<RenderBookmarkIcon jul={item.jul} />} />}
         keyExtractor={(item, index) => item + index}
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
@@ -154,7 +157,7 @@ export default memo(BibleSubPage);
 
 
 //! 절 정보 밖으로 뺌
-const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles, changePage }: { item: PropsType, fontStyle: any, onTextSelect: any, onTextBgStyles: any, changePage: any }) => {
+const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles, changePage, components }: { item: PropsType, fontStyle: any, onTextSelect: any, onTextBgStyles: any, changePage: any, components: any }) => {
 
   const dispatch = useDispatch()
   const [active, setActive] = useState(false)
@@ -177,6 +180,7 @@ const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles, changePage }:
       <View
         style={{
           flexDirection: 'row',
+          paddingHorizontal: 2,
           paddingBottom: 10,
           width: '95%'
         }}
@@ -199,7 +203,7 @@ const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles, changePage }:
         </Text>
 
         <TouchableOpacity
-          style={{ marginLeft: 2 }}
+          style={{ marginLeft: 2, position: 'relative', width: "100%" }}
           // key={`biblekey_${item.jul}`}
           onPress={() => setActive(pre => !pre)}
         >
@@ -212,11 +216,11 @@ const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles, changePage }:
               marginRight: 2,
               color: active ? '#B23C0A' : fontStyle.fontColor,
               fontSize: fontStyle?.size,
-              fontFamily: fontStyle?.fontName
+              fontFamily: fontStyle?.fontName,
             }}
           />
+          {components}
         </TouchableOpacity>
-        {/* <RenderBookmarkIcon jul={item.jul} /> */}
       </View>
     </>
   );

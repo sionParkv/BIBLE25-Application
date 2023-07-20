@@ -65,6 +65,7 @@ export default function BibleScreen() {
 
   const fetcher = async (url: string) => {
     const data = await fetchSql(bibleSetting, url, []);
+    console.log(data, 'data :::')
 
     return data;
   };

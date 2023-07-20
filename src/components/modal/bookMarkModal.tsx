@@ -35,8 +35,6 @@ function BookMarkModal({
 }: Props) {
   const [lightColor, setLightColor] = useState<string>('');
 
-  console.log(markData, 'markdata');
-
   // const mapState = (state: combineType) => ({
   //   textState: state.bible as bibleTextType
   // });
