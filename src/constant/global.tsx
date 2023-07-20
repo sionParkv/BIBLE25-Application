@@ -24,28 +24,28 @@ export const gSupportUrl = 'https://www.ihappynanum.com/Nanum/B/L7Y849VB0V';
 export const gFloating = [
   {
     text: '복사',
-    icon: require('../assets/svg/note_on.svg'),
+    icon: require('../assets/img/navbar_m01_off.png'),
     name: '복사',
   },
   {
     text: '공유',
-    icon: require('../assets/img/main_m_12.png'),
+    icon: require('../assets/img/navbar_m01_off.png'),
     name: '공유',
   },
 
   {
     text: '북마크',
-    icon: require('../assets/img/main_m_12.png'),
+    icon: require('../assets/img/navbar_m01_off.png'),
     name: '북마크',
   },
   {
     text: '형광펜',
-    icon: require('../assets/img/main_m_12.png'),
+    icon: require('../assets/img/navbar_m01_off.png'),
     name: '형광펜',
   },
   {
     text: '말씀노트',
-    icon: require('../assets/img/main_m_12.png'),
+    icon: require('../assets/img/navbar_m01_off.png'),
     name: '말씀노트',
   }
 ];
