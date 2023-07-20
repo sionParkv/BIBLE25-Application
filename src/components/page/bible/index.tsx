@@ -8,7 +8,13 @@ import { bibleTextSlice, menuSlice } from '../../../provider/redux/slice';
 import NoteModal, { MalsumNoteModal } from '../../modal/note';
 import { BibleStep } from '../../../utils/define';
 import { useNativeNavigation } from '../../../hooks';
-import { bibleSetting, BIBLE_MESSAGE, color, fetchSql, BibleNewDB } from '../../../utils';
+import {
+  bibleSetting,
+  BIBLE_MESSAGE,
+  color,
+  fetchSql,
+  BibleNewDB
+} from '../../../utils';
 import useAlert from '../../../hooks/modal/useAlert';
 import { isEmpty } from 'lodash';
 import SectionBibleHeaderLayout from '../../layout/header/sectionBibleHeader';
@@ -155,20 +161,9 @@ export default function BibleScreen() {
     }
   }, [menuIndex, BOOK, JANG]);
 
-
   return (
     <>
       {Alert}
-
-      <NoteModal
-        {...{
-          pageName: '말씀 노트',
-          menuState,
-          textState,
-          verseName: bibleName
-        }}
-      />
-
       <SectionBibleHeaderLayout
         {...{
           open: sound,
@@ -194,23 +189,44 @@ export default function BibleScreen() {
       )}
 
       {!sound && <FooterLayout />}
-      <FloatingActionContainer BOOK={BOOK} JANG={JANG} handleUpdateData={handleUpdateData} />
+      <FloatingActionContainer
+        BOOK={BOOK}
+        JANG={JANG}
+        handleUpdateData={handleUpdateData}
+      />
     </>
   );
 }
 
 const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
+
   const isFloating = useSelector((state: any) => state.bibleMenu.firstRead, (left, right) => left.firstRead !== right.firstRead);
   const totaljul = useSelector((state: any) => state.bibleMenu.jul, (left, right) => left.jul !== right.jul);
   const menuState = useSelector((state: any) => state.menu, shallowEqual);
-
+  const [open, setOpen] = useState(0);
   const [open, setOpen] = useState(false)
 
   return (
     <>
       <MalsumNoteModal
-        open={open} close={() => setOpen(false)} BOOK={BOOK} JANG={JANG}
+        open={open} close={() => setOpen(false)} BOOK={BOOK} JANG={JANG} />
+      <BookMarkModal
+        BOOK={BOOK}
+        JANG={JANG}
+        markData={totaljul}
+        isOpen={open}
+        onClose={() => setOpen(0)}
+        onTrigger={() => handleUpdateData()}
       />
+      <BookLightModal
+        BOOK={BOOK}
+        JANG={BOOK}
+        markData={totaljul}
+        isOpen={open}
+        onClose={() => setOpen(0)}
+        onTrigger={() => handleUpdateData()}
+      />
+
       {isFloating && (
         <FloatingAction
           position="right"
@@ -222,25 +238,32 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
           color={'rgba(42,193,188,0.6)'}
           actions={gFloating}
           onPressItem={(text) => {
-            text === '말씀노트' && setOpen(true)
 
+            text === '말씀노트' && setOpen(true)
+            text === '북마크' && setOpen(1);
+            text === '형광펜' && setOpen(2);
             usebibleFloating(text as string, BOOK, JANG, totaljul, handleUpdateData)
+
             console.log(`selected button: ${text}`);
           }}
         />
       )}
     </>
-  )
-}
 
-const usebibleFloating = (text: string, book: any, jang: any, totaljul: any, handleUpdateData: any) => {
+const usebibleFloating = (
+  text: string,
+  book: any,
+  jang: any,
+  totaljul: any,
+  handleUpdateData: any,
+) => {
 
   switch (text) {
     case '복사':
-      onCopy(getBibleSettingData(book, jang, totaljul))
-      break;
+      onCopy(getBibleSettingData(book, jang, totaljul));
+      break 
     case '공유':
-      onShare(getBibleSettingData(book, jang, totaljul))
+      onShare(getBibleSettingData(book, jang, totaljul));
       break;
     case '북마크':
       break;
@@ -249,22 +272,27 @@ const usebibleFloating = (text: string, book: any, jang: any, totaljul: any, han
     case '말씀노트':
       break;
     default:
-
       break;
   }
-}
+};
 
 //const sqlQuery = `SELECT jul,  FROM bible_1 WHERE jang = ${jang} jul in (1, 2) order by jul ;  //북장에서 북마크 형광펜 둘다 가져오기
 //const sqlQuery = `SELECT jul, title, color, bible FROM bible_setting WHERE type in (1, 2) and book =${book} and jang = ${jang};`;  //북장에서 북마크 형광펜 둘다 가져오기
-const getBibleSettingData = async (book: number, jang: number, totaljul: number[]) => {
-  const sqlQuery = `SELECT jul, content FROM bible_${book} WHERE jang = ${jang} and jul in (${totaljul.join(',')}) order by jul;`
+const getBibleSettingData = async (
+  book: number,
+  jang: number,
+  totaljul: number[]
+) => {
+  const sqlQuery = `SELECT jul, content FROM bible_${book} WHERE jang = ${jang} and jul in (${totaljul.join(
+    ','
+  )}) order by jul;`;
   try {
-    const result = await fetchSql(BibleNewDB, sqlQuery, [])
+    const result = await fetchSql(BibleNewDB, sqlQuery, []);
     return String(result.map(({ jul, content }: any) => `${jul} ${content}`));
   } catch (err) {
     return console.log(err);
   }
-}
+};
 
 const onCopy = async (txt: string | any) => {
   try {

@@ -1,21 +1,22 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { runOnJS } from 'react-native-reanimated';
 import { gFontFamily, gFontTitle } from '../../constant/global';
-import { bibleSetting, formatDate } from '../../utils';
+import { bibleSetting, fetchSql, formatDate } from '../../utils';
 import { BibleStep } from '../../utils/define';
 
 type StateType = {
-  jul: Array<number>,
-  book: number,
-  jang: number,
-  firstRead: boolean
-}
+  jul: Array<number>;
+  book: number;
+  jang: number;
+  firstRead: boolean;
+};
 
 const initialState: StateType = {
   jul: [],
   book: 1,
   jang: 1,
   firstRead: false
-}
+};
 
 export const menuSlice = createSlice({
   name: 'menu',
@@ -44,11 +45,11 @@ export const bibleSelectSlice = createSlice({
     },
     addJul(state: StateType, action: PayloadAction<number | any>) {
       state.jul = Array.from(new Set([...state.jul, ...action.payload]));
-      state.firstRead = true
+      state.firstRead = true;
     },
     deleteJul(state: StateType, action: PayloadAction<number>) {
-      state.jul = state.jul.filter(item => item !== action.payload);
-      (state.jul.length === 0) && (state.firstRead = false)
+      state.jul = state.jul.filter((item) => item !== action.payload);
+      state.jul.length === 0 && (state.firstRead = false);
     },
     reset: (state: StateType) => {
       state.book = 1;
@@ -56,30 +57,96 @@ export const bibleSelectSlice = createSlice({
       state.jul = [];
     },
     mQuery(state: StateType, action: PayloadAction<any>) {
-      const { title, content, color, type } = action.payload
+      const { title, content, color, type } = action.payload;
 
       const today = formatDate(new Date());
-      state.jul.map(i => {
-        bibleSetting.transaction((tx) => {
-          const sqlQuery = `INSERT INTO bible_setting ('book', 'jang', 'jul', 'bible', 'title', 'content', 'datetime', 'color', 'type') VALUES (${state.book}, ${state.jang},
-            ${i},
-            '${BibleStep[Number(state.book) - 1].name} ${state.jang}장',
-            '${title}',
-            '${content}',
-            '${today}',
-            '${color}', 
-            ${type});`;
-          tx.executeSql(sqlQuery, []);
-        })
-      })
-    },
+
+      console.log(state.book, state.jang, 'book jang :::');
+
+      const selectBibleSetting = async ({
+        book,
+        jang,
+        jul,
+        type
+      }: {
+        book: number;
+        jang: number;
+        jul: number;
+        type: number;
+      }) => {
+        const sqlQuery = `SELECT jul FROM bible_setting WHERE book = ${book} and jang =  ${jang} and jul = ${jul} and type = ${type} ; `;
+        const data = await fetchSql(bibleSetting, sqlQuery, []);
+
+        console.log(sqlQuery, 'jul ::::');
+        console.log(data, 'data ::::');
+        return data;
+      };
+
+      state.jul.forEach(async (i) => {
+        console.log(state.book, state.jang, '111111out');
+        const result = await selectBibleSetting({
+          book: state.book,
+          jang: state.jang,
+          jul: i,
+          type
+        });
+        console.log(state.book, state.jang, '22222out');
+        if (result.length === 0) {
+          console.log('end test');
+          console.log(state.book, state.jang, '33333out');
+          // bibleSetting.transaction((tx) => {
+          //   console.log('::test test', state.book, state.jang, i);
+          //   const sqlQuery = `INSERT INTO bible_setting ('book', 'jang', 'jul', 'bible', 'title', 'content', 'datetime', 'color', 'type') VALUES (${
+          //     state.book
+          //   }, ${state.jang},
+          //   ${i},
+          //   '${BibleStep[state.book - 1].name} ${state.jang}장',
+          //     '${title}',
+          //     '${content}',
+          //     '${today}',
+          //     '${color}',
+          //     ${type});`;
+
+          //   console.log(sqlQuery);
+          //   tx.executeSql(sqlQuery, []);
+          // });
+        }
+      });
+    }
   }
 });
 
+// if (result.length !== 0) {
+//   console.log('test', result);
+//   bibleSetting.transaction((tx) => {
+//     const sqlQuery = `UPDATE bible_setting SET color = ${color} , datetime = '${today}' , title = '${title}', content = '${content}' WHERE book = ${state.book} and jang ${state.jang} and jul=${i} and type = ${type};`;
 
+//     tx.executeSql(sqlQuery, []);
+//   });
+// } else {
+//   console.log('end test');
+//   console.log('end test', result);
+// bibleSetting.transaction((tx) => {
+//   console.log('::test test', state.book, state.jang, i);
+//   const sqlQuery = `INSERT INTO bible_setting ('book', 'jang', 'jul', 'bible', 'title', 'content', 'datetime', 'color', 'type') VALUES (${
+//     state.book
+//   }, ${state.jang},
+//   ${i},
+//   '${BibleStep[state.book - 1].name} ${state.jang}장',
+//     '${title}',
+//     '${content}',
+//     '${today}',
+//     '${color}',
+//     ${type});`;
 
+//     console.log(sqlQuery);
+//     tx.executeSql(sqlQuery, []);
+//   });
+// }
+// }
+// );
 
-// TODO : 성경 위치 정보 값 저장 후 sql 저장 용 
+// TODO : 성경 위치 정보 값 저장 후 sql 저장 용
 export const bibleTextSlice = createSlice({
   name: 'bible',
   initialState: { value: [] } as bibleTextType,

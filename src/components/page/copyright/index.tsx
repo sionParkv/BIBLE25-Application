@@ -32,8 +32,198 @@ export const copyRight = [
 ];
 
 export const openLibrary = [
-  { name: 'test', origin: 'github' },
-  { name: 'lib', origin: 'kkk' }
+  {
+    name: '@notifee/react-native',
+    origin: 'https://github.com/invertase/notifee'
+  },
+  {
+    name: '@react-native-clipboard/clipboard',
+    origin: 'https://github.com/react-native-clipboard/clipboard'
+  },
+  {
+    name: '@react-native-community/netinfo',
+    origin: 'https://github.com/react-native-netinfo/react-native-netinfo'
+  },
+  {
+    name: '@react-native-firebase/app',
+    origin: 'https://github.com/invertase/react-native-firebase/tree/main'
+  },
+  {
+    name: '@react-native-firebase/messaging',
+    origin: 'https://github.com/invertase/react-native-firebase/tree/main'
+  },
+  {
+    name: '@react-navigation/drawer',
+    origin: 'https://github.com/react-navigation/react-navigation-drawer'
+  },
+  {
+    name: '@react-navigation/native',
+    origin: 'https://github.com/react-navigation/react-navigation'
+  },
+  {
+    name: '@react-navigation/native-stack',
+    origin: 'https://github.com/react-navigation/react-navigation'
+  },
+  {
+    name: '@react-navigation/stack',
+    origin: 'https://github.com/react-navigation/react-navigation'
+  },
+  {
+    name: '@reduxjs/toolkit',
+    origin: 'https://github.com/reduxjs/redux-toolkit'
+  },
+  {
+    name: '@shopify/flash-list',
+    origin: 'https://github.com/Shopify/flash-list'
+  },
+  {
+    name: '@types/lodash',
+    origin:
+      'https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/lodash'
+  },
+  {
+    name: '@types/node',
+    origin:
+      'https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node'
+  },
+  {
+    name: '@types/react-native-snap-carousel',
+    origin:
+      'https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-native-snap-carousel'
+  },
+  {
+    name: '@types/react-native-vector-icons',
+    origin:
+      'https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-native-vector-icons'
+  },
+  {
+    name: '@types/react-native-version-check',
+    origin:
+      'https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-native-version-check'
+  },
+  { name: 'axios', origin: 'https://github.com/axios/axios' },
+  { name: 'dayjs', origin: 'https://github.com/iamkun/dayjs' },
+  {
+    name: 'deprecated-react-native-prop-types',
+    origin: 'https://github.com/facebook/react-native-deprecated-modules'
+  },
+  { name: 'lodash', origin: 'https://github.com/lodash/lodash' },
+  { name: 'native-base', origin: 'https://github.com/GeekyAnts/NativeBase' },
+  { name: 'react', origin: 'https://github.com/facebook/react' },
+  { name: 'react-native', origin: 'https://github.com/facebook/react-native' },
+  {
+    name: 'react-native-calendars',
+    origin: 'https://github.com/wix/react-native-calendars'
+  },
+  {
+    name: 'react-native-dotenv',
+    origin: 'https://github.com/zetachang/react-native-dotenv'
+  },
+  {
+    name: 'react-native-exit-app',
+    origin: 'https://github.com/wumke/react-native-exit-app'
+  },
+  {
+    name: 'react-native-fast-image',
+    origin: 'https://github.com/DylanVann/react-native-fast-image'
+  },
+  {
+    name: 'react-native-floating-action',
+    origin: 'https://github.com/santomegonzalo/react-native-floating-action'
+  },
+  {
+    name: 'react-native-geolocation-service',
+    origin: 'https://github.com/Agontuk/react-native-geolocation-service'
+  },
+  {
+    name: 'react-native-gesture-handler',
+    origin: 'https://github.com/software-mansion/react-native-gesture-handler'
+  },
+  {
+    name: 'react-native-highlight-words',
+    origin: 'https://github.com/clauderic/react-native-highlight-words'
+  },
+  {
+    name: 'react-native-image-layout',
+    origin: 'https://github.com/Luehang/react-native-image-layout'
+  },
+  {
+    name: 'react-native-linear-gradient',
+    origin:
+      'https://github.com/react-native-linear-gradient/react-native-linear-gradient'
+  },
+  {
+    name: 'react-native-mmkv',
+    origin: 'https://github.com/mrousavy/react-native-mmkv'
+  },
+  {
+    name: 'react-native-permissions',
+    origin: 'https://github.com/zoontek/react-native-permissions'
+  },
+  {
+    name: 'react-native-reanimated',
+    origin: 'https://github.com/software-mansion/react-native-reanimated'
+  },
+  {
+    name: 'react-native-reanimated-carousel',
+    origin: 'https://github.com/dohooo/react-native-reanimated-carousel'
+  },
+  {
+    name: 'react-native-safe-area-context',
+    origin: 'https://github.com/th3rdwave/react-native-safe-area-context'
+  },
+  {
+    name: 'react-native-screens',
+    origin: 'https://github.com/software-mansion/react-native-screens'
+  },
+  {
+    name: 'react-native-simple-modal',
+    origin: 'https://github.com/maxjvh/react-native-simple-modal'
+  },
+  {
+    name: 'react-native-snap-carousel',
+    origin: 'https://github.com/archriss/react-native-snap-carousel'
+  },
+  {
+    name: 'react-native-splash-screen',
+    origin: 'https://github.com/crazycodeboy/react-native-splash-screen'
+  },
+  {
+    name: 'react-native-sqlite-storage',
+    origin: 'https://github.com/andpor/react-native-sqlite-storage'
+  },
+  {
+    name: 'react-native-svg',
+    origin: 'https://github.com/react-native-svg/react-native-svg'
+  },
+  {
+    name: 'react-native-toast-message',
+    origin: 'https://github.com/calintamas/react-native-toast-message'
+  },
+  {
+    name: 'react-native-toggle-element',
+    origin: 'https://github.com/mymai91/react-native-toggle-element'
+  },
+  {
+    name: 'react-native-track-player',
+    origin: 'https://github.com/react-native-kit/react-native-track-player'
+  },
+  {
+    name: 'react-native-vector-icons',
+    origin: 'https://github.com/oblador/react-native-vector-icons'
+  },
+  {
+    name: 'react-native-version-check',
+    origin: 'https://github.com/kimxogus/react-native-version-check'
+  },
+  {
+    name: 'react-native-webview',
+    origin: 'https://github.com/react-native-webview/react-native-webview'
+  },
+  { name: 'react-redux', origin: 'https://github.com/reduxjs/react-redux' },
+  { name: 'redux', origin: 'https://github.com/reduxjs/redux' },
+  { name: 'swr', origin: 'https://github.com/vercel/swr' },
+  { name: 'yarn', origin: 'https://github.com/yarnpkg/yarn' }
 ];
 
 export default function CopyRightScreen() {
