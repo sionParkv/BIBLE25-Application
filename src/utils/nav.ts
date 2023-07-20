@@ -13,6 +13,7 @@ import m_01_08 from '../assets/svg/m_01_08.svg';
 import m_01_09 from '../assets/svg/m_01_09.svg';
 
 import m_03 from '../assets/svg/m_03.svg';
+import m_04 from '../assets/svg/m_04.svg';
 import m_06 from '../assets/svg/m_06.svg';
 import m_07 from '../assets/svg/m_07.svg';
 import m_08 from '../assets/svg/m_08.svg';
@@ -151,7 +152,7 @@ export const navigationData: navigationDataType = [
   },
   {
     name: '커뮤니티',
-    svg: m_12,
+    svg: m_04,
     route: 'CommonScreen',
     type: 'board?type=3'
   }

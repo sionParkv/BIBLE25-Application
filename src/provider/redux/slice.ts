@@ -114,7 +114,8 @@ export const bibleSelectSlice = createSlice({
           });
         } else {
           bibleSetting.transaction((tx) => {
-            const sqlQuery = `UPDATE bible_setting SET color = ${color} , datetime = '${today}' , title = '${title}', content = '${content}' WHERE book = ${book} and jang ${jang} and jul=${i} and type = ${type};`;
+            const sqlQuery = `UPDATE bible_setting SET color = '${color}' , datetime = '${today}' , title = '${title}', content = '${content}' WHERE book = ${book} and jang = ${jang} and jul=${i} and type = ${type};`;
+
             tx.executeSql(sqlQuery, []);
           });
         }
