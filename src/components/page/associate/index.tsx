@@ -10,7 +10,7 @@ export default function AssociateScreen() {
       <BackHeaderLayout title={'제휴'} />
       <ScrollView>
         <FastImage
-          style={{ width: Dimensions.get('window').width, height: 4000 }}
+          style={{ width: Dimensions.get('window').width, height: 8000 }}
           source={require('../../../assets/img/support_2.jpeg')}
           resizeMode={FastImage.resizeMode.stretch}
         />

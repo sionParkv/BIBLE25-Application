@@ -18,7 +18,9 @@ export default function OtherPage({ uri }: Props) {
     const { name, url, link } = e;
 
     if (!!name && name === '광고') {
-      Linking.openURL(link);
+      navigation.navigate('WordScreen', {
+        data: { uri: link, back: true }
+      });
     } else {
       onPress({ name: name, img: url });
     }

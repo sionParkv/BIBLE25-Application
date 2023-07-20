@@ -26,8 +26,8 @@ export default function WordScreen() {
         ? setUri(routeUri)
         : setUri('')
       : isFocused
-      ? setUri(`${process.env.WEB_WIEW_BASE_URL}/malsumlist`)
-      : setUri('');
+        ? setUri(`${process.env.WEB_WIEW_BASE_URL}/malsumlist`)
+        : setUri('');
 
     setBack(data?.data?.back ? data?.data?.back : false);
   }, [route, isFocused]);
@@ -36,7 +36,9 @@ export default function WordScreen() {
     const { side, name, link } = event;
 
     name && name === 'main' && navigation.navigate('HomeScreen', {});
-    name && name === '광고' && Linking.openURL(link);
+    name && name === '광고' && navigation.navigate('WordScreen', {
+      data: { uri: link, back: true }
+    });
 
     side && navigation.toggleDrawer();
   };

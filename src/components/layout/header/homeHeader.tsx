@@ -117,7 +117,10 @@ export default function HomeHeaderLayout() {
             variant={'unstyled'}
             height={'auto'}
             onPress={() => {
-              navigation.navigate('CommonScreen', { data: `board?type=2` });
+              navigation.navigate('WordScreen', {
+                data: { uri: 'https://bible25front.gyunju.co.kr/board?type=2', back: true }
+                // navigation.navigate('CommonScreen', { data: `board?type=2` });
+              })
             }}
             paddingTop={1}
             size={8}
