@@ -10,10 +10,8 @@ import {
 import EntypoIcon from 'react-native-vector-icons/Entypo';
 import { useBaseStyle } from '../../hooks';
 import { memo, useEffect, useState } from 'react';
-import { bibleSetting, defineSQL, formatDate } from '../../utils';
 import { useDispatch, useSelector } from 'react-redux';
-import { bibleTextSlice } from '../../provider/redux/slice';
-import { BibleStep } from '../../utils/define';
+import { bibleSelectSlice } from '../../provider/redux/slice';
 import { Platform } from 'react-native';
 import { NativeModules } from 'react-native';
 
@@ -21,7 +19,7 @@ interface Props {
   BOOK: number;
   JANG: number;
   markData: any[];
-  isOpen: boolean;
+  isOpen: number;
   onClose: () => void;
   onTrigger: () => void;
 }
@@ -37,14 +35,14 @@ function BookMarkModal({
 }: Props) {
   const [lightColor, setLightColor] = useState<string>('');
 
-  console.log('start :::')
+  console.log(markData, 'markdata');
 
-  const mapState = (state: combineType) => ({
-    textState: state.bible as bibleTextType
-  });
+  // const mapState = (state: combineType) => ({
+  //   textState: state.bible as bibleTextType
+  // });
 
-  const { textState } = useSelector(mapState);
-  const { value } = textState;
+  // const { textState } = useSelector(mapState);
+  // const { value } = textState;
 
   const dispatch = useDispatch();
   const { color } = useBaseStyle();
@@ -55,8 +53,8 @@ function BookMarkModal({
   useEffect(() => {
     Platform.OS === 'ios'
       ? StatusBarManager.getHeight((statusBarFrameData: any) => {
-        setStatusBarHeight(statusBarFrameData.height);
-      })
+          setStatusBarHeight(statusBarFrameData.height);
+        })
       : null;
   }, []);
 
@@ -68,37 +66,47 @@ function BookMarkModal({
     const onReset = () => {
       setText('');
       setLightColor('');
-      dispatch(bibleTextSlice.actions.reset());
+      // dispatch(bibleTextSlice.actions.reset());
       onTrigger();
       onClose();
     };
 
-    const bibleSettingType = 1;
-    const today = formatDate(new Date());
+    // const bibleSettingType = 1;
+    // const today = formatDate(new Date());
+    dispatch(
+      bibleSelectSlice.actions.mQuery({
+        title: text,
+        content: '',
+        color: color[lightColor],
+        type: 1
+      })
+    );
 
-    value.forEach(({ jul, content }) => {
-      const find = markData.find(
-        (data: any) => data.jul === jul && data.type === 1
-      );
+    // value.forEach(({ jul, content }) => {
+    //   const find = markData.find(
+    //     (data: any) => data.jul === jul && data.type === 1
+    //   );
 
-      if (find) {
-        bibleSetting.transaction((tx) => {
-          const sqlQuery = `UPDATE bible_setting SET color = ${color[lightColor]} , datetime = '${today}' , title = '${text}'
-          WHERE book = ${BOOK} and jang ${JANG} and jul=${jul} and type = ${bibleSettingType}`;
+    //   if (find) {
+    //     bibleSetting.transaction((tx) => {
+    //       const sqlQuery = `UPDATE bible_setting SET color = ${color[lightColor]} , datetime = '${today}' , title = '${text}'
+    //       WHERE book = ${BOOK} and jang ${JANG} and jul=${jul} and type = ${bibleSettingType}`;
 
-          tx.executeSql(sqlQuery, []);
-        });
-      } else {
-        bibleSetting.transaction((tx) => {
-          const sqlQuery = `INSERT INTO bible_setting ('book','jang','jul','bible', 'title','content', 'datetime','color','type') 
-        VALUES (${BOOK}, ${JANG}, ${jul}, '${BibleStep[Number(BOOK) - 1].name
-            }', '${text}', '${content}', '${today}', '${color[lightColor]
-            }', ${bibleSettingType})`;
+    //       tx.executeSql(sqlQuery, []);
+    //     });
+    //   } else {
+    //     bibleSetting.transaction((tx) => {
+    //       const sqlQuery = `INSERT INTO bible_setting ('book','jang','jul','bible', 'title','content', 'datetime','color','type')
+    //     VALUES (${BOOK}, ${JANG}, ${jul}, '${
+    //         BibleStep[Number(BOOK) - 1].name
+    //       }', '${text}', '${content}', '${today}', '${
+    //         color[lightColor]
+    //       }', ${bibleSettingType})`;
 
-          tx.executeSql(sqlQuery, []);
-        });
-      }
-    });
+    //       tx.executeSql(sqlQuery, []);
+    //     });
+    //   }
+    // });
 
     onReset();
   };
@@ -115,7 +123,7 @@ function BookMarkModal({
 
   return (
     <Modal
-      isOpen={isOpen}
+      isOpen={isOpen === 1}
       onClose={() => {
         onClose();
         setLightColor('');
@@ -260,8 +268,8 @@ function BookMarkModal({
               height={'40px'}
               marginLeft={2}
               onPress={() => {
-                onClose();
                 setLightColor('');
+                onClose();
               }}
             >
               <Text style={{ color: color.gray7 }}>취소</Text>
