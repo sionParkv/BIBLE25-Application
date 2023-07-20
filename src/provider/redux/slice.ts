@@ -9,13 +9,15 @@ type StateType = {
   book: number;
   jang: number;
   firstRead: boolean;
+  reset: boolean;
 };
 
 const initialState: StateType = {
   jul: [],
   book: 1,
   jang: 1,
-  firstRead: false
+  firstRead: false,
+  reset: false
 };
 
 export const menuSlice = createSlice({
@@ -55,6 +57,7 @@ export const bibleSelectSlice = createSlice({
       state.book = 1;
       state.jang = 1;
       state.jul = [];
+      state.reset = !state.reset;
     },
     resetAction: (state: StateType) => {
       state.jul = [];
@@ -85,6 +88,8 @@ export const bibleSelectSlice = createSlice({
 
         await tx.executeSql(sqlQuery, []);
       });
+
+      state.reset = !state.reset;
     },
 
     mQuery(state: StateType, action: PayloadAction<any>) {
@@ -138,6 +143,8 @@ export const bibleSelectSlice = createSlice({
           });
         }
       });
+
+      state.reset = !state.reset;
     }
   }
 });

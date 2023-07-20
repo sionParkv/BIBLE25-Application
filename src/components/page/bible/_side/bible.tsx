@@ -161,10 +161,12 @@ const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles, changePage, c
 
   const dispatch = useDispatch()
   const [active, setActive] = useState(false)
+  const reset = useSelector((state: any) => state.bibleMenu.reset, (left, right) => left.reset !== right.reset)
 
   useEffect(() => {
     setActive(false)
-  }, [changePage.BOOK, changePage.JANG])
+
+  }, [changePage.BOOK, changePage.JANG, reset])
 
 
   useEffect(() => {

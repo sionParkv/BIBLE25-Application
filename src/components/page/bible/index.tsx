@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import BibleSubPage from './_side/bible';
 import { useDispatch, useSelector, shallowEqual } from 'react-redux';
 import PlayFooterLayout from '../../layout/footer/playFooter';
-import { bibleTextSlice, menuSlice } from '../../../provider/redux/slice';
+import { bibleSelectSlice, bibleTextSlice, menuSlice } from '../../../provider/redux/slice';
 import NoteModal, { MalsumNoteModal } from '../../modal/note';
 import { BibleStep } from '../../../utils/define';
 import { useNativeNavigation } from '../../../hooks';
@@ -202,7 +202,7 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
 
   const isFloating = useSelector((state: any) => state.bibleMenu.firstRead, (left, right) => left.firstRead !== right.firstRead);
   const totaljul = useSelector((state: any) => state.bibleMenu.jul, (left, right) => left.jul !== right.jul);
-  const menuState = useSelector((state: any) => state.menu, shallowEqual);
+  const dispatch = useDispatch()
   const [open, setOpen] = useState(0);
   const [mopen, msetOpen] = useState(false)
 
@@ -241,7 +241,7 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
             text === '말씀노트' && msetOpen(true)
             text === '북마크' && setOpen(1);
             text === '형광펜' && setOpen(2);
-            usebibleFloating(text as string, BOOK, JANG, totaljul, handleUpdateData)
+            usebibleFloating(text as string, BOOK, JANG, totaljul, dispatch)
 
             console.log(`selected button: ${text}`);
           }}
@@ -256,16 +256,16 @@ const usebibleFloating = (
   book: any,
   jang: any,
   totaljul: any,
-  handleUpdateData: any,
+  dispatch: any,
 ) => {
 
   switch (text) {
     case '복사':
       onCopy(getBibleSettingData(book, jang, totaljul));
-      break
+      return dispatch(bibleSelectSlice.actions.reset());
     case '공유':
       onShare(getBibleSettingData(book, jang, totaljul));
-      break;
+      return dispatch(bibleSelectSlice.actions.reset());
     case '북마크':
       break;
     case '형광펜':
