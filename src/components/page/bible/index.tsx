@@ -220,7 +220,7 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
       />
       <BookLightModal
         BOOK={BOOK}
-        JANG={BOOK}
+        JANG={JANG}
         markData={totaljul}
         isOpen={open}
         onClose={() => setOpen(0)}
