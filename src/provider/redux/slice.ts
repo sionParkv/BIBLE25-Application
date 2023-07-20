@@ -76,14 +76,10 @@ export const bibleSelectSlice = createSlice({
       }) => {
         const sqlQuery = `SELECT jul FROM bible_setting WHERE book = ${book} and jang =  ${jang} and jul = ${jul} and type = ${type} ; `;
         const data = await fetchSql(bibleSetting, sqlQuery, []);
-
-        console.log(sqlQuery, 'jul ::::');
-        console.log(data, 'data ::::');
         return data;
       };
 
       state.jul.forEach(async (i) => {
-        console.log(book, jang, '111111out');
         const result = await selectBibleSetting({
           book: book,
           jang: jang,
@@ -91,8 +87,6 @@ export const bibleSelectSlice = createSlice({
           type
         });
         if (result.length === 0) {
-          console.log('end test');
-          console.log(book, jang, '33333out');
           bibleSetting.transaction((tx) => {
             console.log('::test test', book, jang, i);
             const sqlQuery = `INSERT INTO bible_setting ('book', 'jang', 'jul', 'bible', 'title', 'content', 'datetime', 'color', 'type') VALUES (${book
@@ -108,11 +102,16 @@ export const bibleSelectSlice = createSlice({
             console.log(sqlQuery, '???? ::::');
             tx.executeSql(sqlQuery, []);
           });
+        } else {
+          bibleSetting.transaction((tx) => {
+            const sqlQuery = `UPDATE bible_setting SET color = ${color} , datetime = '${today}' , title = '${title}', content = '${content}' WHERE book = ${book} and jang ${jang} and jul=${i} and type = ${type};`;
+            tx.executeSql(sqlQuery, []);
+          })
         }
-      });
+      })
     }
   }
-});
+})
 
 // if (result.length !== 0) {
 //   console.log('test', result);
