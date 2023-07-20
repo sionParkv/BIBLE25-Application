@@ -70,9 +70,9 @@ export const bibleSelectSlice = createSlice({
     mQuery(state: StateType, action: PayloadAction<any>) {
       const { title, content, color, type, book, jang } = action.payload;
 
-      const today = formatDate(new Date());
+      console.log(color, type, 'what ? :::')
 
-      console.log(state.book, state.jang, 'book jang :::');
+      const today = formatDate(new Date());
 
       const selectBibleSetting = async ({
         book,
@@ -99,7 +99,7 @@ export const bibleSelectSlice = createSlice({
         });
         if (result.length === 0) {
           bibleSetting.transaction((tx) => {
-            console.log('::test test', book, jang, i);
+            console.log('진입 :::')
             const sqlQuery = `INSERT INTO bible_setting ('book', 'jang', 'jul', 'bible', 'title', 'content', 'datetime', 'color', 'type') VALUES (${book}, ${jang},
             ${i},
             '${BibleStep[book - 1].name} ${jang}장',
@@ -109,7 +109,7 @@ export const bibleSelectSlice = createSlice({
               '${color}',
               ${type});`;
 
-            console.log(sqlQuery, '???? ::::');
+            console.log(sqlQuery, 'query1111 :::')
             tx.executeSql(sqlQuery, []);
           });
         } else {

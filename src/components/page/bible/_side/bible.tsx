@@ -179,10 +179,13 @@ const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles, changePage, c
     <>
       <View
         style={{
+          display: 'flex',
           flexDirection: 'row',
-          paddingHorizontal: 2,
+          paddingHorizontal: 6,
           paddingBottom: 10,
-          width: '95%'
+          // flexWrap: 'nowrap',
+          // width: '95%',
+          // justifyContent: 'center',
         }}
       >
         <Text
@@ -194,6 +197,7 @@ const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles, changePage, c
           }}
           paddingLeft={2}
           marginRight={1}
+          // marginLeft={4}
           marginTop={0.5}
           fontWeight={900}
           fontSize={fontStyle?.size}
@@ -203,7 +207,9 @@ const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles, changePage, c
         </Text>
 
         <TouchableOpacity
-          style={{ marginLeft: 2, position: 'relative', width: "100%" }}
+          style={{
+            marginLeft: 2, position: 'relative', flexGrow: 1, flexShrink: 1, flexBasis: '0%'
+          }}
           // key={`biblekey_${item.jul}`}
           onPress={() => setActive(pre => !pre)}
         >
