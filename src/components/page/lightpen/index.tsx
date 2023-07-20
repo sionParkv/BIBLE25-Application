@@ -31,7 +31,7 @@ export default function LightPenScreen() {
   const [data, setData] = useState<any[]>([]);
   const [trigger, setTrigger] = useState<number>(1);
 
-  const selectSql = `SELECT bible, book, color, content, datetime, id, jang, jul, title FROM bible_setting WHERE type = 2`;
+  const selectSql = `SELECT bible, book, color, content, datetime, jang, jul, title FROM bible_setting WHERE type = 2`;
 
   const onNavigate = (
     name: string,

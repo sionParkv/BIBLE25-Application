@@ -5,7 +5,8 @@ import {
   VStack,
   Text,
   Flex,
-  Button
+  Button,
+  IconButton
 } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
@@ -44,17 +45,29 @@ function ReadingHeaderLayout({ list, menuIndex, onMenuChange }: Props) {
           borderBottomWidth={'1'}
         >
           <Flex w={'90%'} flexDirection={'row'}>
-            <Icon
+            <IconButton
+              icon={
+                <Icon
+                  name="arrow-back-ios"
+                  color="black"
+                  size={24}
+                  style={{ paddingLeft: 5 }}
+                />
+              }
+              onPress={() => onGoBack()}
+            />
+            {/* <Icon
               name="arrow-back-ios"
               color="black"
               size={26}
               style={{ padding: 5, marginLeft: 5 }}
               onPress={onGoBack}
-            />
+            /> */}
 
             <Text
               fontSize="24"
-              marginLeft={2}
+              marginTop={1}
+              // marginLeft={2}
               style={{ color: color.black }}
               fontFamily={gFontTitle}
             >
