@@ -57,7 +57,7 @@ export const bibleSelectSlice = createSlice({
       state.jul = [];
     },
     mQuery(state: StateType, action: PayloadAction<any>) {
-      const { title, content, color, type } = action.payload;
+      const { title, content, color, type, book, jang } = action.payload;
 
       const today = formatDate(new Date());
 
@@ -83,33 +83,31 @@ export const bibleSelectSlice = createSlice({
       };
 
       state.jul.forEach(async (i) => {
-        console.log(state.book, state.jang, '111111out');
+        console.log(book, jang, '111111out');
         const result = await selectBibleSetting({
-          book: state.book,
-          jang: state.jang,
+          book: book,
+          jang: jang,
           jul: i,
           type
         });
-        console.log(state.book, state.jang, '22222out');
         if (result.length === 0) {
           console.log('end test');
-          console.log(state.book, state.jang, '33333out');
-          // bibleSetting.transaction((tx) => {
-          //   console.log('::test test', state.book, state.jang, i);
-          //   const sqlQuery = `INSERT INTO bible_setting ('book', 'jang', 'jul', 'bible', 'title', 'content', 'datetime', 'color', 'type') VALUES (${
-          //     state.book
-          //   }, ${state.jang},
-          //   ${i},
-          //   '${BibleStep[state.book - 1].name} ${state.jang}장',
-          //     '${title}',
-          //     '${content}',
-          //     '${today}',
-          //     '${color}',
-          //     ${type});`;
+          console.log(book, jang, '33333out');
+          bibleSetting.transaction((tx) => {
+            console.log('::test test', book, jang, i);
+            const sqlQuery = `INSERT INTO bible_setting ('book', 'jang', 'jul', 'bible', 'title', 'content', 'datetime', 'color', 'type') VALUES (${book
+              }, ${jang},
+            ${i},
+            '${BibleStep[book - 1].name} ${jang}장',
+              '${title}',
+              '${content}',
+              '${today}',
+              '${color}',
+              ${type});`;
 
-          //   console.log(sqlQuery);
-          //   tx.executeSql(sqlQuery, []);
-          // });
+            console.log(sqlQuery, '???? ::::');
+            tx.executeSql(sqlQuery, []);
+          });
         }
       });
     }

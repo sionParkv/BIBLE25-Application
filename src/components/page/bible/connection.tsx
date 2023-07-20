@@ -160,7 +160,7 @@ export default function BibleConectionScreen() {
   return (
     <>
       {Alert}
-      {vectorType === '북마크' ? (
+      {/* {vectorType === '북마크' ? (
         <BookMarkModal
           BOOK={Number(BOOK)}
           JANG={Number(JANG)}
@@ -178,7 +178,7 @@ export default function BibleConectionScreen() {
           onClose={onClose}
           onTrigger={() => handleUpdateData()}
         />
-      )}
+      )} */}
       <NoteModal
         {...{
           pageName: '말씀 노트',

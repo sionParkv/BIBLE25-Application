@@ -204,12 +204,12 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
   const totaljul = useSelector((state: any) => state.bibleMenu.jul, (left, right) => left.jul !== right.jul);
   const menuState = useSelector((state: any) => state.menu, shallowEqual);
   const [open, setOpen] = useState(0);
-  const [open, setOpen] = useState(false)
+  const [mopen, msetOpen] = useState(false)
 
   return (
     <>
       <MalsumNoteModal
-        open={open} close={() => setOpen(false)} BOOK={BOOK} JANG={JANG} />
+        open={mopen} close={() => msetOpen(false)} BOOK={BOOK} JANG={JANG} />
       <BookMarkModal
         BOOK={BOOK}
         JANG={JANG}
@@ -239,7 +239,7 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
           actions={gFloating}
           onPressItem={(text) => {
 
-            text === '말씀노트' && setOpen(true)
+            text === '말씀노트' && msetOpen(true)
             text === '북마크' && setOpen(1);
             text === '형광펜' && setOpen(2);
             usebibleFloating(text as string, BOOK, JANG, totaljul, handleUpdateData)
@@ -249,6 +249,8 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
         />
       )}
     </>
+  )
+}
 
 const usebibleFloating = (
   text: string,
@@ -261,7 +263,7 @@ const usebibleFloating = (
   switch (text) {
     case '복사':
       onCopy(getBibleSettingData(book, jang, totaljul));
-      break 
+      break
     case '공유':
       onShare(getBibleSettingData(book, jang, totaljul));
       break;
