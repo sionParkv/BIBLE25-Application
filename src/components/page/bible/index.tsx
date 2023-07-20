@@ -232,13 +232,12 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
           position="right"
           distanceToEdge={{ vertical: 80, horizontal: 30 }}
           // actionsPaddingTopBottom={}
-          tintColor={color.bible}
+          // tintColor={color.bible}
           // visible={false}
           showBackground={false}
           color={'rgba(42,193,188,0.6)'}
           actions={gFloating}
           onPressItem={(text) => {
-
             text === '말씀노트' && msetOpen(true)
             text === '북마크' && setOpen(1);
             text === '형광펜' && setOpen(2);
