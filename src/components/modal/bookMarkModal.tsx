@@ -35,8 +35,6 @@ function BookMarkModal({
 }: Props) {
   const [lightColor, setLightColor] = useState<string>('');
 
-  console.log(markData, 'markdata');
-
   // const mapState = (state: combineType) => ({
   //   textState: state.bible as bibleTextType
   // });
@@ -53,8 +51,8 @@ function BookMarkModal({
   useEffect(() => {
     Platform.OS === 'ios'
       ? StatusBarManager.getHeight((statusBarFrameData: any) => {
-          setStatusBarHeight(statusBarFrameData.height);
-        })
+        setStatusBarHeight(statusBarFrameData.height);
+      })
       : null;
   }, []);
 
@@ -75,6 +73,8 @@ function BookMarkModal({
     // const today = formatDate(new Date());
     dispatch(
       bibleSelectSlice.actions.mQuery({
+        book: BOOK,
+        jang: JANG,
         title: text,
         content: '',
         color: color[lightColor],
