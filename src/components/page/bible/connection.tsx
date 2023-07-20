@@ -248,8 +248,15 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
         <FloatingAction
           position="right"
           distanceToEdge={{ vertical: 80, horizontal: 30 }}
+          // shadow={{
+          //   shadowOpacity: 9.1,
+          //   shadowOffset: { width: 9, height: 5 },
+          //   shadowColor: '#000000',
+          //   shadowRadius: 9
+          // }}
           // actionsPaddingTopBottom={}
-          // tintColor={color.bible}
+          //tintColor={color.bible}
+
           // visible={false}
           showBackground={false}
           color={'rgba(42,193,188,0.6)'}

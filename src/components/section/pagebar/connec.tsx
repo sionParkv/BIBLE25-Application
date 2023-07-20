@@ -7,6 +7,7 @@ import { bibleTextSlice } from '../../../provider/redux/slice';
 import { bibleSetting, defineSQL, fetchSql } from '../../../utils';
 import { BibleStep } from '../../../utils/define';
 import { defaultStorage } from '../../../utils/mmkv';
+import bible from '../../page/bible/_side/bible';
 
 export default function ConectionPageBar() {
   const { color } = useBaseStyle();
@@ -72,6 +73,7 @@ export default function ConectionPageBar() {
           String(new Date())
         ]);
     setRead(!read);
+    onPressNext(JANG);
   };
 
   const onPressforward = async (jang: number) => {
@@ -122,7 +124,7 @@ export default function ConectionPageBar() {
         borderRadius="full"
         bg={read ? color.bible : color.gray4}
         fontSize={12}
-        _pressed={{}}
+        _pressed={{ bg: color.bible }}
         _hover={{}}
         width={'120px'}
         height={'30px'}
