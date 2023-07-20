@@ -4,7 +4,11 @@ import { useCallback, useEffect, useState } from 'react';
 import BibleSubPage from './_side/bible';
 import { useDispatch, useSelector, shallowEqual } from 'react-redux';
 import PlayFooterLayout from '../../layout/footer/playFooter';
-import { bibleSelectSlice, bibleTextSlice, menuSlice } from '../../../provider/redux/slice';
+import {
+  bibleSelectSlice,
+  bibleTextSlice,
+  menuSlice
+} from '../../../provider/redux/slice';
 import NoteModal, { MalsumNoteModal } from '../../modal/note';
 import { BibleStep } from '../../../utils/define';
 import { useNativeNavigation } from '../../../hooks';
@@ -199,18 +203,24 @@ export default function BibleScreen() {
 }
 
 const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
+
   const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
 
   const isFloating = useSelector((state: any) => state.bibleMenu.firstRead, (left, right) => left.firstRead !== right.firstRead);
   const totaljul = useSelector((state: any) => state.bibleMenu.jul, (left, right) => left.jul !== right.jul);
   const dispatch = useDispatch()
+
   const [open, setOpen] = useState(0);
-  const [mopen, msetOpen] = useState(false)
+  const [mopen, msetOpen] = useState(false);
 
   return (
     <>
       <MalsumNoteModal
-        open={mopen} close={() => msetOpen(false)} BOOK={BOOK} JANG={JANG} />
+        open={mopen}
+        close={() => msetOpen(false)}
+        BOOK={BOOK}
+        JANG={JANG}
+      />
       <BookMarkModal
         BOOK={BOOK}
         JANG={JANG}
@@ -241,27 +251,26 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
           color={fontStyle.julColor === color.bible ? 'rgba(42,193,188,0.6)' : 'rgba(100,100,100,0.6)'}
           actions={fontStyle.julColor === color.bible ? gFloating : bFloating}
           onPressItem={(text) => {
-            text === '말씀노트' && msetOpen(true)
+            text === '말씀노트' && msetOpen(true);
             text === '북마크' && setOpen(1);
             text === '형광펜' && setOpen(2);
-            usebibleFloating(text as string, BOOK, JANG, totaljul, dispatch)
+            usebibleFloating(text as string, BOOK, JANG, totaljul, dispatch);
 
             console.log(`selected button: ${text}`);
           }}
         />
       )}
     </>
-  )
-}
+  );
+};
 
 const usebibleFloating = (
   text: string,
   book: any,
   jang: any,
   totaljul: any,
-  dispatch: any,
+  dispatch: any
 ) => {
-
   switch (text) {
     case '복사':
       onCopy(getBibleSettingData(book, jang, totaljul));
