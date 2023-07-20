@@ -220,6 +220,7 @@ export default function BibleScreen() {
 const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
   const isFloating = useSelector((state: any) => state.bibleMenu.firstRead, (left, right) => left.firstRead !== right.firstRead);
   const totaljul = useSelector((state: any) => state.bibleMenu.jul, (left, right) => left.jul !== right.jul);
+  const disClose = useDisclose();
 
   return (
     <>
@@ -234,7 +235,7 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
           color={'rgba(42,193,188,0.6)'}
           actions={gFloating}
           onPressItem={(text) => {
-            usebibleFloating(text as string, BOOK, JANG, totaljul, handleUpdateData)
+            usebibleFloating(text as string, BOOK, JANG, totaljul, handleUpdateData, disClose)
             console.log(`selected button: ${text}`);
           }}
         />
@@ -243,9 +244,9 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
   )
 }
 
-const usebibleFloating = (text: string, book: any, jang: any, totaljul: any, handleUpdateData: any) => {
+const usebibleFloating = (text: string, book: any, jang: any, totaljul: any, handleUpdateData: any, disClose: any) => {
 
-  const { isOpen, onOpen, onClose } = useDisclose();
+  const { isOpen, onOpen, onClose } = disClose;
 
   switch (text) {
     case '복사':
