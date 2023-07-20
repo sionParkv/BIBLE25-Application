@@ -86,6 +86,7 @@ export const bibleSelectSlice = createSlice({
         type: number;
       }) => {
         const sqlQuery = `SELECT jul FROM bible_setting WHERE book = ${book} and jang =  ${jang} and jul = ${jul} and type = ${type} ; `;
+        console.log(sqlQuery, '첫진입 ')
         const data = await fetchSql(bibleSetting, sqlQuery, []);
         return data;
       };
@@ -115,7 +116,7 @@ export const bibleSelectSlice = createSlice({
         } else {
           bibleSetting.transaction((tx) => {
             const sqlQuery = `UPDATE bible_setting SET color = '${color}' , datetime = '${today}' , title = '${title}', content = '${content}' WHERE book = ${book} and jang = ${jang} and jul=${i} and type = ${type};`;
-
+            console.log('후퇴 :::')
             tx.executeSql(sqlQuery, []);
           });
         }
