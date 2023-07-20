@@ -232,6 +232,8 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
           position="right"
           distanceToEdge={{ vertical: 80, horizontal: 30 }}
           // actionsPaddingTopBottom={}
+          // onPressBackdrop={false}
+
           // tintColor={color.bible}
           // visible={false}
           showBackground={false}
