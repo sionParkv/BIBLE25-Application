@@ -7,7 +7,8 @@ import { FlashList } from '@shopify/flash-list';
 
 export const copyRight = [
   { name: 'S-CoreDream-6Bold', origin: '에스코어 주식회사' },
-  { name: 'SCDream6', origin: '에스코어 주식회사' },
+  { name: 'SCDream3', origin: '에스코어 주식회사' },
+  { name: 'SCDream8', origin: '에스코어 주식회사' },
   { name: 'NanumMyeongjo', origin: '네이버' },
   { name: 'NanumBarunGothic', origin: '네이버' },
   { name: 'NanumBarunGothicBold', origin: '네이버' },
