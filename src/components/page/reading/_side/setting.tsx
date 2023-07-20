@@ -183,7 +183,7 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
       <Box bg={color.white}>
         <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
           <HStack>
-            <Box w={'75%'} bg={color.white}>
+            <Box w={'70%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
                 시작일
               </Text>
@@ -193,15 +193,17 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
             </Box>
 
             <Box
-              w={'15%'}
-              height={'100%'}
-              flex={1}
-              justifyContent={'center'}
+              // w={'100%'}
+              // paddingRight={6}
+              // height={'100%'}
+              // flex={1}
+              // justifyContent={'center'}
               alignSelf={'center'}
+              // bg={{ color: 'red' }}
             >
               <Button
                 padding={0}
-                w={20}
+                w={24}
                 h={10}
                 bg={color.bible}
                 onPress={() => setOpen(1)}
@@ -217,7 +219,7 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
 
         <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
           <HStack>
-            <Box w={'75%'} bg={color.white}>
+            <Box w={'70%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
                 목표일
               </Text>
@@ -227,15 +229,15 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
             </Box>
 
             <Box
-              w={'15%'}
-              height={'100%'}
-              flex={1}
-              justifyContent={'center'}
+              // w={'15%'}
+              // height={'100%'}
+              // flex={1}
+              // justifyContent={'center'}
               alignSelf={'center'}
             >
               <Button
                 padding={0}
-                w={20}
+                w={24}
                 h={10}
                 bg={color.bible}
                 onPress={() => setOpen(2)}
@@ -261,7 +263,7 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
           borderBottomWidth={1}
         >
           <HStack>
-            <Box w={'75%'} bg={color.white}>
+            <Box w={'70%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
                 {`경과일수 ${s2Day()}/${s1Day()}`}
               </Text>
@@ -281,10 +283,10 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
             </Box>
 
             <Box
-              w={'15%'}
-              height={'100%'}
-              flex={1}
-              justifyContent={'center'}
+              // w={'15%'}
+              // height={'100%'}
+              // flex={1}
+              // justifyContent={'center'}
               alignSelf={'center'}
             >
               <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
@@ -300,7 +302,7 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
           borderBottomWidth={1}
         >
           <HStack>
-            <Box w={'75%'} bg={color.white}>
+            <Box w={'70%'} bg={color.white}>
               <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
                 {`학습장수 ${readState?.length ?? 0} / 1189`}
               </Text>
@@ -320,10 +322,10 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
             </Box>
 
             <Box
-              w={'15%'}
-              height={'100%'}
-              flex={1}
-              justifyContent={'center'}
+              // w={'15%'}
+              // height={'100%'}
+              // flex={1}
+              // justifyContent={'center'}
               alignSelf={'center'}
             >
               <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
@@ -358,7 +360,6 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
             _pressed={{
               bg: color.white
             }}
-
           >
             <Text color={color.bible}>설정초기화</Text>
           </Button>

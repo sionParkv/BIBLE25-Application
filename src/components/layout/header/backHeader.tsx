@@ -46,7 +46,7 @@ export default function BackHeaderLayout({ title }: Props) {
                   name="arrow-back-ios"
                   color="black"
                   size={24}
-                  style={{ paddingLeft: 15 }}
+                  style={{ paddingLeft: 5 }}
                 />
               }
               onPress={() => onGoBack()}

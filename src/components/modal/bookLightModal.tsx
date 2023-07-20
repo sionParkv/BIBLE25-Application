@@ -54,8 +54,8 @@ function BookLightModal({
   useEffect(() => {
     Platform.OS == 'ios'
       ? StatusBarManager.getHeight((statusBarFrameData: any) => {
-        setStatusBarHeight(statusBarFrameData.height);
-      })
+          setStatusBarHeight(statusBarFrameData.height);
+        })
       : null;
   }, []);
 
@@ -90,7 +90,8 @@ function BookLightModal({
         content: '',
         color: color[lightColor],
         type: 2
-      }))
+      })
+    );
 
     onReset();
   };

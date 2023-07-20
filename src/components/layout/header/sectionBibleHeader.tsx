@@ -11,6 +11,7 @@ import SoundOff from '../../../assets/svg/SoundOff.svg';
 import SettingOff from '../../../assets/svg/SettingOff.svg';
 
 import { WithLocalSvg } from 'react-native-svg';
+import { background } from 'native-base/lib/typescript/theme/styled-system';
 
 interface Props {
   name: string;
@@ -55,7 +56,11 @@ function SectionBibleHeaderLayout({ name, darkmode, ...props }: any) {
                 name="arrow-back-ios"
                 color="black"
                 size={24}
-                style={{ paddingLeft: 15 }}
+                // style={
+                //   {
+                //     // paddingLeft: 6
+                //   }
+                // }
               />
             }
             onPress={() => onGoBack()}
@@ -63,7 +68,8 @@ function SectionBibleHeaderLayout({ name, darkmode, ...props }: any) {
 
           <TouchableOpacity onPress={() => onPressTitle()}>
             <Text
-              marginLeft={2}
+              // marginLeft={2}
+
               style={{
                 color: darkmode ? color.white : color.black
               }}
@@ -122,7 +128,7 @@ const styles = StyleSheet.create({
   },
 
   firstView: {
-    height: 40,
+    height: 60,
     flexDirection: 'row',
     alignItems: 'center'
   },
@@ -140,6 +146,6 @@ const styles = StyleSheet.create({
   settingIcon: {
     justifyContent: 'center',
     alignItems: 'center',
-    paddingRight: 10
+    paddingRight: 15
   }
 });

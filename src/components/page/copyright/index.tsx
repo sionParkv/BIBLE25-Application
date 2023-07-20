@@ -5,6 +5,11 @@ import { useCallback, useState } from 'react';
 import ReadingHeaderLayout from '../../layout/header/readingHeader';
 import { FlashList } from '@shopify/flash-list';
 
+export const bibleRight = [
+  { name: '성서', origin: '대한성서공회' },
+  { name: '찬송가', origin: '대한찬송가공회' }
+];
+
 export const copyRight = [
   { name: 'S-CoreDream-6Bold', origin: '에스코어 주식회사' },
   { name: 'SCDream3', origin: '에스코어 주식회사' },
@@ -229,6 +234,8 @@ export const openLibrary = [
 
 export default function CopyRightScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
+
+  const [menuData, setMenuData] = useState<any>(bibleRight);
   const Separator = () => (
     <View
       style={{
@@ -242,6 +249,17 @@ export default function CopyRightScreen() {
   const onMenuChange = useCallback(
     (index: number) => {
       setMenuIndex(index);
+      switch (index) {
+        case 0:
+          setMenuData(bibleRight);
+          break;
+        case 1:
+          setMenuData(copyRight);
+          break;
+        case 2:
+          setMenuData(openLibrary);
+          break;
+      }
     },
     [menuIndex]
   );
@@ -266,7 +284,7 @@ export default function CopyRightScreen() {
         >
           <Text
             style={{
-              fontSize: 10,
+              fontSize: 14,
               width: '50%'
             }}
           >
@@ -275,7 +293,8 @@ export default function CopyRightScreen() {
           <Text
             style={{
               width: '50%',
-              fontSize: 10
+              fontSize: 14,
+              color: color.bible
             }}
           >
             {item.origin}
@@ -289,7 +308,7 @@ export default function CopyRightScreen() {
     <>
       <ReadingHeaderLayout
         {...{
-          list: ['폰트', '오픈라이브러리'],
+          list: ['성서', '폰트', '오픈라이브러리'],
           menuIndex,
           onMenuChange
         }}
@@ -298,7 +317,7 @@ export default function CopyRightScreen() {
       <FlashList
         // showsVerticalScrollIndicator={true}
         // showsHorizontalScrollIndicator={false}
-        data={!menuIndex ? copyRight : openLibrary}
+        data={menuData}
         keyExtractor={(item, index) => String(item) + index}
         renderItem={({ item, index }) => <ListItem item={item} index={index} />}
         estimatedItemSize={20}

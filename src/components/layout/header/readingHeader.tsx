@@ -40,40 +40,27 @@ function ReadingHeaderLayout({ list, menuIndex, onMenuChange }: Props) {
         <HStack
           alignItems="center"
           height={'60px'}
-          justifyContent="space-evenly"
           borderBottomColor={color.status}
           borderBottomWidth={'1'}
         >
-          <Flex w={'90%'} flexDirection={'row'}>
-            <IconButton
-              icon={
-                <Icon
-                  name="arrow-back-ios"
-                  color="black"
-                  size={24}
-                  style={{ paddingLeft: 5 }}
-                />
-              }
-              onPress={() => onGoBack()}
-            />
-            {/* <Icon
-              name="arrow-back-ios"
-              color="black"
-              size={26}
-              style={{ padding: 5, marginLeft: 5 }}
-              onPress={onGoBack}
-            /> */}
-
-            <Text
-              fontSize="24"
-              marginTop={1}
-              // marginLeft={2}
-              style={{ color: color.black }}
-              fontFamily={gFontTitle}
-            >
-              성경일독
-            </Text>
-          </Flex>
+          <IconButton
+            icon={
+              <Icon
+                name="arrow-back-ios"
+                color="black"
+                size={24}
+                style={{ paddingLeft: 5 }}
+              />
+            }
+            onPress={() => onGoBack()}
+          />
+          <Text
+            fontSize="20"
+            style={{ color: color.black }}
+            fontFamily={gFontTitle}
+          >
+            성경일독
+          </Text>
         </HStack>
         <HStack alignItems="center">
           {list.map((name, index) => (
