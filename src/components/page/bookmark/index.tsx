@@ -23,6 +23,7 @@ import { useDispatch } from 'react-redux';
 import BackHeaderLayout from '../../layout/header/backHeader';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 import { defaultStorage } from '../../../utils/mmkv';
+import { bibleSelectSlice } from '../../../provider/redux/slice';
 
 export default function BookMarkScreen() {
   const { color } = useBaseStyle();
@@ -31,14 +32,11 @@ export default function BookMarkScreen() {
   const [data, setData] = useState<any[]>([]);
   const [trigger, setTrigger] = useState<number>(1);
 
-  const selectSql = `SELECT bible, book, color, content, datetime, id, jang, jul, title FROM bible_setting WHERE type = 1`;
+  const selectSql = `SELECT book, jang, jul, bible, color, content, datetime, title FROM bible_setting WHERE type = 1`;
 
   const onLightNavigate = (book: number, jang: number, jul: string) => {
     defaultStorage.set('bible_book', book);
     defaultStorage.set('bible_jang', jang);
-
-    // dispatch(indexSlice.actions.change({ BOOK: book, JANG: jang }));
-
     navigation.navigate('BookMarkDetailScreen', { book, jang, jul });
   };
 
@@ -74,7 +72,15 @@ export default function BookMarkScreen() {
 
     const totalData = groupObjectsByTwoCriteria(data, 'book', 'jang', 'color');
     const onDeleteData = (book: string, jang: string, jul: string) => {
-      //console.log(book, jang, jul);
+      // dispatch(
+      //   bibleSelectSlice.actions.deleteQuery({
+      //     book,
+      //     jang,
+      //     jul,
+      //     type: 1
+      //   })
+      // );
+
       const delSql = `DELETE FROM bible_setting WHERE book = ${book} and jang = ${jang} and jul in(${jul}) and type = 1;`;
       fetchSql(bibleSetting, delSql, []).then(sucMessage).catch(errMessage);
     };

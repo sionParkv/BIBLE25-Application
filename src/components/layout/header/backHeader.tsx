@@ -1,4 +1,12 @@
-import { Box, HStack, StatusBar, VStack, Text, Flex } from 'native-base';
+import {
+  Box,
+  HStack,
+  StatusBar,
+  VStack,
+  Text,
+  Flex,
+  IconButton
+} from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { memo, useState } from 'react';
@@ -32,17 +40,22 @@ export default function BackHeaderLayout({ title }: Props) {
           borderBottomWidth={'1'}
         >
           <Flex w={'100%'} flexDirection={'row'}>
-            <Icon
-              name="arrow-back-ios"
-              color="black"
-              size={26}
-              style={{ padding: 5, marginLeft: 5 }}
-              onPress={onGoBack}
+            <IconButton
+              icon={
+                <Icon
+                  name="arrow-back-ios"
+                  color="black"
+                  size={24}
+                  style={{ paddingLeft: 15 }}
+                />
+              }
+              onPress={() => onGoBack()}
             />
 
             <Text
               fontSize="24"
-              marginLeft={2}
+              marginTop={1}
+              // marginLeft={2}
               style={{ color: color.black }}
               fontFamily={gFontTitle}
             >

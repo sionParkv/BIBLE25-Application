@@ -56,6 +56,17 @@ export const bibleSelectSlice = createSlice({
       state.jang = 1;
       state.jul = [];
     },
+
+    deleteQuery(state: StateType, action: PayloadAction<any>) {
+      const { book, jang, jul, type } = action.payload;
+
+      bibleSetting.transaction((tx) => {
+        const delSql = `DELETE FROM bible_setting WHERE book = ${book} and jang = ${jang} and jul in(${jul}) and type = ${type};`;
+
+        tx.executeSql(delSql, []);
+      });
+    },
+
     mQuery(state: StateType, action: PayloadAction<any>) {
       const { title, content, color, type, book, jang } = action.payload;
 
@@ -89,8 +100,7 @@ export const bibleSelectSlice = createSlice({
         if (result.length === 0) {
           bibleSetting.transaction((tx) => {
             console.log('::test test', book, jang, i);
-            const sqlQuery = `INSERT INTO bible_setting ('book', 'jang', 'jul', 'bible', 'title', 'content', 'datetime', 'color', 'type') VALUES (${book
-              }, ${jang},
+            const sqlQuery = `INSERT INTO bible_setting ('book', 'jang', 'jul', 'bible', 'title', 'content', 'datetime', 'color', 'type') VALUES (${book}, ${jang},
             ${i},
             '${BibleStep[book - 1].name} ${jang}장',
               '${title}',
@@ -106,12 +116,12 @@ export const bibleSelectSlice = createSlice({
           bibleSetting.transaction((tx) => {
             const sqlQuery = `UPDATE bible_setting SET color = ${color} , datetime = '${today}' , title = '${title}', content = '${content}' WHERE book = ${book} and jang ${jang} and jul=${i} and type = ${type};`;
             tx.executeSql(sqlQuery, []);
-          })
+          });
         }
-      })
+      });
     }
   }
-})
+});
 
 // if (result.length !== 0) {
 //   console.log('test', result);
