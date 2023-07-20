@@ -3,7 +3,10 @@ import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { BibleNewDB, color, fetchSql } from '../../../../utils';
 import { memo, useEffect, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
-import { bibleSelectSlice, bibleTextSlice } from '../../../../provider/redux/slice';
+import {
+  bibleSelectSlice,
+  bibleTextSlice
+} from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 import ContainerFlatList from '../../../section/containerFlatList';
 import Highlighter from 'react-native-highlight-words';
@@ -22,7 +25,6 @@ interface PropsType {
   content: string;
 }
 
-
 //const sqlQuery = `SELECT jul,  FROM bible_1 WHERE jang = ${jang} jul in (1, 2) order by jul ;  //북장에서 북마크 형광펜 둘다 가져오기
 //const sqlQuery = `SELECT jul, title, color, bible FROM bible_setting WHERE type in (1, 2) and book =${book} and jang = ${jang};`;  //북장에서 북마크 형광펜 둘다 가져오기
 // const getBibleSettingData = ({ book, jang, type }: { book: number, jang: number, type: number }) => {
@@ -38,16 +40,12 @@ interface PropsType {
 //   }
 // }
 
-
-
-
 function BibleSubPage({ markData }: any) {
   // !! 필 x
   const dispatch = useDispatch();
   const [data, setData] = useState<{ content: string; jul: number }[]>([]);
 
   // const { route } = useNativeNavigation();
-
 
   // ! 필없
   const mapState = (state: combineType) => ({
@@ -60,7 +58,6 @@ function BibleSubPage({ markData }: any) {
   const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
   const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
   const isFocused = useIsFocused();
-
 
   useEffect(() => {
     const mmkv = defaultStorage.getString('bibleNames');
@@ -76,7 +73,7 @@ function BibleSubPage({ markData }: any) {
         setData(res);
       });
     }
-    return () => { };
+    return () => {};
   }, [BOOK, JANG, TrackPlayer, isFocused]);
 
   // ! 필없
@@ -110,7 +107,7 @@ function BibleSubPage({ markData }: any) {
     }
   };
 
-  // ! 교체 
+  // ! 교체
   const RenderBookmarkIcon = ({ jul }: { jul: number }) => {
     if (Array.isArray(markData)) {
       const find = markData?.find(
@@ -124,7 +121,9 @@ function BibleSubPage({ markData }: any) {
           <FontAwesomeIcon
             size={20}
             name="bookmark"
-            style={{ marginLeft: 5, /* position: 'absolute', bottom: 0, right: 20 */ }}
+            style={{
+              marginLeft: 5 /* position: 'absolute', bottom: 0, right: 20 */
+            }}
             color={find?.color}
           />
         </>
@@ -134,7 +133,6 @@ function BibleSubPage({ markData }: any) {
     }
   };
 
-
   return (
     <>
       <ContainerFlatList
@@ -143,7 +141,16 @@ function BibleSubPage({ markData }: any) {
           paddingHorizontal: 2
         }}
         data={data}
-        renderItem={({ item }) => <ListItem item={item} fontStyle={fontStyle} onTextSelect={onTextSelect} onTextBgStyles={onTextBgStyles} changePage={{ BOOK, JANG }} components={<RenderBookmarkIcon jul={item.jul} />} />}
+        renderItem={({ item }) => (
+          <ListItem
+            item={item}
+            fontStyle={fontStyle}
+            onTextSelect={onTextSelect}
+            onTextBgStyles={onTextBgStyles}
+            changePage={{ BOOK, JANG }}
+            components={<RenderBookmarkIcon jul={item.jul} />}
+          />
+        )}
         keyExtractor={(item, index) => item + index}
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
@@ -154,28 +161,40 @@ function BibleSubPage({ markData }: any) {
 
 export default memo(BibleSubPage);
 
-
-
 //! 절 정보 밖으로 뺌
-const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles, changePage, components }: { item: PropsType, fontStyle: any, onTextSelect: any, onTextBgStyles: any, changePage: any, components: any }) => {
-
-  const dispatch = useDispatch()
-  const [active, setActive] = useState(false)
-  const reset = useSelector((state: any) => state.bibleMenu.reset, (left, right) => left.reset !== right.reset)
+const ListItem = ({
+  item,
+  fontStyle,
+  onTextSelect,
+  onTextBgStyles,
+  changePage,
+  components
+}: {
+  item: PropsType;
+  fontStyle: any;
+  onTextSelect: any;
+  onTextBgStyles: any;
+  changePage: any;
+  components: any;
+}) => {
+  const dispatch = useDispatch();
+  const [active, setActive] = useState(false);
+  const reset = useSelector(
+    (state: any) => state.bibleMenu.reset,
+    (left, right) => left.reset !== right.reset
+  );
 
   useEffect(() => {
-    setActive(false)
-
-  }, [changePage.BOOK, changePage.JANG, reset])
-
+    setActive(false);
+  }, [changePage.BOOK, changePage.JANG, reset]);
 
   useEffect(() => {
     active && dispatch(bibleSelectSlice.actions.addJul([item.jul]));
     !active && dispatch(bibleSelectSlice.actions.deleteJul(item.jul));
 
-    // ! 교체 
+    // ! 교체
     // onTextSelect(item.jul, item.content)
-  }, [active])
+  }, [active]);
 
   return (
     <>
@@ -184,7 +203,7 @@ const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles, changePage, c
           display: 'flex',
           flexDirection: 'row',
           paddingHorizontal: 6,
-          paddingBottom: 10,
+          paddingBottom: 10
           // flexWrap: 'nowrap',
           // width: '95%',
           // justifyContent: 'center',
@@ -210,10 +229,14 @@ const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles, changePage, c
 
         <TouchableOpacity
           style={{
-            marginLeft: 2, position: 'relative', flexGrow: 1, flexShrink: 1, flexBasis: '0%'
+            marginLeft: 2,
+            position: 'relative',
+            flexGrow: 1,
+            flexShrink: 1,
+            flexBasis: '0%'
           }}
           // key={`biblekey_${item.jul}`}
-          onPress={() => setActive(pre => !pre)}
+          onPress={() => setActive((pre) => !pre)}
         >
           <Highlighter
             highlightStyle={{ ...onTextBgStyles(item.jul) }}
@@ -225,6 +248,7 @@ const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles, changePage, c
               color: active ? '#B23C0A' : fontStyle.fontColor,
               fontSize: fontStyle?.size,
               fontFamily: fontStyle?.fontName,
+              backgroundColor: '#B23C0A'
             }}
           />
           {components}
