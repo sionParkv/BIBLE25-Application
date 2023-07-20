@@ -140,7 +140,7 @@ function BibleSubPage({ markData }: any) {
           paddingHorizontal: 2
         }}
         data={data}
-        renderItem={({ item }) => <ListItem item={item} fontStyle={fontStyle} onTextSelect={onTextSelect} onTextBgStyles={onTextBgStyles} />}
+        renderItem={({ item }) => <ListItem item={item} fontStyle={fontStyle} onTextSelect={onTextSelect} onTextBgStyles={onTextBgStyles} changePage={{ BOOK, JANG }} />}
         keyExtractor={(item, index) => item + index}
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
@@ -154,11 +154,14 @@ export default memo(BibleSubPage);
 
 
 //! 절 정보 밖으로 뺌
-const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles }: { item: PropsType, fontStyle: any, onTextSelect: any, onTextBgStyles: any }) => {
+const ListItem = ({ item, fontStyle, onTextSelect, onTextBgStyles, changePage }: { item: PropsType, fontStyle: any, onTextSelect: any, onTextBgStyles: any, changePage: any }) => {
 
   const dispatch = useDispatch()
   const [active, setActive] = useState(false)
-  // const abc = useSelector((state: any) => state.bibleMenu.jul, shallowEqual);
+
+  useEffect(() => {
+    setActive(false)
+  }, [changePage.BOOK, changePage.JANG])
 
 
   useEffect(() => {

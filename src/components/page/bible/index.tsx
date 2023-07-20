@@ -212,12 +212,12 @@ export default function BibleScreen() {
       )}
 
       {!sound && <FooterLayout />}
-      <FloatingActionContainer BOOK={BOOK} JANG={JANG} />
+      <FloatingActionContainer BOOK={BOOK} JANG={JANG} handleUpdateData={handleUpdateData} />
     </>
   );
 }
 
-const FloatingActionContainer = ({ BOOK, JANG }: any) => {
+const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
   const isFloating = useSelector((state: any) => state.bibleMenu.firstRead, (left, right) => left.firstRead !== right.firstRead);
   const totaljul = useSelector((state: any) => state.bibleMenu.jul, (left, right) => left.jul !== right.jul);
 
@@ -234,7 +234,7 @@ const FloatingActionContainer = ({ BOOK, JANG }: any) => {
           color={'rgba(42,193,188,0.6)'}
           actions={gFloating}
           onPressItem={(text) => {
-            usebibleFloating(text as string, BOOK, JANG, totaljul)
+            usebibleFloating(text as string, BOOK, JANG, totaljul, handleUpdateData)
             console.log(`selected button: ${text}`);
           }}
         />
@@ -243,7 +243,9 @@ const FloatingActionContainer = ({ BOOK, JANG }: any) => {
   )
 }
 
-const usebibleFloating = (text: string, book: any, jang: any, totaljul: any) => {
+const usebibleFloating = (text: string, book: any, jang: any, totaljul: any, handleUpdateData: any) => {
+
+  const { isOpen, onOpen, onClose } = useDisclose();
 
   switch (text) {
     case '복사':
@@ -252,11 +254,33 @@ const usebibleFloating = (text: string, book: any, jang: any, totaljul: any) => 
     case '공유':
       onShare(getBibleSettingData(book, jang, totaljul))
       break;
+    case '북마크':
+      return (<BookMarkModal
+        BOOK={Number(book)}
+        JANG={Number(jang)}
+        markData={totaljul}
+        isOpen={isOpen}
+        onClose={onClose}
+        onTrigger={() => handleUpdateData()}
+      />)
+      break;
+    case '형광펜':
+      return (
+        <BookLightModal
+          BOOK={Number(book)}
+          JANG={Number(jang)}
+          markData={totaljul}
+          isOpen={isOpen}
+          onClose={onClose}
+          onTrigger={() => handleUpdateData()}
+        />
+      )
+    case '말씀노트':
+      break;
     default:
 
       break;
   }
-
 }
 
 //const sqlQuery = `SELECT jul,  FROM bible_1 WHERE jang = ${jang} jul in (1, 2) order by jul ;  //북장에서 북마크 형광펜 둘다 가져오기
