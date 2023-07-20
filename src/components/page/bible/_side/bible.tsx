@@ -247,8 +247,7 @@ const ListItem = ({
               marginRight: 2,
               color: active ? '#B23C0A' : fontStyle.fontColor,
               fontSize: fontStyle?.size,
-              fontFamily: fontStyle?.fontName,
-              backgroundColor: '#B23C0A'
+              fontFamily: fontStyle?.fontName
             }}
           />
           {components}
