@@ -9,7 +9,7 @@ import { Box, StatusBar } from 'native-base';
 export default function CommonScreen() {
   const { color } = useBaseStyle();
 
-  const { route } = useNativeNavigation();
+  const { route, navigation } = useNativeNavigation();
   const SUB_URL = route.params as any;
   const [uri, setUri] = useState<string>('');
 
@@ -22,8 +22,9 @@ export default function CommonScreen() {
   }, [isFocused, SUB_URL]);
 
   const onMessage = (event: any) => {
-    const { side } = event;
+    const { side, name } = event;
     console.log(event);
+    !!name && name === 'main' && navigation.goBack();
   };
 
   const { WebView } = useWebview({

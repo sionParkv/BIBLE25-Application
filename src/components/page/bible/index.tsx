@@ -33,6 +33,7 @@ import useSWR from 'swr';
 import OtherPage from './_side/other';
 import { FloatingAction } from 'react-native-floating-action';
 import { bFloating, gFloating } from '../../../constant/global';
+import { useIsFocused } from '@react-navigation/native';
 
 export default function BibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
@@ -44,6 +45,8 @@ export default function BibleScreen() {
     menuState: state.menu as menuStateType,
     textState: state.bible as bibleTextType
   });
+
+  const isFocused = useIsFocused();
 
   const { menuState, textState } = useSelector(mapState, shallowEqual);
 
@@ -76,8 +79,14 @@ export default function BibleScreen() {
   const { data: markData, mutate } = useSWR(selectSql, fetcher);
 
   useEffect(() => {
-    route.params?.show && setMenuIndex(0);
-  }, [route]);
+    isFocused && setMenuIndex(0);
+
+    return () => {
+      if (isFocused) {
+        handleUpdateData();
+      }
+    };
+  }, [isFocused]);
 
   const handleUpdateData = useCallback(async () => {
     const data = await fetchSql(bibleSetting, selectSql, []);
@@ -177,11 +186,11 @@ export default function BibleScreen() {
         }}
       />
 
-      {/* <BibleList
+      <BibleList
         vector={vector}
         menuIndex={menuIndex}
         onPress={vector ? onVectorPress : onMenuPress}
-      /> */}
+      />
 
       {menuIndex === 0 ? (
         <>

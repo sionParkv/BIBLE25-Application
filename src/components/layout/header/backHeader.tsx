@@ -14,8 +14,9 @@ import { gFontTitle } from '../../../constant/global';
 
 interface Props {
   title: string;
+  onNavigate?: () => void;
 }
-export default function BackHeaderLayout({ title }: Props) {
+export default function BackHeaderLayout({ title, onNavigate }: Props) {
   const { color } = useBaseStyle();
   const { navigation } = useNativeNavigation();
 
@@ -49,7 +50,7 @@ export default function BackHeaderLayout({ title }: Props) {
                   style={{ paddingLeft: 5 }}
                 />
               }
-              onPress={() => onGoBack()}
+              onPress={() => (onNavigate ? onNavigate() : onGoBack())}
             />
 
             <Text

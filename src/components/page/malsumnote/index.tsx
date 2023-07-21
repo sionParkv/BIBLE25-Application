@@ -94,6 +94,7 @@ export default function MalSumNoteScreen() {
         {data.map(({ title, bible, content, book, jang, datetime }, index) => (
           <VStack
             minH={'100px'}
+            maxH={'100px'}
             w={'100%'}
             borderBottomColor={color.status}
             borderBottomWidth={1}

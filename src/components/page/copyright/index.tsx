@@ -310,6 +310,7 @@ export default function CopyRightScreen() {
     <>
       <ReadingHeaderLayout
         {...{
+          title: '저작권',
           list: ['성서', '폰트', '오픈라이브러리'],
           menuIndex,
           onMenuChange

@@ -62,23 +62,10 @@ export default function MalSumNoteDetailScreen() {
 
       {!isEmpty(data) ? (
         <>
-          <VStack
-            minH={'0px'}
-            borderBottomColor={color.status}
-            borderBottomWidth={1}
-          >
-            <HStack padding={3} bg={color.white}>
-              <Text
-                fontSize={'16px'}
-                margin={1}
-                fontWeight={900}
-                color={color.bible}
-              >
-                {data?.content}
-              </Text>
-            </HStack>
-          </VStack>
           <ScrollView bg={color.white}>
+            <Text fontSize={'16px'} margin={4} fontWeight={700}>
+              {data?.bible}( {data?.title} )
+            </Text>
             {data?.contents?.map(
               ({ content, jul }: { content: string; jul: number }) => (
                 <VStack marginBottom={2} key={content}>
@@ -98,9 +85,22 @@ export default function MalSumNoteDetailScreen() {
                 </VStack>
               )
             )}
-            <Text fontSize={'16px'} margin={4} fontWeight={700}>
-              {data?.bible}( {data?.title} )
-            </Text>
+            <VStack
+              minH={'0px'}
+              borderTopColor={color.status}
+              borderTopWidth={1}
+            >
+              <HStack padding={3} bg={color.white}>
+                <Text
+                  fontSize={'16px'}
+                  margin={1}
+                  fontWeight={900}
+                  color={color.bible}
+                >
+                  {data?.content}
+                </Text>
+              </HStack>
+            </VStack>
           </ScrollView>
           <Button
             w={'100%'}

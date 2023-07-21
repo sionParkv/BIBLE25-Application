@@ -69,7 +69,12 @@ export default function SettingScreen() {
   return (
     <>
       <FontSelectModal isOpen={isOpen} onClose={onClose} />
-      <BackHeaderLayout title={'성경 환경 설정'} />
+      <BackHeaderLayout
+        title={'성경 환경 설정'}
+        onNavigate={() => {
+          navigation.replace('BibleScreen', {});
+        }}
+      />
       <ScrollView>
         <Box bg={color.white} h={'100%'}>
           <Box w={'100%'} h={38} bg={color.status}>

@@ -14,11 +14,12 @@ import { memo, useState } from 'react';
 import { gFontTitle } from '../../../constant/global';
 
 interface Props {
+  title?: string;
   list: string[];
   menuIndex: number;
   onMenuChange: (index: number) => void;
 }
-function ReadingHeaderLayout({ list, menuIndex, onMenuChange }: Props) {
+function ReadingHeaderLayout({ title, list, menuIndex, onMenuChange }: Props) {
   const { color } = useBaseStyle();
   const { navigation } = useNativeNavigation();
 
@@ -59,7 +60,7 @@ function ReadingHeaderLayout({ list, menuIndex, onMenuChange }: Props) {
             style={{ color: color.black }}
             fontFamily={gFontTitle}
           >
-            성경일독
+            {title ? title : '성경일독'}
           </Text>
         </HStack>
         <HStack alignItems="center">

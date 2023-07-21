@@ -73,8 +73,6 @@ export default function BibleConectionScreen() {
 
   useEffect(() => {
     route.params?.show && setMenuIndex(0);
-    /* defaultStorage.set('bible_book', 1);
-    defaultStorage.set('bible_jang', 1); */
   }, [route]);
 
   const handleUpdateData = useCallback(async () => {
@@ -182,12 +180,12 @@ export default function BibleConectionScreen() {
           verseName: bibleName
         }}
       /> */}
-      {/* 
+
       <BibleList
         vector={vector}
         menuIndex={menuIndex}
         onPress={vector ? onVectorPress : onMenuPress}
-      /> */}
+      />
 
       {menuIndex === 0 ? (
         <>

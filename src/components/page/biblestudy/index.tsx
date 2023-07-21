@@ -20,7 +20,8 @@ export default function BibleStudyScreen() {
   }, [isFocused]);
 
   const onMessage = (event: any) => {
-    event?.side && navigation.toggleDrawer();
+    const { name } = event;
+    !!name && name === 'main' && navigation.goBack();
   };
 
   const { WebView } = useWebview({ uri, onMessage });
