@@ -124,7 +124,14 @@ function BibleSubPage({ markData }: any) {
       if (!find) {
         return <></>;
       }
-      return <FontAwesomeIcon size={20} name="bookmark" color={find?.color} />;
+      return (
+        <FontAwesomeIcon
+          size={20}
+          name="bookmark"
+          color={find?.color}
+          style={{ lineHeight: -10 }}
+        />
+      );
     } else {
       return <></>;
     }
@@ -243,16 +250,7 @@ const ListItem = ({
           }}
           onPress={() => setActive((pre) => !pre)}
         >
-          <Text
-          /*  style={{
-              padding: 4,
-              marginRight: 2,
-              color: active ? '#B23C0A' : fontStyle.fontColor,
-              fontSize: fontStyle?.size,
-              fontFamily: fontStyle?.fontName,
-              ...onTextBgStyles(item[0].jul)
-            }} */
-          >
+          <Text>
             <Highlighter
               highlightStyle={{ ...onTextBgStyles(item[0].jul) }}
               searchWords={item.map(({ content }) => content.trim())}
