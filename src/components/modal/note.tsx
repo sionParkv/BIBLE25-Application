@@ -89,7 +89,7 @@ export const MalsumNoteModal = ({ open, close, BOOK, JANG }: any) => {
         behavior="padding"
         keyboardVerticalOffset={statusBarHeight + 44}
       >
-        <Modal.Content maxWidth="300px">
+        <Modal.Content h={'100%'}>
           <Modal.CloseButton />
           <Modal.Header borderBottomColor={'#F5F5F5'}>
             <Text fontSize={'18px'} fontWeight={500}>
@@ -101,14 +101,19 @@ export const MalsumNoteModal = ({ open, close, BOOK, JANG }: any) => {
             </Text>
           </Modal.Header>
 
-          <Modal.Body borderBottomColor={'#F5F5F5'} padding={0} w={'400px'}>
+          <Modal.Body
+            borderBottomColor={'#F5F5F5'}
+            h={'100%'}
+            padding={0}
+            w={'400px'}
+          >
             <TextArea
               autoCompleteType={'off'}
               placeholder="내용입력"
               borderWidth={0}
               w="100%"
               h="100%"
-              minH={200}
+              minH={500}
               value={text}
               onChangeText={(event) => setText(event)}
             />
