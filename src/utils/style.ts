@@ -200,32 +200,32 @@ export const color: { [key: string]: string } = {
 };
 
 export const FONT_LIST = [
-  { name: '에스코어드림(SCoreDream600)', origin: 'S-CoreDream-6Bold' },
-  { name: '부크크명조체', origin: 'bookk_mung' },
-  { name: '부크크고딕체', origin: 'bookk_godic' },
-  { name: '부크크명조체(Bold)', origin: 'bookk_mung_bold' },
-  { name: '부크크고딕체(Bold)', origin: 'bookk_godic_bold' },
-  { name: '나눔명조체', origin: 'NanumMyeongjo' },
-  { name: '나눔고딕체', origin: 'NanumGothic' },
-  { name: 'KCC차쎔체', origin: 'KCC-Chassam' },
-  { name: '나눔펜체', origin: 'NanumPen' },
-  { name: 'NanumBarunGothic', origin: 'NanumBarunGothic' },
-  { name: 'NanumBarunGothicBold', origin: 'NanumBarunGothicBold' },
-  { name: 'NanumBarunpenR', origin: 'NanumBarunpenR' },
-  { name: 'ChosunCentennial_otf', origin: 'ChosunCentennial_otf' },
-  { name: 'IM_Hyemin-Regular', origin: 'IM_Hyemin-Regular' },
-  { name: 'KCCDodamdodam_OTF(MAC용)', origin: 'KCCDodamdodam_OTF(MAC용)' },
-  { name: 'KyoboHandwriting2020pdy', origin: 'KyoboHandwriting2020pdy' },
-  { name: 'KyoboHandwriting2021sjy', origin: 'KyoboHandwriting2021sjy' },
-  { name: 'KyoboHandwriting2022khn', origin: 'KyoboHandwriting2022khn' },
-  { name: 'LINESeedKR-Rg', origin: 'LINESeedKR-Rg' },
-  { name: 'NanumSquareNeoOTF-Rg', origin: 'NanumSquareNeoOTF-Rg' },
-  { name: 'NotoSansKR-Regular', origin: 'NotoSansKR-Regular' },
-  { name: 'PyeongChang-Regular', origin: 'PyeongChang-Regular' },
-  { name: 'TAEBAEK milkyway', origin: 'TAEBAEK milkyway' },
-  { name: 'The Jamsil OTF 3 Regular', origin: 'The Jamsil OTF 3 Regular' },
-  { name: 'KOTRA HOPE', origin: 'KOTRA HOPE' },
-  { name: '휴먼범석체', origin: '휴먼범석체' }
+  { name: '에스코어드림(SCoreDream600)', origin: 'S-CoreDream-6Bold' }, // OK
+  { name: '부크크명조체(Bold)', origin: 'bookk_mung_bold' }, // OK
+  { name: '부크크고딕체(Bold)', origin: 'bookk_godic_bold' }, // OK
+  { name: '나눔명조체', origin: 'NanumMyeongjo' }, // OK
+  { name: '나눔고딕체', origin: 'NanumGothic' }, // OK
+  { name: 'KCC차쎔체', origin: 'KCC-Chassam' }, // OK
+  { name: '나눔펜체', origin: 'NanumPen' }, // OK
+  { name: '나눔바른고딕체', origin: 'NanumBarunGothicBold' }, // OK
+  { name: '조선100년체', origin: 'ChosunCentennial_otf' }, // OK
+  { name: '코트라희망체', origin: 'KOTRA HOPE' } // OK
+  // { name: '부크크명조체', origin: 'bookk_mung' },
+  // { name: '부크크고딕체', origin: 'bookk_godic' },
+  // { name: 'NanumBarunGothic', origin: 'NanumBarunGothic' },
+  // { name: 'NanumBarunpenR', origin: 'NanumBarunpenR' },
+  // { name: 'IM_Hyemin-Regular', origin: 'IM_Hyemin-Regular' },
+  // { name: 'KCCDodamdodam_OTF(MAC용)', origin: 'KCCDodamdodam_OTF(MAC용)' },
+  // { name: 'KyoboHandwriting2020pdy', origin: 'KyoboHandwriting2020pdy' },
+  // { name: 'KyoboHandwriting2021sjy', origin: 'KyoboHandwriting2021sjy' },
+  // { name: 'KyoboHandwriting2022khn', origin: 'KyoboHandwriting2022khn' },
+  // { name: 'LINESeedKR-Rg', origin: 'LINESeedKR-Rg' },
+  // { name: 'NanumSquareNeoOTF-Rg', origin: 'NanumSquareNeoOTF-Rg' },
+  // { name: 'NotoSansKR-Regular', origin: 'NotoSansKR-Regular' },
+  // { name: 'PyeongChang-Regular', origin: 'PyeongChang-Regular' },
+  // { name: 'TAEBAEK milkyway', origin: 'TAEBAEK milkyway' },
+  // { name: 'The Jamsil OTF 3 Regular', origin: 'The Jamsil OTF 3 Regular' },
+  // { name: '휴먼범석체', origin: '휴먼범석체' }
 ];
 
 export const BIBLE_MESSAGE = [
