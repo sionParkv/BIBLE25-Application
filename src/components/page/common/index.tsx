@@ -33,9 +33,14 @@ export default function CommonScreen() {
 
   return (
     <>
-      <StatusBar barStyle="light-content" />
-      <Box safeAreaTop bg={color.status} />
-      {String(SUB_URL?.data).includes('search') && <HomeHeaderLayout />}
+      {String(SUB_URL?.data).includes('search') ? (
+        <HomeHeaderLayout />
+      ) : (
+        <>
+          <StatusBar barStyle="light-content" />
+          <Box safeAreaTop bg={color.status} />
+        </>
+      )}
       {WebView}
       <FooterLayout />
     </>
