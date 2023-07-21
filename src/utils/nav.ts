@@ -88,7 +88,7 @@ export const navigationData: navigationDataType = [
       },
       // NOTE:: 통톡
       {
-        name: '오늘의 말씀',
+        name: '톨레레게',
         svg: m_01_06,
         route: 'CommonScreen',
         sub: 'todaylist'

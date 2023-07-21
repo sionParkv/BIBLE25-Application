@@ -42,7 +42,7 @@ export default function FontSelectModal({ isOpen, onClose }: Props) {
   const handleClose = () => {
     if (mmkv) {
       const index = FONT_LIST.findIndex(
-        ({ name }) => name === JSON.parse(mmkv).name
+        ({ origin }) => origin === JSON.parse(mmkv).origin
       );
 
       setIndex(index);
@@ -57,7 +57,7 @@ export default function FontSelectModal({ isOpen, onClose }: Props) {
         <Modal.Header borderBottomWidth={1}>글꼴선택</Modal.Header>
 
         <Modal.Body>
-          {FONT_LIST.map(({ name }, f_index) => (
+          {FONT_LIST.map(({ name, origin }, f_index) => (
             <Box flexDir={'row'} marginBottom={3} key={name}>
               <EntypoIcon
                 name={'check'}

@@ -23,32 +23,31 @@ export const gSupportUrl = 'https://www.ihappynanum.com/Nanum/B/L7Y849VB0V';
 
 export const gFloating = [
   {
-    // text: '복사',
+    text: '복사',
     icon: require('../assets/img/copy.png'),
     name: '복사',
     color: 'rgba(42,193,188,0.8)'
   },
   {
-    // text: '공유',
+    text: '공유',
     icon: require('../assets/img/share2.png'),
     name: '공유',
     color: 'rgba(42,193,188,0.8)'
   },
-
   {
-    // text: '북마크',
+    text: '북마크',
     icon: require('../assets/img/bookmark.png'),
     name: '북마크',
     color: 'rgba(42,193,188,0.8)'
   },
   {
-    // text: '형광펜',
+    text: '형광펜',
     icon: require('../assets/img/lightpen.png'),
     name: '형광펜',
     color: 'rgba(42,193,188,0.8)'
   },
   {
-    // text: '말씀노트',
+    text: '말씀노트',
     icon: require('../assets/img/malsumnote.png'),
     name: '말씀노트',
     color: 'rgba(42,193,188,0.8)'
@@ -57,32 +56,32 @@ export const gFloating = [
 
 export const bFloating = [
   {
-    // text: '복사',
+    text: '복사',
     icon: require('../assets/img/copy.png'),
     name: '복사',
     color: 'rgba(100,100,100,0.6)'
   },
   {
-    // text: '공유',
+    text: '공유',
     icon: require('../assets/img/share2.png'),
     name: '공유',
     color: 'rgba(100,100,100,0.6)'
   },
 
   {
-    // text: '북마크',
+    text: '북마크',
     icon: require('../assets/img/bookmark.png'),
     name: '북마크',
     color: 'rgba(100,100,100,0.6)'
   },
   {
-    // text: '형광펜',
+    text: '형광펜',
     icon: require('../assets/img/lightpen.png'),
     name: '형광펜',
     color: 'rgba(100,100,100,0.6)'
   },
   {
-    // text: '말씀노트',
+    text: '말씀노트',
     icon: require('../assets/img/malsumnote.png'),
     name: '말씀노트',
     color: 'rgba(100,100,100,0.6)'
