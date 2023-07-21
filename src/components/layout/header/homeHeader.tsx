@@ -118,9 +118,12 @@ export default function HomeHeaderLayout() {
             height={'auto'}
             onPress={() => {
               navigation.navigate('WordScreen', {
-                data: { uri: 'https://bible25front.gyunju.co.kr/board?type=2', back: true }
+                data: {
+                  uri: 'https://bible25front.gyunju.co.kr/board?type=2',
+                  back: true
+                }
                 // navigation.navigate('CommonScreen', { data: `board?type=2` });
-              })
+              });
             }}
             paddingTop={1}
             size={8}
@@ -174,10 +177,7 @@ export default function HomeHeaderLayout() {
         style={{ backgroundColor: '#fff', width: '100%', paddingBottom: 10 }}
         paddingX={3}
       >
-        <SearchBar
-          placeholder="성경종합 검색. 검색어를 입력하세요."
-          onPress={onSearch}
-        />
+        <SearchBar placeholder="성경 단어 검색" onPress={onSearch} />
       </Box>
     </>
   );

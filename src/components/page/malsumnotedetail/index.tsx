@@ -79,9 +79,6 @@ export default function MalSumNoteDetailScreen() {
             </HStack>
           </VStack>
           <ScrollView bg={color.white}>
-            <Text fontSize={'16px'} margin={4} fontWeight={700}>
-              {data?.bible}( {data?.title} )
-            </Text>
             {data?.contents?.map(
               ({ content, jul }: { content: string; jul: number }) => (
                 <VStack marginBottom={2} key={content}>
@@ -101,6 +98,9 @@ export default function MalSumNoteDetailScreen() {
                 </VStack>
               )
             )}
+            <Text fontSize={'16px'} margin={4} fontWeight={700}>
+              {data?.bible}( {data?.title} )
+            </Text>
           </ScrollView>
           <Button
             w={'100%'}
