@@ -117,16 +117,14 @@ function BibleSubPage({ markData }: any) {
         return <></>;
       }
       return (
-        <>
-          <FontAwesomeIcon
-            size={20}
-            name="bookmark"
-            style={{
-              marginLeft: 5 /* position: 'absolute', bottom: 0, right: 20 */
-            }}
-            color={find?.color}
-          />
-        </>
+        <FontAwesomeIcon
+          size={20}
+          name="bookmark"
+          style={{
+            marginLeft: 10
+          }}
+          color={find?.color}
+        />
       );
     } else {
       return <></>;
@@ -238,7 +236,7 @@ const ListItem = ({
           // key={`biblekey_${item.jul}`}
           onPress={() => setActive((pre) => !pre)}
         >
-          <Highlighter
+          {/* <Highlighter
             highlightStyle={{ ...onTextBgStyles(item.jul) }}
             searchWords={[item.content]}
             textToHighlight={item.content}
@@ -249,8 +247,21 @@ const ListItem = ({
               fontSize: fontStyle?.size,
               fontFamily: fontStyle?.fontName
             }}
-          />
-          {components}
+          /> */}
+          {/* {components} */}
+          <Text
+            style={{
+              padding: 4,
+              marginRight: 2,
+              color: active ? '#B23C0A' : fontStyle.fontColor,
+              fontSize: fontStyle?.size,
+              fontFamily: fontStyle?.fontName,
+              ...onTextBgStyles(item.jul)
+            }}
+          >
+            {`${item.content.trim()} `}
+            {components}
+          </Text>
         </TouchableOpacity>
       </View>
     </>
