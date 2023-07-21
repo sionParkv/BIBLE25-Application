@@ -36,57 +36,26 @@ import { bFloating, gFloating } from '../../../constant/global';
 import { useIsFocused } from '@react-navigation/native';
 
 export default function BibleScreen() {
+  const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
+  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
+  const selectSql = `SELECT type, color, jul FROM 'bible_setting'
+  WHERE book = ${BOOK} and jang = ${JANG}`;
+  const bibleName = `${BibleStep?.[BOOK - 1]?.name} ${JANG}장` ?? '';
+
   const [menuIndex, setMenuIndex] = useState<number>(0);
-
-  const [vectorType, setVectorType] = useState<'형광펜' | '북마크'>('형광펜');
-  const { isOpen, onOpen, onClose } = useDisclose();
-
-  const mapState = (state: combineType) => ({
-    menuState: state.menu as menuStateType,
-    textState: state.bible as bibleTextType
-  });
+  const [sound, setSound] = useState(false);
 
   const isFocused = useIsFocused();
 
-  const { menuState, textState } = useSelector(mapState, shallowEqual);
-
-  const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
-  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
-
-  const { route } = useNativeNavigation();
+  const fetcher = async (url: string) => {
+    const data = await fetchSql(bibleSetting, url, []);
+    return data;
+  };
+  const { data: markData, mutate } = useSWR(selectSql, fetcher);
 
   const { Alert, onOpen: onWarringOpen } = useAlert({
     title: BIBLE_MESSAGE[0].kor
   });
-
-  const { vector } = menuState.option;
-
-  const [sound, setSound] = useState(false);
-
-  const bibleName = `${BibleStep?.[BOOK - 1]?.name} ${JANG}장` ?? '';
-
-  const dispatch = useDispatch();
-
-  const selectSql = `SELECT type, color, jul FROM 'bible_setting'
-  WHERE book = ${BOOK} and jang = ${JANG}`;
-
-  const fetcher = async (url: string) => {
-    const data = await fetchSql(bibleSetting, url, []);
-
-    return data;
-  };
-
-  const { data: markData, mutate } = useSWR(selectSql, fetcher);
-
-  useEffect(() => {
-    isFocused && setMenuIndex(0);
-
-    return () => {
-      if (isFocused) {
-        handleUpdateData();
-      }
-    };
-  }, [isFocused]);
 
   const handleUpdateData = useCallback(async () => {
     const data = await fetchSql(bibleSetting, selectSql, []);
@@ -99,62 +68,6 @@ export default function BibleScreen() {
       setMenuIndex(index);
     },
     [menuIndex]
-  );
-
-  const onVectorPress = useCallback(
-    (index: number) => {
-      switch (index) {
-        case 0:
-          const onShare = () => {
-            const copy = textState.value.map(
-              ({ content, jul }) => `${jul} ${content}`
-            );
-            Share.share({
-              message: `${copy}`
-            });
-            dispatch(bibleTextSlice.actions.reset());
-          };
-
-          isEmpty(textState.value) ? onWarringOpen() : onShare();
-          break;
-        case 1:
-          const onCopy = () => {
-            try {
-              const copy = textState.value.map(
-                ({ content, jul }) => `${jul} ${content}`
-              );
-              Clipboard.setString(`${copy}`);
-              Toast.show({
-                type: 'success',
-                text1: '복사했습니다.'
-              });
-              dispatch(bibleTextSlice.actions.reset());
-            } catch (error) {
-              Toast.show({
-                type: 'error',
-                text1: '실패했습니다.'
-              });
-              console.log(error);
-            }
-          };
-          isEmpty(textState.value) ? onWarringOpen() : onCopy();
-          break;
-        case 2:
-          setVectorType('북마크');
-          isEmpty(textState.value) ? onWarringOpen() : onOpen();
-          break;
-        case 3:
-          setVectorType('형광펜');
-          isEmpty(textState.value) ? onWarringOpen() : onOpen();
-          break;
-        case 4:
-          dispatch(menuSlice.actions.reset());
-          break;
-        default:
-          break;
-      }
-    },
-    [menuIndex, textState]
   );
 
   const MenusRenderIndex = useCallback(() => {
@@ -174,6 +87,16 @@ export default function BibleScreen() {
     }
   }, [menuIndex, BOOK, JANG]);
 
+  useEffect(() => {
+    isFocused && setMenuIndex(0);
+
+    return () => {
+      if (isFocused) {
+        handleUpdateData();
+      }
+    };
+  }, [isFocused]);
+
   return (
     <>
       {Alert}
@@ -187,9 +110,9 @@ export default function BibleScreen() {
       />
 
       <BibleList
-        vector={vector}
+        vector={false}
         menuIndex={menuIndex}
-        onPress={vector ? onVectorPress : onMenuPress}
+        onPress={onMenuPress}
       />
 
       {menuIndex === 0 ? (
