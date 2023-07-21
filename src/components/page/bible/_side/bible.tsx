@@ -1,6 +1,6 @@
-import { Text, View } from 'native-base';
+import { Box, Text, View } from 'native-base';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
-import { BibleNewDB, color, fetchSql } from '../../../../utils';
+import { BibleNewDB, color, fetchSql, opacity } from '../../../../utils';
 import { memo, useEffect, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import {
@@ -98,10 +98,18 @@ function BibleSubPage({ markData }: any) {
       const find = markData?.find(
         (data: any) => data.jul === jul && data.type === 2
       );
+      const hex = find?.color?.replace('#', '');
+
+      const r = parseInt(hex?.substring(0, 2), 16) ?? 0;
+      const g = parseInt(hex?.substring(2, 4), 16) ?? 0;
+      const b = parseInt(hex?.substring(4, 6), 16) ?? 0;
+
+      const rgbColor = `rgba(${r},${g},${b},0.4)`;
+
       if (!find) {
         return {};
       }
-      return { backgroundColor: find?.color };
+      return { backgroundColor: rgbColor };
     } else {
       return {};
     }
@@ -116,16 +124,7 @@ function BibleSubPage({ markData }: any) {
       if (!find) {
         return <></>;
       }
-      return (
-        <FontAwesomeIcon
-          size={20}
-          name="bookmark"
-          style={{
-            marginLeft: 10
-          }}
-          color={find?.color}
-        />
-      );
+      return <FontAwesomeIcon size={20} name="bookmark" color={find?.color} />;
     } else {
       return <></>;
     }
@@ -158,7 +157,7 @@ function BibleSubPage({ markData }: any) {
             onTextSelect={onTextSelect}
             onTextBgStyles={onTextBgStyles}
             changePage={{ BOOK, JANG }}
-            components={<RenderBookmarkIcon jul={item[0]?.jul} />}
+            components={<RenderBookmarkIcon jul={item[0].jul} />}
           />
         )}
         keyExtractor={(item, index) => item + index}
@@ -206,76 +205,74 @@ const ListItem = ({
   }, [active]);
   return (
     <>
-      {item.map((data, index) => (
-        <>
-          <View
-            style={{
-              display: 'flex',
-              flexDirection: 'row',
-              paddingHorizontal: 6,
-              paddingBottom: 10
-              // flexWrap: 'nowrap',
-              // width: '95%',
-              // justifyContent: 'center',
-            }}
-          >
-            <Text
-              style={{
-                color:
-                  fontStyle?.julColor === undefined
-                    ? color.bible
-                    : fontStyle?.julColor
-              }}
-              paddingLeft={2}
-              marginRight={1}
-              marginTop={0.5}
-              fontWeight={900}
-              fontSize={fontStyle?.size}
-              fontFamily={fontStyle?.fontName}
-            >
-              {index === 0 ? data.jul : '   '}
-            </Text>
+      <View
+        style={{
+          display: 'flex',
+          flexDirection: 'row',
+          paddingHorizontal: 6,
+          paddingBottom: 10
+          // flexWrap: 'nowrap',
+          // width: '95%',
+          // justifyContent: 'center',
+        }}
+      >
+        <Text
+          style={{
+            color:
+              fontStyle?.julColor === undefined
+                ? color.bible
+                : fontStyle?.julColor
+          }}
+          paddingLeft={2}
+          marginRight={1}
+          marginTop={0.5}
+          fontWeight={900}
+          fontSize={fontStyle?.size}
+          fontFamily={fontStyle?.fontName}
+        >
+          {item[0].jul}
+        </Text>
 
-            <TouchableOpacity
+        <TouchableOpacity
+          style={{
+            marginLeft: 2,
+            position: 'relative',
+            flexGrow: 1,
+            flexShrink: 1,
+            flexBasis: '0%'
+          }}
+          onPress={() => setActive((pre) => !pre)}
+        >
+          <Text
+          /*  style={{
+              padding: 4,
+              marginRight: 2,
+              color: active ? '#B23C0A' : fontStyle.fontColor,
+              fontSize: fontStyle?.size,
+              fontFamily: fontStyle?.fontName,
+              ...onTextBgStyles(item[0].jul)
+            }} */
+          >
+            <Highlighter
+              highlightStyle={{ ...onTextBgStyles(item[0].jul) }}
+              searchWords={item.map(({ content }) => content.trim())}
+              textToHighlight={`${item.map(
+                ({ content }) => ` \n ${content} `
+              )}`}
               style={{
-                marginLeft: 2,
-                position: 'relative',
-                flexGrow: 1,
-                flexShrink: 1,
-                flexBasis: '0%'
+                /*  padding: 5,
+                marginRight: 2, */
+                color: active ? '#B23C0A' : fontStyle.fontColor,
+                lineHeight: 28,
+                fontSize: fontStyle?.size,
+                fontFamily: fontStyle?.fontName
               }}
-              onPress={() => setActive((pre) => !pre)}
-            >
-              {/*  <Highlighter
-                highlightStyle={{ ...onTextBgStyles(data.jul) }}
-                searchWords={[data.content]}
-                textToHighlight={data.content}
-                style={{
-                  padding: 4,
-                  marginRight: 2,
-                  color: active ? '#776a65' : fontStyle.fontColor,
-                  fontSize: fontStyle?.size,
-                  fontFamily: fontStyle?.fontName
-                }}
-              />
-              {components} */}
-              <Text
-                style={{
-                  padding: 4,
-                  marginRight: 2,
-                  color: active ? '#B23C0A' : fontStyle.fontColor,
-                  fontSize: fontStyle?.size,
-                  fontFamily: fontStyle?.fontName,
-                  ...onTextBgStyles(data.jul)
-                }}
-              >
-                {`${data.content.trim()} `}
-                {components}
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </>
-      ))}
+            />
+            {components}
+          </Text>
+        </TouchableOpacity>
+      </View>
+
       {/*    <Text
           style={{
             color:

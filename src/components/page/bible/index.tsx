@@ -203,12 +203,17 @@ export default function BibleScreen() {
 }
 
 const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
-
   const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
 
-  const isFloating = useSelector((state: any) => state.bibleMenu.firstRead, (left, right) => left.firstRead !== right.firstRead);
-  const totaljul = useSelector((state: any) => state.bibleMenu.jul, (left, right) => left.jul !== right.jul);
-  const dispatch = useDispatch()
+  const isFloating = useSelector(
+    (state: any) => state.bibleMenu.firstRead,
+    (left, right) => left.firstRead !== right.firstRead
+  );
+  const totaljul = useSelector(
+    (state: any) => state.bibleMenu.jul,
+    (left, right) => left.jul !== right.jul
+  );
+  const dispatch = useDispatch();
 
   const [open, setOpen] = useState(0);
   const [mopen, msetOpen] = useState(false);
@@ -248,7 +253,11 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
           // tintColor={color.bible}
           // visible={false}
           showBackground={false}
-          color={fontStyle.julColor === color.bible ? 'rgba(42,193,188,0.6)' : 'rgba(100,100,100,0.6)'}
+          color={
+            fontStyle.julColor === color.bible
+              ? 'rgba(42,193,188,0.6)'
+              : 'rgba(100,100,100,0.6)'
+          }
           actions={fontStyle.julColor === color.bible ? gFloating : bFloating}
           onPressItem={(text) => {
             text === '말씀노트' && msetOpen(true);
