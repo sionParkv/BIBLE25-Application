@@ -131,6 +131,18 @@ function BibleSubPage({ markData }: any) {
     }
   };
 
+  function organizeData() {
+    const datas = [...new Set(data.map((data) => data.jul))];
+    const result = [];
+
+    for (const i of datas) {
+      const studentsWithGrade = data.filter((data) => data.jul === i);
+      result.push(studentsWithGrade);
+    }
+
+    return result;
+  }
+
   return (
     <>
       <ContainerFlatList
@@ -138,7 +150,7 @@ function BibleSubPage({ markData }: any) {
           backgroundColor: fontStyle?.backgroundColor,
           paddingHorizontal: 2
         }}
-        data={data}
+        data={organizeData()}
         renderItem={({ item }) => (
           <ListItem
             item={item}
@@ -146,7 +158,7 @@ function BibleSubPage({ markData }: any) {
             onTextSelect={onTextSelect}
             onTextBgStyles={onTextBgStyles}
             changePage={{ BOOK, JANG }}
-            components={<RenderBookmarkIcon jul={item.jul} />}
+            components={<RenderBookmarkIcon jul={item[0]?.jul} />}
           />
         )}
         keyExtractor={(item, index) => item + index}
@@ -168,7 +180,7 @@ const ListItem = ({
   changePage,
   components
 }: {
-  item: PropsType;
+  item: PropsType[];
   fontStyle: any;
   onTextSelect: any;
   onTextBgStyles: any;
@@ -187,27 +199,84 @@ const ListItem = ({
   }, [changePage.BOOK, changePage.JANG, reset]);
 
   useEffect(() => {
-    active && dispatch(bibleSelectSlice.actions.addJul([item.jul]));
-    !active && dispatch(bibleSelectSlice.actions.deleteJul(item.jul));
-
+    active && dispatch(bibleSelectSlice.actions.addJul([item[0].jul]));
+    !active && dispatch(bibleSelectSlice.actions.deleteJul(item[0].jul));
     // ! 교체
     // onTextSelect(item.jul, item.content)
   }, [active]);
-
   return (
     <>
-      <View
-        style={{
-          display: 'flex',
-          flexDirection: 'row',
-          paddingHorizontal: 6,
-          paddingBottom: 10
-          // flexWrap: 'nowrap',
-          // width: '95%',
-          // justifyContent: 'center',
-        }}
-      >
-        <Text
+      {item.map((data, index) => (
+        <>
+          <View
+            style={{
+              display: 'flex',
+              flexDirection: 'row',
+              paddingHorizontal: 6,
+              paddingBottom: 10
+              // flexWrap: 'nowrap',
+              // width: '95%',
+              // justifyContent: 'center',
+            }}
+          >
+            <Text
+              style={{
+                color:
+                  fontStyle?.julColor === undefined
+                    ? color.bible
+                    : fontStyle?.julColor
+              }}
+              paddingLeft={2}
+              marginRight={1}
+              marginTop={0.5}
+              fontWeight={900}
+              fontSize={fontStyle?.size}
+              fontFamily={fontStyle?.fontName}
+            >
+              {index === 0 ? data.jul : '   '}
+            </Text>
+
+            <TouchableOpacity
+              style={{
+                marginLeft: 2,
+                position: 'relative',
+                flexGrow: 1,
+                flexShrink: 1,
+                flexBasis: '0%'
+              }}
+              onPress={() => setActive((pre) => !pre)}
+            >
+              {/*  <Highlighter
+                highlightStyle={{ ...onTextBgStyles(data.jul) }}
+                searchWords={[data.content]}
+                textToHighlight={data.content}
+                style={{
+                  padding: 4,
+                  marginRight: 2,
+                  color: active ? '#776a65' : fontStyle.fontColor,
+                  fontSize: fontStyle?.size,
+                  fontFamily: fontStyle?.fontName
+                }}
+              />
+              {components} */}
+              <Text
+                style={{
+                  padding: 4,
+                  marginRight: 2,
+                  color: active ? '#B23C0A' : fontStyle.fontColor,
+                  fontSize: fontStyle?.size,
+                  fontFamily: fontStyle?.fontName,
+                  ...onTextBgStyles(data.jul)
+                }}
+              >
+                {`${data.content.trim()} `}
+                {components}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </>
+      ))}
+      {/*    <Text
           style={{
             color:
               fontStyle?.julColor === undefined
@@ -216,54 +285,13 @@ const ListItem = ({
           }}
           paddingLeft={2}
           marginRight={1}
-          // marginLeft={4}
           marginTop={0.5}
           fontWeight={900}
           fontSize={fontStyle?.size}
           fontFamily={fontStyle?.fontName}
         >
           {item.jul}
-        </Text>
-
-        <TouchableOpacity
-          style={{
-            marginLeft: 2,
-            position: 'relative',
-            flexGrow: 1,
-            flexShrink: 1,
-            flexBasis: '0%'
-          }}
-          // key={`biblekey_${item.jul}`}
-          onPress={() => setActive((pre) => !pre)}
-        >
-          {/* <Highlighter
-            highlightStyle={{ ...onTextBgStyles(item.jul) }}
-            searchWords={[item.content]}
-            textToHighlight={item.content}
-            style={{
-              padding: 4,
-              marginRight: 2,
-              color: active ? '#B23C0A' : fontStyle.fontColor,
-              fontSize: fontStyle?.size,
-              fontFamily: fontStyle?.fontName
-            }}
-          /> */}
-          {/* {components} */}
-          <Text
-            style={{
-              padding: 4,
-              marginRight: 2,
-              color: active ? '#B23C0A' : fontStyle.fontColor,
-              fontSize: fontStyle?.size,
-              fontFamily: fontStyle?.fontName,
-              ...onTextBgStyles(item.jul)
-            }}
-          >
-            {`${item.content.trim()} `}
-            {components}
-          </Text>
-        </TouchableOpacity>
-      </View>
+        </Text> */}
     </>
   );
 };
