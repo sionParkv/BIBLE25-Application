@@ -118,13 +118,14 @@ export default function BibleScreen() {
       {menuIndex === 0 ? (
         <>
           <BibleSubPage {...{ BOOK, JANG, markData }} />
-          {sound && <PlayFooterLayout onTrigger={handleUpdateData} />}
+          {!sound ? <FooterLayout /> : <PlayFooterLayout onTrigger={handleUpdateData} />}
         </>
       ) : (
-        <OtherPage uri={MenusRenderIndex()} />
+        <>
+          <OtherPage uri={MenusRenderIndex()} />
+          <FooterLayout />
+        </>
       )}
-
-      {!sound && <FooterLayout />}
       <FloatingActionContainer
         BOOK={BOOK}
         JANG={JANG}
