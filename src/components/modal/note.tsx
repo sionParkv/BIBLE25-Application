@@ -42,8 +42,8 @@ export const MalsumNoteModal = ({ open, close, BOOK, JANG }: any) => {
   useEffect(() => {
     Platform.OS == 'ios'
       ? StatusBarManager.getHeight((statusBarFrameData: any) => {
-          setStatusBarHeight(statusBarFrameData.height);
-        })
+        setStatusBarHeight(statusBarFrameData.height);
+      })
       : null;
   }, []);
 
@@ -84,7 +84,7 @@ export const MalsumNoteModal = ({ open, close, BOOK, JANG }: any) => {
   };
 
   return (
-    <Modal isOpen={open} onClose={close}>
+    <Modal isOpen={open === 3} onClose={close}>
       <KeyboardAvoidingView
         behavior="padding"
         keyboardVerticalOffset={statusBarHeight + 44}
@@ -171,8 +171,8 @@ function NoteModal({ pageName, verseName, textState, menuState }: Props) {
   useEffect(() => {
     Platform.OS == 'ios'
       ? StatusBarManager.getHeight((statusBarFrameData: any) => {
-          setStatusBarHeight(statusBarFrameData.height);
-        })
+        setStatusBarHeight(statusBarFrameData.height);
+      })
       : null;
   }, []);
 
@@ -194,11 +194,10 @@ function NoteModal({ pageName, verseName, textState, menuState }: Props) {
     try {
       const today = formatDate(new Date());
       bibleSetting.transaction((tx) => {
-        const sqlQuery = `INSERT INTO bible_setting ('book', 'jang', 'bible', 'title', 'content', 'datetime', 'type') VALUES (${BOOK}, ${JANG},'${
-          BibleStep[Number(BOOK) - 1].name
-        }', '${String(
-          textState.map(({ jul }: any) => jul)
-        )}','${text}','${today}', 3);`;
+        const sqlQuery = `INSERT INTO bible_setting ('book', 'jang', 'bible', 'title', 'content', 'datetime', 'type') VALUES (${BOOK}, ${JANG},'${BibleStep[Number(BOOK) - 1].name
+          }', '${String(
+            textState.map(({ jul }: any) => jul)
+          )}','${text}','${today}', 3);`;
 
         tx.executeSql(sqlQuery, []);
       });

@@ -40,22 +40,24 @@ interface PropsType {
 //   }
 // }
 
-function BibleConectionSubPage({ markData }: any) {
+function organizeData(res?: any) {
+  const result = [];
+
+  for (let i = 0; i < res.length; i++) {
+    const sameJul = res.filter((item: any) => item.jul === i + 1);
+    if (sameJul.length === 0) { continue; }
+    result.push(sameJul);
+  }
+  return result;
+}
+
+function BibleConectionSubPage({ markData, ...props }: any) {
+  const { BOOK, JANG } = props
   // !! 필 x
   const dispatch = useDispatch();
   const [data, setData] = useState<{ content: string; jul: number }[]>([]);
 
-  // const { route } = useNativeNavigation();
-
-  // ! 필없
-  const mapState = (state: combineType) => ({
-    textState: state.bible as bibleTextType
-  });
-  const { textState } = useSelector(mapState, shallowEqual);
-
   //! 필함
-  const BOOK = defaultStorage.getNumber('bible_book_connec') ?? 1;
-  const JANG = defaultStorage.getNumber('bible_jang_connec') ?? 1;
   const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
   const isFocused = useIsFocused();
 
@@ -70,27 +72,11 @@ function BibleConectionSubPage({ markData }: any) {
         .join(',')})  and jang =${JANG} order by jul ,sequence ASC`;
 
       fetchSql(BibleNewDB, dataSelectSql, []).then((res: any) => {
-        setData(res);
+        setData(organizeData(res));
       });
     }
-    return () => {};
+    return () => { };
   }, [BOOK, JANG, TrackPlayer, isFocused]);
-
-  // ! 필없
-  const onTextSelect = (jul: number, content: string) => {
-    dispatch(bibleTextSlice.actions.innerData({ jul, content }));
-  };
-  // const onTextStyles = (jul: number): any => {
-  //   const checked = textState.value.find((data: any) => data.jul === jul);
-  //   if (checked) {
-  //     return {
-  //       color: '#B23C0A'
-  //     };
-  //   }
-  //   return {
-  //     color: fontStyle?.fontColor
-  //   };
-  // };
 
   // ! 수정
   const onTextBgStyles = (jul: number): any => {
@@ -137,18 +123,6 @@ function BibleConectionSubPage({ markData }: any) {
     }
   };
 
-  function organizeData() {
-    const datas = [...new Set(data.map((data) => data.jul))];
-    const result = [];
-
-    for (const i of datas) {
-      const studentsWithGrade = data.filter((data) => data.jul === i);
-      result.push(studentsWithGrade);
-    }
-
-    return result;
-  }
-
   return (
     <>
       <ContainerFlatList
@@ -156,12 +130,12 @@ function BibleConectionSubPage({ markData }: any) {
           backgroundColor: fontStyle?.backgroundColor,
           paddingHorizontal: 2
         }}
-        data={organizeData()}
+        data={data}
         renderItem={({ item }) => (
           <ListItem
             item={item}
             fontStyle={fontStyle}
-            onTextSelect={onTextSelect}
+            // onTextSelect={onTextSelect}
             onTextBgStyles={onTextBgStyles}
             changePage={{ BOOK, JANG }}
             components={<RenderBookmarkIcon jul={item[0].jul} />}
@@ -181,14 +155,12 @@ export default memo(BibleConectionSubPage);
 const ListItem = ({
   item,
   fontStyle,
-  onTextSelect,
   onTextBgStyles,
   changePage,
   components
 }: {
   item: PropsType[];
   fontStyle: any;
-  onTextSelect: any;
   onTextBgStyles: any;
   changePage: any;
   components: any;
@@ -255,8 +227,8 @@ const ListItem = ({
               highlightStyle={{ ...onTextBgStyles(item[0].jul) }}
               searchWords={item.map(({ content }) => content.trim())}
               textToHighlight={`${item.map(
-                ({ content }) => ` \n ${content} `
-              )}`}
+                ({ content }, d) => d === 0 ? content : `\n${content}`
+              ).join('')}`}
               style={{
                 /*  padding: 5,
                 marginRight: 2, */

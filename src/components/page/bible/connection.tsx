@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import BibleConectionSubPage from './_side/bible_conec';
 import { useDispatch, useSelector, shallowEqual } from 'react-redux';
 import PlayFooterLayout from '../../layout/footer/playFooter';
-import { bibleTextSlice, menuSlice } from '../../../provider/redux/slice';
+import { bibleSelectSlice, bibleTextSlice, menuSlice } from '../../../provider/redux/slice';
 import NoteModal, { MalsumNoteModal } from '../../modal/note';
 import { BibleStep } from '../../../utils/define';
 import { useNativeNavigation } from '../../../hooks';
@@ -190,13 +190,14 @@ export default function BibleConectionScreen() {
       {menuIndex === 0 ? (
         <>
           <BibleConectionSubPage {...{ BOOK, JANG, markData }} />
-          {sound && <PlayFooterLayout onTrigger={handleUpdateData} />}
+          {!sound ? <FooterLayout /> : <PlayFooterLayout onTrigger={handleUpdateData} />}
         </>
       ) : (
-        <OtherPage uri={MenusRenderIndex()} />
+        <>
+          <OtherPage uri={MenusRenderIndex()} />
+          <FooterLayout />
+        </>
       )}
-
-      {!sound && <FooterLayout />}
       <FloatingActionContainer
         BOOK={BOOK}
         JANG={JANG}
@@ -207,6 +208,9 @@ export default function BibleConectionScreen() {
 }
 
 const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
+  const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
+  const dispatch = useDispatch();
+  const [open, setOpen] = useState(0);
   const isFloating = useSelector(
     (state: any) => state.bibleMenu.firstRead,
     (left, right) => left.firstRead !== right.firstRead
@@ -215,14 +219,12 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
     (state: any) => state.bibleMenu.jul,
     (left, right) => left.jul !== right.jul
   );
-  const [open, setOpen] = useState(0);
-  const [mopen, msetOpen] = useState(false);
 
   return (
     <>
       <MalsumNoteModal
-        open={mopen}
-        close={() => msetOpen(false)}
+        open={open}
+        close={() => setOpen(0)}
         BOOK={BOOK}
         JANG={JANG}
       />
@@ -246,30 +248,18 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
         <FloatingAction
           position="right"
           distanceToEdge={{ vertical: 80, horizontal: 30 }}
-          // shadow={{
-          //   shadowOpacity: 9.1,
-          //   shadowOffset: { width: 9, height: 5 },
-          //   shadowColor: '#000000',
-          //   shadowRadius: 9
-          // }}
-          // actionsPaddingTopBottom={}
-          //tintColor={color.bible}
-
-          // visible={false}
           showBackground={false}
-          color={'rgba(42,193,188,0.6)'}
+          color={
+            fontStyle.julColor === color.bible
+              ? 'rgba(42,193,188,0.6)'
+              : 'rgba(100,100,100,0.6)'
+          }
           actions={gFloating}
           onPressItem={(text) => {
-            text === '말씀노트' && msetOpen(true);
+            text === '말씀노트' && setOpen(3);
             text === '북마크' && setOpen(1);
             text === '형광펜' && setOpen(2);
-            usebibleFloating(
-              text as string,
-              BOOK,
-              JANG,
-              totaljul,
-              handleUpdateData
-            );
+            usebibleFloating(text as string, BOOK, JANG, totaljul, dispatch);
           }}
         />
       )}
@@ -282,15 +272,15 @@ const usebibleFloating = (
   book: any,
   jang: any,
   totaljul: any,
-  handleUpdateData: any
+  dispatch: any
 ) => {
   switch (text) {
     case '복사':
       onCopy(getBibleSettingData(book, jang, totaljul));
-      break;
+      return dispatch(bibleSelectSlice.actions.reset());
     case '공유':
       onShare(getBibleSettingData(book, jang, totaljul));
-      break;
+      return dispatch(bibleSelectSlice.actions.reset());
     default:
       break;
   }
