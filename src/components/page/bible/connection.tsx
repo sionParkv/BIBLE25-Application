@@ -1,24 +1,19 @@
-import { useDisclose } from 'native-base';
 import FooterLayout from '../../layout/footer/footer';
 import { useCallback, useEffect, useState } from 'react';
 import BibleConectionSubPage from './_side/bible_conec';
-import { useDispatch, useSelector, shallowEqual } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import PlayFooterLayout from '../../layout/footer/playFooter';
-import { bibleSelectSlice, bibleTextSlice, menuSlice } from '../../../provider/redux/slice';
-import NoteModal, { MalsumNoteModal } from '../../modal/note';
+import { bibleSelectSlice } from '../../../provider/redux/slice';
+import { MalsumNoteModal } from '../../modal/note';
 import { BibleStep } from '../../../utils/define';
 import { useNativeNavigation } from '../../../hooks';
 import {
-  bibleSetting,
-  BIBLE_MESSAGE,
-  color,
+  bibleSetting, color,
   fetchSql,
   BibleNewDB
 } from '../../../utils';
-import useAlert from '../../../hooks/modal/useAlert';
-import { isEmpty } from 'lodash';
 import SectionBibleHeaderLayout from '../../layout/header/sectionBibleHeader';
-import { Share, StyleSheet, View } from 'react-native';
+import { Share } from 'react-native';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import BookMarkModal from '../../modal/bookMarkModal';
@@ -31,37 +26,18 @@ import { FloatingAction } from 'react-native-floating-action';
 import { gFloating } from '../../../constant/global';
 
 export default function BibleConectionScreen() {
+  const BOOK = useSelector((state: any) => state.bibleMenu.book, (left, right) => left.book !== right.book);
+  const JANG = useSelector((state: any) => state.bibleMenu.jang, (left, right) => left.jang !== right.jang);
+
+  const bibleName = `${BibleStep?.[BOOK - 1]?.name} ${JANG}장` ?? '';
+  const selectSql = `SELECT type, color, jul FROM 'bible_setting'
+  WHERE book = ${BOOK} and jang = ${JANG}`;
+
   const [menuIndex, setMenuIndex] = useState<number>(0);
-
-  const [vectorType, setVectorType] = useState<'형광펜' | '북마크'>('형광펜');
-  const { isOpen, onOpen, onClose } = useDisclose();
-
-  const mapState = (state: combineType) => ({
-    menuState: state.menu as menuStateType,
-    textState: state.bible as bibleTextType
-  });
-
-  const { menuState, textState } = useSelector(mapState, shallowEqual);
-
-  const BOOK = defaultStorage.getNumber('bible_book_connec') ?? 1;
-  const JANG = defaultStorage.getNumber('bible_jang_connec') ?? 1;
 
   const { route } = useNativeNavigation();
 
-  const { Alert, onOpen: onWarringOpen } = useAlert({
-    title: BIBLE_MESSAGE[0].kor
-  });
-
-  const { vector } = menuState.option;
-
   const [sound, setSound] = useState(false);
-
-  const bibleName = `${BibleStep?.[BOOK - 1]?.name} ${JANG}장` ?? '';
-
-  const dispatch = useDispatch();
-
-  const selectSql = `SELECT type, color, jul FROM 'bible_setting'
-  WHERE book = ${BOOK} and jang = ${JANG}`;
 
   const fetcher = async (url: string) => {
     const data = await fetchSql(bibleSetting, url, []);
@@ -88,62 +64,6 @@ export default function BibleConectionScreen() {
     [menuIndex]
   );
 
-  const onVectorPress = useCallback(
-    (index: number) => {
-      switch (index) {
-        case 0:
-          const onShare = () => {
-            const copy = textState.value.map(
-              ({ content, jul }) => `${jul} ${content}`
-            );
-            Share.share({
-              message: `${copy}`
-            });
-            dispatch(bibleTextSlice.actions.reset());
-          };
-
-          isEmpty(textState.value) ? onWarringOpen() : onShare();
-          break;
-        case 1:
-          const onCopy = () => {
-            try {
-              const copy = textState.value.map(
-                ({ content, jul }) => `${jul} ${content}`
-              );
-              Clipboard.setString(`${copy}`);
-              Toast.show({
-                type: 'success',
-                text1: '복사했습니다.'
-              });
-              dispatch(bibleTextSlice.actions.reset());
-            } catch (error) {
-              Toast.show({
-                type: 'error',
-                text1: '실패했습니다.'
-              });
-              console.log(error);
-            }
-          };
-          isEmpty(textState.value) ? onWarringOpen() : onCopy();
-          break;
-        case 2:
-          setVectorType('북마크');
-          isEmpty(textState.value) ? onWarringOpen() : onOpen();
-          break;
-        case 3:
-          setVectorType('형광펜');
-          isEmpty(textState.value) ? onWarringOpen() : onOpen();
-          break;
-        case 4:
-          dispatch(menuSlice.actions.reset());
-          break;
-        default:
-          break;
-      }
-    },
-    [menuIndex, textState]
-  );
-
   const MenusRenderIndex = useCallback(() => {
     switch (menuIndex) {
       case 1:
@@ -160,10 +80,9 @@ export default function BibleConectionScreen() {
         return '';
     }
   }, [menuIndex, BOOK, JANG]);
-  /* 어제 작업  */
+
   return (
     <>
-      {Alert}
       <SectionBibleHeaderLayout
         {...{
           open: sound,
@@ -172,19 +91,11 @@ export default function BibleConectionScreen() {
           darkmode: false
         }}
       />
-      {/* <NoteModal
-        {...{
-          pageName: '말씀 노트',
-          menuState,
-          textState,
-          verseName: bibleName
-        }}
-      /> */}
 
       <BibleList
-        vector={vector}
+        vector={false}
         menuIndex={menuIndex}
-        onPress={vector ? onVectorPress : onMenuPress}
+        onPress={onMenuPress}
       />
 
       {menuIndex === 0 ? (
@@ -256,10 +167,7 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
           }
           actions={gFloating}
           onPressItem={(text) => {
-            text === '말씀노트' && setOpen(3);
-            text === '북마크' && setOpen(1);
-            text === '형광펜' && setOpen(2);
-            usebibleFloating(text as string, BOOK, JANG, totaljul, dispatch);
+            usebibleFloating(text as string, BOOK, JANG, totaljul, dispatch, setOpen);
           }}
         />
       )}
@@ -272,7 +180,8 @@ const usebibleFloating = (
   book: any,
   jang: any,
   totaljul: any,
-  dispatch: any
+  dispatch: any,
+  setOpen: any
 ) => {
   switch (text) {
     case '복사':
@@ -281,6 +190,12 @@ const usebibleFloating = (
     case '공유':
       onShare(getBibleSettingData(book, jang, totaljul));
       return dispatch(bibleSelectSlice.actions.reset());
+    case '북마크':
+      return setOpen(1);
+    case '형광펜':
+      return setOpen(2);
+    case '말씀노트':
+      return setOpen(3);
     default:
       break;
   }
