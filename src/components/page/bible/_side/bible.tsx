@@ -1,20 +1,17 @@
-import { Box, Text, View } from 'native-base';
-import { shallowEqual, useDispatch, useSelector } from 'react-redux';
-import { BibleNewDB, color, fetchSql, opacity } from '../../../../utils';
+import { Text, View } from 'native-base';
+import { useDispatch, useSelector } from 'react-redux';
+import { BibleNewDB, color, fetchSql } from '../../../../utils';
 import { memo, useEffect, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import {
-  bibleSelectSlice,
-  bibleTextSlice
+  bibleSelectSlice
 } from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 import ContainerFlatList from '../../../section/containerFlatList';
 import Highlighter from 'react-native-highlight-words';
 import { defaultStorage } from '../../../../utils/mmkv';
 import { useIsFocused } from '@react-navigation/native';
-import FloatingButton from '../../../section/floating';
 import TrackPlayer from 'react-native-track-player';
-import { useNativeNavigation } from '../../../../hooks';
 /**
  *
  * @link 성경 화면
@@ -24,21 +21,6 @@ interface PropsType {
   jul: number;
   content: string;
 }
-
-//const sqlQuery = `SELECT jul,  FROM bible_1 WHERE jang = ${jang} jul in (1, 2) order by jul ;  //북장에서 북마크 형광펜 둘다 가져오기
-//const sqlQuery = `SELECT jul, title, color, bible FROM bible_setting WHERE type in (1, 2) and book =${book} and jang = ${jang};`;  //북장에서 북마크 형광펜 둘다 가져오기
-// const getBibleSettingData = ({ book, jang, type }: { book: number, jang: number, type: number }) => {
-//   const sqlQuery = `SELECT jul, bjible, title, color, datetime FROM bible_setting WHERE type = ${type} and book =${book} and jang = ${jang};`;  // 북장에서 타입에 따른 데이터만 가져오기
-
-//   try {
-//     fetchSql(bibleSetting, sqlQuery, [], 0).then(async (res) => {
-//       const { jul, bible, title, color, datetime } = res;
-
-//     })
-//   } catch (err) {
-//     console.log(err);
-//   }
-// }
 
 function organizeData(res?: any) {
   const result = [];
@@ -54,10 +36,10 @@ function organizeData(res?: any) {
 function BibleSubPage({ markData, ...props }: any) {
 
   const { BOOK, JANG } = props
+
   const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
 
   const [data, setData] = useState<{ content: string; jul: number }[]>([]);
-
 
   //! 필함
   const isFocused = useIsFocused();
@@ -118,7 +100,7 @@ function BibleSubPage({ markData, ...props }: any) {
           size={20}
           name="bookmark"
           color={find?.color}
-          style={{ lineHeight: -10 }}
+          style={{ lineHeight: -10, marginLeft: 10, backgroundColor: 'red' }}
         />
       );
     } else {
@@ -198,7 +180,6 @@ const ListItem = ({
               fontStyle?.julColor === undefined
                 ? color.bible
                 : fontStyle?.julColor,
-            // backgroundColor: 'red',
           }}
           paddingLeft={2}
           marginRight={1}
@@ -220,18 +201,18 @@ const ListItem = ({
           }}
           onPress={() => setActive((pre) => !pre)}
         >
-          <Text>
+          <Text
+            marginTop={`${fontStyle?.size / 3}px`}
+          >
             <Highlighter
-              highlightStyle={{ ...onTextBgStyles(item[0].jul) }}
+              highlightStyle={onTextBgStyles(item[0].jul)}
               searchWords={item.map(({ content }) => content.trim())}
               textToHighlight={`${item.map(
                 ({ content }, d) => d === 0 ? content : `\n${content}`
               ).join('')}`}
               style={{
-                /*  padding: 5,
-                marginRight: 2, */
                 color: active ? '#B23C0A' : fontStyle.fontColor,
-                lineHeight: 28,
+                lineHeight: fontStyle?.size * 1.5,
                 fontSize: fontStyle?.size,
                 fontFamily: fontStyle?.fontName
               }}
@@ -240,23 +221,6 @@ const ListItem = ({
           </Text>
         </TouchableOpacity>
       </View>
-
-      {/*    <Text
-          style={{
-            color:
-              fontStyle?.julColor === undefined
-                ? color.bible
-                : fontStyle?.julColor
-          }}
-          paddingLeft={2}
-          marginRight={1}
-          marginTop={0.5}
-          fontWeight={900}
-          fontSize={fontStyle?.size}
-          fontFamily={fontStyle?.fontName}
-        >
-          {item.jul}
-        </Text> */}
     </>
   );
 };

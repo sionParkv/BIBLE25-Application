@@ -11,7 +11,9 @@ import SoundOff from '../../../assets/svg/SoundOff.svg';
 import SettingOff from '../../../assets/svg/SettingOff.svg';
 
 import { WithLocalSvg } from 'react-native-svg';
-import { background } from 'native-base/lib/typescript/theme/styled-system';
+import { useDispatch } from 'react-redux';
+import { bibleSelectSlice } from '../../../provider/redux/slice';
+import { defaultStorage } from '../../../utils/mmkv';
 
 interface Props {
   name: string;
@@ -19,6 +21,12 @@ interface Props {
 }
 
 function SectionBibleHeaderLayout({ name, darkmode, ...props }: any) {
+  const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
+  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
+  const dispatch = useDispatch()
+
+  dispatch(bibleSelectSlice.actions.changePage({ book: BOOK, jang: JANG }))
+
   const { color } = useBaseStyle();
 
   const { navigation } = useNativeNavigation();
@@ -56,11 +64,11 @@ function SectionBibleHeaderLayout({ name, darkmode, ...props }: any) {
                 name="arrow-back-ios"
                 color="black"
                 size={24}
-                // style={
-                //   {
-                //     // paddingLeft: 6
-                //   }
-                // }
+              // style={
+              //   {
+              //     // paddingLeft: 6
+              //   }
+              // }
               />
             }
             onPress={() => onGoBack()}
