@@ -72,6 +72,7 @@ export default function PageBar() {
         String(new Date())
       ]);
     setRead(!read);
+    onPressNext(JANG)
   };
 
   const onPressforward = async (jang: number) => {

@@ -41,7 +41,6 @@ function BibleSubPage({ markData, ...props }: any) {
 
   const [data, setData] = useState<{ content: string; jul: number }[]>([]);
 
-  //! 필함
   const isFocused = useIsFocused();
 
   useEffect(() => {

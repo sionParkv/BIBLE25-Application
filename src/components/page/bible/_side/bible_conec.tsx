@@ -53,8 +53,7 @@ function organizeData(res?: any) {
 
 function BibleConectionSubPage({ markData, ...props }: any) {
   const { BOOK, JANG } = props
-  // !! 필 x
-  const dispatch = useDispatch();
+
   const [data, setData] = useState<{ content: string; jul: number }[]>([]);
 
   //! 필함
@@ -135,7 +134,6 @@ function BibleConectionSubPage({ markData, ...props }: any) {
           <ListItem
             item={item}
             fontStyle={fontStyle}
-            // onTextSelect={onTextSelect}
             onTextBgStyles={onTextBgStyles}
             changePage={{ BOOK, JANG }}
             components={<RenderBookmarkIcon jul={item[0].jul} />}
@@ -190,9 +188,6 @@ const ListItem = ({
           flexDirection: 'row',
           paddingHorizontal: 6,
           paddingBottom: 10
-          // flexWrap: 'nowrap',
-          // width: '95%',
-          // justifyContent: 'center',
         }}
       >
         <Text
@@ -222,7 +217,7 @@ const ListItem = ({
           }}
           onPress={() => setActive((pre) => !pre)}
         >
-          <Text>
+          <Text marginTop={`${fontStyle?.size / 3}px`}>
             <Highlighter
               highlightStyle={{ ...onTextBgStyles(item[0].jul) }}
               searchWords={item.map(({ content }) => content.trim())}
@@ -230,10 +225,8 @@ const ListItem = ({
                 ({ content }, d) => d === 0 ? content : `\n${content}`
               ).join('')}`}
               style={{
-                /*  padding: 5,
-                marginRight: 2, */
                 color: active ? '#B23C0A' : fontStyle.fontColor,
-                lineHeight: 28,
+                lineHeight: fontStyle?.size * 1.5,
                 fontSize: fontStyle?.size,
                 fontFamily: fontStyle?.fontName
               }}
