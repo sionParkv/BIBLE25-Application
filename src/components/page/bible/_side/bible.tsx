@@ -100,7 +100,7 @@ function BibleSubPage({ markData, ...props }: any) {
           size={20}
           name="bookmark"
           color={find?.color}
-          style={{ lineHeight: -10, marginLeft: 10, backgroundColor: 'red' }}
+          style={{ lineHeight: -10 }}
         />
       );
     } else {

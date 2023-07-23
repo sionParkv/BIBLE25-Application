@@ -182,14 +182,7 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
               : 'rgba(100,100,100,0.6)'
           }
           actions={fontStyle.julColor === color.bible ? gFloating : bFloating}
-          onPressItem={(text) => {
-            text === '북마크' && setOpen(1);
-            text === '형광펜' && setOpen(2);
-            text === '말씀노트' && setOpen(3);
-            usebibleFloating(text as string, BOOK, JANG, totaljul, dispatch);
-
-            console.log(`selected button: ${text}`);
-          }}
+          onPressItem={(text) => usebibleFloating(text as string, BOOK, JANG, totaljul, dispatch, setOpen)}
         />
       )}
     </>
@@ -201,7 +194,8 @@ const usebibleFloating = (
   book: any,
   jang: any,
   totaljul: any,
-  dispatch: any
+  dispatch: any,
+  setOpen: any
 ) => {
   switch (text) {
     case '복사':
@@ -211,11 +205,11 @@ const usebibleFloating = (
       onShare(getBibleSettingData(book, jang, totaljul));
       return dispatch(bibleSelectSlice.actions.reset());
     case '북마크':
-      break;
+      return setOpen(1);
     case '형광펜':
-      break;
+      return setOpen(2);
     case '말씀노트':
-      break;
+      return setOpen(3);
     default:
       break;
   }

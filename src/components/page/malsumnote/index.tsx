@@ -94,7 +94,7 @@ export default function MalSumNoteScreen() {
         {data.map(({ title, bible, content, book, jang, datetime }, index) => (
           <VStack
             minH={'100px'}
-            maxH={'100px'}
+            maxH={'200px'}
             w={'100%'}
             borderBottomColor={color.status}
             borderBottomWidth={1}
@@ -117,6 +117,7 @@ export default function MalSumNoteScreen() {
                       margin={1}
                       fontWeight={200}
                       color={'#464646'}
+                      maxH={'100px'}
                     >
                       {content}
                     </Text>
@@ -159,3 +160,9 @@ export default function MalSumNoteScreen() {
     </>
   );
 }
+
+const sliceText = (text: string, maxLeng: number) => {
+
+  const new_txt = text.length > maxLeng ? `${text.substr(0, maxLeng + 1)}...` : text;
+  return new_txt;
+};
