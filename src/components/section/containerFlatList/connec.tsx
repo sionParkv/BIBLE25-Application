@@ -10,10 +10,8 @@ import {
   ViewStyle
 } from 'react-native';
 import { useSelector } from 'react-redux';
-import PageBar from '../pagebar';
 import { defaultStorage } from '../../../utils/mmkv';
 
-import { useBaseStyle } from '../../../hooks';
 import ConectionPageBar from '../pagebar/connec';
 
 interface Props extends FlatListProps<any> {

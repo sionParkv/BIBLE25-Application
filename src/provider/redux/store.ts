@@ -5,7 +5,8 @@ import {
   fontSlice,
   menuSlice,
   linkSlice,
-  bibleSelectSlice
+  bibleSelectSlice,
+  illdocSelectSlice
 } from './slice';
 
 const rootReducer = combineReducers({
@@ -14,7 +15,8 @@ const rootReducer = combineReducers({
   advert: advertSlice.reducer,
   biblefont: fontSlice.reducer,
   link: linkSlice.reducer,
-  bibleMenu: bibleSelectSlice.reducer
+  bibleMenu: bibleSelectSlice.reducer,
+  illDoc: illdocSelectSlice.reducer
 });
 
 export const store = configureStore({

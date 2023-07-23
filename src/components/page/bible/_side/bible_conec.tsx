@@ -1,20 +1,17 @@
-import { Box, Text, View } from 'native-base';
-import { shallowEqual, useDispatch, useSelector } from 'react-redux';
-import { BibleNewDB, color, fetchSql, opacity } from '../../../../utils';
+import { Text, View } from 'native-base';
+import { useDispatch, useSelector } from 'react-redux';
+import { BibleNewDB, color, fetchSql } from '../../../../utils';
 import { memo, useEffect, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import {
-  bibleSelectSlice,
-  bibleTextSlice
+  bibleSelectSlice
 } from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
-import ContainerFlatList from '../../../section/containerFlatList';
 import Highlighter from 'react-native-highlight-words';
 import { defaultStorage } from '../../../../utils/mmkv';
 import { useIsFocused } from '@react-navigation/native';
-import FloatingButton from '../../../section/floating';
 import TrackPlayer from 'react-native-track-player';
-import { useNativeNavigation } from '../../../../hooks';
+import ConectionContainerFlatList from '../../../section/containerFlatList/connec';
 /**
  *
  * @link 성경 화면
@@ -124,7 +121,7 @@ function BibleConectionSubPage({ markData, ...props }: any) {
 
   return (
     <>
-      <ContainerFlatList
+      <ConectionContainerFlatList
         style={{
           backgroundColor: fontStyle?.backgroundColor,
           paddingHorizontal: 2

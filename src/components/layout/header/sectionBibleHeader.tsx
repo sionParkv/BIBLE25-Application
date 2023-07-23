@@ -12,7 +12,7 @@ import SettingOff from '../../../assets/svg/SettingOff.svg';
 
 import { WithLocalSvg } from 'react-native-svg';
 import { useDispatch } from 'react-redux';
-import { bibleSelectSlice } from '../../../provider/redux/slice';
+import { bibleSelectSlice, illdocSelectSlice } from '../../../provider/redux/slice';
 import { defaultStorage } from '../../../utils/mmkv';
 
 interface Props {
@@ -21,10 +21,14 @@ interface Props {
 }
 
 function SectionBibleHeaderLayout({ name, darkmode, ...props }: any) {
-  const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
-  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
   const dispatch = useDispatch()
 
+  const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
+  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
+  const illBook = defaultStorage.getNumber('bible_book_connec') ?? 1;
+  const illJang = defaultStorage.getNumber('bible_jang_connec') ?? 1;
+
+  dispatch(illdocSelectSlice.actions.changePage({ book: illBook, jang: illJang }))
   dispatch(bibleSelectSlice.actions.changePage({ book: BOOK, jang: JANG }))
 
   const { color } = useBaseStyle();
