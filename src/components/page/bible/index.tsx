@@ -33,7 +33,8 @@ import { useIsFocused } from '@react-navigation/native';
 export default function BibleScreen() {
   // const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
   // const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
-  const { book: BOOK, jang: JANG } = useSelector((state: any) => state.bibleMenu, (left, right) => left.bibleMenu !== right.bibleMenu)
+  const BOOK = useSelector((state: any) => state.bibleMenu.book, (left, right) => left.book !== right.book);
+  const JANG = useSelector((state: any) => state.bibleMenu.jang, (left, right) => left.jang !== right.jang);
   const selectSql = `SELECT type, color, jul FROM 'bible_setting'
   WHERE book = ${BOOK} and jang = ${JANG}`;
   const bibleName = `${BibleStep?.[BOOK - 1]?.name} ${JANG}장` ?? '';
