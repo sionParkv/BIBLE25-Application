@@ -31,8 +31,9 @@ import { bFloating, gFloating } from '../../../constant/global';
 import { useIsFocused } from '@react-navigation/native';
 
 export default function BibleScreen() {
-  const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
-  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
+  // const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
+  // const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
+  const { book: BOOK, jang: JANG } = useSelector((state: any) => state.bibleMenu, (left, right) => left.bibleMenu !== right.bibleMenu)
   const selectSql = `SELECT type, color, jul FROM 'bible_setting'
   WHERE book = ${BOOK} and jang = ${JANG}`;
   const bibleName = `${BibleStep?.[BOOK - 1]?.name} ${JANG}장` ?? '';
@@ -47,10 +48,6 @@ export default function BibleScreen() {
     return data;
   };
   const { data: markData, mutate } = useSWR(selectSql, fetcher);
-
-  const { Alert, onOpen: onWarringOpen } = useAlert({
-    title: BIBLE_MESSAGE[0].kor
-  });
 
   const handleUpdateData = useCallback(async () => {
     const data = await fetchSql(bibleSetting, selectSql, []);
@@ -94,7 +91,6 @@ export default function BibleScreen() {
 
   return (
     <>
-      {Alert}
       <SectionBibleHeaderLayout
         {...{
           open: sound,

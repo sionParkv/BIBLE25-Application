@@ -3,6 +3,7 @@ import { runOnJS } from 'react-native-reanimated';
 import { gFontFamily, gFontTitle } from '../../constant/global';
 import { bibleSetting, fetchSql, formatDate } from '../../utils';
 import { BibleStep } from '../../utils/define';
+import { MMKV } from 'react-native-mmkv';
 
 type StateType = {
   jul: Array<number>;
@@ -53,12 +54,19 @@ export const bibleSelectSlice = createSlice({
       state.jul = state.jul.filter((item) => item !== action.payload);
       state.jul.length === 0 && (state.firstRead = false);
     },
+
+    changePage(state: StateType, action) {
+      state.book = action.payload.book
+      state.jang = action.payload.jang
+    },
+
     reset: (state: StateType) => {
       state.book = 1;
       state.jang = 1;
       state.jul = [];
       state.reset = !state.reset;
     },
+
     resetAction: (state: StateType) => {
       state.jul = [];
     },

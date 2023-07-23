@@ -54,6 +54,7 @@ function organizeData(res?: any) {
 function BibleSubPage({ markData, ...props }: any) {
 
   const { BOOK, JANG } = props
+
   const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
 
   const [data, setData] = useState<{ content: string; jul: number }[]>([]);
@@ -220,7 +221,9 @@ const ListItem = ({
           }}
           onPress={() => setActive((pre) => !pre)}
         >
-          <Text>
+          <Text
+            marginTop={`${fontStyle?.size / 3}px`}
+          >
             <Highlighter
               highlightStyle={{ ...onTextBgStyles(item[0].jul) }}
               searchWords={item.map(({ content }) => content.trim())}
@@ -231,7 +234,7 @@ const ListItem = ({
                 /*  padding: 5,
                 marginRight: 2, */
                 color: active ? '#B23C0A' : fontStyle.fontColor,
-                lineHeight: 28,
+                lineHeight: fontStyle?.size * 1.5,
                 fontSize: fontStyle?.size,
                 fontFamily: fontStyle?.fontName
               }}
