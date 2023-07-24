@@ -119,7 +119,7 @@ export default function PageBar() {
     >
       <IconButton
         onPress={() => onPressforward(JANG)}
-        icon={<AntDesignIcon name="caretleft" size={20} color={color.black} />}
+        icon={<AntDesignIcon name="caretleft" size={20} color={color.bible} />}
       />
       {route.params?.show && (
         <Button
@@ -142,7 +142,7 @@ export default function PageBar() {
 
       <IconButton
         onPress={() => onPressNext(JANG)}
-        icon={<AntDesignIcon name="caretright" size={20} color={color.black} />}
+        icon={<AntDesignIcon name="caretright" size={20} color={color.bible} />}
       />
     </HStack>
   );

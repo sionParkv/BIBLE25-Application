@@ -12,8 +12,8 @@ import {
   fetchSql,
   BibleNewDB
 } from '../../../utils';
-import SectionBibleHeaderLayout from '../../layout/header/sectionBibleHeader';
-import { Share } from 'react-native';
+import IllDocBibleHeaderLayout from '../../layout/header/illDocBibleHeader';
+import { Platform, Share } from 'react-native';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import BookMarkModal from '../../modal/bookMarkModal';
@@ -83,7 +83,7 @@ export default function BibleConectionScreen() {
 
   return (
     <>
-      <SectionBibleHeaderLayout
+      <IllDocBibleHeaderLayout
         {...{
           open: sound,
           setOpen: setSound,
@@ -208,7 +208,7 @@ const getBibleSettingData = async (
   jang: number,
   totaljul: number[]
 ) => {
-  const sqlQuery = `SELECT jul, content FROM bible_${book} WHERE jang = ${jang} and jul in (${totaljul.join(
+  const sqlQuery = `SELECT jul, content FROM bible_${book} WHERE  type = "krv" and jang = ${jang} and jul in (${totaljul.join(
     ','
   )}) order by jul;`;
   try {
@@ -237,6 +237,12 @@ const onCopy = async (txt: string | any) => {
 
 const onShare = async (txt: string | any) => {
   Share.share({
-    message: `${await txt}`
+    message: Platform.OS === 'ios' ?
+      `${await txt}
+      https://apps.apple.com/kr/app/바이블25/id814929019`
+      :
+      `${await txt}
+      https://play.google.com/store/search?q=바이블25&c=apps&hl=ko-KR
+      `
   });
 };

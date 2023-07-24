@@ -25,10 +25,7 @@ function SectionBibleHeaderLayout({ name, darkmode, ...props }: any) {
 
   const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
   const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
-  const illBook = defaultStorage.getNumber('bible_book_connec') ?? 1;
-  const illJang = defaultStorage.getNumber('bible_jang_connec') ?? 1;
 
-  dispatch(illdocSelectSlice.actions.changePage({ book: illBook, jang: illJang }))
   dispatch(bibleSelectSlice.actions.changePage({ book: BOOK, jang: JANG }))
 
   const { color } = useBaseStyle();
