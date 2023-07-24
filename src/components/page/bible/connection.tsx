@@ -29,8 +29,6 @@ export default function BibleConectionScreen() {
   const BOOK = useSelector((state: any) => state.illDoc.book, (left, right) => left.book !== right.book);
   const JANG = useSelector((state: any) => state.illDoc.jang, (left, right) => left.jang !== right.jang);
 
-  console.log(BOOK, JANG, 'iddlldasdo :::')
-
   const bibleName = `${BibleStep?.[BOOK - 1]?.name} ${JANG}장` ?? '';
   const selectSql = `SELECT type, color, jul FROM 'bible_setting'
   WHERE book = ${BOOK} and jang = ${JANG}`;
