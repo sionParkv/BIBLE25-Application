@@ -12,7 +12,7 @@ import {
   fetchSql,
   BibleNewDB
 } from '../../../utils';
-import SectionBibleHeaderLayout from '../../layout/header/sectionBibleHeader';
+import IllDocBibleHeaderLayout from '../../layout/header/illDocBibleHeader';
 import { Share } from 'react-native';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
@@ -83,7 +83,7 @@ export default function BibleConectionScreen() {
 
   return (
     <>
-      <SectionBibleHeaderLayout
+      <IllDocBibleHeaderLayout
         {...{
           open: sound,
           setOpen: setSound,
