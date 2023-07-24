@@ -2,7 +2,8 @@ import { Actionsheet } from 'native-base';
 import { Calendar, LocaleConfig } from 'react-native-calendars';
 import AntDesignIcons from 'react-native-vector-icons/AntDesign';
 import { memo } from 'react';
-import { Dimensions } from 'react-native';
+import { Dimensions, Text, View } from 'react-native';
+import { useBaseStyle } from '../../../hooks';
 
 interface Props {
   isOpen: number;
@@ -56,6 +57,19 @@ function Calender({ isOpen, onClose, onChange }: Props) {
   const width = Dimensions.get('window').width;
   const open = isOpen === 1 || isOpen === 2;
 
+  const { color } = useBaseStyle();
+
+  const renderDay = (date: any, item: any) => {
+    const dayOfWeek = new Date(date.date.timestamp).getDay();
+    const isSunday = dayOfWeek === 0;
+    const dayStyle = isSunday ? { color: 'red' } : { color: 'black' };
+
+    return (
+      <View>
+        <Text style={dayStyle}>{date.date.day}</Text>
+      </View>
+    );
+  };
   return (
     <Actionsheet isOpen={open} onClose={() => onClose(0)}>
       <Actionsheet.Content>
@@ -65,11 +79,12 @@ function Calender({ isOpen, onClose, onChange }: Props) {
             onChange(day.dateString);
             onClose(0);
           }}
+          dayComponent={renderDay}
           renderArrow={(direction) =>
             direction === 'left' ? (
-              <AntDesignIcons name="left" size={30} />
+              <AntDesignIcons color={color.bible} name="left" size={30} />
             ) : (
-              <AntDesignIcons name="right" size={30} />
+              <AntDesignIcons color={color.bible} name="right" size={30} />
             )
           }
           /*  markedDates={{
