@@ -68,7 +68,7 @@ export default function FontSelectModal({ isOpen, onClose }: Props) {
                 }}
               />
               <Pressable key={name} onPress={() => onPressText(f_index)}>
-                <Text color={index === f_index ? color.black : color.gray8}>
+                <Text fontSize={18} color={index === f_index ? color.black : color.gray8} fontFamily={origin}>
                   {name}
                 </Text>
               </Pressable>

@@ -24,6 +24,8 @@ import useSWR from 'swr';
 import OtherPage from './_side/other';
 import { FloatingAction } from 'react-native-floating-action';
 import { gFloating } from '../../../constant/global';
+import ConectionPageBar from '../../section/pagebar/connec';
+import { View } from 'native-base';
 
 export default function BibleConectionScreen() {
   const BOOK = useSelector((state: any) => state.illDoc.book, (left, right) => left.book !== right.book);
@@ -162,9 +164,10 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
           showBackground={false}
           color={
             fontStyle.julColor === color.bible
-              ? 'rgba(42,193,188,0.6)'
+              ? 'rgba(42,193,188,0.8)'
               : 'rgba(100,100,100,0.6)'
           }
+          buttonSize={45}
           actions={gFloating}
           onPressItem={(text) => {
             usebibleFloating(text as string, BOOK, JANG, totaljul, dispatch, setOpen);
