@@ -171,13 +171,14 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
           distanceToEdge={{ vertical: 80, horizontal: 30 }}
           // actionsPaddingTopBottom={}
           // onPressBackdrop={false}
-
           // tintColor={color.bible}
           // visible={false}
+          // overlayColor={'red'}
+          buttonSize={45}
           showBackground={false}
           color={
             fontStyle.julColor === color.bible
-              ? 'rgba(42,193,188,0.6)'
+              ? 'rgba(42,193,188,0.8)'
               : 'rgba(100,100,100,0.6)'
           }
           actions={fontStyle.julColor === color.bible ? gFloating : bFloating}

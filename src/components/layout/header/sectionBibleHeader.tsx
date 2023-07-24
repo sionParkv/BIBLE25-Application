@@ -33,7 +33,7 @@ function SectionBibleHeaderLayout({ name, darkmode, ...props }: any) {
   const { navigation } = useNativeNavigation();
 
   const onGoBack = () => {
-    navigation.goBack();
+    navigation.navigate('HomeScreen', {});
   };
 
   const onNavigate = () => {
