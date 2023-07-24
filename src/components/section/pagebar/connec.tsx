@@ -121,7 +121,7 @@ export default function ConectionPageBar() {
     >
       <IconButton
         onPress={() => onPressforward(JANG)}
-        icon={<AntDesignIcon name="caretleft" size={20} color={color.black} />}
+        icon={<AntDesignIcon name="caretleft" size={20} color={color.bible} />}
       />
       <Button
         alignSelf={'center'}
@@ -142,7 +142,7 @@ export default function ConectionPageBar() {
 
       <IconButton
         onPress={() => onPressNext(JANG)}
-        icon={<AntDesignIcon name="caretright" size={20} color={color.black} />}
+        icon={<AntDesignIcon name="caretright" size={20} color={color.bible} />}
       />
     </HStack>
   );
