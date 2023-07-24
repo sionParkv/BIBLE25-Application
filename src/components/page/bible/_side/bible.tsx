@@ -3,9 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { BibleNewDB, color, fetchSql } from '../../../../utils';
 import { memo, useEffect, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
-import {
-  bibleSelectSlice
-} from '../../../../provider/redux/slice';
+import { bibleSelectSlice } from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 import ContainerFlatList from '../../../section/containerFlatList';
 import Highlighter from 'react-native-highlight-words';
@@ -27,15 +25,16 @@ function organizeData(res?: any) {
 
   for (let i = 0; i < res.length; i++) {
     const sameJul = res.filter((item: any) => item.jul === i + 1);
-    if (sameJul.length === 0) { continue; }
+    if (sameJul.length === 0) {
+      continue;
+    }
     result.push(sameJul);
   }
   return result;
 }
 
 function BibleSubPage({ markData, ...props }: any) {
-
-  const { BOOK, JANG } = props
+  const { BOOK, JANG } = props;
 
   const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
 
@@ -58,7 +57,7 @@ function BibleSubPage({ markData, ...props }: any) {
         setData(organizeData(res));
       });
     }
-    return () => { };
+    return () => {};
   }, [BOOK, JANG, TrackPlayer, isFocused]);
 
   // ! 수정
@@ -86,7 +85,6 @@ function BibleSubPage({ markData, ...props }: any) {
 
   // ! 교체
   const RenderBookmarkIcon = ({ jul }: { jul: number }) => {
-
     if (Array.isArray(markData)) {
       const find = markData?.find(
         (data: any) => data.jul === jul && data.type === 1
@@ -170,7 +168,7 @@ const ListItem = ({
           display: 'flex',
           flexDirection: 'row',
           paddingHorizontal: 6,
-          paddingBottom: 10,
+          paddingBottom: 10
         }}
       >
         <Text
@@ -178,7 +176,7 @@ const ListItem = ({
             color:
               fontStyle?.julColor === undefined
                 ? color.bible
-                : fontStyle?.julColor,
+                : fontStyle?.julColor
           }}
           paddingLeft={2}
           marginRight={1}
@@ -200,15 +198,13 @@ const ListItem = ({
           }}
           onPress={() => setActive((pre) => !pre)}
         >
-          <Text
-            marginTop={`${fontStyle?.size / 3}px`}
-          >
+          <Text marginTop={`${fontStyle?.size / 3}px`}>
             <Highlighter
               highlightStyle={onTextBgStyles(item[0].jul)}
               searchWords={item.map(({ content }) => content.trim())}
-              textToHighlight={`${item.map(
-                ({ content }, d) => d === 0 ? content : `\n${content}`
-              ).join('')}`}
+              textToHighlight={`${item
+                .map(({ content }, d) => (d === 0 ? content : `\n${content}`))
+                .join('')}`}
               style={{
                 color: active ? '#B23C0A' : fontStyle.fontColor,
                 lineHeight: fontStyle?.size * 1.5,

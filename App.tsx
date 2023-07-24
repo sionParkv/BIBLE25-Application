@@ -14,8 +14,7 @@ import { LogBox } from 'react-native';
 import { color } from './src/utils';
 import TrackPlayer from 'react-native-track-player';
 import { NavigationContainer } from '@react-navigation/native';
-import { SetupService } from './src/services';
-
+import { useNativeNavigation } from './src/hooks';
 // FbBackgrdMsgHandler();
 
 function App(): JSX.Element {
@@ -50,18 +49,31 @@ function App(): JSX.Element {
       DisplayNotifee(MessageParams(remoteMessage));
       await SetBadgeNotifee();
     });
-    return unsubscribe;
-  }, []);
+    messaging()
+      .getInitialNotification()
+      .then((res) => console.log(res));
 
-  const onNavigatorReady = useCallback(() => {
-    // socket.on('connect', () => {
-    //   //  console.log(socket.id);
-    // });
+    messaging().onNotificationOpenedApp((remoteMessage) => {
+      console.log('Notification was tapped:', remoteMessage);
+
+      if (remoteMessage && remoteMessage.data) {
+        const screen = remoteMessage.data.screen;
+        console.log(screen, 'ASdsadasdsdasdfgksdfjklhjkfgb');
+        if (screen === 'HomeScreen') {
+        } else if (screen === 'profile') {
+          // Navigate to the profile
+          console.log(2);
+        } else {
+        }
+      }
+    });
+
+    return unsubscribe;
   }, []);
 
   return (
     <>
-      <NavigationContainer onReady={onNavigatorReady}>
+      <NavigationContainer>
         <FrameProvider>
           <ReduxProvider>
             <AppNavigator />
