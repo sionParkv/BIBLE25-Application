@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import AntDesignIcon from 'react-native-vector-icons/AntDesign';
 import { useBaseStyle, useNativeNavigation, useSqlite } from '../../../hooks';
 import { useDispatch } from 'react-redux';
-import { bibleTextSlice } from '../../../provider/redux/slice';
+import { bibleTextSlice, illdocSelectSlice } from '../../../provider/redux/slice';
 import { bibleSetting, defineSQL, fetchSql } from '../../../utils';
 import { BibleStep } from '../../../utils/define';
 import { defaultStorage } from '../../../utils/mmkv';
@@ -30,7 +30,7 @@ export default function ConectionPageBar() {
       }
     );
 
-    return () => {};
+    return () => { };
   }, [BOOK, JANG]);
 
   const onReadPress = async () => {
@@ -63,15 +63,15 @@ export default function ConectionPageBar() {
 
     result
       ? await fetchSql(bibleSetting, settingUpdatetSql, [
-          String(!read),
-          String(new Date())
-        ])
+        String(!read),
+        String(new Date())
+      ])
       : await fetchSql(bibleSetting, settingInserttSql, [
-          BOOK,
-          JANG,
-          String(!read),
-          String(new Date())
-        ]);
+        BOOK,
+        JANG,
+        String(!read),
+        String(new Date())
+      ]);
     setRead(!read);
     onPressNext(JANG);
   };
@@ -83,9 +83,11 @@ export default function ConectionPageBar() {
       if (BOOK > 1) {
         defaultStorage.set('bible_book_connec', BOOK - 1);
         defaultStorage.set('bible_jang_connec', BibleStep[BOOK - 2].count);
+        dispatch(illdocSelectSlice.actions.changePage({ book: BOOK - 1, jang: BibleStep[BOOK - 2].count }))
       }
     } else {
       defaultStorage.set('bible_jang_connec', curJang);
+      dispatch(illdocSelectSlice.actions.changePage({ book: BOOK, jang: curJang }))
     }
 
     dispatch(bibleTextSlice.actions.reset());
@@ -100,9 +102,11 @@ export default function ConectionPageBar() {
       } else {
         defaultStorage.set('bible_book_connec', BOOK + 1);
         defaultStorage.set('bible_jang_connec', 1);
+        dispatch(illdocSelectSlice.actions.changePage({ book: BOOK + 1, jang: 1 }))
       }
     } else {
       defaultStorage.set('bible_jang_connec', jang + 1);
+      dispatch(illdocSelectSlice.actions.changePage({ book: BOOK, jang: jang + 1 }))
     }
     dispatch(bibleTextSlice.actions.reset());
   };

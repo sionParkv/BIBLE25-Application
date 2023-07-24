@@ -1,9 +1,7 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { runOnJS } from 'react-native-reanimated';
 import { gFontFamily, gFontTitle } from '../../constant/global';
 import { bibleSetting, fetchSql, formatDate } from '../../utils';
 import { BibleStep } from '../../utils/define';
-import { MMKV } from 'react-native-mmkv';
 
 type StateType = {
   jul: Array<number>;
@@ -20,6 +18,11 @@ const initialState: StateType = {
   firstRead: false,
   reset: false
 };
+
+const illDocState: { book: number, jang: number } = {
+  book: 1,
+  jang: 1,
+}
 
 export const menuSlice = createSlice({
   name: 'menu',
@@ -38,6 +41,20 @@ export const menuSlice = createSlice({
   }
 });
 
+
+// ! 일독 전용 슬라이스
+export const illdocSelectSlice = createSlice({
+  name: 'illDocSelectSlice',
+  initialState: illDocState,
+  reducers: {
+    changePage(state, action) {
+      state.book = action.payload.book
+      state.jang = action.payload.jang
+    },
+  }
+})
+
+//! 기본 성경 전용 슬라이스
 export const bibleSelectSlice = createSlice({
   name: 'bibleSelectSlice',
   initialState,

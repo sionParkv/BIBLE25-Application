@@ -26,8 +26,8 @@ import { FloatingAction } from 'react-native-floating-action';
 import { gFloating } from '../../../constant/global';
 
 export default function BibleConectionScreen() {
-  const BOOK = useSelector((state: any) => state.bibleMenu.book, (left, right) => left.book !== right.book);
-  const JANG = useSelector((state: any) => state.bibleMenu.jang, (left, right) => left.jang !== right.jang);
+  const BOOK = useSelector((state: any) => state.illDoc.book, (left, right) => left.book !== right.book);
+  const JANG = useSelector((state: any) => state.illDoc.jang, (left, right) => left.jang !== right.jang);
 
   const bibleName = `${BibleStep?.[BOOK - 1]?.name} ${JANG}장` ?? '';
   const selectSql = `SELECT type, color, jul FROM 'bible_setting'

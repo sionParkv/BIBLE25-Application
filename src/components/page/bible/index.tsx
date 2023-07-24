@@ -9,13 +9,10 @@ import {
 import { MalsumNoteModal } from '../../modal/note';
 import { BibleStep } from '../../../utils/define';
 import {
-  bibleSetting,
-  BIBLE_MESSAGE,
-  color,
+  bibleSetting, color,
   fetchSql,
   BibleNewDB
 } from '../../../utils';
-import useAlert from '../../../hooks/modal/useAlert';
 import SectionBibleHeaderLayout from '../../layout/header/sectionBibleHeader';
 import { Share } from 'react-native';
 import Clipboard from '@react-native-clipboard/clipboard';
@@ -127,6 +124,7 @@ export default function BibleScreen() {
   );
 }
 
+// ! 추후 분리 밑에 전부 
 const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
   const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
   const dispatch = useDispatch();
