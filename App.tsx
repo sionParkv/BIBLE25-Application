@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { FrameProvider } from './src/provider/baseFrame/FrameProvider';
 import { AppNavigator } from './src/components/navigator';
 import ReduxProvider from './src/provider/redux/ReduxProvider';
@@ -14,10 +14,11 @@ import { LogBox } from 'react-native';
 import { color } from './src/utils';
 import TrackPlayer from 'react-native-track-player';
 import { NavigationContainer } from '@react-navigation/native';
-import { useNativeNavigation } from './src/hooks';
 // FbBackgrdMsgHandler();
 
 function App(): JSX.Element {
+  const [trigger, setTrigger] = useState(false);
+
   useEffect(() => {
     const bibleNames = ['nkrv'];
 
@@ -54,17 +55,9 @@ function App(): JSX.Element {
       .then((res) => console.log(res));
 
     messaging().onNotificationOpenedApp((remoteMessage) => {
-      console.log('Notification was tapped:', remoteMessage);
-
       if (remoteMessage && remoteMessage.data) {
-        const screen = remoteMessage.data.screen;
-        console.log(screen, 'ASdsadasdsdasdfgksdfjklhjkfgb');
-        if (screen === 'HomeScreen') {
-        } else if (screen === 'profile') {
-          // Navigate to the profile
-          console.log(2);
-        } else {
-        }
+        /*  const screen = remoteMessage.data.screen; */
+        setTrigger(true);
       }
     });
 
@@ -76,7 +69,7 @@ function App(): JSX.Element {
       <NavigationContainer>
         <FrameProvider>
           <ReduxProvider>
-            <AppNavigator />
+            <AppNavigator trigger={trigger} />
           </ReduxProvider>
         </FrameProvider>
         <Toast />

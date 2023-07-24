@@ -6,6 +6,7 @@ import NetInfo from '@react-native-community/netinfo';
 import { ScrollView } from 'native-base';
 import { Share } from 'react-native';
 import { defaultStorage } from '../../utils/mmkv';
+import { useIsFocused } from '@react-navigation/native';
 
 interface Props {
   uri: string;
@@ -31,6 +32,7 @@ export const useWebview = ({
   const handleSetRef = (_ref: any) => {
     webRef = _ref;
   };
+
   const checkNetworkStatus = async () => {
     const netInfo = await NetInfo.fetch();
     setIsNetWork(netInfo.isConnected ?? true);
@@ -88,6 +90,7 @@ export const useWebview = ({
 
   useEffect(() => {
     checkNetworkStatus();
+
     return () => {};
   }, []);
 
@@ -105,7 +108,9 @@ export const useWebview = ({
         {isNetWork ? (
           <WebView
             webRef={handleSetRef}
-            source={{ uri: realUrl }}
+            source={{
+              uri: `${realUrl}&push=${route.params?.trigger ?? false}`
+            }}
             onMessage={onReadMessage}
             onLoadProgress={onLoadProgress}
             javaScriptEnabled={true}

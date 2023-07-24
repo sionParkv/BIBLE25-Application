@@ -67,22 +67,6 @@ export default function HomeScreen() {
     return true;
   };
 
-  /*  const onShare = ({
-    title,
-    message,
-    url
-  }: {
-    title: string;
-    message: string;
-    url: string;
-  }) => {
-    Share.share({
-      // title,
-      message
-      // url
-    });
-  }; */
-
   useEffect(() => {
     onOpen();
     SplashScreen.hide();
