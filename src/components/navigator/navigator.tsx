@@ -9,7 +9,7 @@ import DrawerLayout from '../layout/drawer/drawer';
 import { route } from '../../utils';
 import HeaderBackButton from '../section/headerBackButton';
 
-const DrawerNavigator = (trigger: any) => {
+const DrawerNavigator = () => {
   const Drawer = createDrawerNavigator();
   return (
     <Drawer.Navigator
@@ -28,13 +28,12 @@ const DrawerNavigator = (trigger: any) => {
         key={route[0].name}
         name={route[0].name}
         component={route[0].component}
-        initialParams={{ trigger: trigger }}
       />
     </Drawer.Navigator>
   );
 };
 
-export const AppNavigator = ({ trigger }: any) => {
+export const AppNavigator = () => {
   const Stack = createStackNavigator();
 
   return (
@@ -49,7 +48,7 @@ export const AppNavigator = ({ trigger }: any) => {
       <Stack.Screen
         key={'DrawerScreens'}
         name={'DrawerScreens'}
-        component={() => DrawerNavigator(trigger)}
+        component={DrawerNavigator}
       />
       <Stack.Screen
         key={route[1].name}

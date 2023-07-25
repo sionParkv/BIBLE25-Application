@@ -2,7 +2,7 @@ import { Actionsheet } from 'native-base';
 import { Calendar, LocaleConfig } from 'react-native-calendars';
 import AntDesignIcons from 'react-native-vector-icons/AntDesign';
 import { memo } from 'react';
-import { Dimensions, Text, View } from 'react-native';
+import { Button, Dimensions, Text, TouchableOpacity, View } from 'react-native';
 import { useBaseStyle } from '../../../hooks';
 
 interface Props {
@@ -63,11 +63,18 @@ function Calender({ isOpen, onClose, onChange }: Props) {
     const dayOfWeek = new Date(date.date.timestamp).getDay();
     const isSunday = dayOfWeek === 0;
     const dayStyle = isSunday ? { color: 'red' } : { color: 'black' };
+    /* onChange(date.date); */
+    /* onClose(0); */
+
+    const onPress = () => {
+      onChange(date.date.dateString);
+      onClose(0);
+    };
 
     return (
-      <View>
+      <TouchableOpacity onPress={onPress}>
         <Text style={dayStyle}>{date.date.day}</Text>
-      </View>
+      </TouchableOpacity>
     );
   };
   return (
@@ -75,10 +82,10 @@ function Calender({ isOpen, onClose, onChange }: Props) {
       <Actionsheet.Content>
         <Calendar
           style={{ width, height: 500 }}
-          onDayPress={(day) => {
+          /* onDayPress={(day) => {
             onChange(day.dateString);
             onClose(0);
-          }}
+          }} */
           dayComponent={renderDay}
           renderArrow={(direction) =>
             direction === 'left' ? (
