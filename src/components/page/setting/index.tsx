@@ -124,6 +124,7 @@ export default function SettingScreen() {
                   onChange={(event) => setCheckBoxData(event)}
                   isChecked={fontChecked}
                   colorScheme="info"
+                  _pressed={{ bg: color.white }}
                 >
                   {'     '}
                 </Checkbox>

@@ -61,14 +61,21 @@ export default function FontSelectModal({ isOpen, onClose }: Props) {
             <Box flexDir={'row'} marginBottom={3} key={name}>
               <EntypoIcon
                 name={'check'}
+                size={14}
                 style={{
                   padding: 3,
+                  marginTop: 2,
                   marginRight: 10,
                   color: index === f_index ? color.bible : color.white
+                  // backgroundColor: 'red'
                 }}
               />
               <Pressable key={name} onPress={() => onPressText(f_index)}>
-                <Text fontSize={18} color={index === f_index ? color.black : color.gray8} fontFamily={origin}>
+                <Text
+                  fontSize={18}
+                  color={index === f_index ? color.black : color.gray8}
+                  fontFamily={origin}
+                >
                   {name}
                 </Text>
               </Pressable>
