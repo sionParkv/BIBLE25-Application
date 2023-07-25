@@ -11,6 +11,7 @@
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		40A41D3E2A6FA28400D79205 /* launch_screen.png in Resources */ = {isa = PBXBuildFile; fileRef = 40A41D3D2A6FA28400D79205 /* launch_screen.png */; };
 		445F245AF9B664FA956ADB02 /* Pods_bible_app_project_bible_app_projectTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9FA06BECDFFF0C564BAD99D5 /* Pods_bible_app_project_bible_app_projectTests.framework */; };
 		4F622ED276444B60A357B174 /* S-CoreDream-6Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 11622F23119A4616A238CC5F /* S-CoreDream-6Bold.otf */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
@@ -44,6 +45,7 @@
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = bible_app_project/main.m; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-bible_app_project.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-bible_app_project.debug.xcconfig"; path = "Target Support Files/Pods-bible_app_project/Pods-bible_app_project.debug.xcconfig"; sourceTree = "<group>"; };
 		3D59F5EC3F54EC80FE4A40EC /* Pods_bible_app_project.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_bible_app_project.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		40A41D3D2A6FA28400D79205 /* launch_screen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = launch_screen.png; path = bible_app_project/launch_screen.png; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-bible_app_project.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-bible_app_project.release.xcconfig"; path = "Target Support Files/Pods-bible_app_project/Pods-bible_app_project.release.xcconfig"; sourceTree = "<group>"; };
 		5B7EB9410499542E8C5724F5 /* Pods-bible_app_project-bible_app_projectTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-bible_app_project-bible_app_projectTests.debug.xcconfig"; path = "Target Support Files/Pods-bible_app_project-bible_app_projectTests/Pods-bible_app_project-bible_app_projectTests.debug.xcconfig"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = bible_app_project/LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -129,6 +131,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				40A41D3D2A6FA28400D79205 /* launch_screen.png */,
 				F31433592A67A593001E31C2 /* www */,
 				C320263E2A2B14DE00B5FF31 /* GoogleService-Info.plist */,
 				C31CDE3F2A1B24330042EBA3 /* fonts */,
@@ -274,6 +277,7 @@
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				C320263F2A2B14DE00B5FF31 /* GoogleService-Info.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				40A41D3E2A6FA28400D79205 /* launch_screen.png in Resources */,
 				4F622ED276444B60A357B174 /* S-CoreDream-6Bold.otf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
