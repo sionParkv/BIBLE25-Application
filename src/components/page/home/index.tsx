@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useDisclose } from 'native-base';
 import Navigation from '../../section/snb';
 import HomeHeaderLayout from '../../layout/header/homeHeader';
@@ -7,7 +7,7 @@ import useWebview from '../../../hooks/webview/useWebview';
 import { useNativeNavigation, useSwrMutate } from '../../../hooks';
 import { api } from '../../../api/define';
 import FirstModal from '../../modal/first';
-import { BackHandler, Linking, Platform } from 'react-native';
+import { AppState, BackHandler, Linking, Platform } from 'react-native';
 import SplashScreen from 'react-native-splash-screen';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { baseAxios } from '../../../api';
@@ -16,11 +16,13 @@ import { isEmpty } from 'lodash';
 import ExitModal from '../../modal/exit';
 import RNExitApp from 'react-native-exit-app';
 import { defaultStorage } from '../../../utils/mmkv';
+import messaging from '@react-native-firebase/messaging';
 
 export default function HomeScreen() {
   const [exit, setExit] = useState<boolean>(false);
 
   const latlon = defaultStorage.getString('latlon')?.split('|');
+  const appState = useRef(AppState.currentState);
 
   const latData = latlon?.[0] ?? 0;
   const lonData = latlon?.[1] ?? 0;
@@ -70,6 +72,12 @@ export default function HomeScreen() {
   useEffect(() => {
     onOpen();
     SplashScreen.hide();
+
+    messaging().onNotificationOpenedApp((remoteMessage) => {
+      if (remoteMessage && remoteMessage.data) {
+        navigation.navigate('HomeFocusScreen', {});
+      }
+    });
 
     if (isEmpty(advertState)) {
       (async () => {

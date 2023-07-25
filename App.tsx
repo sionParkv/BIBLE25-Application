@@ -5,19 +5,29 @@ import ReduxProvider from './src/provider/redux/ReduxProvider';
 import { MessageParams, requestUserPermission } from './src/utils/firebase';
 import Toast from 'react-native-toast-message';
 
-import messaging, {
-  FirebaseMessagingTypes
-} from '@react-native-firebase/messaging';
+import messaging from '@react-native-firebase/messaging';
 import { DisplayNotifee, SetBadgeNotifee } from './src/utils/notifee';
 import { defaultStorage } from './src/utils/mmkv';
 import { LogBox } from 'react-native';
 import { color } from './src/utils';
 import TrackPlayer from 'react-native-track-player';
 import { NavigationContainer } from '@react-navigation/native';
-// FbBackgrdMsgHandler();
+import CodePush, { CodePushOptions } from 'react-native-code-push';
+import codePush from 'react-native-code-push';
+import CustomStatusBar from './src/[CODEPUSH]/CustomStatusBar';
+import { AppCodePushUpdateScreen } from './src/[CODEPUSH]/AppCodePushUpdateScreen';
+import useCodePush from './src/[CODEPUSH]/useCodePush';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import colors from './src/[CODEPUSH]/colors';
+
+const codePushOptions: CodePushOptions = {
+  installMode: CodePush.InstallMode.IMMEDIATE,
+  checkFrequency: CodePush.CheckFrequency.MANUAL,
+  mandatoryInstallMode: CodePush.InstallMode.ON_NEXT_RESTART
+};
 
 function App(): JSX.Element {
-  const [trigger, setTrigger] = useState(false);
+  const { isUpdating, syncProgress, codePushAppVersion } = useCodePush();
 
   useEffect(() => {
     const bibleNames = ['nkrv'];
@@ -54,28 +64,34 @@ function App(): JSX.Element {
       .getInitialNotification()
       .then((res) => console.log(res));
 
-    messaging().onNotificationOpenedApp((remoteMessage) => {
-      if (remoteMessage && remoteMessage.data) {
-        /*  const screen = remoteMessage.data.screen; */
-        setTrigger(true);
-      }
-    });
-
     return unsubscribe;
   }, []);
 
   return (
     <>
-      <NavigationContainer>
-        <FrameProvider>
-          <ReduxProvider>
-            <AppNavigator trigger={trigger} />
-          </ReduxProvider>
-        </FrameProvider>
-        <Toast />
-      </NavigationContainer>
+      <CustomStatusBar
+        barStyle="dark-content"
+        backgroundColor={colors.statusbar}
+      />
+      {isUpdating ? (
+        <AppCodePushUpdateScreen
+          appVersion={codePushAppVersion}
+          syncProgress={syncProgress}
+        />
+      ) : (
+        <>
+          <NavigationContainer>
+            <FrameProvider>
+              <ReduxProvider>
+                <AppNavigator />
+              </ReduxProvider>
+            </FrameProvider>
+            <Toast />
+          </NavigationContainer>
+        </>
+      )}
     </>
   );
 }
 
-export default App;
+export default codePush(codePushOptions)(App);

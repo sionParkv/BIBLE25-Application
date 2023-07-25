@@ -109,7 +109,7 @@ export const useWebview = ({
           <WebView
             webRef={handleSetRef}
             source={{
-              uri: `${realUrl}&push=${route.params?.trigger ?? false}`
+              uri: realUrl
             }}
             onMessage={onReadMessage}
             onLoadProgress={onLoadProgress}
