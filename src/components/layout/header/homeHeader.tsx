@@ -141,7 +141,12 @@ export default function HomeHeaderLayout() {
             variant={'unstyled'}
             height={'auto'}
             onPress={() =>
-              navigation.navigate('WordScreen', { data: { uri: `https://bible25front.gyunju.co.kr/board?type=1`, back: true } })
+              navigation.navigate('WordScreen', {
+                data: {
+                  uri: `https://bible25front.gyunju.co.kr/board?type=1`,
+                  back: true
+                }
+              })
             }
             paddingTop={1}
             size={8}

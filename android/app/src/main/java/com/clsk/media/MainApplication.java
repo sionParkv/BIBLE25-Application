@@ -9,6 +9,7 @@ import com.facebook.react.ReactPackage;
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint;
 import com.facebook.react.defaults.DefaultReactNativeHost;
 import com.facebook.soloader.SoLoader;
+import com.microsoft.codepush.react.CodePush;
 import java.util.List;
 import org.pgsqlite.SQLitePluginPackage;
 import com.github.wumke.RNExitApp.RNExitAppPackage;
@@ -37,6 +38,11 @@ public class MainApplication extends Application implements ReactApplication {
           return "index";
         }
 
+        @Override
+        protected String getJSBundleFile() {
+          return CodePush.getJSBundleFile();
+        }
+        
         @Override
         protected boolean isNewArchEnabled() {
           return BuildConfig.IS_NEW_ARCHITECTURE_ENABLED;
