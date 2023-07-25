@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useDisclose } from 'native-base';
 import Navigation from '../../section/snb';
 import HomeHeaderLayout from '../../layout/header/homeHeader';
@@ -7,7 +7,7 @@ import useWebview from '../../../hooks/webview/useWebview';
 import { useNativeNavigation, useSwrMutate } from '../../../hooks';
 import { api } from '../../../api/define';
 import FirstModal from '../../modal/first';
-import { BackHandler, Linking, Platform } from 'react-native';
+import { AppState, BackHandler, Linking, Platform } from 'react-native';
 import SplashScreen from 'react-native-splash-screen';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { baseAxios } from '../../../api';
@@ -21,6 +21,7 @@ export default function HomeScreen() {
   const [exit, setExit] = useState<boolean>(false);
 
   const latlon = defaultStorage.getString('latlon')?.split('|');
+  const appState = useRef(AppState.currentState);
 
   const latData = latlon?.[0] ?? 0;
   const lonData = latlon?.[1] ?? 0;
@@ -37,6 +38,22 @@ export default function HomeScreen() {
       { page: 3, lat: latData, lon: lonData }
     ]
   });
+  const handleAppStateChange = (nextAppState: any) => {
+    console.log('⚽️appState nextAppState', appState.current, nextAppState);
+    if (
+      appState.current.match(/inactive|background/) &&
+      nextAppState === 'active'
+    ) {
+      console.log('⚽️⚽️App has come to the foreground!');
+    }
+
+    appState.current = nextAppState;
+  };
+
+  useEffect(() => {
+    AppState.addEventListener('change', handleAppStateChange);
+    return () => {};
+  }, []);
 
   const [uri] = useState<string>(process.env.WEB_WIEW_BASE_URL ?? '');
 
