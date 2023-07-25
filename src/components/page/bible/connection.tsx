@@ -211,7 +211,7 @@ const getBibleSettingData = async (
   jang: number,
   totaljul: number[]
 ) => {
-  const sqlQuery = `SELECT jul, content FROM bible_${book} WHERE  type = "krv" and jang = ${jang} and jul in (${totaljul.join(
+  const sqlQuery = `SELECT jul, content FROM bible_${book} WHERE  type = "nkrv" and jang = ${jang} and jul in (${totaljul.join(
     ','
   )}) order by jul;`;
   try {
