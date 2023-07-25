@@ -29,8 +29,13 @@ import { useIsFocused } from '@react-navigation/native';
 import { Platform } from 'react-native';
 
 export default function BibleScreen() {
-  // const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
-  // const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
+  const dispatch = useDispatch()
+
+  const book = defaultStorage.getNumber('bible_book') ?? 1;
+  const jang = defaultStorage.getNumber('bible_jang') ?? 1;
+
+  dispatch(bibleSelectSlice.actions.changePage({ book, jang }))
+
   const BOOK = useSelector((state: any) => state.bibleMenu.book, (left, right) => left.book !== right.book);
   const JANG = useSelector((state: any) => state.bibleMenu.jang, (left, right) => left.jang !== right.jang);
   const selectSql = `SELECT type, color, jul FROM 'bible_setting'
@@ -46,8 +51,10 @@ export default function BibleScreen() {
     const data = await fetchSql(bibleSetting, url, []);
     return data;
   };
-  const { data: markData, mutate } = useSWR(selectSql, fetcher);
 
+  // ! 하단 
+  const { data: markData, mutate } = useSWR(selectSql, fetcher);
+  // ! 하단
   const handleUpdateData = useCallback(async () => {
     const data = await fetchSql(bibleSetting, selectSql, []);
 
