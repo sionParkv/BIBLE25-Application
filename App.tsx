@@ -12,7 +12,6 @@ import { LogBox } from 'react-native';
 import { color } from './src/utils';
 import TrackPlayer from 'react-native-track-player';
 import { NavigationContainer } from '@react-navigation/native';
-// FbBackgrdMsgHandler();
 import CodePush, { CodePushOptions } from 'react-native-code-push';
 import codePush from 'react-native-code-push';
 import CustomStatusBar from './src/[CODEPUSH]/CustomStatusBar';
@@ -28,8 +27,6 @@ const codePushOptions: CodePushOptions = {
 };
 
 function App(): JSX.Element {
-
-  const [trigger, setTrigger] = useState<boolean>(false);
   const { isUpdating, syncProgress, codePushAppVersion } = useCodePush();
 
   useEffect(() => {
@@ -67,13 +64,6 @@ function App(): JSX.Element {
       .getInitialNotification()
       .then((res) => console.log(res));
 
-    messaging().onNotificationOpenedApp((remoteMessage) => {
-      if (remoteMessage && remoteMessage.data) {
-        /*  const screen = remoteMessage.data.screen; */
-        setTrigger(true);
-      }
-    });
-
     return unsubscribe;
   }, []);
 
@@ -93,14 +83,13 @@ function App(): JSX.Element {
           <NavigationContainer>
             <FrameProvider>
               <ReduxProvider>
-                <AppNavigator trigger={trigger} />
+                <AppNavigator />
               </ReduxProvider>
             </FrameProvider>
             <Toast />
           </NavigationContainer>
         </>
       )}
-
     </>
   );
 }

@@ -122,7 +122,9 @@ export default function HomeFocusScreen() {
     }
   };
 
-  const { WebView, isNetWork } = useWebview({ uri, onMessage });
+  const { WebView, isNetWork, currentUrl } = useWebview({ uri, onMessage });
+
+  console.log(currentUrl);
 
   return (
     <>

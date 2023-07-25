@@ -16,6 +16,7 @@ import { isEmpty } from 'lodash';
 import ExitModal from '../../modal/exit';
 import RNExitApp from 'react-native-exit-app';
 import { defaultStorage } from '../../../utils/mmkv';
+import messaging from '@react-native-firebase/messaging';
 
 export default function HomeScreen() {
   const [exit, setExit] = useState<boolean>(false);
@@ -38,22 +39,6 @@ export default function HomeScreen() {
       { page: 3, lat: latData, lon: lonData }
     ]
   });
-  const handleAppStateChange = (nextAppState: any) => {
-    console.log('⚽️appState nextAppState', appState.current, nextAppState);
-    if (
-      appState.current.match(/inactive|background/) &&
-      nextAppState === 'active'
-    ) {
-      console.log('⚽️⚽️App has come to the foreground!');
-    }
-
-    appState.current = nextAppState;
-  };
-
-  useEffect(() => {
-    AppState.addEventListener('change', handleAppStateChange);
-    return () => {};
-  }, []);
 
   const [uri] = useState<string>(process.env.WEB_WIEW_BASE_URL ?? '');
 
@@ -87,6 +72,12 @@ export default function HomeScreen() {
   useEffect(() => {
     onOpen();
     SplashScreen.hide();
+
+    messaging().onNotificationOpenedApp((remoteMessage) => {
+      if (remoteMessage && remoteMessage.data) {
+        navigation.navigate('HomeFocusScreen', {});
+      }
+    });
 
     if (isEmpty(advertState)) {
       (async () => {
