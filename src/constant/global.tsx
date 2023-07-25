@@ -4,9 +4,8 @@ export const gFontTitle = 'S-CoreDream-6Bold';
 export const gBibleBook = 'nkrv';
 
 export const gBibleTotal = [
-  { name: 'nkrv', display: '개역한글' },
+  { name: 'nkrv', display: '개역개정' },
   { name: 'krv', display: '개역한글' },
-
   { name: 'kjv', display: 'KJV' },
   { name: 'asv', display: 'ASV' },
   { name: 'rsv', display: 'RSV' },

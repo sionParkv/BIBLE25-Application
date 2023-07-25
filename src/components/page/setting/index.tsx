@@ -47,7 +47,7 @@ export default function SettingScreen() {
     if (mmkv) {
       const result = JSON.parse(mmkv);
       setFontStyle(result);
-      setFontChecked(result.fontColor === '#000' ? false : true);
+      setFontChecked(result.julColor === color.bible ? false : true);
     }
   }, [isFocused, mmkv]);
 
