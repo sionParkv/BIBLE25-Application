@@ -21,12 +21,12 @@ interface Props {
 }
 
 function SectionBibleHeaderLayout({ name, darkmode, ...props }: any) {
-  const dispatch = useDispatch()
+  // const dispatch = useDispatch()
 
-  const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
-  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
+  // const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
+  // const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
 
-  dispatch(bibleSelectSlice.actions.changePage({ book: BOOK, jang: JANG }))
+  // dispatch(bibleSelectSlice.actions.changePage({ book: BOOK, jang: JANG }))
 
   const { color } = useBaseStyle();
 

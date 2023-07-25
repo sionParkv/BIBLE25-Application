@@ -1,6 +1,6 @@
 import BibleScreen from '../components/page/bible';
 import BibleStudyScreen from '../components/page/biblestudy';
-import ChapterScreen from '../components/page/chapter';
+import ChapterScreen, { ChapterScreen2 } from '../components/page/chapter';
 import HomeScreen from '../components/page/home';
 import HymnScreen from '../components/page/hymn';
 import PhotoDetailScreen from '../components/page/photo';
@@ -140,5 +140,9 @@ export const route = [
   {
     name: 'CopyRightScreen',
     component: CopyRightScreen
-  }
+  },
+  {
+    name: 'ChapterScreen2',
+    component: ChapterScreen2
+  },
 ];

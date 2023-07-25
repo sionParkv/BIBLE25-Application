@@ -213,6 +213,12 @@ export const AppNavigator = () => {
         component={route[27].component}
         options={{ header: () => <HeaderBackButton />, headerShown: false }}
       />
+      <Stack.Screen
+        key={route[28].name}
+        name={route[28].name}
+        component={route[28].component}
+        options={{ header: () => <HeaderBackButton />, headerShown: false }}
+      />
     </Stack.Navigator>
     // </NavigationContainer>
   );

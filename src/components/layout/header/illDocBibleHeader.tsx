@@ -49,7 +49,7 @@ function IllDocBibleHeaderLayout({ name, darkmode, ...props }: any) {
   };
 
   const onPressTitle = () => {
-    navigation.navigate('ChapterScreen', {});
+    navigation.navigate('ChapterScreen2', {});
   };
 
   return (
