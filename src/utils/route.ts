@@ -27,6 +27,7 @@ import LightPenDetailScreen from '../components/page/lightpendetail';
 import NoteScreen from '../components/page/note';
 import CopyRightScreen from '../components/page/copyright';
 import BibleConectionScreen from '../components/page/bible/connection';
+import HomeFocusScreen from '../components/page/home/focus';
 
 export const route = [
   {
@@ -140,5 +141,9 @@ export const route = [
   {
     name: 'CopyRightScreen',
     component: CopyRightScreen
+  },
+  {
+    name: 'HomeFocusScreen',
+    component: HomeFocusScreen
   }
 ];
