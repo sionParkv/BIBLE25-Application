@@ -5,9 +5,7 @@ import ReduxProvider from './src/provider/redux/ReduxProvider';
 import { MessageParams, requestUserPermission } from './src/utils/firebase';
 import Toast from 'react-native-toast-message';
 
-import messaging, {
-  FirebaseMessagingTypes
-} from '@react-native-firebase/messaging';
+import messaging from '@react-native-firebase/messaging';
 import { DisplayNotifee, SetBadgeNotifee } from './src/utils/notifee';
 import { defaultStorage } from './src/utils/mmkv';
 import { LogBox } from 'react-native';
@@ -30,7 +28,8 @@ const codePushOptions: CodePushOptions = {
 };
 
 function App(): JSX.Element {
-  const [trigger, setTrigger] = useState(false);
+
+  const [trigger, setTrigger] = useState<boolean>(false);
   const { isUpdating, syncProgress, codePushAppVersion } = useCodePush();
 
   useEffect(() => {
@@ -101,6 +100,7 @@ function App(): JSX.Element {
           </NavigationContainer>
         </>
       )}
+
     </>
   );
 }
