@@ -146,7 +146,8 @@ export const route = [
     name: 'ChapterScreen2',
     component: ChapterScreen2
   },
+  {
     name: 'HomeFocusScreen',
     component: HomeFocusScreen
-  }
+  },
 ];
