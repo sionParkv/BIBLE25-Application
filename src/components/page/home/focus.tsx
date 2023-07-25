@@ -50,7 +50,7 @@ export default function HomeFocusScreen() {
     advertState: state.advert,
     linkState: state.link
   });
-
+  console.log('여기다 씹새끼야');
   const { advertState, linkState } = useSelector(mapState, shallowEqual);
 
   const dispatch = useDispatch();
