@@ -112,14 +112,15 @@ export default function PageBar() {
   return (
     <HStack
       w={'100%'}
-      h={'10'}
+      h={50}
       flexDirection={'row'}
       justifyContent={'space-between'}
-      bg={'rgba(255, 255, 255, 0.1)'}
+      bg={'rgba(255, 255, 255, 0)'}
+      marginBottom={3}
     >
       <IconButton
         onPress={() => onPressforward(JANG)}
-        icon={<AntDesignIcon name="caretleft" size={20} color={color.bible} />}
+        icon={<AntDesignIcon name="caretleft" size={30} color={'rgba(100,100,100,0.6)'} />}
       />
       {route.params?.show && (
         <Button
@@ -142,7 +143,7 @@ export default function PageBar() {
 
       <IconButton
         onPress={() => onPressNext(JANG)}
-        icon={<AntDesignIcon name="caretright" size={20} color={color.bible} />}
+        icon={<AntDesignIcon name="caretright" size={30} color={'rgba(100,100,100,0.6)'} />}
       />
     </HStack>
   );

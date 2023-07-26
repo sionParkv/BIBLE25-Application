@@ -11,6 +11,8 @@ import TrackPlayer, {
   useActiveTrack,
   useProgress
 } from 'react-native-track-player';
+import { useDispatch } from 'react-redux';
+import { bibleSelectSlice } from '../../../provider/redux/slice';
 
 export const bibleAudioList = [
   'Gen',
@@ -87,7 +89,7 @@ interface Props {
 
 function PlayFooterLayout({ onTrigger }: Props) {
   const { color } = useBaseStyle();
-
+  const dispatch = useDispatch();
   const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
   const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
 
@@ -213,9 +215,11 @@ function PlayFooterLayout({ onTrigger }: Props) {
         const curBook = BOOK + 1;
         defaultStorage.set('bible_book', curBook);
         defaultStorage.set('bible_jang', BibleStep[BOOK - 2].count);
+        dispatch(bibleSelectSlice.actions.changePage({ book: BOOK - 1, jang: BibleStep[BOOK - 2].count }));
       }
     } else {
       defaultStorage.set('bible_jang', curJang);
+      dispatch(bibleSelectSlice.actions.changePage({ book: BOOK, jang: curJang }));
     }
     onTrigger();
     setAutoPlay(true);
@@ -232,9 +236,11 @@ function PlayFooterLayout({ onTrigger }: Props) {
         const curBook = BOOK + 1;
         defaultStorage.set('bible_book', curBook);
         defaultStorage.set('bible_jang', 1);
+        dispatch(bibleSelectSlice.actions.changePage({ book: BOOK + 1, jang: 1 }));
       }
     } else {
       defaultStorage.set('bible_jang', curJang);
+      dispatch(bibleSelectSlice.actions.changePage({ book: BOOK, jang: jang + 1 }));
     }
     onTrigger();
     setAutoPlay(true);

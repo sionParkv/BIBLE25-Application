@@ -57,7 +57,7 @@ function BibleSubPage({ markData, ...props }: any) {
         setData(organizeData(res));
       });
     }
-    return () => {};
+    return () => { };
   }, [BOOK, JANG, TrackPlayer, isFocused]);
 
   // ! 수정
@@ -152,10 +152,11 @@ const ListItem = ({
     (state: any) => state.bibleMenu.reset,
     (left, right) => left.reset !== right.reset
   );
+  const isFocused = useIsFocused();
 
   useEffect(() => {
     setActive(false);
-  }, [changePage.BOOK, changePage.JANG, reset]);
+  }, [changePage.BOOK, changePage.JANG, reset, isFocused]);
 
   useEffect(() => {
     active && dispatch(bibleSelectSlice.actions.addJul([item[0].jul]));
@@ -171,22 +172,7 @@ const ListItem = ({
           paddingBottom: 10
         }}
       >
-        <Text
-          style={{
-            color:
-              fontStyle?.julColor === undefined
-                ? color.bible
-                : fontStyle?.julColor
-          }}
-          paddingLeft={2}
-          marginRight={1}
-          marginTop={0.5}
-          fontWeight={900}
-          fontSize={fontStyle?.size}
-          fontFamily={fontStyle?.fontName}
-        >
-          {item[0].jul}
-        </Text>
+
 
         <TouchableOpacity
           style={{
@@ -198,7 +184,23 @@ const ListItem = ({
           }}
           onPress={() => setActive((pre) => !pre)}
         >
-          <Text marginTop={`${fontStyle?.size / 3}px`}>
+          <Text marginTop={`${fontStyle?.size / 3}px`} style={{ fontSize: fontStyle?.size, }}>
+            <Text
+              style={{
+                color:
+                  fontStyle?.julColor === undefined
+                    ? color.bible
+                    : fontStyle?.julColor,
+              }}
+              paddingLeft={2}
+              paddingRight={10}
+              // marginTop={0.5}
+              fontWeight={900}
+              // fontSize={fontStyle?.size}
+              fontFamily={fontStyle?.fontName}
+            >
+              {item[0].jul}.
+            </Text>
             <Highlighter
               highlightStyle={onTextBgStyles(item[0].jul)}
               searchWords={item.map(({ content }) => content.trim())}
@@ -208,7 +210,7 @@ const ListItem = ({
               style={{
                 color: active ? '#B23C0A' : fontStyle.fontColor,
                 lineHeight: fontStyle?.size * 1.5,
-                fontSize: fontStyle?.size,
+
                 fontFamily: fontStyle?.fontName
               }}
             />

@@ -61,6 +61,8 @@ export default function BibleScreen() {
     mutate(selectSql, data);
   }, [BOOK, JANG]);
 
+  console.log(markData, 'font :::')
+
   const onMenuPress = useCallback(
     (index: number) => {
       setMenuIndex(index);

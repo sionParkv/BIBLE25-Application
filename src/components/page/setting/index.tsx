@@ -21,6 +21,7 @@ import { useIsFocused } from '@react-navigation/native';
 import { gFontTitle } from '../../../constant/global';
 import { TouchableOpacity } from 'react-native';
 
+
 export default function SettingScreen() {
   const { color } = useBaseStyle();
 
@@ -38,7 +39,7 @@ export default function SettingScreen() {
     size: 16,
     backgroundColor: 'white',
     fontColor: 'black',
-    julColor: color.bible
+    julColor: '#2AC1BC'
   });
 
   const mmkv = defaultStorage.getString('fontStyle') ?? '';
@@ -49,14 +50,15 @@ export default function SettingScreen() {
       setFontStyle(result);
       setFontChecked(result.fontColor === '#000' ? false : true);
     }
-  }, [isFocused, mmkv]);
+  }, [mmkv]);
 
   const setCheckBoxData = (value: boolean) => {
+    const fontInfo = defaultStorage.getString('fontStyle') ?? '';
     setFontChecked(value);
-    defaultStorage.set(
+    return defaultStorage.set(
       'fontStyle',
       JSON.stringify({
-        ...fontStyle,
+        ...JSON.parse(fontInfo),
         ...activeCheckStyle[value ? 'bible' : 'white']
       })
     );
@@ -72,7 +74,8 @@ export default function SettingScreen() {
       <BackHeaderLayout
         title={'성경 환경 설정'}
         onNavigate={() => {
-          navigation.replace('BibleScreen', {});
+          // navigation.replace('BibleScreen', {});
+          navigation.navigate('BibleScreen', {});
         }}
       />
       <ScrollView>
