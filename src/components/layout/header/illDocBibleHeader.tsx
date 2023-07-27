@@ -45,11 +45,11 @@ function IllDocBibleHeaderLayout({ name, darkmode, ...props }: any) {
   };
   const onPressSetting = () => {
     // dispatch(menuSlice.actions.change({ option: result }));
-    navigation.navigate('SettingScreen', {});
+    navigation.navigate('IllDocSettingScreen', {});
   };
 
   const onPressTitle = () => {
-    navigation.navigate('ChapterScreen2', {});
+    navigation.navigate('ReadingBibleScreen', {});
   };
 
   return (
