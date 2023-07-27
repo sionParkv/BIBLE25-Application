@@ -19,13 +19,9 @@ import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import BookMarkModal from '../../modal/bookMarkModal';
 import BookLightModal from '../../modal/bookLightModal';
 import { defaultStorage } from '../../../utils/mmkv';
-import BibleList from '../../section/bibleList/index';
 import useSWR from 'swr';
-import OtherPage from './_side/other';
 import { FloatingAction } from 'react-native-floating-action';
 import { gFloating } from '../../../constant/global';
-import ConectionPageBar from '../../section/pagebar/connec';
-import { View } from 'native-base';
 
 export default function BibleConectionScreen() {
   const BOOK = useSelector((state: any) => state.illDoc.book, (left, right) => left.book !== right.book);
@@ -34,10 +30,6 @@ export default function BibleConectionScreen() {
   const bibleName = `${BibleStep?.[BOOK - 1]?.name} ${JANG}장` ?? '';
   const selectSql = `SELECT type, color, jul FROM 'bible_setting'
   WHERE book = ${BOOK} and jang = ${JANG}`;
-
-  const [menuIndex, setMenuIndex] = useState<number>(0);
-
-  const { route } = useNativeNavigation();
 
   const [sound, setSound] = useState(false);
 
@@ -49,39 +41,11 @@ export default function BibleConectionScreen() {
 
   const { data: markData, mutate } = useSWR(selectSql, fetcher);
 
-  useEffect(() => {
-    route.params?.show && setMenuIndex(0);
-  }, [route]);
-
   const handleUpdateData = useCallback(async () => {
     const data = await fetchSql(bibleSetting, selectSql, []);
 
     mutate(selectSql, data);
   }, [BOOK, JANG]);
-
-  const onMenuPress = useCallback(
-    (index: number) => {
-      setMenuIndex(index);
-    },
-    [menuIndex]
-  );
-
-  const MenusRenderIndex = useCallback(() => {
-    switch (menuIndex) {
-      case 1:
-        return `${process.env.WEB_WIEW_BASE_URL}/bible/study?book=${BOOK}&jang=${JANG}`;
-      case 2:
-        return `${process.env.WEB_WIEW_BASE_URL}/bible/note?book=${BOOK}&jang=${JANG}`;
-      case 3:
-        return `${process.env.WEB_WIEW_BASE_URL}/bible/mook?book=${BOOK}&jang=${JANG}`;
-      case 4:
-        return `${process.env.WEB_WIEW_BASE_URL}/bible/qa?book=${BOOK}&jang=${JANG}`;
-      case 5:
-        return `${process.env.WEB_WIEW_BASE_URL}/bible/photo?book=${BOOK}&jang=${JANG}`;
-      default:
-        return '';
-    }
-  }, [menuIndex, BOOK, JANG]);
 
   return (
     <>
@@ -94,23 +58,9 @@ export default function BibleConectionScreen() {
         }}
       />
 
-      <BibleList
-        vector={false}
-        menuIndex={menuIndex}
-        onPress={onMenuPress}
-      />
+      <BibleConectionSubPage {...{ BOOK, JANG, markData }} />
+      {!sound ? <FooterLayout /> : <PlayFooterLayout onTrigger={handleUpdateData} />}
 
-      {menuIndex === 0 ? (
-        <>
-          <BibleConectionSubPage {...{ BOOK, JANG, markData }} />
-          {!sound ? <FooterLayout /> : <PlayFooterLayout onTrigger={handleUpdateData} />}
-        </>
-      ) : (
-        <>
-          <OtherPage uri={MenusRenderIndex()} />
-          <FooterLayout />
-        </>
-      )}
       <FloatingActionContainer
         BOOK={BOOK}
         JANG={JANG}

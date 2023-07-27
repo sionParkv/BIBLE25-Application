@@ -54,7 +54,7 @@ function BibleConectionSubPage({ markData, ...props }: any) {
   const [data, setData] = useState<{ content: string; jul: number }[]>([]);
 
   //! 필함
-  const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
+  const fontStyle = JSON.parse(defaultStorage.getString('illDocFontStyle') ?? '');
   const isFocused = useIsFocused();
 
   useEffect(() => {

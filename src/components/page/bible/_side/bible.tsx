@@ -199,7 +199,7 @@ const ListItem = ({
               // fontSize={fontStyle?.size}
               fontFamily={fontStyle?.fontName}
             >
-              {item[0].jul}.
+              {`${item[0].jul}. `}
             </Text>
             <Highlighter
               highlightStyle={onTextBgStyles(item[0].jul)}

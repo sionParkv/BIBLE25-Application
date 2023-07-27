@@ -30,8 +30,6 @@ export default function IllDocSettingScreen() {
 
   const { navigation } = useNativeNavigation();
 
-  const isFocused = useIsFocused();
-
   const [fontStyle, setFontStyle] = useState<fontStateType>({
     name: gFontTitle,
     fontName: gFontTitle,
@@ -41,48 +39,31 @@ export default function IllDocSettingScreen() {
     julColor: color.bible
   });
 
-  const mmkv = defaultStorage.getString('fontStyle');
+  // const mmkv = defaultStorage.getString('fontStyle');
+  const mmkv = defaultStorage.getString('illDocFontStyle') ?? '';
 
   useEffect(() => {
     if (mmkv) {
       const result = JSON.parse(mmkv);
       setFontStyle(result);
-      setFontChecked(result.fontColor === 'black' ? false : true);
+      setFontChecked(result.julColor === color.bible ? false : true);
     }
-  }, [isFocused, mmkv]);
+  }, [mmkv]);
 
   const setCheckBoxData = (value: boolean) => {
+    const fontInfo = defaultStorage.getString('illDocFontStyle') ?? '';
     setFontChecked(value);
-
-    setFontStyle((pre) => {
-      const result = {
-        ...pre,
-        backgroundColor: value ? color.bible : 'white',
-        fontColor: value ? 'white' : color.black,
-        julColor: value ? 'white' : color.bible
-      };
-
-      defaultStorage.set('fontStyle', JSON.stringify(result));
-      return result;
-    });
+    return defaultStorage.set(
+      'illDocFontStyle',
+      JSON.stringify({
+        ...JSON.parse(fontInfo),
+        ...activeCheckStyle[value ? 'bible' : 'white']
+      })
+    );
   };
 
   const findSvg = (name: string) => {
     return navigationData.find((data) => data.name === name)?.svg as any;
-  };
-
-  const handleChangeFontSizePlus = (v: number) => {
-    v <= 30 && setFontStyle((pre) => ({ ...pre, size: v }));
-    HandlePressEnd(v);
-  };
-
-  const handleChangeFontSizeMinus = (v: number) => {
-    v >= 16 && setFontStyle((pre) => ({ ...pre, size: v }));
-    HandlePressEnd(v);
-  };
-
-  const HandlePressEnd = (size: number) => {
-    defaultStorage.set('fontStyle', JSON.stringify({ ...fontStyle, size }));
   };
 
   return (
@@ -96,75 +77,9 @@ export default function IllDocSettingScreen() {
               일반 설정
             </Text>
           </Box>
-          <VStack h={90} borderBottomColor={color.status} borderBottomWidth={1}>
-            <HStack>
-              <Box w={'50%'} bg={color.white}>
-                <Text fontSize={16} ml={3} mt={3} fontWeight={600}>
-                  글자 크기
-                </Text>
-                <Text
-                  fontSize={fontStyle.size}
-                  fontFamily={fontStyle.fontName}
-                  marginLeft={5}
-                  fontWeight={600}
-                >
-                  성경(Bible)
-                </Text>
-              </Box>
-
-              <Box>
-                <Box
-                  w={'50%'}
-                  bg={color.white}
-                  flexDirection={'row'}
-                  justifyContent={'space-between'}
-                >
-                  <TouchableOpacity
-                    onPress={() =>
-                      handleChangeFontSizeMinus(fontStyle?.size - 1)
-                    }
-                  >
-                    <Text
-                      marginTop={3}
-                      fontSize={18}
-                      style={{ color: color.bible }}
-                      fontWeight={900}
-                    >
-                      작게
-                    </Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    onPress={() =>
-                      handleChangeFontSizePlus(fontStyle?.size + 2)
-                    }
-                  >
-                    <Text
-                      marginTop={3}
-                      fontSize={18}
-                      style={{ color: color.bible }}
-                      fontWeight={900}
-                    >
-                      크게
-                    </Text>
-                  </TouchableOpacity>
-                </Box>
-                <Slider
-                  w="50%"
-                  minValue={16}
-                  maxValue={30}
-                  bg={color.white}
-                  accessibilityLabel="set"
-                  step={1}
-                  height={'30px'}
-                  value={fontStyle?.size}
-                >
-                  <Slider.Track>
-                    <Slider.FilledTrack bg={color.bible} />
-                  </Slider.Track>
-                </Slider>
-              </Box>
-            </HStack>
-          </VStack>
+          <FontSizeChangeArea color={color}
+            defaultFont={JSON.parse(mmkv)}
+            font={JSON.parse(mmkv).fontName} />
           <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
             <HStack>
               <Box w={'75%'} bg={color.white}>
@@ -410,3 +325,108 @@ export default function IllDocSettingScreen() {
     </>
   );
 }
+
+const FontSizeChangeArea = ({
+  color,
+  font,
+  defaultFont
+}: {
+  color: any;
+  font: any;
+  defaultFont: any;
+}) => {
+
+  const [fSize, setFSize] = useState(Number(defaultFont?.size) ?? 16);
+
+  useEffect(() => {
+    defaultStorage.set(
+      'illDocFontStyle',
+      JSON.stringify({ ...defaultFont, size: fSize })
+    );
+  }, [fSize]);
+
+  return (
+    <VStack h={90} borderBottomColor={color.status} borderBottomWidth={1}>
+      <HStack>
+        <Box w={'50%'} bg={color.white}>
+          <Text fontSize={16} ml={3} mt={3} fontWeight={600}>
+            글자 크기
+          </Text>
+          <Text
+            fontSize={fSize}
+            fontFamily={font}
+            marginLeft={5}
+            fontWeight={600}
+          >
+            성경(Bible)
+          </Text>
+        </Box>
+
+        <Box>
+          <Box
+            w={'50%'}
+            bg={color.white}
+            flexDirection={'row'}
+            justifyContent={'space-between'}
+          >
+            <TouchableOpacity
+              onPress={() => {
+                fSize > 16 && setFSize((pre: number) => pre - 1);
+              }}
+            >
+              <Text
+                marginTop={3}
+                fontSize={18}
+                style={{ color: color.bible }}
+                fontWeight={900}
+              >
+                작게
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {
+                fSize < 30 && setFSize((pre: number) => pre + 2);
+              }}
+            >
+              <Text
+                marginTop={3}
+                fontSize={18}
+                style={{ color: color.bible }}
+                fontWeight={900}
+              >
+                크게
+              </Text>
+            </TouchableOpacity>
+          </Box>
+          <Slider
+            w="50%"
+            minValue={16}
+            maxValue={30}
+            bg={color.white}
+            accessibilityLabel="set"
+            step={1}
+            height={'30px'}
+            value={fSize}
+          >
+            <Slider.Track>
+              <Slider.FilledTrack bg={color.bible} />
+            </Slider.Track>
+          </Slider>
+        </Box>
+      </HStack>
+    </VStack>
+  )
+}
+
+const activeCheckStyle = {
+  white: {
+    backgroundColor: '#fff',
+    fontColor: '#000',
+    julColor: '#2AC1BC'
+  },
+  bible: {
+    backgroundColor: '#2AC1BC',
+    fontColor: '#fff',
+    julColor: '#fff'
+  }
+};

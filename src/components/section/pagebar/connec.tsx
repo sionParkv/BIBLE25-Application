@@ -114,16 +114,15 @@ export default function ConectionPageBar() {
   return (
     <HStack
       w={'100%'}
-      h={'10'}
+      h={50}
       flexDirection={'row'}
       justifyContent={'space-between'}
       bg={'rgba(255, 255, 255, 0.1)'}
-      style={{ position: 'relative' }}
-    // position={'relative'}
+      marginBottom={3}
     >
       <IconButton
         onPress={() => onPressforward(JANG)}
-        icon={<AntDesignIcon name="caretleft" size={20} color={color.bible} />}
+        icon={<AntDesignIcon name="caretleft" size={30} color={'rgba(100,100,100,0.6)'} />}
       // style={{ position: 'absolute', top: -100, left: 10 }}
       // position={'absolute'}
       // top={-10}
@@ -146,7 +145,7 @@ export default function ConectionPageBar() {
       </Button>
       <IconButton
         onPress={() => onPressNext(JANG)}
-        icon={<AntDesignIcon name="caretright" size={20} color={color.bible} />}
+        icon={<AntDesignIcon name="caretright" size={30} color={'rgba(100,100,100,0.6)'} />}
       // style={{ position: 'absolute', top: -100, right: 10 }}
       // position={'absolute'}
       // top={-10}
