@@ -42,7 +42,12 @@ function App(): JSX.Element {
     };
 
     const pushSetting = true;
-    const mmkvKey = ['bibleNames', 'fontStyle', 'pushSetting', 'illDocFontStyle'];
+    const mmkvKey = [
+      'bibleNames',
+      'fontStyle',
+      'pushSetting',
+      'illDocFontStyle'
+    ];
 
     const mmkvValue = [bibleNames, fontStyle, pushSetting, fontStyle];
 
@@ -69,10 +74,7 @@ function App(): JSX.Element {
 
   return (
     <>
-      <CustomStatusBar
-        barStyle="dark-content"
-        backgroundColor={colors.statusbar}
-      />
+      <CustomStatusBar barStyle="dark-content" backgroundColor={color.bible} />
       {isUpdating ? (
         <AppCodePushUpdateScreen
           appVersion={codePushAppVersion}
