@@ -54,14 +54,13 @@ export default function BibleScreen() {
 
   // ! 하단 
   const { data: markData, mutate } = useSWR(selectSql, fetcher);
+
   // ! 하단
   const handleUpdateData = useCallback(async () => {
     const data = await fetchSql(bibleSetting, selectSql, []);
 
-    mutate(selectSql, data);
+    return mutate(selectSql, data);
   }, [BOOK, JANG]);
-
-  console.log(markData, 'font :::')
 
   const onMenuPress = useCallback(
     (index: number) => {
@@ -88,13 +87,11 @@ export default function BibleScreen() {
   }, [menuIndex, BOOK, JANG]);
 
   useEffect(() => {
-    isFocused && setMenuIndex(0);
+    if (isFocused) {
+      setMenuIndex(0);
+      handleUpdateData();
+    }
 
-    return () => {
-      if (isFocused) {
-        handleUpdateData();
-      }
-    };
   }, [isFocused]);
 
   return (

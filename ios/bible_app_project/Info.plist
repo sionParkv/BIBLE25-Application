@@ -6,6 +6,8 @@
 	<string>mBlJjWoCnC3UtPIOecfbaoAZsFtj_FanK78uO</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
+	<key>NSAllowsArbitraryLoads</key>
+	<true/>
 	<key>CFBundleDisplayName</key>
 	<string>bible25app</string>
 	<key>CFBundleExecutable</key>

@@ -2,7 +2,7 @@ import FooterLayout from '../../layout/footer/footer';
 import { useCallback, useEffect, useState } from 'react';
 import BibleConectionSubPage from './_side/bible_conec';
 import { useDispatch, useSelector } from 'react-redux';
-import PlayFooterLayout from '../../layout/footer/playFooter';
+import IllDocPlayFooterLayout from '../../layout/footer/illDocPlayFooter';
 import { bibleSelectSlice } from '../../../provider/redux/slice';
 import { MalsumNoteModal } from '../../modal/note';
 import { BibleStep } from '../../../utils/define';
@@ -22,6 +22,7 @@ import { defaultStorage } from '../../../utils/mmkv';
 import useSWR from 'swr';
 import { FloatingAction } from 'react-native-floating-action';
 import { gFloating } from '../../../constant/global';
+import { useIsFocused } from '@react-navigation/native';
 
 export default function BibleConectionScreen() {
   const BOOK = useSelector((state: any) => state.illDoc.book, (left, right) => left.book !== right.book);
@@ -30,6 +31,8 @@ export default function BibleConectionScreen() {
   const bibleName = `${BibleStep?.[BOOK - 1]?.name} ${JANG}장` ?? '';
   const selectSql = `SELECT type, color, jul FROM 'bible_setting'
   WHERE book = ${BOOK} and jang = ${JANG}`;
+
+  const isFocused = useIsFocused();
 
   const [sound, setSound] = useState(false);
 
@@ -41,11 +44,16 @@ export default function BibleConectionScreen() {
 
   const { data: markData, mutate } = useSWR(selectSql, fetcher);
 
-  const handleUpdateData = useCallback(async () => {
+  const handleUpdateData = async () => {
     const data = await fetchSql(bibleSetting, selectSql, []);
 
     mutate(selectSql, data);
-  }, [BOOK, JANG]);
+  }
+
+  useEffect(() => {
+    handleUpdateData();
+
+  }, [isFocused]);
 
   return (
     <>
@@ -59,7 +67,7 @@ export default function BibleConectionScreen() {
       />
 
       <BibleConectionSubPage {...{ BOOK, JANG, markData }} />
-      {!sound ? <FooterLayout /> : <PlayFooterLayout onTrigger={handleUpdateData} />}
+      {!sound ? <FooterLayout /> : <IllDocPlayFooterLayout onTrigger={handleUpdateData} />}
 
       <FloatingActionContainer
         BOOK={BOOK}
