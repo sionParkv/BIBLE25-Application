@@ -28,6 +28,7 @@ import NoteScreen from '../components/page/note';
 import CopyRightScreen from '../components/page/copyright';
 import BibleConectionScreen from '../components/page/bible/connection';
 import HomeFocusScreen from '../components/page/home/focus';
+import IllDocSettingScreen from '../components/page/setting/illDoc';
 
 export const route = [
   {
@@ -150,4 +151,8 @@ export const route = [
     name: 'HomeFocusScreen',
     component: HomeFocusScreen
   },
+  {
+    name: 'IllDocSettingScreen',
+    component: IllDocSettingScreen
+  }
 ];

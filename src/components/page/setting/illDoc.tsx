@@ -21,7 +21,7 @@ import { useIsFocused } from '@react-navigation/native';
 import { gFontTitle } from '../../../constant/global';
 import { TouchableOpacity } from 'react-native';
 
-export default function SettingScreen() {
+export default function IllDocSettingScreen() {
   const { color } = useBaseStyle();
 
   const { isOpen, onOpen, onClose } = useDisclose();
@@ -88,7 +88,7 @@ export default function SettingScreen() {
   return (
     <>
       <FontSelectModal isOpen={isOpen} onClose={onClose} />
-      <BackHeaderLayout title={'성경 환경 설정'} />
+      <BackHeaderLayout title={'성경일독 환경 설정'} onNavigate={() => navigation.navigate('BibleConectionScreen', {})} />
       <ScrollView>
         <Box bg={color.white} h={'100%'}>
           <Box w={'100%'} h={38} bg={color.status}>
