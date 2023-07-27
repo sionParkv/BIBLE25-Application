@@ -42,9 +42,9 @@ function App(): JSX.Element {
     };
 
     const pushSetting = true;
-    const mmkvKey = ['bibleNames', 'fontStyle', 'pushSetting'];
+    const mmkvKey = ['bibleNames', 'fontStyle', 'pushSetting', 'illDocFontStyle'];
 
-    const mmkvValue = [bibleNames, fontStyle, pushSetting];
+    const mmkvValue = [bibleNames, fontStyle, pushSetting, fontStyle];
 
     const machingKey = defaultStorage.getAllKeys();
 
