@@ -131,10 +131,11 @@ function PlayFooterLayout({ onTrigger }: Props) {
 
     AppState.addEventListener('change', handleAppStateChange);
 
-    return () => {
+    if (!isFocused) {
       TrackPlayer.reset();
       TrackPlayer.stop();
-    };
+      console.log('stop bible audio');
+    }
   }, [BOOK, JANG, isFocused]);
 
   const appState = useRef(AppState.currentState);

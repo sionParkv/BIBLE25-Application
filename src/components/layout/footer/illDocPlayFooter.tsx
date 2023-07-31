@@ -131,10 +131,11 @@ function IllDocPlayFooterLayout({ onTrigger }: Props) {
 
     AppState.addEventListener('change', handleAppStateChange);
 
-    return () => {
+    if (!isFocused) {
       TrackPlayer.reset();
       TrackPlayer.stop();
-    };
+      console.log('stop illdoc audio');
+    }
   }, [BOOK, JANG, isFocused]);
 
   const appState = useRef(AppState.currentState);
