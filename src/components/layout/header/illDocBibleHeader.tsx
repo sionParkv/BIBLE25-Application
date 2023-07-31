@@ -37,7 +37,7 @@ function IllDocBibleHeaderLayout({ name, darkmode, ...props }: any) {
   };
 
   const onNavigate = () => {
-    navigation.navigate('TranslateScreen', {});
+    navigation.navigate('IllDocTranslateScreen', {});
   };
 
   const onPressSound = () => {

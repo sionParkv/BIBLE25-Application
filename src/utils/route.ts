@@ -29,6 +29,7 @@ import CopyRightScreen from '../components/page/copyright';
 import BibleConectionScreen from '../components/page/bible/connection';
 import HomeFocusScreen from '../components/page/home/focus';
 import IllDocSettingScreen from '../components/page/setting/illDoc';
+import IllDocTranslateScreen from '../components/page/translate/illDoc';
 
 export const route = [
   {
@@ -154,5 +155,9 @@ export const route = [
   {
     name: 'IllDocSettingScreen',
     component: IllDocSettingScreen
+  },
+  {
+    name: 'IllDocTranslateScreen',
+    component: IllDocTranslateScreen
   }
 ];
