@@ -12,7 +12,7 @@ import {
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { navigationData } from '../../../utils/nav';
 import { WithLocalSvg } from 'react-native-svg';
-import FontSelectModal from '../../modal/font';
+
 import FooterLayout from '../../layout/footer/footer';
 import BackHeaderLayout from '../../layout/header/backHeader';
 import { useEffect, useState } from 'react';
@@ -20,6 +20,7 @@ import { defaultStorage } from '../../../utils/mmkv';
 import { useIsFocused } from '@react-navigation/native';
 import { gFontTitle } from '../../../constant/global';
 import { TouchableOpacity } from 'react-native';
+import FontSelectModal from '../../modal/illDocFont';
 
 export default function IllDocSettingScreen() {
   const { color } = useBaseStyle();
