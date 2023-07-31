@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { FrameProvider } from './src/provider/baseFrame/FrameProvider';
 import { AppNavigator } from './src/components/navigator';
 import ReduxProvider from './src/provider/redux/ReduxProvider';
@@ -8,7 +8,6 @@ import Toast from 'react-native-toast-message';
 import messaging from '@react-native-firebase/messaging';
 import { DisplayNotifee, SetBadgeNotifee } from './src/utils/notifee';
 import { defaultStorage } from './src/utils/mmkv';
-import { LogBox } from 'react-native';
 import { color } from './src/utils';
 import TrackPlayer from 'react-native-track-player';
 import { NavigationContainer } from '@react-navigation/native';
@@ -17,8 +16,6 @@ import codePush from 'react-native-code-push';
 import CustomStatusBar from './src/[CODEPUSH]/CustomStatusBar';
 import { AppCodePushUpdateScreen } from './src/[CODEPUSH]/AppCodePushUpdateScreen';
 import useCodePush from './src/[CODEPUSH]/useCodePush';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
-import colors from './src/[CODEPUSH]/colors';
 
 const codePushOptions: CodePushOptions = {
   installMode: CodePush.InstallMode.IMMEDIATE,
