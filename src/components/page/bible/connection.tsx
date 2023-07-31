@@ -1,5 +1,5 @@
 import FooterLayout from '../../layout/footer/footer';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import BibleConectionSubPage from './_side/bible_conec';
 import { useDispatch, useSelector } from 'react-redux';
 import IllDocPlayFooterLayout from '../../layout/footer/illDocPlayFooter';
@@ -50,9 +50,10 @@ export default function BibleConectionScreen() {
     mutate(selectSql, data);
   }
 
-  useEffect(() => {
-    handleUpdateData();
-
+  useLayoutEffect(() => {
+    if (isFocused) {
+      handleUpdateData();
+    }
   }, [isFocused]);
 
   return (

@@ -1,5 +1,5 @@
 import FooterLayout from '../../layout/footer/footer';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import BibleSubPage from './_side/bible';
 import { useDispatch, useSelector } from 'react-redux';
 import PlayFooterLayout from '../../layout/footer/playFooter';
@@ -86,7 +86,7 @@ export default function BibleScreen() {
     }
   }, [menuIndex, BOOK, JANG]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (isFocused) {
       setMenuIndex(0);
       handleUpdateData();
