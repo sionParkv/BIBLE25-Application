@@ -214,7 +214,7 @@ const ListItem = ({
           }}
           onPress={() => setActive((pre) => !pre)}
         >
-          <Text marginTop={`${fontStyle?.size / 3}px`}>
+          <Text marginTop={`${fontStyle?.size / 4}px`}>
             <Highlighter
               highlightStyle={{ ...onTextBgStyles(item[0].jul) }}
               searchWords={item.map(({ content }) => content.trim())}
