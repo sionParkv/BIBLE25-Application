@@ -172,7 +172,22 @@ const ListItem = ({
           paddingBottom: 10
         }}
       >
-
+        <Text
+          style={{
+            color:
+              fontStyle?.julColor === undefined
+                ? color.bible
+                : fontStyle?.julColor
+          }}
+          paddingLeft={2}
+          marginRight={1}
+          marginTop={0.5}
+          fontWeight={900}
+          fontSize={fontStyle?.size}
+          fontFamily={fontStyle?.fontName}
+        >
+          {item[0].jul}.
+        </Text>
 
         <TouchableOpacity
           style={{
@@ -184,7 +199,30 @@ const ListItem = ({
           }}
           onPress={() => setActive((pre) => !pre)}
         >
-          <Text marginTop={`${fontStyle?.size / 3}px`} style={{ fontSize: fontStyle?.size, }}>
+          <Text marginTop={`${fontStyle?.size / 4}px`}>
+            <Highlighter
+              highlightStyle={{ ...onTextBgStyles(item[0].jul) }}
+              searchWords={item.map(({ content }) => content.trim())}
+              textToHighlight={`${item.map(
+                ({ content }, d) => d === 0 ? content : `\n${content}`
+              ).join('')}`}
+              style={{
+                color: active ? '#B23C0A' : fontStyle.fontColor,
+                lineHeight: fontStyle?.size * 1.5,
+                fontSize: fontStyle?.size,
+                fontFamily: fontStyle?.fontName
+              }}
+            />
+            {components}
+          </Text>
+        </TouchableOpacity>
+      </View>
+    </>
+  );
+};
+
+
+{/* <Text marginTop={`${fontStyle?.size / 3}px`} style={{ fontSize: fontStyle?.size, }}>
             <Text
               style={{
                 color:
@@ -215,9 +253,4 @@ const ListItem = ({
               }}
             />
             {components}
-          </Text>
-        </TouchableOpacity>
-      </View>
-    </>
-  );
-};
+          </Text> */}
