@@ -1,6 +1,6 @@
 import notifee from '@notifee/react-native';
+import dayjs from 'dayjs';
 import { FIREBASE_SEND_IMG } from './style';
-
 export async function DisplayNotifee(notification: {
   title: string;
   body: string;
@@ -20,12 +20,16 @@ export async function DisplayNotifee(notification: {
   // });
 
   await notifee.displayNotification({
-    title: `<b>${notification.title}</span>`,
-    subtitle: '23.07.04',
+    title: `<b>${notification.title}</b>`,
+    subtitle: `${dayjs(new Date()).format('YYYY-MM-DD')}`,
     body: `${notification.body}`,
     android: {
       channelId,
-      largeIcon: FIREBASE_SEND_IMG
+      smallIcon: 'ic_launcher',
+
+      largeIcon: require('../assets/img/ic_launcher.png') /*  largeIcon: FIREBASE_SEND_IMG */
+      /*       smallIcon: require('../assets/img/main_m_12.png')
+       */
     }
   });
 }
