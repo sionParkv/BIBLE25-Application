@@ -140,7 +140,7 @@ export function ChapterScreen2() {
 export default function ChapterScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
   const { color } = useBaseStyle();
-  const BOOK = defaultStorage.getNumber('bible_book');
+  const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
 
   const onPressBook = (index: number, active: number) => {
     setMenuIndex(active);
