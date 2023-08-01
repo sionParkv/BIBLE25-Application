@@ -68,8 +68,8 @@ export default function BibleConectionScreen() {
       />
 
       <BibleConectionSubPage {...{ BOOK, JANG, markData }} />
-      {!sound ? <FooterLayout /> : <IllDocPlayFooterLayout onTrigger={handleUpdateData} />}
-
+      {!sound && <FooterLayout />}
+      <IllDocPlayFooterLayout onTrigger={handleUpdateData} openSound={sound} />
       <FloatingActionContainer
         BOOK={BOOK}
         JANG={JANG}

@@ -114,7 +114,8 @@ export default function BibleScreen() {
       {menuIndex === 0 ? (
         <>
           <BibleSubPage {...{ BOOK, JANG, markData }} />
-          {!sound ? <FooterLayout /> : <PlayFooterLayout onTrigger={handleUpdateData} />}
+          {!sound && <FooterLayout />}
+          <PlayFooterLayout onTrigger={handleUpdateData} openSound={sound} />
         </>
       ) : (
         <>

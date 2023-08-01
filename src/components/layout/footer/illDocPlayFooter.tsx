@@ -85,9 +85,10 @@ export const bibleAudioList = [
 
 interface Props {
   onTrigger: () => void;
+  openSound: boolean;
 }
 
-function IllDocPlayFooterLayout({ onTrigger }: Props) {
+function IllDocPlayFooterLayout({ onTrigger, openSound }: Props) {
   const { color } = useBaseStyle();
   const dispatch = useDispatch();
   const BOOK = useSelector((state: any) => state.illDoc.book, (left, right) => left.book !== right.book);
@@ -262,7 +263,7 @@ function IllDocPlayFooterLayout({ onTrigger }: Props) {
 
   return (
     <>
-      <Box bg="white" width="100%" height={85} alignSelf="center">
+      <Box bg={"white"} width="100%" height={85} alignSelf="center" display={openSound ? 'flex' : 'none'}>
         <VStack>
           <Slider
             w="100%"

@@ -85,9 +85,10 @@ export const bibleAudioList = [
 
 interface Props {
   onTrigger: () => void;
+  openSound: boolean
 }
 
-function PlayFooterLayout({ onTrigger }: Props) {
+function PlayFooterLayout({ onTrigger, openSound }: Props) {
   const { color } = useBaseStyle();
   const dispatch = useDispatch();
   const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
@@ -261,7 +262,7 @@ function PlayFooterLayout({ onTrigger }: Props) {
 
   return (
     <>
-      <Box bg="white" width="100%" height={85} alignSelf="center">
+      <Box bg="white" width="100%" height={85} alignSelf="center" display={openSound ? 'flex' : 'none'}>
         <VStack>
           <Slider
             w="100%"
