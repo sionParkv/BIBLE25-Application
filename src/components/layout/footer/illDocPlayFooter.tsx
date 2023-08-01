@@ -21,7 +21,7 @@ export const bibleAudioList = [
   'Num',
   'Deu',
   'Jos',
-  'Jud',
+  'Jdg',
   'Rut',
   '1Sa',
   '2Sa',
@@ -213,8 +213,8 @@ function IllDocPlayFooterLayout({ onTrigger }: Props) {
 
     if (curJang === 0) {
       if (BOOK > 1) {
-        const curBook = BOOK + 1;
-        defaultStorage.set('bible_book_connec', curBook);
+        // const curBook = BOOK + 1;
+        defaultStorage.set('bible_book_connec', BOOK - 1);
         defaultStorage.set('bible_jang_connec', BibleStep[BOOK - 2].count);
         dispatch(illdocSelectSlice.actions.changePage({ book: BOOK - 1, jang: BibleStep[BOOK - 2].count }));
       }
@@ -234,8 +234,7 @@ function IllDocPlayFooterLayout({ onTrigger }: Props) {
       if (BOOK === 66) {
         return;
       } else {
-        const curBook = BOOK + 1;
-        defaultStorage.set('bible_book_connec', curBook);
+        defaultStorage.set('bible_book_connec', BOOK + 1);
         defaultStorage.set('bible_jang_connec', 1);
         dispatch(illdocSelectSlice.actions.changePage({ book: BOOK + 1, jang: 1 }));
       }
