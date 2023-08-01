@@ -70,7 +70,10 @@ export default function IllDocSettingScreen() {
   return (
     <>
       <FontSelectModal isOpen={isOpen} onClose={onClose} />
-      <BackHeaderLayout title={'성경일독 환경 설정'} onNavigate={() => navigation.navigate('BibleConectionScreen', {})} />
+      <BackHeaderLayout
+        title={'성경일독 환경설정'}
+        onNavigate={() => navigation.navigate('BibleConectionScreen', {})}
+      />
       <ScrollView>
         <Box bg={color.white} h={'100%'}>
           <Box w={'100%'} h={38} bg={color.status}>
@@ -78,9 +81,11 @@ export default function IllDocSettingScreen() {
               일반 설정
             </Text>
           </Box>
-          <FontSizeChangeArea color={color}
+          <FontSizeChangeArea
+            color={color}
             defaultFont={JSON.parse(mmkv)}
-            font={JSON.parse(mmkv).fontName} />
+            font={JSON.parse(mmkv).fontName}
+          />
           <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
             <HStack>
               <Box w={'75%'} bg={color.white}>
@@ -336,7 +341,6 @@ const FontSizeChangeArea = ({
   font: any;
   defaultFont: any;
 }) => {
-
   const [fSize, setFSize] = useState(Number(defaultFont?.size) ?? 16);
 
   useEffect(() => {
@@ -416,8 +420,8 @@ const FontSizeChangeArea = ({
         </Box>
       </HStack>
     </VStack>
-  )
-}
+  );
+};
 
 const activeCheckStyle = {
   white: {

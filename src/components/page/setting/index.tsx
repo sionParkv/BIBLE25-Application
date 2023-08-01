@@ -21,7 +21,6 @@ import { useIsFocused } from '@react-navigation/native';
 import { gFontTitle } from '../../../constant/global';
 import { TouchableOpacity } from 'react-native';
 
-
 export default function SettingScreen() {
   const { color } = useBaseStyle();
 
@@ -72,7 +71,7 @@ export default function SettingScreen() {
     <>
       <FontSelectModal isOpen={isOpen} onClose={onClose} />
       <BackHeaderLayout
-        title={'성경 환경 설정'}
+        title={'성경 환경설정'}
         onNavigate={() => {
           // navigation.replace('BibleScreen', {});
           navigation.navigate('BibleScreen', {});
