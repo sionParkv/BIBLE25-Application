@@ -203,7 +203,7 @@ export const FONT_LIST = [
   { name: '에스코어드림(SCoreDream600)', origin: 'S-CoreDream-6Bold' }, // OK
   { name: '부크크명조체(Bold)', origin: 'bookk_mung_bold' }, // OK
   { name: '부크크고딕체(Bold)', origin: 'bookk_godic_bold' }, // OK
-  { name: '나눔명조체', origin: 'NanumMyeongjo' }, // OK
+  // { name: '나눔명조체', origin: 'NanumMyeongjo' }, // OK
   { name: '나눔고딕체', origin: 'NanumGothic' }, // OK
   { name: 'KCC차쎔체', origin: 'KCC-Chassam' }, // OK
   { name: '나눔펜체', origin: 'NanumPen' }, // OK
