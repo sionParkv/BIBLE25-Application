@@ -10,7 +10,10 @@ export default function ManualScreen() {
       <BackHeaderLayout title="사용설명서" />
       <ScrollView>
         <FastImage
-          style={{ width: Dimensions.get('window').width, height: 8000 }}
+          style={{
+            width: Dimensions.get('window').width,
+            height: (Dimensions.get('window').width * 8940) / 640
+          }}
           source={require('../../../assets/img/manual.jpg')}
           resizeMode={FastImage.resizeMode.stretch}
         />
