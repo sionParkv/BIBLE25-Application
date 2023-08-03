@@ -34,7 +34,7 @@ export default function SearchBar({ placeholder, onPress }: Props) {
           height: 40,
           width: '85%',
           borderWidth: 0,
-          fontSize: 16,
+          fontSize: 15,
           color: 'black',
           paddingLeft: 15
         }}
