@@ -65,6 +65,56 @@ export async function requestUserLocation() {
   }
 }
 
+export async function requestUserOnlyLocation() {
+  const token = await FbGetFcmToken();
+  let granted;
+  if (Platform.OS === 'ios') {
+    granted = await Geolocation.requestAuthorization('whenInUse');
+  } else {
+    granted = await PermissionsAndroid.request(
+      PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+      {
+        title: 'Location Permission',
+        message: 'show my location need Location permission',
+        buttonNeutral: 'Ask Me Later',
+        buttonNegative: 'Cancel',
+        buttonPositive: 'OK'
+      }
+    );
+  }
+
+  // if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+  Geolocation.getCurrentPosition(
+    (position) => {
+      baseAxios.post(api.POST_APP_PUSH_FCM_TOKEN, {
+        deviceId: token,
+        pushyn: 1,
+        lat: position.coords.latitude.toString(),
+        lon: position.coords.longitude.toString()
+      });
+
+      console.log(
+        position.coords.latitude.toString(),
+        position.coords.longitude.toString()
+      );
+
+      defaultStorage.set(
+        'latlon',
+        position.coords.latitude.toString() +
+          '|' +
+          position.coords.longitude.toString()
+      );
+    },
+    (error) => {
+      console.log(error.code, error.message);
+    },
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 }
+  );
+  // } else {
+  //   console.log('Location permission denied');
+  // }
+}
+
 export async function requestUserPermission() {
   const androidReqPermission = async () => {
     const platformPermissions = PERMISSIONS.ANDROID.POST_NOTIFICATIONS;
@@ -113,12 +163,14 @@ export async function requestUserPermission() {
   if (Platform.OS !== 'ios' && Platform.OS !== 'android') return;
   else if (Platform.OS === 'android') {
     androidReqPermission();
-    requestUserLocation();
-    const isCheck = CheckUpgradeYN(); // promise
-    console.log('::test', isCheck);
+    //  requestUserLocation();
+    //const isCheck = CheckUpgradeYN(); // promise
+    //console.log('::test', isCheck);
   } else if (Platform.OS === 'ios') {
     iosRequestPermission();
   }
+
+  await requestUserOnlyLocation();
 }
 
 // export function fetchSql(
