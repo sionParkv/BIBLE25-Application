@@ -20,6 +20,7 @@ export async function DisplayNotifee(notification: {
   // });
 
   await notifee.displayNotification({
+    // title: `<b>${notification.title}</b>`,
     title: `<b>${notification.title}</b>`,
     subtitle: `${dayjs(new Date()).format('YYYY-MM-DD')}`,
     body: `${notification.body}`,
