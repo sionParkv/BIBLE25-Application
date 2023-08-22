@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>148635280954-6rt8720dudk80nm6r6i3on3401ffoa73.apps.googleusercontent.com</string>
+	<string>148635280954-5h6te7u5lv18pjun5ar4ugq4qpu4p0d4.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.148635280954-6rt8720dudk80nm6r6i3on3401ffoa73</string>
+	<string>com.googleusercontent.apps.148635280954-5h6te7u5lv18pjun5ar4ugq4qpu4p0d4</string>
 	<key>API_KEY</key>
 	<string>AIzaSyC8RisrgaYDj3L0XXTbwKzDz1uNB1afxQ0</string>
 	<key>GCM_SENDER_ID</key>
@@ -13,7 +13,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.clskmedia.bible</string>
+	<string>com.clskmedia.bible25app</string>
 	<key>PROJECT_ID</key>
 	<string>bible-app-project</string>
 	<key>STORAGE_BUCKET</key>
@@ -29,6 +29,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:148635280954:ios:b22c1a2f572a84bfb3f703</string>
+	<string>1:148635280954:ios:7cd7328e5dcc6e86b3f703</string>
 </dict>
 </plist>

@@ -2,12 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CodePushDeploymentKey</key>
-	<string>mBlJjWoCnC3UtPIOecfbaoAZsFtj_FanK78uO</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
-	<key>NSAllowsArbitraryLoads</key>
-	<true/>
 	<key>CFBundleDisplayName</key>
 	<string>bible25app</string>
 	<key>CFBundleExecutable</key>
@@ -26,7 +22,11 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>CodePushDeploymentKey</key>
+	<string>mBlJjWoCnC3UtPIOecfbaoAZsFtj_FanK78uO</string>
 	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSAllowsArbitraryLoads</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>
 	<dict>
