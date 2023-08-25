@@ -127,6 +127,7 @@ export async function requestUserPermission() {
         pushyn: 1
       });
 
+      if (result === 'denied') await request(platformPermissions);
       // // result === 'denied' &&
       // request(platformPermissions)
       //   .then(() => {
