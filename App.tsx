@@ -16,6 +16,7 @@ import codePush from 'react-native-code-push';
 import CustomStatusBar from './src/[CODEPUSH]/CustomStatusBar';
 import { AppCodePushUpdateScreen } from './src/[CODEPUSH]/AppCodePushUpdateScreen';
 import useCodePush from './src/[CODEPUSH]/useCodePush';
+import { ToastAndroid } from 'react-native';
 
 const codePushOptions: CodePushOptions = {
   installMode: CodePush.InstallMode.IMMEDIATE,
@@ -59,8 +60,17 @@ function App(): JSX.Element {
     TrackPlayer.setupPlayer();
 
     const unsubscribe = messaging().onMessage(async (remoteMessage) => {
+      const { title, body } = remoteMessage?.notification ?? {};
       DisplayNotifee(MessageParams(remoteMessage));
       await SetBadgeNotifee();
+      console.log(title, body, 'onMessage');
+      title && body && ToastAndroid.showWithGravityAndOffset(
+        body as string,
+        ToastAndroid.TOP,
+        ToastAndroid.LONG,
+        25,
+        50,
+      );
     });
     messaging()
       .getInitialNotification()
