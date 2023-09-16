@@ -2,6 +2,10 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.ACCEPT_HANDOVER"/>
 
     <application
       android:name=".MainApplication"
@@ -27,9 +31,9 @@
 
       <!-- 🚨 Keep only the permissions used in your app 🚨 -->
 
-  <uses-permission android:name="android.permission.ACCEPT_HANDOVER" />
+  
 <!--   <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" /> -->
-  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  
 
   <!-- … -->
 </manifest>

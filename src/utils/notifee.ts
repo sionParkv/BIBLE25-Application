@@ -1,4 +1,4 @@
-import notifee from '@notifee/react-native';
+import notifee, { AndroidImportance } from '@notifee/react-native';
 import dayjs from 'dayjs';
 import { FIREBASE_SEND_IMG } from './style';
 export async function DisplayNotifee(notification: {
@@ -7,30 +7,32 @@ export async function DisplayNotifee(notification: {
 }) {
   const channelId = await notifee.createChannel({
     id: 'bible25',
-    name: 'bible25 Channel'
+    name: 'bible25 Channel',
+    importance: AndroidImportance.HIGH,
+    vibration: true
   });
 
   await notifee.requestPermission();
 
-  // await notifee.displayNotification({
-  //   …notification,
-  //   android: {
-  //     channelId
-  //   }
-  // });
-
   await notifee.displayNotification({
-    // title: `<b>${notification.title}</b>`,
     title: `${notification.title}`,
-    subtitle: `${dayjs(new Date()).format('YYYY-MM-DD')}`,
+    // subtitle: `${dayjs(new Date()).format('YYYY-MM-DD')}`,
     body: `${notification.body}`,
     android: {
       channelId,
       smallIcon: 'ic_launcher',
+      // vibrationPattern: [300],
+      largeIcon: require('../assets/img/ic_launcher.png'), /*  largeIcon: FIREBASE_SEND_IMG */
+      smallIconLevel: require('../assets/img/main_m_12.png'),
+      actions: [
+        {
+          title: 'Mark as Read',
+          pressAction: {
+            id: 'read',
+          },
+        },
+      ],
 
-      largeIcon: require('../assets/img/ic_launcher.png') /*  largeIcon: FIREBASE_SEND_IMG */
-      /*       smallIcon: require('../assets/img/main_m_12.png')
-       */
     }
   });
 }
