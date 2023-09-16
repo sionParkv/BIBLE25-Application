@@ -91,7 +91,7 @@ export const useWebview = ({
   useEffect(() => {
     checkNetworkStatus();
 
-    return () => {};
+    return () => { };
   }, []);
 
   const latlon = defaultStorage.getString('latlon')?.split('|');
@@ -101,6 +101,8 @@ export const useWebview = ({
   const realUrl = uri.includes('?')
     ? uri + '&lat=' + lat + '&lon=' + lon
     : uri + '?lat=' + lat + '&lon=' + lon;
+
+  console.log(realUrl, 'realUrl')
 
   return {
     WebView: (
@@ -116,7 +118,7 @@ export const useWebview = ({
             javaScriptEnabled={true}
             onError={handleWebViewError}
             onNavigationStateChange={handleNavigationStateChange}
-            /*   scrollEnabled={route.name === 'HomeScreen' ? false : true} */
+          /*   scrollEnabled={route.name === 'HomeScreen' ? false : true} */
           />
         ) : (
           <ScrollView />

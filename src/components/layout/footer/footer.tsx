@@ -37,19 +37,19 @@ export default function FooterLayout() {
       route: 'HymnScreen'
     },
     {
-      name: '후원상품',
+      name: '후원쇼핑',
       open_img: require(`../../../assets/img/navbar_m04_on.png`),
       off_img: require(`../../../assets/img/navbar_m04_off.png`),
-      url: linkState[0].link ?? ''
+      url: 'https:1000y.co.kr' /* linkState[0].link ?? */
     },
     {
       name: '후원마트',
       open_img: require(`../../../assets/img/navbar_m05_on.png`),
       off_img: require(`../../../assets/img/navbar_m05_off.png`),
-      url: linkState[1].link ?? ''
+      url: 'https://bible25.wishrental.co.kr/'
     }
   ];
-
+  /* linkState[1].link ?? '' */
   const onNavigate = (route: string | undefined, url: string | undefined) => {
     route && navigation.navigate(route, {});
     url && Linking.openURL(url);

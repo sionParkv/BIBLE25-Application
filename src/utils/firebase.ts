@@ -8,8 +8,8 @@ import { PERMISSIONS, check, request } from 'react-native-permissions';
 import { baseAxios } from '../api';
 import { api } from '../api/define';
 import Geolocation from 'react-native-geolocation-service';
-import { CheckUpgradeYN } from './market';
 import { defaultStorage } from './mmkv';
+import notifee, { AndroidImportance, EventType } from '@notifee/react-native';
 
 export const MessageParams = (
   remoteMessage: FirebaseMessagingTypes.RemoteMessage
@@ -20,7 +20,7 @@ export const MessageParams = (
     title: notification?.title ?? '',
     body: notification?.body ?? ''
   });
-
+  console.log(params)
   return params;
 };
 
@@ -51,8 +51,8 @@ export async function requestUserLocation() {
         defaultStorage.set(
           'latlon',
           position.coords.latitude.toString() +
-            '|' +
-            position.coords.longitude.toString()
+          '|' +
+          position.coords.longitude.toString()
         );
       },
       (error) => {
@@ -101,8 +101,8 @@ export async function requestUserOnlyLocation() {
       defaultStorage.set(
         'latlon',
         position.coords.latitude.toString() +
-          '|' +
-          position.coords.longitude.toString()
+        '|' +
+        position.coords.longitude.toString()
       );
     },
     (error) => {
@@ -119,6 +119,7 @@ export async function requestUserPermission() {
   const androidReqPermission = async () => {
     const platformPermissions = PERMISSIONS.ANDROID.POST_NOTIFICATIONS;
     const result = await check(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
+    await messaging().registerDeviceForRemoteMessages();
     const token = await FbGetFcmToken();
 
     try {
@@ -144,75 +145,57 @@ export async function requestUserPermission() {
 
   const iosRequestPermission = async () => {
     const authorizationStatus = await messaging().requestPermission();
-    const token = await FbGetFcmToken();
+    await messaging().registerDeviceForRemoteMessages();
 
-    try {
-      if (authorizationStatus === messaging.AuthorizationStatus.AUTHORIZED) {
-        console.log('User has notification permissions enabled.');
-      } else if (
-        authorizationStatus === messaging.AuthorizationStatus.PROVISIONAL
-      ) {
-        console.log('User has provisional notification permissions.');
-      } else {
-        console.log('User has notification permissions disabled');
-      }
-    } catch (error) {
-      Alert.alert('permission err');
+    const enabled =
+      authorizationStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+      authorizationStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
+    if (enabled) {
+      await messaging()
+        .getToken()
+        .then(fcmToken => {
+          console.log(fcmToken);
+          baseAxios.post(api.POST_APP_PUSH_FCM_TOKEN, {
+            deviceId: fcmToken,
+            pushyn: 1
+          });
+        })
+        .catch(e => console.log('error: ', e));
+    } else {
+      console.log('User has notification permissions disabled');
     }
-  };
+  }
 
   if (Platform.OS !== 'ios' && Platform.OS !== 'android') return;
   else if (Platform.OS === 'android') {
-    androidReqPermission();
-    //  requestUserLocation();
-    //const isCheck = CheckUpgradeYN(); // promise
-    //console.log('::test', isCheck);
+    await androidReqPermission();
+
   } else if (Platform.OS === 'ios') {
-    iosRequestPermission();
+    await iosRequestPermission();
   }
 
-  await requestUserOnlyLocation();
+  return await requestUserOnlyLocation();
 }
-
-// export function fetchSql(
-//   db: SQLite.SQLiteDatabase,
-//   sql: string,
-//   machingData: any[],
-//   item?: number
-// ): Promise<any> {
-//   return new Promise((resolve: any, reject) => {
-//     db.transaction(
-//       (tx) => {
-//         // Apply query optimization techniques
-//         tx.executeSql(sql, machingData, (tx, results) => {
-//           const { rows } = results;
-
-//           if (item !== undefined) {
-//             resolve(rows.item(item));
-//           } else {
-//             resolve(rows.raw());
-//           }
-//         });
-//       },
-//       (error) => {
-//         reject(error);
-//       }
-//     );
-//   });
-// }
 
 export const FbGetFcmToken = async () => {
   const fcmToken = await messaging().getToken();
   return fcmToken;
 };
 
+/**
+ * @description background message handler
+ */
 export const FbBackgrdMsgHandler = () => {
-  messaging().setBackgroundMessageHandler(async (remoteMessage) => {
-    /* await */ DisplayNotifee(MessageParams(remoteMessage));
+  return messaging().setBackgroundMessageHandler(async (remoteMessage) => {
+    console.log(remoteMessage)
+    await DisplayNotifee(MessageParams(remoteMessage));
     await SetBadgeNotifee();
   });
 };
-
+/**
+ * @description message handler
+ */
 export const FbDeviceHandler = messaging().onMessage(async (remoteMessage) => {
   /* await */ DisplayNotifee(MessageParams(remoteMessage));
   await SetBadgeNotifee();
