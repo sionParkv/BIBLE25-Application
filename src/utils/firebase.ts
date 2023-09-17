@@ -187,11 +187,11 @@ export const FbGetFcmToken = async () => {
  * @description background message handler
  */
 export const FbBackgrdMsgHandler = () => {
-  return messaging().setBackgroundMessageHandler(async (remoteMessage) => {
+  messaging().setBackgroundMessageHandler(async (remoteMessage) => {
     console.log(remoteMessage)
     await DisplayNotifee(MessageParams(remoteMessage));
-    await SetBadgeNotifee();
   });
+  SetBadgeNotifee();
 };
 /**
  * @description message handler

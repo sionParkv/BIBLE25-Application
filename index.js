@@ -26,27 +26,19 @@ function HeadlessCheck({ isHeadless }) {
   );
 }
 
-// firebase.messaging().setBackgroundMessageHandler(async (remoteMessage) => {
-//   console.log('Message handled in the background!', remoteMessage);
-//   AppRegistry.registerHeadlessTask(appName[Platform.OS].name, () => {
-//     DisplayNotifee(MessageParams(detail))
-//   }
-//   );
-//   console.log('end test :::');
-//   // await DisplayNotifee(MessageParams(remoteMessage));
-//   // console.log('test handler:::');
-//   // return await SetBadgeNotifee();
-// });
+firebase.messaging().setBackgroundMessageHandler(async (remoteMessage) => {
+  console.log('Message handled in the background!', remoteMessage);
+})
 
 notifee.onBackgroundEvent(async message => {
   console.log('background', message);
   const { detail, headless, type } = message;
   console.log(detail.notification.title, detail.notification.body, 'background test :::');
-  DisplayNotifee(MessageParams(detail))
+  // DisplayNotifee(MessageParams(detail))
   return true;
 });
 
 AppRegistry.registerComponent(appName[Platform.OS].name, () => HeadlessCheck);
-AppRegistry.registerHeadlessTask(appName[Platform.OS].name, () => FbBackgrdMsgHandler());
+AppRegistry.registerHeadlessTask(appName[Platform.OS].name, async () => await FbBackgrdMsgHandler);
 
 TrackPlayer.registerPlaybackService(() => PlaybackService);
