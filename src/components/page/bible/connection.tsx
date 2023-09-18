@@ -44,6 +44,8 @@ export default function BibleConectionScreen() {
 
   const { data: markData, mutate } = useSWR(selectSql, fetcher);
 
+  console.log(markData, 'datadatadata :::')
+
   const handleUpdateData = async () => {
     const data = await fetchSql(bibleSetting, selectSql, []);
 
