@@ -1,7 +1,7 @@
 import { Text, View } from 'native-base';
 import { useDispatch, useSelector } from 'react-redux';
 import { BibleNewDB, color, fetchSql } from '../../../../utils';
-import { memo, useEffect, useState } from 'react';
+import { memo, useEffect, useLayoutEffect, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import { bibleSelectSlice } from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
@@ -42,7 +42,7 @@ function BibleSubPage({ markData, ...props }: any) {
 
   const isFocused = useIsFocused();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const mmkv = defaultStorage.getString('bibleNames');
 
     if (mmkv) {
@@ -154,8 +154,13 @@ const ListItem = ({
   );
   const isFocused = useIsFocused();
 
+  const escapeRegExp = (string: string) => {
+    return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  };
+
   useEffect(() => {
     setActive(false);
+    console.log(item, item[0].jul, 'item :::')
   }, [changePage.BOOK, changePage.JANG, reset, isFocused]);
 
   useEffect(() => {
@@ -202,7 +207,7 @@ const ListItem = ({
           <Text marginTop={`${fontStyle?.size / 4}px`}>
             <Highlighter
               highlightStyle={{ ...onTextBgStyles(item[0].jul) }}
-              searchWords={item.map(({ content }) => content.trim())}
+              searchWords={item.map(({ content }) => escapeRegExp(content.trim()))}
               textToHighlight={`${item.map(
                 ({ content }, d) => d === 0 ? content : `\n${content}`
               ).join('')}`}

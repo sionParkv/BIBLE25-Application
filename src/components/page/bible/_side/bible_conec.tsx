@@ -1,7 +1,7 @@
 import { Text, View } from 'native-base';
 import { useDispatch, useSelector } from 'react-redux';
 import { BibleNewDB, color, fetchSql } from '../../../../utils';
-import { memo, useEffect, useState } from 'react';
+import { memo, useEffect, useLayoutEffect, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import {
   bibleSelectSlice
@@ -57,7 +57,7 @@ function BibleConectionSubPage({ markData, ...props }: any) {
   const fontStyle = JSON.parse(defaultStorage.getString('illDocFontStyle') ?? '');
   const isFocused = useIsFocused();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const mmkv = defaultStorage.getString('bibleNames');
 
     if (mmkv) {
@@ -69,7 +69,9 @@ function BibleConectionSubPage({ markData, ...props }: any) {
 
       fetchSql(BibleNewDB, dataSelectSql, []).then((res: any) => {
         setData(organizeData(res));
-      });
+      }).catch((err) => {
+        console.log(err);
+      })
     }
     return () => { };
   }, [BOOK, JANG, TrackPlayer, isFocused]);
@@ -119,6 +121,7 @@ function BibleConectionSubPage({ markData, ...props }: any) {
     }
   };
 
+  if (!data) return <></>;
   return (
     <>
       <ConectionContainerFlatList
@@ -167,8 +170,13 @@ const ListItem = ({
     (left, right) => left.reset !== right.reset
   );
 
+  const escapeRegExp = (string: string) => {
+    return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  };
+
   useEffect(() => {
     setActive(false);
+    console.log(item, item[0].jul, 'item :::')
   }, [changePage.BOOK, changePage.JANG, reset]);
 
   useEffect(() => {
@@ -217,9 +225,9 @@ const ListItem = ({
           <Text marginTop={`${fontStyle?.size / 4}px`}>
             <Highlighter
               highlightStyle={{ ...onTextBgStyles(item[0].jul) }}
-              searchWords={item.map(({ content }) => content.trim())}
+              searchWords={item.map(({ content }) => escapeRegExp(content.trim()))}
               textToHighlight={`${item.map(
-                ({ content }, d) => d === 0 ? content : `\n${content}`
+                ({ content }, d) => d === 0 ? content + '' : `\n${content}`
               ).join('')}`}
               style={{
                 color: active ? '#B23C0A' : fontStyle.fontColor,
