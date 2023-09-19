@@ -1,14 +1,14 @@
 import { Text, View } from 'native-base';
 import { useDispatch, useSelector } from 'react-redux';
 import { BibleNewDB, color, fetchSql } from '../../../../utils';
-import { memo, useEffect, useLayoutEffect, useState } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import { bibleSelectSlice } from '../../../../provider/redux/slice';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 import ContainerFlatList from '../../../section/containerFlatList';
 import Highlighter from 'react-native-highlight-words';
 import { defaultStorage } from '../../../../utils/mmkv';
-import { useIsFocused } from '@react-navigation/native';
+import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import TrackPlayer from 'react-native-track-player';
 /**
  *
@@ -147,21 +147,28 @@ const ListItem = ({
   components: any;
 }) => {
   const dispatch = useDispatch();
+  const { BOOK, JANG } = changePage
+
   const [active, setActive] = useState(false);
   const reset = useSelector(
     (state: any) => state.bibleMenu.reset,
     (left, right) => left.reset !== right.reset
   );
-  const isFocused = useIsFocused();
+  // const isFocused = useIsFocused();
 
   const escapeRegExp = (string: string) => {
     return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   };
 
-  useEffect(() => {
-    setActive(false);
-    console.log(item, item[0].jul, 'item :::')
-  }, [changePage.BOOK, changePage.JANG, reset, isFocused]);
+  useFocusEffect(
+    useCallback(() => {
+      setActive(false);
+    }, [BOOK, JANG, reset])
+  )
+
+  // useEffect(() => {
+  //   setActive(false);
+  // }, [changePage.BOOK, changePage.JANG, reset, isFocused]);
 
   useEffect(() => {
     active && dispatch(bibleSelectSlice.actions.addJul([item[0].jul]));
