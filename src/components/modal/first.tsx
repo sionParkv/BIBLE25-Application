@@ -23,8 +23,8 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
       {!isEmpty(data) && (
         <Modal isOpen={isOpen} onClose={onClose} zIndex={20}>
           <Modal.Content
-            minHeight={600}
-            width={'100%'} /* paddingX={2} */ /* zIndex={20} */
+            minHeight={500}
+            minWidth={300}
           >
             {/*<Modal.CloseButton />
             <Modal.Header borderBottomColor={'#F5F5F5'}>
@@ -39,7 +39,7 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
                   source={{
                     uri: data?.[0]?.image
                   }}
-                  alt={'alt'}
+                  alt={'광고 이미지'}
                 />
               </TouchableOpacity>
             </View>

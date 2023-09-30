@@ -18,6 +18,7 @@ import RNExitApp from 'react-native-exit-app';
 import { defaultStorage } from '../../../utils/mmkv';
 import messaging from '@react-native-firebase/messaging';
 
+// FIXME: 리팩토링 필요 
 export default function HomeScreen() {
   const [exit, setExit] = useState<boolean>(false);
 
@@ -69,6 +70,7 @@ export default function HomeScreen() {
     return true;
   };
 
+  // ! 첫 부분 조정 필요 :::
   useEffect(() => {
     onOpen();
     SplashScreen.hide();
