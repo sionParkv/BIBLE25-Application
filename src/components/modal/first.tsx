@@ -2,7 +2,6 @@ import { Box, Button, Image, Modal, Text, View } from 'native-base';
 import { Linking, StyleSheet, TouchableOpacity } from 'react-native';
 import { isEmpty } from 'lodash';
 import { api } from '../../api/define';
-
 import { baseAxios } from '../../api';
 
 interface Props {
@@ -36,9 +35,11 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
               <TouchableOpacity onPress={() => onPressImage()}>
                 <Image
                   height={'100%'}
-                  source={{
-                    uri: data?.[0]?.image
-                  }}
+                  // width={'100%'}
+                  source={
+                    // uri: data?.[0]?.image
+                    require('../../assets/img/billImg.png')
+                  }
                   alt={'광고 이미지'}
                 />
               </TouchableOpacity>
