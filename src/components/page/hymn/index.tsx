@@ -5,10 +5,11 @@ import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { Box, StatusBar } from 'native-base';
 import { useIsFocused } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
-import { Linking } from 'react-native';
+
 
 export default function HymnScreen() {
-  const [uri, setUri] = useState<string>('');
+  // const [uri, setUri] = useState<string>('');
+  const uri = process.env.NODE_ENV === 'production' ? process.env.WEB_WIEW_BASE_URL! : process.env.DEV_WIEW_BASE_URL!;
 
   const { color } = useBaseStyle();
 
@@ -16,11 +17,11 @@ export default function HymnScreen() {
 
   const isFocused = useIsFocused();
 
-  useEffect(() => {
-    isFocused
-      ? setUri(`${process.env.WEB_WIEW_BASE_URL}/hymn/list`)
-      : setUri('');
-  }, [isFocused]);
+  // useEffect(() => {
+  //   isFocused
+  //     ? setUri(`${process.env.WEB_WIEW_BASE_URL}/hymn/list`)
+  //     : setUri('');
+  // }, [isFocused]);
 
   const onMessage = (event: any) => {
     const { name, link } = event;
@@ -32,7 +33,7 @@ export default function HymnScreen() {
     });
   };
 
-  const { WebView, currentUrl } = useWebview({ uri, onMessage });
+  const { WebView, currentUrl } = useWebview({ uri: uri + '/hymn/list', onMessage });
 
   return (
     <>
