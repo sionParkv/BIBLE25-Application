@@ -15,11 +15,11 @@ export default function SupportScreen() {
       <BackHeaderLayout title={'후원'} />
       <ScrollView bg={color.white}>
         <TouchableOpacity onPress={() => onPress()}>
-          <FastImage
+          {/* <FastImage
             style={{ width: Dimensions.get('window').width, height: 400 }}
             source={require('../../../assets/img/supportonly.png')}
             resizeMode={FastImage.resizeMode.stretch}
-          />
+          /> */}
         </TouchableOpacity>
       </ScrollView>
     </>

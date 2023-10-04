@@ -41,7 +41,7 @@ export default function HomeScreen() {
     ]
   });
 
-  const [uri] = useState<string>(process.env.WEB_WIEW_BASE_URL ?? '');
+  const uri = process.env.NODE_ENV === 'production' ? process.env.WEB_WIEW_BASE_URL! : process.env.DEV_WIEW_BASE_URL!;
 
   const { navigation, route } = useNativeNavigation();
 
@@ -70,7 +70,6 @@ export default function HomeScreen() {
     return true;
   };
 
-  // ! 첫 부분 조정 필요 :::
   useEffect(() => {
     onOpen();
     SplashScreen.hide();
