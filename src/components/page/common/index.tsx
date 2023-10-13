@@ -10,13 +10,15 @@ export default function CommonScreen() {
   const { color } = useBaseStyle();
   const { route, navigation } = useNativeNavigation();
   const SUB_URL = route.params as any;
-  const uri = process.env.NODE_ENV === 'production' ? process.env.WEB_WIEW_BASE_URL! : process.env.DEV_WIEW_BASE_URL!;
+  const [uri, setUri] = useState<string>('');
+  // const uri = process.env.NODE_ENV === 'production' ? process.env.WEB_WIEW_BASE_URL! : process.env.DEV_WIEW_BASE_URL!;
 
   const isFocused = useIsFocused();
 
   useEffect(() => {
     const routeUri = `${process.env.WEB_WIEW_BASE_URL}/${SUB_URL?.data}`;
     console.log('route url', routeUri);
+    isFocused ? setUri(routeUri) : setUri('');
 
   }, [isFocused, SUB_URL]);
 
@@ -27,7 +29,7 @@ export default function CommonScreen() {
   };
 
   const { WebView } = useWebview({
-    uri: uri + '/' + SUB_URL?.data,
+    uri,
     onMessage
   });
 

@@ -118,12 +118,10 @@ export default function HomeHeaderLayout() {
             height={'auto'}
             onPress={() => {
               navigation.navigate('WordScreen', {
-                data: {
-                  uri: 'https://bible25front.gyunju.co.kr/board?type=2',
-                  back: true
-                }
-                // navigation.navigate('CommonScreen', { data: `board?type=2` });
+                data: { uri: process.env.WEB_WIEW_BASE_URL + '/board?type=2', back: true }
               });
+              // navigation.navigate('CommonScreen', { data: `board?type=2` });
+              // });
             }}
             paddingTop={1}
             size={8}
@@ -142,11 +140,9 @@ export default function HomeHeaderLayout() {
             height={'auto'}
             onPress={() =>
               navigation.navigate('WordScreen', {
-                data: {
-                  uri: `https://bible25front.gyunju.co.kr/board?type=1`,
-                  back: true
-                }
+                data: { uri: process.env.WEB_WIEW_BASE_URL + '/board?type=1', back: true }
               })
+              // navigation.navigate('CommonScreen', { data: `board?type=1` })
             }
             paddingTop={1}
             size={8}
@@ -177,7 +173,7 @@ export default function HomeHeaderLayout() {
             </Text>
           </Button>
         </HStack>
-      </HStack>
+      </HStack >
       <Box
         style={{ backgroundColor: '#fff', width: '100%', paddingBottom: 10 }}
         paddingX={3}
