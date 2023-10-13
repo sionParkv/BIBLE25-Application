@@ -3,6 +3,7 @@ import { Linking, StyleSheet, TouchableOpacity } from 'react-native';
 import { isEmpty } from 'lodash';
 import { api } from '../../api/define';
 import { baseAxios } from '../../api';
+import { useNativeNavigation } from '../../hooks';
 
 interface Props {
   data: any;
@@ -11,10 +12,15 @@ interface Props {
 }
 
 export default function FirstModal({ data, isOpen, onClose }: Props) {
+  const { navigation, route } = useNativeNavigation();
+
   const onPressImage = () => {
     console.log('image press', data?.[0]?.id);
     baseAxios.post(api.POST_BANNER_CLICK, { id: data?.[0]?.id });
-    Linking.openURL(data?.[0]?.link);
+    onClose();
+    navigation.navigate('WordScreen', {
+      data: { uri: data?.[0]?.link, back: true }
+    });
   };
 
   return (
@@ -37,8 +43,8 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
                   height={'100%'}
                   // width={'100%'}
                   source={
-                    // uri: data?.[0]?.image
-                    require('../../assets/img/billImg.png')
+                    { uri: data?.[0]?.image }
+                    // require('../../assets/img/billImg.png')
                   }
                   alt={'광고 이미지'}
                 />
