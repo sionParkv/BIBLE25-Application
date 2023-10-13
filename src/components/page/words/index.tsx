@@ -4,14 +4,12 @@ import useWebview from '../../../hooks/webview/useWebview';
 import FooterLayout from '../../layout/footer/footer';
 import { useIsFocused } from '@react-navigation/native';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
-import { Linking } from 'react-native';
 import { Box, StatusBar } from 'native-base';
 
 export default function WordScreen() {
-  const uri = process.env.NODE_ENV === 'production' ? process.env.WEB_WIEW_BASE_URL! : process.env.DEV_WIEW_BASE_URL!;
-
   const { navigation, route } = useNativeNavigation();
-
+  const [uri, setUri] = useState<string>(``);
+  // const uri = route?.params?.data.uri ? route?.params?.data.uri : process.env.DEV_WIEW_BASE_URL!;
   const { color } = useBaseStyle();
 
   const [back, setBack] = useState<boolean>(false);
@@ -19,6 +17,15 @@ export default function WordScreen() {
 
   useEffect(() => {
     const data = route.params as any;
+    const routeUri = data?.data?.uri;
+
+    routeUri
+      ? isFocused
+        ? setUri(routeUri)
+        : setUri('')
+      : isFocused
+        ? setUri(`${process.env.WEB_WIEW_BASE_URL}/malsumlist`)
+        : setUri('');
     setBack(data?.data?.back ? data?.data?.back : false);
   }, [route, isFocused]);
 
@@ -34,7 +41,7 @@ export default function WordScreen() {
     side && navigation.toggleDrawer();
   };
 
-  const { WebView } = useWebview({ uri: uri + '/malsumlist', onMessage });
+  const { WebView } = useWebview({ uri, onMessage });
 
   return (
     <>
