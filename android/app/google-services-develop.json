@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "246163905738",
+    "project_id": "bible1004-6aa0d",
+    "storage_bucket": "bible1004-6aa0d.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:246163905738:android:76eb5415a9f5b099572833",
+        "android_client_info": {
+          "package_name": "com.clsktest.media"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "246163905738-7va8v98hrfop8rg1l55trq684bq9fn19.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDeNYcKkcz2RZPzXUKcmRhEVQJo57WYf-s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "246163905738-7va8v98hrfop8rg1l55trq684bq9fn19.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "246163905738-oc49659bn1n3dt4iqcd93nkq66lagt34.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.clskmedia.bible1004"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
