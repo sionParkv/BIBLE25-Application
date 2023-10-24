@@ -52,7 +52,9 @@ export default function FooterLayout() {
   /* linkState[1].link ?? '' */
   const onNavigate = (route: string | undefined, url: string | undefined) => {
     route && navigation.navigate(route, {});
-    url && Linking.openURL(url);
+    url && navigation.navigate('WordScreen', {
+      data: { uri: url, back: true }
+    });
   };
 
   return (
