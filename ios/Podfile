@@ -17,9 +17,9 @@ prepare_react_native_project!
 
 use_frameworks! :linkage => :static
 # right after `use_frameworks! :linkage => :static`
-$RNFirebaseAsStaticFramework = true
+# $RNFirebaseAsStaticFramework = true
 
-pod 'FirebaseCoreInternal', :modular_headers => true
+# pod 'FirebaseCoreInternal', :modular_headers => true
 
 flipper_config = ENV['NO_FLIPPER'] == "1" ? FlipperConfiguration.disabled : FlipperConfiguration.enabled
 

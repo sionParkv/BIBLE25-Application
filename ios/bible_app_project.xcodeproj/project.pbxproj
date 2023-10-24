@@ -15,11 +15,11 @@
 		445F245AF9B664FA956ADB02 /* Pods_bible_app_project_bible_app_projectTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9FA06BECDFFF0C564BAD99D5 /* Pods_bible_app_project_bible_app_projectTests.framework */; };
 		4F622ED276444B60A357B174 /* S-CoreDream-6Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 11622F23119A4616A238CC5F /* S-CoreDream-6Bold.otf */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		A199392B2AE752FD001691C9 /* www in Resources */ = {isa = PBXBuildFile; fileRef = A199392A2AE752FD001691C9 /* www */; };
+		A199392D2AE75394001691C9 /* www in Resources */ = {isa = PBXBuildFile; fileRef = A199392C2AE75394001691C9 /* www */; };
 		B0449CA71D0CC57B65E3FF47 /* Pods_bible_app_project.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3D59F5EC3F54EC80FE4A40EC /* Pods_bible_app_project.framework */; };
 		C31CDE402A1B24330042EBA3 /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = C31CDE3F2A1B24330042EBA3 /* fonts */; };
 		C320263F2A2B14DE00B5FF31 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = C320263E2A2B14DE00B5FF31 /* GoogleService-Info.plist */; };
-		F31433582A67A4EB001E31C2 /* www in Resources */ = {isa = PBXBuildFile; fileRef = F31433572A67A4EB001E31C2 /* www */; };
-		F314335A2A67A594001E31C2 /* www in Resources */ = {isa = PBXBuildFile; fileRef = F31433592A67A593001E31C2 /* www */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -51,12 +51,12 @@
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = bible_app_project/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-bible_app_project-bible_app_projectTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-bible_app_project-bible_app_projectTests.release.xcconfig"; path = "Target Support Files/Pods-bible_app_project-bible_app_projectTests/Pods-bible_app_project-bible_app_projectTests.release.xcconfig"; sourceTree = "<group>"; };
 		9FA06BECDFFF0C564BAD99D5 /* Pods_bible_app_project_bible_app_projectTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_bible_app_project_bible_app_projectTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		A199392A2AE752FD001691C9 /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; name = www; path = bible_app_project/www; sourceTree = "<group>"; };
+		A199392C2AE75394001691C9 /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; name = www; path = bible_app_project/www; sourceTree = "<group>"; };
 		C31CDE3F2A1B24330042EBA3 /* fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; path = fonts; sourceTree = "<group>"; };
 		C320263E2A2B14DE00B5FF31 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		C3D478BB2A2B1CB8008354EB /* bible_app_project.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = bible_app_project.entitlements; path = bible_app_project/bible_app_project.entitlements; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		F31433572A67A4EB001E31C2 /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; name = www; path = bible_app_project/www; sourceTree = "<group>"; };
-		F31433592A67A593001E31C2 /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; name = www; path = bible_app_project/www; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -99,7 +99,7 @@
 		13B07FAE1A68108700A75B9A /* bible_app_project */ = {
 			isa = PBXGroup;
 			children = (
-				F31433572A67A4EB001E31C2 /* www */,
+				A199392A2AE752FD001691C9 /* www */,
 				C3D478BB2A2B1CB8008354EB /* bible_app_project.entitlements */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
@@ -131,8 +131,8 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				A199392C2AE75394001691C9 /* www */,
 				40A41D3D2A6FA28400D79205 /* launch_screen.png */,
-				F31433592A67A593001E31C2 /* www */,
 				C320263E2A2B14DE00B5FF31 /* GoogleService-Info.plist */,
 				C31CDE3F2A1B24330042EBA3 /* fonts */,
 				13B07FAE1A68108700A75B9A /* bible_app_project */,
@@ -271,9 +271,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F31433582A67A4EB001E31C2 /* www in Resources */,
-				F314335A2A67A594001E31C2 /* www in Resources */,
+				A199392D2AE75394001691C9 /* www in Resources */,
 				C31CDE402A1B24330042EBA3 /* fonts in Resources */,
+				A199392B2AE752FD001691C9 /* www in Resources */,
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				C320263F2A2B14DE00B5FF31 /* GoogleService-Info.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
@@ -533,7 +533,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION = YES;
 				CODE_SIGN_ENTITLEMENTS = bible_app_project/bible_app_project.entitlements;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 23;
 				DEVELOPMENT_TEAM = 8BRN7FLV43;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = bible_app_project/Info.plist;
@@ -542,7 +542,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.9.3;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -564,7 +564,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION = YES;
 				CODE_SIGN_ENTITLEMENTS = bible_app_project/bible_app_project.entitlements;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 23;
 				DEVELOPMENT_TEAM = 8BRN7FLV43;
 				INFOPLIST_FILE = bible_app_project/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "바이블25";
@@ -572,7 +572,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.9.3;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
