@@ -67,4 +67,4 @@ yarn-error.log
 *.db
 
 # apk & aab
-app-release.aab
+app-release.*
