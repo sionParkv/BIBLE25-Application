@@ -9,8 +9,8 @@ import { useEffect, useState } from 'react';
 
 export default function HymnScreen() {
   // const [uri, setUri] = useState<string>('');
-  const uri = process.env.NODE_ENV === 'production' ? process.env.WEB_WIEW_BASE_URL! : process.env.DEV_WIEW_BASE_URL!;
-
+  const uri = process.env.WEB_WIEW_BASE_URL!;
+  // process.env.NODE_ENV === 'production' ? : process.env.DEV_WIEW_BASE_URL!
   const { color } = useBaseStyle();
 
   const { navigation } = useNativeNavigation();

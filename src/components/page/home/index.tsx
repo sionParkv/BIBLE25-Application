@@ -41,8 +41,8 @@ export default function HomeScreen() {
     ]
   });
 
-  const uri = process.env.NODE_ENV === 'production' ? process.env.WEB_WIEW_BASE_URL! : process.env.DEV_WIEW_BASE_URL!;
-
+  const uri = process.env.WEB_WIEW_BASE_URL!
+  // process.env.NODE_ENV === 'production' ? : process.env.DEV_WIEW_BASE_URL!;
   const { navigation, route } = useNativeNavigation();
 
   const { isOpen, onOpen, onClose } = useDisclose();
