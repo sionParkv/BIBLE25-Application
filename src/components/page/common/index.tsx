@@ -11,12 +11,12 @@ export default function CommonScreen() {
   const { route, navigation } = useNativeNavigation();
   const SUB_URL = route.params as any;
   const [uri, setUri] = useState<string>('');
-  // const uri = process.env.NODE_ENV === 'production' ? process.env.WEB_WIEW_BASE_URL! : process.env.DEV_WIEW_BASE_URL!;
+  const baseUri = process.env.WEB_WIEW_BASE_URL!
 
   const isFocused = useIsFocused();
 
   useEffect(() => {
-    const routeUri = `${process.env.WEB_WIEW_BASE_URL}/${SUB_URL?.data}`;
+    const routeUri = `${baseUri}/${SUB_URL?.data}`;
     console.log('route url', routeUri);
     isFocused ? setUri(routeUri) : setUri('');
 
@@ -39,6 +39,7 @@ export default function CommonScreen() {
         <HomeHeaderLayout />
       ) : (
         <>
+          <HomeHeaderLayout />
           <StatusBar barStyle="light-content" />
           <Box safeAreaTop bg={color.status} />
         </>

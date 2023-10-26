@@ -16,15 +16,20 @@ import { menuSlice } from '../../../provider/redux/slice';
 import { Share, TouchableOpacity } from 'react-native';
 import { APP_STORE_URL } from '../../../utils';
 import { gFontTitle } from '../../../constant/global';
+import { useNavigation } from '@react-navigation/native';
+import { hookNavigationProp } from '../../../hooks/navigate/useNativeNavigation.type';
 
 export default function HomeHeaderLayout() {
-  const { navigation, route } = useNativeNavigation();
+  const { route } = useNativeNavigation();
+  const navigation = useNavigation<hookNavigationProp>();
+
   const dispatch = useDispatch();
 
   const { color } = useBaseStyle();
 
   const onToggle = () => {
-    navigation.toggleDrawer();
+    console.log(navigation?.toggleDrawer, 'click success')
+    navigation?.toggleDrawer();
   };
 
   useEffect(() => {

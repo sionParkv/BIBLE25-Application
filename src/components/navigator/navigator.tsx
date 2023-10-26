@@ -29,6 +29,11 @@ const DrawerNavigator = () => {
         name={route[0].name}
         component={route[0].component}
       />
+      <Drawer.Screen
+        key={route[9].name}
+        name={route[9].name}
+        component={route[9].component}
+      />
     </Drawer.Navigator>
   );
 };
