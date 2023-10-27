@@ -4,6 +4,16 @@ interface Props {
   apiUrl: string | Array<string>;
   res: any | any[];
 }
+
+export const useGetSwr = (url: /* Array<string> */ any, params: any /* { [key: string]: string | number }[] */) => {
+
+  const fetcher = async () => await baseAxios({ method: 'get', url, params }).then(res => res.data.data)
+
+
+  const swr = useSWR([...params?.type], fetcher)
+  return { ...swr }
+}
+
 export const useSwrMutate = ({ apiUrl, res }: Props) => {
   const fetcher = async (url: string) => {
     if (typeof apiUrl === 'object') {
@@ -40,5 +50,3 @@ export const useSwrMutate = ({ apiUrl, res }: Props) => {
   };
   return { ...swr, handleUpdateData };
 };
-
-export default useSwrMutate;

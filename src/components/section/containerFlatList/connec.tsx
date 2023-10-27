@@ -27,14 +27,17 @@ const ConectionContainerFlatList = ({
   ...rest
 }: Props) => {
   const scrollRef = useRef<FlatList>(null);
+  const latlon = defaultStorage.getString('latlon')?.split('|');
+  const latData = latlon?.[0] ?? 0;
+  const lonData = latlon?.[1] ?? 0;
 
-  const mapState = (state: combineType) => {
-    return {
-      advertState: state.advert as advertType
-    };
-  };
+  // const mapState = (state: combineType) => {
+  //   return {
+  //     advertState: state.advert as advertType
+  //   };
+  // };
 
-  const { advertState } = useSelector(mapState);
+  // const { advertState } = useSelector(mapState);
 
   const BOOK = defaultStorage.getNumber('bible_book_connec') ?? 1;
 
@@ -56,7 +59,13 @@ const ConectionContainerFlatList = ({
         showsHorizontalScrollIndicator={false}
         ListHeaderComponent={
           <Advertisting
-            data={advertState[JANG % 10] as any}
+            default={
+              {
+                lat: latData,
+                lon: lonData,
+                jang: JANG
+              }
+            }
             isValidating={false}
             type="img"
           />

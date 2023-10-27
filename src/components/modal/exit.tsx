@@ -7,7 +7,7 @@ import {
   View,
   useDisclose
 } from 'native-base';
-import { useBaseStyle, useSwrMutate } from '../../hooks';
+// import { useBaseStyle, useSwrMutate } from '../../hooks';
 import { Linking, Pressable, StyleSheet, TouchableOpacity } from 'react-native';
 import { isEmpty } from 'lodash';
 import { color } from '../../utils';
@@ -15,10 +15,9 @@ import { Link } from '@react-navigation/native';
 import { api } from '../../api/define';
 import { baseAxios } from '../../api';
 import { useCallback } from 'react';
+import Carousel from 'react-native-reanimated-carousel';
 
 interface Props {
-  id: any;
-  link: any;
   data: any;
   isOpen: boolean;
   onCancel: () => void;
@@ -26,23 +25,43 @@ interface Props {
 }
 
 export default function ExitModal({
-  id,
-  link,
   data,
   isOpen,
   onCancel,
   onClose
 }: Props) {
-  const onPressImage = async () => {
+
+
+  const onPressImage = async (id: number, link: string) => {
     await baseAxios.post(api.POST_BANNER_CLICK, { id: id });
     Linking.openURL(link);
     return onClose();
   };
 
+  const renderItem = useCallback(
+    ({ item }: { item: { image: string; link: string; id: number } }) => {
+      const { id, link, image } = item;
+      return (
+        <Pressable
+          key={image}
+          onPress={() => onPressImage(id, link)}
+        >
+          <Image
+            height={'100%'}
+            resizeMode="stretch"
+            source={{ uri: image }}
+            alt={link}
+          />
+        </Pressable>
+      );
+    },
+    []
+  );
+
   return (
     <>
       <Modal isOpen={isOpen} onClose={onCancel} zIndex={20}>
-        <Modal.Content minHeight={600} width={'100%'}>
+        <Modal.Content minHeight={500} minWidth={300}>
           {/* <Modal.CloseButton />
           <Modal.Header borderBottomColor={'#F5F5F5'}>
             <Text fontSize={'18px'} fontWeight={500}>
@@ -51,19 +70,28 @@ export default function ExitModal({
           </Modal.Header> */}
 
           <View style={styles.container}>
-            {!isEmpty(data) && (
+            <Carousel
+              loop
+              width={300}
+              // height={'100%'}
+              autoPlay={true}
+              autoPlayInterval={7000}
+              data={data}
+              scrollAnimationDuration={490}
+              renderItem={renderItem}
+            />
+            {/* {!isEmpty(data) && (
               <TouchableOpacity onPress={() => onPressImage()}>
                 <Image
                   source={{
                     uri: data
                   }}
-                  // style={styles.webview}
                   w={'100%'}
                   h={'100%'}
                   alt={'alt'}
                 />
               </TouchableOpacity>
-            )}
+            )} */}
           </View>
 
           <Box bg={'#ffff'} height={'50px'}>

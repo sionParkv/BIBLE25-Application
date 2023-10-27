@@ -6,6 +6,7 @@ export const baseAxios = axios.create({
 
 baseAxios.interceptors.request.use(
   (config) => {
+    // console.log(`${config.baseURL}${config.url}`, config.params)
     return config;
   },
   (error) => {

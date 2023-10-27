@@ -22,10 +22,10 @@ export default function ReadingBibleScreen() {
 
   const isFocused = useIsFocused();
 
-  const { data: imgData, isValidating } = useSwrMutate({
-    apiUrl: api.POST_MARKET_NATIVE_HOME,
-    res: { page: 301, lat: latlon?.[0], lon: latlon?.[1] }
-  });
+  // const { data: imgData, isValidating } = useSwrMutate({
+  //   apiUrl: api.POST_MARKET_NATIVE_HOME,
+  //   res: { page: 301, lat: latlon?.[0], lon: latlon?.[1] }
+  // });
 
   const onMenuChange = useCallback(
     (index: number) => {
