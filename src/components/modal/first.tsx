@@ -4,7 +4,7 @@ import { isEmpty } from 'lodash';
 import { api } from '../../api/define';
 import { baseAxios } from '../../api';
 import { useNativeNavigation } from '../../hooks';
-import { useCallback } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import Carousel from 'react-native-reanimated-carousel';
 
 interface Props {
@@ -15,6 +15,7 @@ interface Props {
 
 export default function FirstModal({ data, isOpen, onClose }: Props) {
   const { navigation, route } = useNativeNavigation();
+  const ref = useRef<any>(null);
 
   console.log(data, 'data')
 
@@ -37,6 +38,7 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
         >
           <Image
             height={'100%'}
+            width={300}
             resizeMode="stretch"
             source={{ uri: image }}
             alt={link}
@@ -47,11 +49,16 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
     []
   );
 
+  useEffect(() => {
+    console.log(ref.current?.offsetWidth, '#########################')
+  }, [ref])
+
   return (
     <>
       {!isEmpty(data) && (
         <Modal isOpen={isOpen} onClose={onClose} zIndex={20}>
           <Modal.Content
+            ref={ref}
             minHeight={500}
             minWidth={300}
           >
@@ -64,6 +71,7 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
             <View style={styles.container} >
               <Carousel
                 loop
+                style={{}}
                 width={300}
                 // height={'100%'}
                 autoPlay={true}
