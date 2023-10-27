@@ -7,7 +7,7 @@ import { OpenMarketUrl } from '../../../utils';
 import { api } from '../../../api/define';
 // import { useSwrMutate } from '../../../hooks';
 import { baseAxios } from '../../../api';
-import { useGetSwr } from '../../../hooks';
+import { useGetSwr, useNativeNavigation } from '../../../hooks';
 interface Props {
   default: any;
   type: 'slider' | 'img';
@@ -24,15 +24,18 @@ interface Props {
 function Advertisting({ default: { lat, lon, jang }, type, name, isValidating, }: Props) {
   // 해당 파트는 Api로 대체
   const windowWidth = Dimensions.get('window').width;
-
   const { data, isLoading, mutate } = useGetSwr(
     api.POST_BANNER_CLICK,
     { type: name, lat: lat, lon: lon, jang: jang },
   );
+  const { navigation, route } = useNativeNavigation();
 
   const CallOpenUrl = (id: number, url: string) => {
-    baseAxios.post(api.POST_BANNER_CLICK, { id });
-    OpenMarketUrl(id, url);
+    baseAxios({ method: 'PATCH', url: api.POST_BANNER_CLICK, params: { id } }).catch(err => console.log(err));
+    // OpenMarketUrl(id, url);
+    navigation.navigate('WordScreen', {
+      data: { uri: url, back: true }
+    });
   };
 
   useEffect(() => {
