@@ -30,11 +30,11 @@ export default function HomeScreen() {
 
   const { data: firstData, isLoading } = useGetSwr(
     api.POST_BANNER_CLICK,
-    { type: 'first', lat: latData, lon: lonData },
+    { type: 'first', lat: 0, lon: 0 },
   );
   const { data: lastData } = useGetSwr(
     api.POST_BANNER_CLICK,
-    { type: 'last', lat: latData, lon: lonData },
+    { type: 'last', lat: 0, lon: 0 },
   );
 
   const uri = process.env.WEB_WIEW_BASE_URL!
