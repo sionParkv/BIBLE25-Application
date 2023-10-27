@@ -66,6 +66,7 @@ const ConectionContainerFlatList = ({
                 jang: JANG
               }
             }
+            name={'ildok'}
             isValidating={false}
             type="img"
           />

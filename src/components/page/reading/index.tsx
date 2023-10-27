@@ -9,7 +9,6 @@ import FooterLayout from '../../layout/footer/footer';
 import { defaultStorage } from '../../../utils/mmkv';
 import { bibleSetting, defineSQL, fetchSql } from '../../../utils';
 import { useIsFocused } from '@react-navigation/native';
-import Advertisting from '../../section/advertising';
 
 import useSWR from 'swr';
 

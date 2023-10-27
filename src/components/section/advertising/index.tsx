@@ -11,6 +11,7 @@ import { useGetSwr } from '../../../hooks';
 interface Props {
   default: any;
   type: 'slider' | 'img';
+  name: string
   isValidating: boolean;
   data?: AdvertistingDataType & {
     id: number;
@@ -20,16 +21,14 @@ interface Props {
   };
 }
 
-function Advertisting({ default: { lat, lon, jang }, type, isValidating, }: Props) {
+function Advertisting({ default: { lat, lon, jang }, type, name, isValidating, }: Props) {
   // 해당 파트는 Api로 대체
   const windowWidth = Dimensions.get('window').width;
 
   const { data, isLoading, mutate } = useGetSwr(
     api.POST_BANNER_CLICK,
-    { type: 'ildok', lat: lat, lon: lon, jang: jang },
+    { type: name, lat: lat, lon: lon, jang: jang },
   );
-
-  console.log(data, 'data :::')
 
   const CallOpenUrl = (id: number, url: string) => {
     baseAxios.post(api.POST_BANNER_CLICK, { id: data[0]?.id });
