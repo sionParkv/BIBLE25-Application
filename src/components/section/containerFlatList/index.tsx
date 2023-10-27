@@ -71,6 +71,7 @@ const ContainerFlatList = ({
                 jang: JANG
               }
             }
+            name={'bible'}
             isValidating={false}
             type="img"
           />
