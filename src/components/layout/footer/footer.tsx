@@ -40,7 +40,7 @@ export default function FooterLayout() {
       name: '후원쇼핑',
       open_img: require(`../../../assets/img/navbar_m04_on.png`),
       off_img: require(`../../../assets/img/navbar_m04_off.png`),
-      url: 'https:1000y.co.kr' /* linkState[0].link ?? */
+      url: 'https://m.1000y.co.kr/' /* linkState[0].link ?? */
     },
     {
       name: '후원마트',
