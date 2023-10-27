@@ -28,7 +28,7 @@ export default function HymnScreen() {
     name && name === '성경' && navigation.navigate('BibleScreen', {});
     name && name === 'main' && navigation.goBack();
     // name && name === '광고' && Linking.openURL(link);
-    name && name === '광고' && navigation.navigate('WordScreen', {
+    name && name === 'billboard' && navigation.navigate('WordScreen', {
       data: { uri: link, back: true }
     });
   };
