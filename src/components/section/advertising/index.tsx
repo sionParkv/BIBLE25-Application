@@ -31,27 +31,29 @@ function Advertisting({ default: { lat, lon, jang }, type, name, isValidating, }
   );
 
   const CallOpenUrl = (id: number, url: string) => {
-    baseAxios.post(api.POST_BANNER_CLICK, { id: data[0]?.id });
+    baseAxios.post(api.POST_BANNER_CLICK, { id });
     OpenMarketUrl(id, url);
   };
 
   useEffect(() => {
-    mutate('ildok')
+    mutate(name)
   }, [jang])
 
   const renderItem = useCallback(
-    ({ item }: { item: { image: string; link: string } }) => {
+    ({ item }: { item: { image: string; link: string; id: number } }) => {
+      const { id, link, image } = item;
+      console.log(item.image)
       return (
         <Pressable
-          key={item.image}
-          onPress={() => CallOpenUrl(data[0].id, data[0].link)}
+          key={image}
+          onPress={() => CallOpenUrl(id, link)}
         >
           <Image
             w={windowWidth}
             h={'80px'}
             resizeMode="stretch"
-            source={{ uri: item.image }}
-            alt={item.link}
+            source={{ uri: image }}
+            alt={link}
           />
         </Pressable>
       );
@@ -69,13 +71,13 @@ function Advertisting({ default: { lat, lon, jang }, type, name, isValidating, }
         <>
           {type === 'img' &&
             (!isValidating ? (
-              <TouchableOpacity onPress={() => CallOpenUrl(data[0].id, data[0].link)}>
+              <TouchableOpacity onPress={() => CallOpenUrl(data[0]?.id, data[0]?.link)}>
                 <Image
                   w={windowWidth}
                   h={'92px'}
                   resizeMode="stretch"
                   alt="advertising"
-                  source={{ uri: data[0].image }}
+                  source={{ uri: data[0]?.image }}
                 />
               </TouchableOpacity>
             ) : (
