@@ -4,7 +4,7 @@ import Navigation from '../../section/snb';
 import HomeHeaderLayout from '../../layout/header/homeHeader';
 import FooterLayout from '../../layout/footer/footer';
 import useWebview from '../../../hooks/webview/useWebview';
-import { useNativeNavigation, useSwrMutate } from '../../../hooks';
+import { useGetSwr, useNativeNavigation, useSwrMutate } from '../../../hooks';
 import { api } from '../../../api/define';
 import FirstModal from '../../modal/first';
 import { AppState, BackHandler, Linking, Platform } from 'react-native';
@@ -28,18 +28,14 @@ export default function HomeScreen() {
   const latData = latlon?.[0] ?? 0;
   const lonData = latlon?.[1] ?? 0;
 
-  const { data } = useSwrMutate({
-    apiUrl: [
-      api.POST_MARKET_NATIVE_HOME,
-      api.POST_MARKET_NATIVE_HOME,
-      api.POST_MARKET_NATIVE_HOME
-    ],
-    res: [
-      { page: 1, lat: latData, lon: lonData },
-      { page: 2, lat: latData, lon: lonData },
-      { page: 3, lat: latData, lon: lonData }
-    ]
-  });
+  const { data: firstData, isLoading } = useGetSwr(
+    api.POST_BANNER_CLICK,
+    { type: 'first', lat: latData, lon: lonData },
+  );
+  const { data: lastData } = useGetSwr(
+    api.POST_BANNER_CLICK,
+    { type: 'last', lat: latData, lon: lonData },
+  );
 
   const uri = process.env.WEB_WIEW_BASE_URL!
   // process.env.NODE_ENV === 'production' ? : process.env.DEV_WIEW_BASE_URL!;
@@ -135,9 +131,7 @@ export default function HomeScreen() {
     <>
       {route.name === 'HomeScreen' && Platform.OS === 'android' && (
         <ExitModal
-          id={data?.[2]?.data?.data?.[0]?.id}
-          link={data?.[2]?.data?.data?.[0]?.link}
-          data={data?.[2]?.data?.data?.[0]?.image}
+          data={lastData}
           isOpen={exit}
           onCancel={() => setExit(false)}
           onClose={exitApp}
@@ -147,7 +141,7 @@ export default function HomeScreen() {
       {!isNetWork && <Navigation />}
       {WebView}
       <FirstModal
-        data={data?.[1]?.data?.data}
+        data={firstData}
         isOpen={isOpen}
         onClose={onClose}
       />

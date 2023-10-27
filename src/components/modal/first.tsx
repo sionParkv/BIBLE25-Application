@@ -1,9 +1,11 @@
 import { Box, Button, Image, Modal, Text, View } from 'native-base';
-import { Linking, StyleSheet, TouchableOpacity } from 'react-native';
+import { Linking, Pressable, StyleSheet, TouchableOpacity } from 'react-native';
 import { isEmpty } from 'lodash';
 import { api } from '../../api/define';
 import { baseAxios } from '../../api';
 import { useNativeNavigation } from '../../hooks';
+import { useCallback } from 'react';
+import Carousel from 'react-native-reanimated-carousel';
 
 interface Props {
   data: any;
@@ -14,14 +16,36 @@ interface Props {
 export default function FirstModal({ data, isOpen, onClose }: Props) {
   const { navigation, route } = useNativeNavigation();
 
-  const onPressImage = () => {
-    console.log('image press', data?.[0]?.id);
-    baseAxios.post(api.POST_BANNER_CLICK, { id: data?.[0]?.id });
+  console.log(data, 'data')
+
+  const onPressImage = (id: number, link: string) => {
+    console.log('image press', id);
+    baseAxios.post(api.POST_BANNER_CLICK, { id });
     onClose();
     navigation.navigate('WordScreen', {
-      data: { uri: data?.[0]?.link, back: true }
+      data: { uri: link, back: true }
     });
   };
+
+  const renderItem = useCallback(
+    ({ item }: { item: { image: string; link: string; id: number } }) => {
+      const { id, link, image } = item;
+      return (
+        <Pressable
+          key={image}
+          onPress={() => onPressImage(id, link)}
+        >
+          <Image
+            height={'100%'}
+            resizeMode="stretch"
+            source={{ uri: image }}
+            alt={link}
+          />
+        </Pressable>
+      );
+    },
+    []
+  );
 
   return (
     <>
@@ -37,18 +61,27 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
                 바이블 25 후원광고
               </Text>
             </Modal.Header> */}
-            <View style={styles.container} /* padding={5} */>
-              <TouchableOpacity onPress={() => onPressImage()}>
+            <View style={styles.container} >
+              <Carousel
+                loop
+                width={300}
+                // height={'100%'}
+                autoPlay={true}
+                autoPlayInterval={7000}
+                data={data}
+                scrollAnimationDuration={490}
+                renderItem={renderItem}
+              />
+              {/* <TouchableOpacity onPress={() => onPressImage()}>
                 <Image
                   height={'100%'}
                   // width={'100%'}
                   source={
-                    { uri: data?.[0]?.image }
-                    // require('../../assets/img/billImg.png')
+                    { uri: data[0]?.image }
                   }
                   alt={'광고 이미지'}
                 />
-              </TouchableOpacity>
+              </TouchableOpacity> */}
             </View>
             <Box bg={'#ffff'} height={'50px'}>
               <Button

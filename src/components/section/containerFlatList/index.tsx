@@ -13,7 +13,8 @@ import { useSelector } from 'react-redux';
 import PageBar from '../pagebar';
 import { defaultStorage } from '../../../utils/mmkv';
 
-import { useBaseStyle } from '../../../hooks';
+import { useBaseStyle, useGetSwr } from '../../../hooks';
+import { api } from '../../../api/define';
 
 interface Props extends FlatListProps<any> {
   style?: StyleProp<ViewStyle>;
@@ -28,23 +29,29 @@ const ContainerFlatList = ({
   ...rest
 }: Props) => {
   const scrollRef = useRef<FlatList>(null);
+  const latlon = defaultStorage.getString('latlon')?.split('|');
+  const latData = latlon?.[0] ?? 0;
+  const lonData = latlon?.[1] ?? 0;
 
-  const mapState = (state: combineType) => {
-    return {
-      advertState: state.advert as advertType
-    };
-  };
+  // const mapState = (state: combineType) => {
+  //   return {
+  //     advertState: state.advert as advertType
+  //   };
+  // };
 
-  const { advertState } = useSelector(mapState);
+  // const { advertState } = useSelector(mapState);
 
   const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
 
   const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
 
   useEffect(() => {
+    // mutate('bible')
     scrollRef.current &&
       scrollRef.current.scrollToOffset({ offset: 0, animated: false });
   }, [BOOK, JANG]);
+
+
 
   return (
     <View style={[styles.container, style]}>
@@ -57,7 +64,13 @@ const ContainerFlatList = ({
         showsHorizontalScrollIndicator={false}
         ListHeaderComponent={
           <Advertisting
-            data={advertState[JANG % 10] as any}
+            default={
+              {
+                lat: latData,
+                lon: lonData,
+                jang: JANG
+              }
+            }
             isValidating={false}
             type="img"
           />
