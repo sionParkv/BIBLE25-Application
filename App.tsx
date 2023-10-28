@@ -62,7 +62,7 @@ function App(): JSX.Element {
     const unsubscribe = messaging().onMessage(async (remoteMessage) => {
       const { title, body } = remoteMessage?.notification ?? {};
       await DisplayNotifee(MessageParams(remoteMessage));
-      await SetBage();
+      await SetBadgeNotifee();
       console.log(title, body, 'onMessage');
     });
     messaging()
