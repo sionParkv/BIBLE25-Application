@@ -24,15 +24,14 @@ import { gSupportUrl } from '../../../constant/global';
 
 export default function PreferencesScreen() {
   const pushSetting = defaultStorage.getBoolean('pushSetting');
-
   const { color } = useBaseStyle();
   const [alarm, setAlarm] = useState<boolean>(pushSetting ?? true);
+
   const { navigation, route } = useNativeNavigation();
 
   const onAlarmPress = async () => {
     const token = await FbGetFcmToken();
-
-    setAlarm(!alarm);
+    // setAlarm(!alarm);
     if (Platform.OS === 'android') {
       try {
         if (alarm) {
@@ -52,7 +51,6 @@ export default function PreferencesScreen() {
         console.log(error);
       }
     }
-
     defaultStorage.set('pushSetting', !alarm);
     baseAxios.post(api.POST_APP_PUSH_FCM_TOKEN, {
       deviceId: token,
@@ -67,8 +65,7 @@ export default function PreferencesScreen() {
       //   const checked = result === 'granted';
       //   setAlarm(checked);
       // })();
-      const pushSetting = defaultStorage.getBoolean('pushSetting');
-      pushSetting ? setAlarm(true) : setAlarm(false);
+      pushSetting && setAlarm(pushSetting);
     } else {
       (async () => {
         const result = await messaging().requestPermission();
