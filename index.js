@@ -40,6 +40,6 @@ notifee.onBackgroundEvent(async message => {
 });
 
 AppRegistry.registerComponent(appName[Platform.OS].name, () => HeadlessCheck);
-AppRegistry.registerHeadlessTask(appName[Platform.OS].name, async () => await FbBackgrdMsgHandler);
+AppRegistry.registerHeadlessTask(appName[Platform.OS].name, async () => await FbBackgrdMsgHandler());
 
 TrackPlayer.registerPlaybackService(() => PlaybackService);

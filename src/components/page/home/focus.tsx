@@ -9,10 +9,10 @@ import { api } from '../../../api/define';
 import FirstModal from '../../modal/first';
 import { AppState, BackHandler, Linking, Platform } from 'react-native';
 import SplashScreen from 'react-native-splash-screen';
-import { shallowEqual, useDispatch, useSelector } from 'react-redux';
-import { baseAxios } from '../../../api';
-import { advertSlice, linkSlice } from '../../../provider/redux/slice';
-import { isEmpty } from 'lodash';
+// import { shallowEqual, useDispatch, useSelector } from 'react-redux';
+// import { baseAxios } from '../../../api';
+// import { advertSlice, linkSlice } from '../../../provider/redux/slice';
+// import { isEmpty } from 'lodash';
 import ExitModal from '../../modal/exit';
 import RNExitApp from 'react-native-exit-app';
 import { defaultStorage } from '../../../utils/mmkv';
@@ -42,13 +42,13 @@ export default function HomeFocusScreen() {
 
   const { isOpen, onOpen, onClose } = useDisclose();
 
-  const mapState = (state: combineType) => ({
-    advertState: state.advert,
-    linkState: state.link
-  });
-  const { advertState, linkState } = useSelector(mapState, shallowEqual);
+  // const mapState = (state: combineType) => ({
+  //   advertState: state.advert,
+  //   linkState: state.link
+  // });
+  // const { advertState, linkState } = useSelector(mapState, shallowEqual);
 
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
 
   const exitApp = () => {
     BackHandler.exitApp();
@@ -68,24 +68,24 @@ export default function HomeFocusScreen() {
     onOpen();
     SplashScreen.hide();
 
-    if (isEmpty(advertState)) {
-      (async () => {
-        const url =
-          api.GET_MARKET_NATIVE_BIBLE + `?lat=${latData}&lon=${lonData}`;
-        const result = await baseAxios.get(url);
-        dispatch(advertSlice.actions.in(result.data.data));
-      })();
-    }
-    if (isEmpty(linkState[0].link) || isEmpty(linkState[1].link)) {
-      (async () => {
-        const url = api.GET_SUPPORT_LINK;
-        const result = await baseAxios.get(url);
+    // if (isEmpty(advertState)) {
+    //   (async () => {
+    //     const url =
+    //       api.GET_MARKET_NATIVE_BIBLE + `?lat=${latData}&lon=${lonData}`;
+    //     const result = await baseAxios.get(url);
+    //     dispatch(advertSlice.actions.in(result.data.data));
+    //   })();
+    // }
+    // if (isEmpty(linkState[0].link) || isEmpty(linkState[1].link)) {
+    //   (async () => {
+    //     const url = api.GET_SUPPORT_LINK;
+    //     const result = await baseAxios.get(url);
 
-        const { data } = result.data;
+    //     const { data } = result.data;
 
-        dispatch(linkSlice.actions.in(data));
-      })();
-    }
+    //     dispatch(linkSlice.actions.in(data));
+    //   })();
+    // }
     BackHandler.addEventListener('hardwareBackPress', backAction);
     return () => {
       BackHandler.removeEventListener('hardwareBackPress', backAction);
