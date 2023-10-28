@@ -28,6 +28,7 @@ function HeadlessCheck({ isHeadless }) {
 
 firebase.messaging().setBackgroundMessageHandler(async (remoteMessage) => {
   console.log('Message handled in the background!', remoteMessage);
+  FbBackgrdMsgHandler()
 })
 
 notifee.onBackgroundEvent(async message => {
