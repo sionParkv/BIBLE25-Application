@@ -6,7 +6,7 @@ import { MessageParams, requestUserPermission } from './src/utils/firebase';
 import Toast from 'react-native-toast-message';
 
 import messaging from '@react-native-firebase/messaging';
-import { DisplayNotifee, SetBadgeNotifee } from './src/utils/notifee';
+import { DisplayNotifee, SetBadgeNotifee, SetBage } from './src/utils/notifee';
 import { defaultStorage } from './src/utils/mmkv';
 import { color } from './src/utils';
 import TrackPlayer from 'react-native-track-player';
@@ -62,7 +62,7 @@ function App(): JSX.Element {
     const unsubscribe = messaging().onMessage(async (remoteMessage) => {
       const { title, body } = remoteMessage?.notification ?? {};
       await DisplayNotifee(MessageParams(remoteMessage));
-      await SetBadgeNotifee();
+      await SetBage();
       console.log(title, body, 'onMessage');
     });
     messaging()
