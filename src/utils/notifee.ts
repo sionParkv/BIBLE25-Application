@@ -41,6 +41,10 @@ export async function SetBadgeNotifee() {
   notifee.setBadgeCount(1);
 }
 
+export async function SetBage() {
+  notifee.setBadgeCount(0);
+}
+
 export async function GetBadgeNotifee() {
   const result = await notifee.getBadgeCount();
 
