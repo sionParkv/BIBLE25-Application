@@ -15,7 +15,7 @@ export default function VersionInfoScreen() {
         }}
       />
       <ScrollView>
-        <Text>개발 버전 -> 관련내용 제공 받고 추가할 예정</Text>
+        <Text>{'개발 버전 -> 관련내용 제공 받고 추가할 예정'}</Text>
 
         <Text>이미지 디자인으로 갔으면 함</Text>
         {/* <FastImage

@@ -3,7 +3,7 @@ import {
   DrawerContentScrollView
 } from '@react-navigation/drawer';
 import { Box, HStack, IconButton, StatusBar, Text } from 'native-base';
-import { useBaseStyle } from '../../../hooks';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Linking, Pressable, TouchableOpacity } from 'react-native';
 import { WithLocalSvg } from 'react-native-svg';
@@ -66,10 +66,14 @@ export default function DrawerLayout({ props }: Props) {
 
 const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
   const [active, setActive] = useState(false);
+  const { navigation, route } = useNativeNavigation();
 
-  const onPressCommunity = async (url: string) => {
-    const data = await baseAxios.get(url, {});
-    Linking.openURL(data.data.data.link);
+  const onPressCommunity = (url: string) => {
+    navigation.navigate('WordScreen', {
+      data: { uri: 'https://cafe.naver.com/loveandsalvation', back: true }
+    });
+    // const data = await baseAxios.get(url, {});
+    // Linking.openURL(data.data.data.link);
   };
 
   const onMenuPress = (route: string, name: string, sub?: string) => {
