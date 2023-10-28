@@ -9,10 +9,10 @@ import { api } from '../../../api/define';
 import FirstModal from '../../modal/first';
 import { AppState, BackHandler, Linking, Platform } from 'react-native';
 import SplashScreen from 'react-native-splash-screen';
-import { shallowEqual, useDispatch, useSelector } from 'react-redux';
-import { baseAxios } from '../../../api';
-import { advertSlice, linkSlice } from '../../../provider/redux/slice';
-import { isEmpty } from 'lodash';
+// import { shallowEqual, useDispatch, useSelector } from 'react-redux';
+// import { baseAxios } from '../../../api';
+// import { advertSlice, linkSlice } from '../../../provider/redux/slice';
+// import { isEmpty } from 'lodash';
 import ExitModal from '../../modal/exit';
 import RNExitApp from 'react-native-exit-app';
 import { defaultStorage } from '../../../utils/mmkv';
@@ -23,10 +23,10 @@ export default function HomeScreen() {
   const [exit, setExit] = useState<boolean>(false);
 
   const latlon = defaultStorage.getString('latlon')?.split('|');
-  const appState = useRef(AppState.currentState);
+  // const appState = useRef(AppState.currentState);
 
-  const latData = latlon?.[0] ?? 0;
-  const lonData = latlon?.[1] ?? 0;
+  // const latData = latlon?.[0] ?? 0;
+  // const lonData = latlon?.[1] ?? 0;
 
   const { data: firstData, isLoading } = useGetSwr(
     api.POST_BANNER_CLICK,
@@ -43,14 +43,14 @@ export default function HomeScreen() {
 
   const { isOpen, onOpen, onClose } = useDisclose();
 
-  const mapState = (state: combineType) => ({
-    advertState: state.advert,
-    linkState: state.link
-  });
+  // const mapState = (state: combineType) => ({
+  //   advertState: state.advert,
+  //   linkState: state.link
+  // });
 
-  const { advertState, linkState } = useSelector(mapState, shallowEqual);
+  // const { advertState, linkState } = useSelector(mapState, shallowEqual);
 
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
 
   const exitApp = () => {
     BackHandler.exitApp();
@@ -76,24 +76,24 @@ export default function HomeScreen() {
       }
     });
 
-    if (isEmpty(advertState)) {
-      (async () => {
-        const url =
-          api.GET_MARKET_NATIVE_BIBLE + `?lat=${latData}&lon=${lonData}`;
-        const result = await baseAxios.get(url);
-        dispatch(advertSlice.actions.in(result.data.data));
-      })();
-    }
-    if (isEmpty(linkState[0].link) || isEmpty(linkState[1].link)) {
-      (async () => {
-        const url = api.GET_SUPPORT_LINK;
-        const result = await baseAxios.get(url);
+    // if (isEmpty(advertState)) {
+    //   (async () => {
+    //     const url =
+    //       api.GET_MARKET_NATIVE_BIBLE + `?lat=${latData}&lon=${lonData}`;
+    //     const result = await baseAxios.get(url);
+    //     dispatch(advertSlice.actions.in(result.data.data));
+    //   })();
+    // }
+    // if (isEmpty(linkState[0].link) || isEmpty(linkState[1].link)) {
+    //   (async () => {
+    //     const url = api.GET_SUPPORT_LINK;
+    //     const result = await baseAxios.get(url).catch((err) => { });
 
-        const { data } = result.data;
+    //     const { data } = result?.data;
 
-        dispatch(linkSlice.actions.in(data));
-      })();
-    }
+    //     dispatch(linkSlice.actions.in(data));
+    //   })();
+    // }
     BackHandler.addEventListener('hardwareBackPress', backAction);
     return () => {
       BackHandler.removeEventListener('hardwareBackPress', backAction);

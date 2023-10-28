@@ -23,14 +23,14 @@ import { Linking } from 'react-native';
 import { gSupportUrl } from '../../../constant/global';
 
 export default function PreferencesScreen() {
-  const { color } = useBaseStyle();
+  const pushSetting = defaultStorage.getBoolean('pushSetting');
 
-  const [alarm, setAlarm] = useState<boolean>(true);
+  const { color } = useBaseStyle();
+  const [alarm, setAlarm] = useState<boolean>(pushSetting ?? true);
   const { navigation, route } = useNativeNavigation();
 
   const onAlarmPress = async () => {
     const token = await FbGetFcmToken();
-    const latlon = defaultStorage.getString('latlon')?.split('|');
 
     setAlarm(!alarm);
     if (Platform.OS === 'android') {
@@ -57,8 +57,6 @@ export default function PreferencesScreen() {
     baseAxios.post(api.POST_APP_PUSH_FCM_TOKEN, {
       deviceId: token,
       pushyn: alarm ? 1 : 0,
-      lat: latlon?.[0],
-      lon: latlon?.[1]
     });
   };
 
@@ -79,7 +77,7 @@ export default function PreferencesScreen() {
       })();
     }
 
-    return () => {};
+    return () => { };
   }, []);
 
   // useEffect(() => {
@@ -185,7 +183,7 @@ export default function PreferencesScreen() {
               />
             </Box>
             <TouchableOpacity
-              onPress={() => navigation.navigate('VersionInfoScreen', {})}
+              onPress={() => {/* navigation.navigate('VersionInfoScreen', {}) */ }}
             >
               <Box w={'100%'} bg={color.white}>
                 <Text
@@ -213,7 +211,12 @@ export default function PreferencesScreen() {
           borderBottomWidth={1}
           bg={color.white}
         >
-          <TouchableOpacity onPress={() => Linking.openURL(gSupportUrl)}>
+          <TouchableOpacity onPress={() => {
+            // navigation.navigate('VersionInfoScreen', {})
+            navigation.navigate('WordScreen', {
+              data: { uri: 'https://www.ihappynanum.com/Nanum/B/L7Y849VB0V', back: true }
+            });
+          }}>
             <HStack>
               <Box
                 w={'15%'}
