@@ -52,9 +52,10 @@ export default function PreferencesScreen() {
       }
     }
     defaultStorage.set('pushSetting', !alarm);
+    setAlarm(pre => !pre);
     baseAxios.post(api.POST_APP_PUSH_FCM_TOKEN, {
       deviceId: token,
-      pushyn: alarm ? 1 : 0,
+      pushyn: !alarm ? 1 : 0,
     });
   };
 
