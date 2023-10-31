@@ -35,7 +35,7 @@ AppCodePushUpdateScreenProps) => {
         최적의 사용경험을 위해 업데이트 중입니다.
       </Text>
       <ProgressBar
-        color="#ef6d93"
+        color="#2AC1BC"
         progress={progress}
         style={{
           marginTop: 8,
