@@ -60,7 +60,7 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
           <Modal.Content
             ref={ref}
             minHeight={500}
-            minWidth={300}
+            width={300}
           >
             {/*<Modal.CloseButton />
             <Modal.Header borderBottomColor={'#F5F5F5'}>

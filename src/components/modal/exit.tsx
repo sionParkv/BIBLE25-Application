@@ -61,7 +61,7 @@ export default function ExitModal({
   return (
     <>
       <Modal isOpen={isOpen} onClose={onCancel} zIndex={20}>
-        <Modal.Content minHeight={500} minWidth={300}>
+        <Modal.Content minHeight={500} width={300}>
           {/* <Modal.CloseButton />
           <Modal.Header borderBottomColor={'#F5F5F5'}>
             <Text fontSize={'18px'} fontWeight={500}>
