@@ -17,6 +17,7 @@ import CustomStatusBar from './src/[CODEPUSH]/CustomStatusBar';
 import { AppCodePushUpdateScreen } from './src/[CODEPUSH]/AppCodePushUpdateScreen';
 import useCodePush from './src/[CODEPUSH]/useCodePush';
 import { ToastAndroid, Vibration } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 const codePushOptions: CodePushOptions = {
   installMode: CodePush.InstallMode.IMMEDIATE,
@@ -81,7 +82,7 @@ function App(): JSX.Element {
           syncProgress={syncProgress}
         />
       ) : (
-        <>
+        <GestureHandlerRootView style={{ flex: 1 }}>
           <NavigationContainer>
             <FrameProvider>
               <ReduxProvider>
@@ -90,7 +91,7 @@ function App(): JSX.Element {
             </FrameProvider>
             <Toast />
           </NavigationContainer>
-        </>
+        </GestureHandlerRootView>
       )}
     </>
   );
