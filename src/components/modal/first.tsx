@@ -20,8 +20,7 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
   console.log(data, 'data')
 
   const onPressImage = (id: number, link: string) => {
-    console.log('image press', id);
-    baseAxios.post(api.POST_BANNER_CLICK, { id });
+    baseAxios.post(api.POST_BANNER_CLICK, { id }).catch(err => console.log(err));
     onClose();
     navigation.navigate('WordScreen', {
       data: { uri: link, back: true }

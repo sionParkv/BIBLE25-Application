@@ -16,6 +16,7 @@ import { api } from '../../api/define';
 import { baseAxios } from '../../api';
 import { useCallback } from 'react';
 import Carousel from 'react-native-reanimated-carousel';
+import { err } from 'react-native-svg/lib/typescript/xml';
 
 interface Props {
   data: any;
@@ -31,9 +32,10 @@ export default function ExitModal({
   onClose
 }: Props) {
 
+  console.log(data, 'data :::')
 
-  const onPressImage = async (id: number, link: string) => {
-    await baseAxios.post(api.POST_BANNER_CLICK, { id: id });
+  const onPressImage = (id: number, link: string) => {
+    baseAxios.post(api.POST_BANNER_CLICK, { id: id }).catch(err => console.log(err));
     Linking.openURL(link);
     return onClose();
   };
