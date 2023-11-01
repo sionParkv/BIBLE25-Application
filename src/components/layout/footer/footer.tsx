@@ -52,9 +52,10 @@ export default function FooterLayout() {
   /* linkState[1].link ?? '' */
   const onNavigate = (route: string | undefined, url: string | undefined) => {
     route && navigation.navigate(route, {});
-    url && navigation.navigate('WordScreen', {
-      data: { uri: url, back: true }
-    });
+    url &&
+      navigation.navigate('WordScreen', {
+        data: { uri: url, back: true }
+      });
   };
 
   return (
@@ -68,7 +69,7 @@ export default function FooterLayout() {
       borderTopWidth={1}
       borderLeftWidth={1}
       borderRightWidth={1}
-      borderTopRadius={10}
+      // borderTopRadius={10}
       bg="white"
       width="100%"
       height={Platform.OS === 'android' ? 45 : 70}
