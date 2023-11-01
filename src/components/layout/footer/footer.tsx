@@ -72,7 +72,8 @@ export default function FooterLayout() {
       // borderTopRadius={10}
       bg="white"
       width="100%"
-      height={Platform.OS === 'android' ? 45 : 70}
+      // height={Platform.OS === 'android' ? 45 : 70}
+      height={45}
       alignSelf="center"
     >
       <HStack justifyContent={'space-around'}>
