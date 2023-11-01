@@ -68,7 +68,7 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
               </Text>
             </Modal.Header> */}
             <View style={styles.container} >
-              <Carousel
+              {/* <Carousel
                 loop
                 style={{}}
                 width={300}
@@ -78,8 +78,8 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
                 data={data}
                 scrollAnimationDuration={490}
                 renderItem={renderItem}
-              />
-              {/* <TouchableOpacity onPress={() => onPressImage()}>
+              /> */}
+              <TouchableOpacity onPress={() => onPressImage(data[0]?.id, data[0]?.link)}>
                 <Image
                   height={'100%'}
                   // width={'100%'}
@@ -88,7 +88,7 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
                   }
                   alt={'광고 이미지'}
                 />
-              </TouchableOpacity> */}
+              </TouchableOpacity>
             </View>
             <Box bg={'#ffff'} height={'50px'}>
               <Button

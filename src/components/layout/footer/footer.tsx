@@ -43,7 +43,7 @@ export default function FooterLayout() {
       url: 'https://m.1000y.co.kr/' /* linkState[0].link ?? */
     },
     {
-      name: '후원렌탈',
+      name: '후원마트',
       open_img: require(`../../../assets/img/navbar_m05_on.png`),
       off_img: require(`../../../assets/img/navbar_m05_off.png`),
       url: 'https://bible25.wishrental.co.kr/'
