@@ -32,7 +32,7 @@ AppCodePushUpdateScreenProps) => {
       source={require('./codePushUpdate.png')}
     >
       <Text style={{ fontSize: 14, opacity: isCheckingUpdate ? 0 : 1 }}>
-        최적의 사용경험을 위해 업데이트 중입니다.
+        업데이트를 진행합니다.
       </Text>
       <ProgressBar
         color="#2AC1BC"
