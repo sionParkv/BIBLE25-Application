@@ -67,9 +67,9 @@ export default function FooterLayout() {
       borderLeftStyle={'solid'}
       borderRightStyle={'solid'}
       borderTopWidth={1}
-      borderLeftWidth={1}
-      borderRightWidth={1}
-      borderTopRadius={10}
+      // borderLeftWidth={1}
+      // borderRightWidth={1}
+      // borderTopRadius={10}
       bg="white"
       width="100%"
       // height={Platform.OS === 'android' ? 45 : 70}
