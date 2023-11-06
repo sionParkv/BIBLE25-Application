@@ -6,6 +6,7 @@ import { baseAxios } from '../../api';
 import { useNativeNavigation } from '../../hooks';
 import { useCallback, useEffect, useRef } from 'react';
 import Carousel from 'react-native-reanimated-carousel';
+import { Dimensions } from 'react-native';
 
 interface Props {
   data: any;
@@ -14,6 +15,12 @@ interface Props {
 }
 
 export default function FirstModal({ data, isOpen, onClose }: Props) {
+  const windowWidth = Dimensions.get('window').width;
+  const windowHight = Dimensions.get('window').height;
+
+  console.log(windowWidth, '가로 :::')
+  console.log(Math.floor(windowHight) - 220 - 50, '높이 :::')
+
   const { navigation, route } = useNativeNavigation();
   const ref = useRef<any>(null);
 
@@ -54,54 +61,88 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
 
   return (
     <>
-      {!isEmpty(data) && (
-        <Modal isOpen={isOpen} onClose={onClose} zIndex={20}>
-          <Modal.Content
-            ref={ref}
-            minHeight={500}
-            width={300}
-          >
-            {/*<Modal.CloseButton />
-            <Modal.Header borderBottomColor={'#F5F5F5'}>
-              <Text fontSize={'18px'} fontWeight={500}>
-                바이블 25 후원광고
-              </Text>
-            </Modal.Header> */}
-            <View style={styles.container} >
-              {/* <Carousel
-                loop
-                style={{}}
-                width={300}
-                // height={'100%'}
-                autoPlay={true}
-                autoPlayInterval={7000}
-                data={data}
-                scrollAnimationDuration={490}
-                renderItem={renderItem}
-              /> */}
-              <TouchableOpacity onPress={() => onPressImage(data[0]?.id, data[0]?.link)}>
-                <Image
-                  height={'100%'}
-                  // width={'100%'}
-                  source={
-                    { uri: data[0]?.image }
-                  }
-                  alt={'광고 이미지'}
-                />
-              </TouchableOpacity>
-            </View>
-            <Box bg={'#ffff'} height={'50px'}>
-              <Button
-                borderRadius={0}
-                height={'50px'}
-                backgroundColor={'#2AC1BC'}
-                onPress={onClose}
-              >
-                닫기
-              </Button>
-            </Box>
-          </Modal.Content>
-        </Modal>
+      {!isEmpty(data) && isOpen && (
+        <View width={windowWidth} height={windowHight} style={{ position: 'absolute', zIndex: 20, display: 'flex', flexDirection: 'column' }}>
+          <TouchableOpacity onPress={() => onPressImage(data[0]?.id, data[0]?.link)}>
+            <Image
+              width={windowWidth}
+              height={'200px'}
+              source={
+                { uri: data[0]?.image }
+              }
+              alt={'광고 이미지'}
+            />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => onPressImage(data[1]?.id, data[1]?.link)} >
+            <Image
+              height={Math.floor(windowHight) - 220 - 50 + 'px'}
+              // height={'100%'}
+              width={windowWidth}
+              source={
+                { uri: data[1]?.image }
+              }
+              alt={'광고 이미지'}
+            />
+          </TouchableOpacity>
+          <Box bg={'#ffff'} height={'50px'}>
+            <Button
+              borderRadius={0}
+              height={'50px'}
+              backgroundColor={'#2AC1BC'}
+              onPress={onClose}
+            >
+              닫기
+            </Button>
+          </Box>
+        </View>
+
+        // <Modal isOpen={isOpen} onClose={onClose} zIndex={20}>
+        //   <Modal.Content
+        //     ref={ref}
+        //     height={windowHight}
+        //     width={windowWidth}
+        //   >
+        //     {/*<Modal.CloseButton />
+        //     <Modal.Header borderBottomColor={'#F5F5F5'}>
+        //       <Text fontSize={'18px'} fontWeight={500}>
+        //         바이블 25 후원광고
+        //       </Text>
+        //     </Modal.Header> */}
+        //     <View style={styles.container}>
+        //       {/* <Carousel
+        //         loop
+        //         style={{}}
+        //         width={300}
+        //         // height={'100%'}
+        //         autoPlay={true}
+        //         autoPlayInterval={7000}
+        //         data={data}
+        //         scrollAnimationDuration={490}
+        //         renderItem={renderItem}
+        //       /> */}
+        //       <TouchableOpacity onPress={() => onPressImage(data[0]?.id, data[0]?.link)}>
+        //         <Image
+        //           height={'100%'}
+        //           // width={'100%'}
+        //           source={
+        //             { uri: data[0]?.image }
+        //           }
+        //           alt={'광고 이미지'}
+        //         />
+        //       </TouchableOpacity>
+        //     </View>
+        //     <Box bg={'#ffff'} height={'50px'}>
+        //       <Button
+        //         borderRadius={0}
+        //         height={'50px'}
+        //         backgroundColor={'#2AC1BC'}
+        //         onPress={onClose}
+        //       >
+        //         닫기
+        //       </Button>
+        //     </Box>
+        //   </Modal.Content>
+        // </Modal>
       )}
     </>
   );
