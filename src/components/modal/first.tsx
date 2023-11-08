@@ -1,5 +1,5 @@
 import { Box, Button, Image, Modal, Text, View } from 'native-base';
-import { Linking, Pressable, StyleSheet, TouchableOpacity } from 'react-native';
+import { Linking, Platform, Pressable, StyleSheet, TouchableOpacity } from 'react-native';
 import { isEmpty } from 'lodash';
 import { api } from '../../api/define';
 import { baseAxios } from '../../api';
@@ -19,7 +19,7 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
   const windowHight = Dimensions.get('window').height;
 
   console.log(windowWidth, '가로 :::')
-  console.log(Math.floor(windowHight) - 220 - 50, '높이 :::')
+  console.log(Math.floor(windowHight), '높이 :::')
 
   const { navigation, route } = useNativeNavigation();
   const ref = useRef<any>(null);
@@ -62,22 +62,24 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
   return (
     <>
       {!isEmpty(data) && isOpen && (
-        <View width={windowWidth} height={windowHight} style={{ position: 'absolute', zIndex: 20, display: 'flex', flexDirection: 'column' }}>
+        <View padding={2} width={windowWidth} height={windowHight} style={{ position: 'absolute', zIndex: 20, display: 'flex', flexDirection: 'column', backgroundColor: '#393939' }}>
           <TouchableOpacity onPress={() => onPressImage(data[0]?.id, data[0]?.link)}>
             <Image
-              width={windowWidth}
-              height={'200px'}
+              resizeMode='cover'
+
+              height={'150px'}
               source={
                 { uri: data[0]?.image }
               }
               alt={'광고 이미지'}
             />
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => onPressImage(data[1]?.id, data[1]?.link)} >
+          <TouchableOpacity onPress={() => onPressImage(data[1]?.id, data[1]?.link)} style={{ flex: 1 }}>
             <Image
-              height={Math.floor(windowHight) - 220 - 50 + 'px'}
-              // height={'100%'}
-              width={windowWidth}
+              // height={Math.floor(windowHight) - 220 - 50 + 'px'}
+              resizeMode='cover'
+              height={'100%'}
+              // width={'100%'}
               source={
                 { uri: data[1]?.image }
               }
@@ -94,6 +96,8 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
               닫기
             </Button>
           </Box>
+          {Platform.OS !== 'android' && (<Box bg={'#393939'} height={'20px'}>
+          </Box>)}
         </View>
 
         // <Modal isOpen={isOpen} onClose={onClose} zIndex={20}>
