@@ -13,7 +13,7 @@ import {
   BibleNewDB
 } from '../../../utils';
 import IllDocBibleHeaderLayout from '../../layout/header/illDocBibleHeader';
-import { Platform, Share } from 'react-native';
+import { Platform, Share, View } from 'react-native';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import BookMarkModal from '../../modal/bookMarkModal';
@@ -23,6 +23,7 @@ import useSWR from 'swr';
 import { FloatingAction } from 'react-native-floating-action';
 import { gFloating } from '../../../constant/global';
 import { useIsFocused } from '@react-navigation/native';
+import useWebview from '../../../hooks/webview/useWebview';
 
 export default function BibleConectionScreen() {
   const BOOK = useSelector((state: any) => state.illDoc.book, (left, right) => left.book !== right.book);
@@ -58,6 +59,8 @@ export default function BibleConectionScreen() {
     }
   }, [isFocused]);
 
+  const { WebView, isNetWork } = useWebview({ uri: 'https://bible25frontend.givemeprice.co.kr/bible' });
+
   return (
     <>
       <IllDocBibleHeaderLayout
@@ -77,6 +80,9 @@ export default function BibleConectionScreen() {
         JANG={JANG}
         handleUpdateData={handleUpdateData}
       />
+      <View style={{ width: 0, display: 'none' }}>
+        {WebView}
+      </View>
     </>
   );
 }
