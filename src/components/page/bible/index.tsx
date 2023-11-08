@@ -14,7 +14,7 @@ import {
   BibleNewDB
 } from '../../../utils';
 import SectionBibleHeaderLayout from '../../layout/header/sectionBibleHeader';
-import { Share } from 'react-native';
+import { Share, View } from 'react-native';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import BookMarkModal from '../../modal/bookMarkModal';
@@ -27,6 +27,7 @@ import { FloatingAction } from 'react-native-floating-action';
 import { bFloating, gFloating } from '../../../constant/global';
 import { useIsFocused } from '@react-navigation/native';
 import { Platform } from 'react-native';
+import useWebview from '../../../hooks/webview/useWebview';
 
 export default function BibleScreen() {
   const dispatch = useDispatch()
@@ -94,6 +95,8 @@ export default function BibleScreen() {
 
   }, [isFocused]);
 
+  const { WebView, isNetWork } = useWebview({ uri: 'https://bible25frontend.givemeprice.co.kr/bible' });
+
   return (
     <>
       <SectionBibleHeaderLayout
@@ -128,6 +131,9 @@ export default function BibleScreen() {
         JANG={JANG}
         handleUpdateData={handleUpdateData}
       />
+      <View style={{ width: 0, display: 'none' }}>
+        {WebView}
+      </View>
     </>
   );
 }
