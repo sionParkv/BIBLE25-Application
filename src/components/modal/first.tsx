@@ -62,43 +62,32 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
   return (
     <>
       {!isEmpty(data) && isOpen && (
-        <View padding={2} width={windowWidth} height={windowHight} style={{ position: 'absolute', zIndex: 20, display: 'flex', flexDirection: 'column', backgroundColor: '#393939' }}>
-          <TouchableOpacity onPress={() => onPressImage(data[0]?.id, data[0]?.link)}>
-            <Image
-              resizeMode='cover'
-
-              height={'150px'}
-              source={
-                { uri: data[0]?.image }
-              }
-              alt={'광고 이미지'}
+        <Modal isOpen={isOpen} onClose={onClose} zIndex={20}>
+          <Modal.Content height={500} width={300}>
+            {/* <View style={styles.container}> */}
+            <Carousel
+              loop
+              width={300}
+              style={{ flex: 1 }}
+              autoPlay={true}
+              autoPlayInterval={5000}
+              data={data}
+              scrollAnimationDuration={490}
+              renderItem={renderItem}
             />
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => onPressImage(data[1]?.id, data[1]?.link)} style={{ flex: 1 }}>
-            <Image
-              // height={Math.floor(windowHight) - 220 - 50 + 'px'}
-              resizeMode='cover'
-              height={'100%'}
-              // width={'100%'}
-              source={
-                { uri: data[1]?.image }
-              }
-              alt={'광고 이미지'}
-            />
-          </TouchableOpacity>
-          <Box bg={'#ffff'} height={'50px'}>
-            <Button
-              borderRadius={0}
-              height={'50px'}
-              backgroundColor={'#2AC1BC'}
-              onPress={onClose}
-            >
-              닫기
-            </Button>
-          </Box>
-          {Platform.OS !== 'android' && (<Box bg={'#393939'} height={'20px'}>
-          </Box>)}
-        </View>
+            {/* </View> */}
+            <Box bg={'#ffff'} height={'50px'}>
+              <Button
+                borderRadius={0}
+                height={'50px'}
+                backgroundColor={'#2AC1BC'}
+                onPress={onClose}
+              >
+                닫기
+              </Button>
+            </Box>
+          </Modal.Content>
+        </Modal>
 
         // <Modal isOpen={isOpen} onClose={onClose} zIndex={20}>
         //   <Modal.Content
