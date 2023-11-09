@@ -18,8 +18,8 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
   const windowWidth = Dimensions.get('window').width;
   const windowHight = Dimensions.get('window').height;
 
-  console.log(windowWidth, '가로 :::')
-  console.log(Math.floor(windowHight), '높이 :::')
+  // console.log(windowWidth, '가로 :::')
+  // console.log(Math.floor(windowHight), '높이 :::')
 
   const { navigation, route } = useNativeNavigation();
   const ref = useRef<any>(null);
