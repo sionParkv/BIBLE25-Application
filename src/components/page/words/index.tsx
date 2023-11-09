@@ -33,7 +33,7 @@ export default function WordScreen() {
     const { side, name, link } = event;
     name && name === 'main' && navigation.navigate('HomeScreen', {});
     name &&
-      name === '광고' &&
+      name === 'billboard' &&
       navigation.navigate('WordScreen', {
         data: { uri: link, back: true }
       });

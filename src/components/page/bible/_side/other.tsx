@@ -17,7 +17,7 @@ export default function OtherPage({ uri }: Props) {
   const onMessage = (e: any) => {
     const { name, url, link } = e;
 
-    if (!!name && name === '광고') {
+    if (!!name && name === 'billboard') {
       navigation.navigate('WordScreen', {
         data: { uri: link, back: true }
       });
