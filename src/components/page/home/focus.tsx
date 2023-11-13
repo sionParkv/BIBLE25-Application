@@ -113,8 +113,7 @@ export default function HomeFocusScreen() {
         navigation.navigate('ReadingBibleScreen', {});
       } else if (event?.name === 'share') {
       } else {
-        // navigation.navigate('WordScreen', { data: { uri: event?.url } });
-        Linking.openURL(event?.url);
+        navigation.navigate('WordScreen', { data: { uri: event?.url } });
       }
     }
   };
