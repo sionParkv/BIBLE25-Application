@@ -109,9 +109,10 @@ export default function HomeScreen() {
       navigation.navigate('CommonScreen', { data: event?.iconUrl });
     } else {
       if (event?.name === 'billboard') {
-        navigation.navigate('WordScreen', {
-          data: { uri: event.link, back: true }
-        });
+        Linking.openURL(event.link);
+        // navigation.navigate('WordScreen', {
+        //   data: { uri: event.link, back: true }
+        // });
       } else if (event?.name === '성경') {
         navigation.navigate('BibleScreen', {});
       } else if (event?.name === '찬송') {
@@ -120,7 +121,8 @@ export default function HomeScreen() {
         navigation.navigate('ReadingBibleScreen', {});
       } else if (event?.name === 'share') {
       } else {
-        navigation.navigate('WordScreen', { data: { uri: event?.url } });
+        // navigation.navigate('WordScreen', { data: { uri: event?.url } });
+        Linking.openURL(event.url);
       }
     }
   };
