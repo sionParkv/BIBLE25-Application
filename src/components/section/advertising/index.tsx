@@ -1,6 +1,6 @@
 import { Box, Image, Pressable, Skeleton } from 'native-base';
 import { memo, useCallback, useEffect } from 'react';
-import { Dimensions, TouchableOpacity } from 'react-native';
+import { Dimensions, Linking, TouchableOpacity } from 'react-native';
 import { isEmpty } from 'lodash';
 import Carousel from 'react-native-reanimated-carousel';
 import { OpenMarketUrl } from '../../../utils';
@@ -33,9 +33,10 @@ function Advertisting({ default: { lat, lon, jang }, type, name, isValidating, }
   const CallOpenUrl = (id: number, url: string) => {
     baseAxios({ method: 'PATCH', url: api.POST_BANNER_CLICK, params: { id } }).catch(err => console.log(err));
     // OpenMarketUrl(id, url);
-    navigation.navigate('WordScreen', {
-      data: { uri: url, back: true }
-    });
+    // navigation.navigate('WordScreen', {
+    //   data: { uri: url, back: true }
+    // });
+    Linking.openURL(url);
   };
 
   useEffect(() => {

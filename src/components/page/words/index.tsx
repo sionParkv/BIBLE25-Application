@@ -5,6 +5,7 @@ import FooterLayout from '../../layout/footer/footer';
 import { useIsFocused } from '@react-navigation/native';
 import SectionHeaderLayout from '../../layout/header/sectionHeader';
 import { Box, StatusBar } from 'native-base';
+import { Linking } from 'react-native';
 
 export default function WordScreen() {
   const { navigation, route } = useNativeNavigation();
@@ -34,9 +35,10 @@ export default function WordScreen() {
     name && name === 'main' && navigation.navigate('HomeScreen', {});
     name &&
       name === 'billboard' &&
-      navigation.navigate('WordScreen', {
-        data: { uri: link, back: true }
-      });
+      Linking.openURL(link);
+    // navigation.navigate('WordScreen', {
+    //   data: { uri: link, back: true }
+    // });
 
     side && navigation.toggleDrawer();
   };

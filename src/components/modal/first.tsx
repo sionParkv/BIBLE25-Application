@@ -24,8 +24,6 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
   const { navigation, route } = useNativeNavigation();
   const ref = useRef<any>(null);
 
-  console.log(data, 'data')
-
   const onPressImage = (id: number, link: string) => {
     baseAxios.post(api.POST_BANNER_CLICK, { id }).catch(err => console.log(err));
     onClose();
