@@ -2,150 +2,151 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CFBundleDevelopmentRegion</key>
-	<string>en</string>
-	<key>CFBundleDisplayName</key>
-	<string>바이블25</string>
-	<key>CFBundleExecutable</key>
-	<string>$(EXECUTABLE_NAME)</string>
-	<key>CFBundleIdentifier</key>
-	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
-	<key>CFBundleInfoDictionaryVersion</key>
-	<string>6.0</string>
-	<key>CFBundleName</key>
-	<string>$(PRODUCT_NAME)</string>
-	<key>CFBundlePackageType</key>
-	<string>APPL</string>
-	<key>CFBundleShortVersionString</key>
-	<string>$(MARKETING_VERSION)</string>
-	<key>CFBundleSignature</key>
-	<string>????</string>
-	<key>CFBundleVersion</key>
-	<string>$(CURRENT_PROJECT_VERSION)</string>
-	<key>CodePushDeploymentKey</key>
-	<string>3ilDu8HRaAOOopZVCATulxa-VGb8SXXWh_5zL</string>
-	<key>LSRequiresIPhoneOS</key>
-	<true/>
-	<key>NSAllowsArbitraryLoads</key>
-	<true/>
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSAllowsArbitraryLoads</key>
-		<true/>
-		<key>NSExceptionDomains</key>
-		<dict>
-			<key>localhost</key>
-			<dict>
-				<key>NSExceptionAllowsInsecureHTTPLoads</key>
-				<true/>
-			</dict>
-		</dict>
-	</dict>
-	<key>NSAppleMusicUsageDescription</key>
-	<string>YOUR TEXT</string>
-	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>YOUR TEXT</string>
-	<key>NSBluetoothPeripheralUsageDescription</key>
-	<string>YOUR TEXT</string>
-	<key>NSCalendarsUsageDescription</key>
-	<string>YOUR TEXT</string>
-	<key>NSCameraUsageDescription</key>
-	<string>YOUR TEXT</string>
-	<key>NSContactsUsageDescription</key>
-	<string>YOUR TEXT</string>
-	<key>NSFaceIDUsageDescription</key>
-	<string>YOUR TEXT</string>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>BIBLE25</string>
-	<key>NSLocationAlwaysUsageDescription</key>
-	<string>BIBLE25</string>
-	<key>NSLocationTemporaryUsageDescriptionDictionary</key>
-	<dict>
-		<key>YOUR-PURPOSE-KEY</key>
-		<string>YOUR TEXT</string>
-	</dict>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>BIBLE25</string>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>YOUR TEXT</string>
-	<key>NSMotionUsageDescription</key>
-	<string>YOUR TEXT</string>
-	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>YOUR TEXT</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>YOUR TEXT</string>
-	<key>NSRemindersUsageDescription</key>
-	<string>YOUR TEXT</string>
-	<key>NSSiriUsageDescription</key>
-	<string>YOUR TEXT</string>
-	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>YOUR TEXT</string>
-	<key>NSUserTrackingUsageDescription</key>
-	<string>YOUR TEXT</string>
-	<key>UIAppFonts</key>
-	<array>
-		<string>AntDesign.ttf</string>
-		<string>Entypo.ttf</string>
-		<string>EvilIcons.ttf</string>
-		<string>Feather.ttf</string>
-		<string>FontAwesome.ttf</string>
-		<string>FontAwesome5_Brands.ttf</string>
-		<string>FontAwesome5_Regular.ttf</string>
-		<string>FontAwesome5_Solid.ttf</string>
-		<string>Foundation.ttf</string>
-		<string>Ionicons.ttf</string>
-		<string>MaterialCommunityIcons.ttf</string>
-		<string>MaterialIcons.ttf</string>
-		<string>Octicons.ttf</string>
-		<string>SimpleLineIcons.ttf</string>
-		<string>Zocial.ttf</string>
-		<string>Fontisto.ttf</string>
-		<string>S-CoreDream-6Bold.otf</string>
-		<string>SCDream6.otf</string>
-		<string>휴먼범석체.otf</string>
-		<string>ChosunCentennial_otf.otf</string>
-		<string>IM_Hyemin.otf</string>
-		<string>KCC-Chassam.otf</string>
-		<string>KCCDodamdodam_OTF(MAC용).otf</string>
-		<string>KNPSKkomi.otf</string>
-		<string>KOTRA HOPE.otf</string>
-		<string>KyoboHandwriting2020pdy.otf</string>
-		<string>KyoboHandwriting2021sjy.otf</string>
-		<string>KyoboHandwriting2022khn.otf</string>
-		<string>LINESeedKR-Rg.otf</string>
-		<string>NanumBarunGothic.otf</string>
-		<string>NanumBarunGothicBold.otf</string>
-		<string>NanumBarunpenR.otf</string>
-		<string>NanumGothic.otf</string>
-		<string>NanumMyeongjo.otf</string>
-		<string>NanumPen.otf</string>
-		<string>NanumSquareNeoOTF-Rg.otf</string>
-		<string>NotoSansKR-Regular.otf</string>
-		<string>PyeongChang-Regular.otf</string>
-		<string>S-CoreDream-6Bold.otf</string>
-		<string>SCDream6.otf</string>
-		<string>TAEBAEK milkyway.otf</string>
-		<string>The Jamsil OTF 3 Regular.otf</string>
-	</array>
-	<key>UIBackgroundModes</key>
-	<array>
-		<string>fetch</string>
-		<string>push-to-talk</string>
-		<string>remote-notification</string>
-	</array>
-	<key>UILaunchStoryboardName</key>
-	<string>LaunchScreen</string>
-	<key>UIRequiredDeviceCapabilities</key>
-	<array>
-		<string>armv7</string>
-	</array>
-	<key>UISupportedInterfaceOrientations</key>
-	<array>
-		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
-	</array>
-	<key>UIViewControllerBasedStatusBarAppearance</key>
-	<false/>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>en</string>
+  <key>CFBundleDisplayName</key>
+  <string>바이블25</string>
+  <key>CFBundleExecutable</key>
+  <string>$(EXECUTABLE_NAME)</string>
+  <key>CFBundleIdentifier</key>
+  <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+  <key>CFBundleName</key>
+  <string>$(PRODUCT_NAME)</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleShortVersionString</key>
+  <string>$(MARKETING_VERSION)</string>
+  <key>CFBundleSignature</key>
+  <string>????</string>
+  <key>CFBundleVersion</key>
+  <string>$(CURRENT_PROJECT_VERSION)</string>
+  <key>CodePushDeploymentKey</key>
+  <string>3ilDu8HRaAOOopZVCATulxa-VGb8SXXWh_5zL</string>
+  <key>LSRequiresIPhoneOS</key>
+  <true/>
+  <key>NSAllowsArbitraryLoads</key>
+  <true/>
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSAllowsArbitraryLoads</key>
+    <true/>
+    <key>NSExceptionDomains</key>
+    <dict>
+      <key>localhost</key>
+      <dict>
+        <key>NSExceptionAllowsInsecureHTTPLoads</key>
+        <true/>
+      </dict>
+    </dict>
+  </dict>
+  <!-- <key>NSAppleMusicUsageDescription</key>
+  <string>YOUR TEXT</string>
+  <key>NSBluetoothAlwaysUsageDescription</key>
+  <string>YOUR TEXT</string>
+  <key>NSBluetoothPeripheralUsageDescription</key>
+  <string>YOUR TEXT</string>
+  <key>NSCalendarsUsageDescription</key>
+  <string>YOUR TEXT</string>
+  <key>NSCameraUsageDescription</key>
+  <string>YOUR TEXT</string>
+  <key>NSContactsUsageDescription</key>
+  <string>YOUR TEXT</string>
+  <key>NSFaceIDUsageDescription</key>
+  <string>YOUR TEXT</string> -->
+  <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+  <string> </string>
+  <key>NSLocationAlwaysUsageDescription</key>
+  <string> </string>
+  <key>NSLocationTemporaryUsageDescriptionDictionary</key>
+  <dict>
+    <key>YOUR-PURPOSE-KEY</key>
+    <string> </string>
+  </dict>
+  <key>NSLocationWhenInUseUsageDescription</key>
+  <string> </string>
+  <!-- <key>NSMicrophoneUsageDescription</key>
+  <string>YOUR TEXT</string>
+  <key>NSMotionUsageDescription</key>
+  <string>YOUR TEXT</string>
+  <key>NSPhotoLibraryAddUsageDescription</key>
+  <string>YOUR TEXT</string>
+  <key>NSPhotoLibraryUsageDescription</key>
+  <string>YOUR TEXT</string>
+  <key>NSRemindersUsageDescription</key>
+  <string>YOUR TEXT</string>
+  <key>NSSiriUsageDescription</key>
+  <string>YOUR TEXT</string>
+  <key>NSSpeechRecognitionUsageDescription</key>
+  <string>YOUR TEXT</string>
+  <key>NSUserTrackingUsageDescription</key>
+  <string>YOUR TEXT</string> -->
+  <key>UIAppFonts</key>
+  <array>
+    <string>AntDesign.ttf</string>
+    <string>Entypo.ttf</string>
+    <string>EvilIcons.ttf</string>
+    <string>Feather.ttf</string>
+    <string>FontAwesome.ttf</string>
+    <string>FontAwesome5_Brands.ttf</string>
+    <string>FontAwesome5_Regular.ttf</string>
+    <string>FontAwesome5_Solid.ttf</string>
+    <string>Foundation.ttf</string>
+    <string>Ionicons.ttf</string>
+    <string>MaterialCommunityIcons.ttf</string>
+    <string>MaterialIcons.ttf</string>
+    <string>Octicons.ttf</string>
+    <string>SimpleLineIcons.ttf</string>
+    <string>Zocial.ttf</string>
+    <string>Fontisto.ttf</string>
+    <string>S-CoreDream-6Bold.otf</string>
+    <string>SCDream6.otf</string>
+    <string>휴먼범석체.otf</string>
+    <string>ChosunCentennial_otf.otf</string>
+    <string>IM_Hyemin.otf</string>
+    <string>KCC-Chassam.otf</string>
+    <string>KCCDodamdodam_OTF(MAC용).otf</string>
+    <string>KNPSKkomi.otf</string>
+    <string>KOTRA HOPE.otf</string>
+    <string>KyoboHandwriting2020pdy.otf</string>
+    <string>KyoboHandwriting2021sjy.otf</string>
+    <string>KyoboHandwriting2022khn.otf</string>
+    <string>LINESeedKR-Rg.otf</string>
+    <string>NanumBarunGothic.otf</string>
+    <string>NanumBarunGothicBold.otf</string>
+    <string>NanumBarunpenR.otf</string>
+    <string>NanumGothic.otf</string>
+    <string>NanumMyeongjo.otf</string>
+    <string>NanumPen.otf</string>
+    <string>NanumSquareNeoOTF-Rg.otf</string>
+    <string>NotoSansKR-Regular.otf</string>
+    <string>PyeongChang-Regular.otf</string>
+    <string>S-CoreDream-6Bold.otf</string>
+    <string>SCDream6.otf</string>
+    <string>TAEBAEK milkyway.otf</string>
+    <string>The Jamsil OTF 3 Regular.otf</string>
+  </array>
+  <key>UIBackgroundModes</key>
+  <array>
+    <string>fetch</string>
+    <string>push-to-talk</string>
+    <string>remote-notification</string>
+  </array>
+  <key>UILaunchStoryboardName</key>
+  <string>LaunchScreen</string>
+  <key>UIRequiredDeviceCapabilities</key>
+  <array>
+    <string>armv7</string>
+  </array>
+  <key>UISupportedInterfaceOrientations</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+    <string>UIInterfaceOrientationLandscapeLeft</string>
+    <string>UIInterfaceOrientationLandscapeRight</string>
+  </array>
+  <key>UIViewControllerBasedStatusBarAppearance</key>
+  <false/>
 </dict>
 </plist>
+

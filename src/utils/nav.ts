@@ -1,29 +1,25 @@
 import { ImageSourcePropType } from 'react-native';
-import up_down from '../assets/svg/up_down.svg';
-
 import m_01 from '../assets/svg/m_01.svg';
 import m_01_01 from '../assets/svg/m_01_01.svg';
 import m_01_02 from '../assets/svg/m_01_02.svg';
 import m_01_03 from '../assets/svg/m_01_03.svg';
 import m_01_04 from '../assets/svg/m_01_04.svg';
-import m_01_05 from '../assets/svg/m_01_05.svg';
 import m_01_06 from '../assets/svg/m_01_06.svg';
 import m_01_07 from '../assets/svg/m_01_07.svg';
 import m_01_08 from '../assets/svg/m_01_08.svg';
 import m_01_09 from '../assets/svg/m_01_09.svg';
-
 import m_03 from '../assets/svg/m_03.svg';
 import m_04 from '../assets/svg/m_04.svg';
 import m_06 from '../assets/svg/m_06.svg';
 import m_07 from '../assets/svg/m_07.svg';
 import m_08 from '../assets/svg/m_08.svg';
-import m_09 from '../assets/svg/m_09.svg';
 import m_10 from '../assets/svg/m_10.svg';
 import m_11 from '../assets/svg/m_11.svg';
 import m_12 from '../assets/svg/m_12.svg';
 import m_13 from '../assets/svg/m_13.svg';
 import m_14 from '../assets/svg/m_14.svg';
 import note_off from '../assets/svg/note_off.svg';
+import up_down from '../assets/svg/up_down.svg';
 
 export type navigationDataType = {
   name: string;
@@ -151,7 +147,7 @@ export const navigationData: navigationDataType = [
     route: 'CopyRightScreen'
   },
   {
-    name: '커뮤니티',
+    name: '수정요청 (오류, 개선)',
     svg: m_04,
     route: 'CommonScreen',
     type: 'board?type=3'

@@ -533,7 +533,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION = YES;
 				CODE_SIGN_ENTITLEMENTS = bible_app_project/bible_app_project.entitlements;
-				CURRENT_PROJECT_VERSION = 31;
+				CURRENT_PROJECT_VERSION = 32;
 				DEVELOPMENT_TEAM = 8BRN7FLV43;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = bible_app_project/Info.plist;
@@ -564,7 +564,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION = YES;
 				CODE_SIGN_ENTITLEMENTS = bible_app_project/bible_app_project.entitlements;
-				CURRENT_PROJECT_VERSION = 31;
+				CURRENT_PROJECT_VERSION = 32;
 				DEVELOPMENT_TEAM = 8BRN7FLV43;
 				INFOPLIST_FILE = bible_app_project/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "바이블25";
