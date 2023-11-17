@@ -71,7 +71,7 @@ export const bibleAudioList = [
   '1Ti',
   '2Ti',
   'Tit',
-  'Phi',
+  'Phm',
   'Heb',
   'Jam',
   '1Pe',
