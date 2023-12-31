@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
 import WebView, { WebViewMessageEvent } from 'react-native-webview';
-import { WebViewProgressEvent } from 'react-native-webview/lib/WebViewTypes';
-import useNativeNavigation from '../navigate/useNativeNavigation';
+import { useEffect, useRef, useState } from 'react';
+
 import NetInfo from '@react-native-community/netinfo';
 import { ScrollView } from 'native-base';
 import { Share } from 'react-native';
+import { WebViewProgressEvent } from 'react-native-webview/lib/WebViewTypes';
 import { defaultStorage } from '../../utils/mmkv';
-import { useIsFocused } from '@react-navigation/native';
+import useNativeNavigation from '../navigate/useNativeNavigation';
 
 interface Props {
   uri: string;
@@ -91,7 +91,7 @@ export const useWebview = ({
   useEffect(() => {
     checkNetworkStatus();
 
-    return () => { };
+    return () => {};
   }, []);
 
   const latlon = defaultStorage.getString('latlon')?.split('|');
@@ -102,7 +102,7 @@ export const useWebview = ({
     ? uri + '&lat=' + lat + '&lon=' + lon
     : uri + '?lat=' + lat + '&lon=' + lon;
 
-  console.log(realUrl, 'realUrl :::')
+  console.log(realUrl, 'realUrl :::');
 
   return {
     WebView: (
@@ -118,7 +118,9 @@ export const useWebview = ({
             javaScriptEnabled={true}
             onError={handleWebViewError}
             onNavigationStateChange={handleNavigationStateChange}
-          /*   scrollEnabled={route.name === 'HomeScreen' ? false : true} */
+            mediaPlaybackRequiresUserAction={false}
+            allowsInlineMediaPlayback={true}
+            /*   scrollEnabled={route.name === 'HomeScreen' ? false : true} */
           />
         ) : (
           <ScrollView />
