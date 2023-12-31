@@ -59,11 +59,17 @@ export const navigationData: navigationDataType = [
         sub: 'crosslist'
       },
       {
-        name: '축복기도',
+        name: '이야기메시지',
         svg: m_01_07,
         route: 'CommonScreen',
-        sub: 'kidolist'
+        sub: 'iyagilist'
       },
+      // {
+      //   name: '축복기도',
+      //   svg: m_01_07,
+      //   route: 'CommonScreen',
+      //   sub: 'kidolist'
+      // },
       {
         name: '오늘의책',
         svg: m_01_04,
