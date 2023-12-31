@@ -1,6 +1,3 @@
-import React, { useEffect, useRef } from 'react';
-import Advertisting from '../../section/advertising';
-
 import {
   FlatList,
   FlatListProps,
@@ -9,12 +6,11 @@ import {
   View,
   ViewStyle
 } from 'react-native';
-import { useSelector } from 'react-redux';
+import React, { useEffect, useRef } from 'react';
+
+import Advertisting from '../../section/advertising';
 import PageBar from '../pagebar';
 import { defaultStorage } from '../../../utils/mmkv';
-
-import { useBaseStyle, useGetSwr } from '../../../hooks';
-import { api } from '../../../api/define';
 
 interface Props extends FlatListProps<any> {
   style?: StyleProp<ViewStyle>;
@@ -51,8 +47,6 @@ const ContainerFlatList = ({
       scrollRef.current.scrollToOffset({ offset: 0, animated: false });
   }, [BOOK, JANG]);
 
-
-
   return (
     <View style={[styles.container, style]}>
       <FlatList
@@ -64,21 +58,19 @@ const ContainerFlatList = ({
         showsHorizontalScrollIndicator={false}
         ListHeaderComponent={
           <Advertisting
-            default={
-              {
-                lat: latData,
-                lon: lonData,
-                jang: JANG
-              }
-            }
+            default={{
+              lat: latData,
+              lon: lonData,
+              jang: JANG
+            }}
             name={'bible'}
             isValidating={false}
             type="img"
           />
         }
-        ListFooterComponent={<PageBar />}
         {...rest}
       />
+      <PageBar />
     </View>
   );
 };
