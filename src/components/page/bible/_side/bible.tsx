@@ -1,15 +1,16 @@
-import { Text, View } from 'native-base';
-import { useDispatch, useSelector } from 'react-redux';
 import { BibleNewDB, color, fetchSql } from '../../../../utils';
+import { Text, View } from 'native-base';
 import { memo, useCallback, useEffect, useLayoutEffect, useState } from 'react';
-import { TouchableOpacity } from 'react-native';
-import { bibleSelectSlice } from '../../../../provider/redux/slice';
-import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
-import ContainerFlatList from '../../../section/containerFlatList';
-import Highlighter from 'react-native-highlight-words';
-import { defaultStorage } from '../../../../utils/mmkv';
+import { useDispatch, useSelector } from 'react-redux';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
+
+import ContainerFlatList from '../../../section/containerFlatList';
+import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
+import Highlighter from 'react-native-highlight-words';
+import { TouchableOpacity } from 'react-native';
 import TrackPlayer from 'react-native-track-player';
+import { bibleSelectSlice } from '../../../../provider/redux/slice';
+import { defaultStorage } from '../../../../utils/mmkv';
 /**
  *
  * @link 성경 화면
@@ -57,7 +58,7 @@ function BibleSubPage({ markData, ...props }: any) {
         setData(organizeData(res));
       });
     }
-    return () => { };
+    return () => {};
   }, [BOOK, JANG, TrackPlayer, isFocused]);
 
   // ! 수정
@@ -147,7 +148,7 @@ const ListItem = ({
   components: any;
 }) => {
   const dispatch = useDispatch();
-  const { BOOK, JANG } = changePage
+  const { BOOK, JANG } = changePage;
 
   const [active, setActive] = useState(false);
   const reset = useSelector(
@@ -164,7 +165,7 @@ const ListItem = ({
     useCallback(() => {
       setActive(false);
     }, [BOOK, JANG, reset])
-  )
+  );
 
   // useEffect(() => {
   //   setActive(false);
@@ -180,8 +181,8 @@ const ListItem = ({
         style={{
           display: 'flex',
           flexDirection: 'row',
-          paddingHorizontal: 6,
-          paddingBottom: 10
+          alignItems: 'flex-start',
+          marginBottom: 20
         }}
       >
         <Text
@@ -192,49 +193,40 @@ const ListItem = ({
                 : fontStyle?.julColor
           }}
           paddingLeft={2}
-          marginRight={1}
-          marginTop={0.5}
-          fontWeight={900}
+          paddingRight={2}
+          paddingBottom={2}
           fontSize={fontStyle?.size}
           fontFamily={fontStyle?.fontName}
         >
           {item[0].jul}.
         </Text>
 
-        <TouchableOpacity
-          style={{
-            marginLeft: 2,
-            position: 'relative',
-            flexGrow: 1,
-            flexShrink: 1,
-            flexBasis: '0%'
-          }}
-          onPress={() => setActive((pre) => !pre)}
-        >
-          <Text marginTop={`${fontStyle?.size / 4}px`}>
+        <TouchableOpacity onPress={() => setActive((pre) => !pre)}>
+          <View style={{ paddingRight: 60 }}>
             <Highlighter
               highlightStyle={{ ...onTextBgStyles(item[0].jul) }}
-              searchWords={item.map(({ content }) => escapeRegExp(content.trim()))}
-              textToHighlight={`${item.map(
-                ({ content }, d) => d === 0 ? content : `\n${content}`
-              ).join('')}`}
+              searchWords={item.map(({ content }) =>
+                escapeRegExp(content.trim())
+              )}
+              textToHighlight={`${item
+                .map(({ content }, d) => (d === 0 ? content : `\n${content}`))
+                .join('')}`}
               style={{
                 color: active ? '#B23C0A' : fontStyle.fontColor,
-                lineHeight: fontStyle?.size * 1.5,
                 fontSize: fontStyle?.size,
                 fontFamily: fontStyle?.fontName
               }}
             />
             {components}
-          </Text>
+          </View>
         </TouchableOpacity>
       </View>
     </>
   );
 };
 
-
-{/* <Text marginTop={`${fontStyle?.size / 3}px`} style={{ fontSize: fontStyle?.size, }}>
+{
+  /* <Text marginTop={`${fontStyle?.size / 3}px`} style={{ fontSize: fontStyle?.size, }}>
             <Text
               style={{
                 color:
@@ -265,4 +257,5 @@ const ListItem = ({
               }}
             />
             {components}
-          </Text> */}
+          </Text> */
+}
