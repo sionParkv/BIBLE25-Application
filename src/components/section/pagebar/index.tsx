@@ -1,10 +1,15 @@
-import { Box, Button, HStack, IconButton, Text } from 'native-base';
-import { useEffect, useRef, useState } from 'react';
-import AntDesignIcon from 'react-native-vector-icons/AntDesign';
-import { useBaseStyle, useNativeNavigation, useSqlite } from '../../../hooks';
-import { useDispatch, useSelector } from 'react-redux';
-import { bibleSelectSlice, bibleTextSlice } from '../../../provider/redux/slice';
+import { Button, IconButton, Text } from 'native-base';
+import { useEffect, useState } from 'react';
+import { Dimensions } from 'react-native';
+import { useDispatch } from 'react-redux';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
+import {
+  bibleSelectSlice,
+  bibleTextSlice
+} from '../../../provider/redux/slice';
 import { bibleSetting, defineSQL, fetchSql } from '../../../utils';
+
+import AntDesignIcon from 'react-native-vector-icons/AntDesign';
 import { BibleStep } from '../../../utils/define';
 import { defaultStorage } from '../../../utils/mmkv';
 
@@ -29,7 +34,7 @@ export default function PageBar() {
       }
     );
 
-    return () => { };
+    return () => {};
   }, [BOOK, JANG]);
 
   const onReadPress = async () => {
@@ -62,17 +67,17 @@ export default function PageBar() {
 
     result
       ? await fetchSql(bibleSetting, settingUpdatetSql, [
-        String(!read),
-        String(new Date())
-      ])
+          String(!read),
+          String(new Date())
+        ])
       : await fetchSql(bibleSetting, settingInserttSql, [
-        BOOK,
-        JANG,
-        String(!read),
-        String(new Date())
-      ]);
+          BOOK,
+          JANG,
+          String(!read),
+          String(new Date())
+        ]);
     setRead(!read);
-    onPressNext(JANG)
+    onPressNext(JANG);
   };
 
   const onPressforward = async (jang: number) => {
@@ -82,11 +87,18 @@ export default function PageBar() {
       if (BOOK > 1) {
         defaultStorage.set('bible_book', BOOK - 1);
         defaultStorage.set('bible_jang', BibleStep[BOOK - 2].count);
-        dispatch(bibleSelectSlice.actions.changePage({ book: BOOK - 1, jang: BibleStep[BOOK - 2].count }));
+        dispatch(
+          bibleSelectSlice.actions.changePage({
+            book: BOOK - 1,
+            jang: BibleStep[BOOK - 2].count
+          })
+        );
       }
     } else {
       defaultStorage.set('bible_jang', curJang);
-      dispatch(bibleSelectSlice.actions.changePage({ book: BOOK, jang: curJang }));
+      dispatch(
+        bibleSelectSlice.actions.changePage({ book: BOOK, jang: curJang })
+      );
     }
     dispatch(bibleTextSlice.actions.reset());
   };
@@ -100,51 +112,62 @@ export default function PageBar() {
       } else {
         defaultStorage.set('bible_book', BOOK + 1);
         defaultStorage.set('bible_jang', 1);
-        dispatch(bibleSelectSlice.actions.changePage({ book: BOOK + 1, jang: 1 }));
+        dispatch(
+          bibleSelectSlice.actions.changePage({ book: BOOK + 1, jang: 1 })
+        );
       }
     } else {
       defaultStorage.set('bible_jang', jang + 1);
-      dispatch(bibleSelectSlice.actions.changePage({ book: BOOK, jang: jang + 1 }));
+      dispatch(
+        bibleSelectSlice.actions.changePage({ book: BOOK, jang: jang + 1 })
+      );
     }
     dispatch(bibleTextSlice.actions.reset());
   };
 
   return (
-    <HStack
-      w={'100%'}
-      h={50}
-      flexDirection={'row'}
-      justifyContent={'space-between'}
-      bg={'rgba(255, 255, 255, 0)'}
-      marginBottom={3}
-    >
+    <>
       <IconButton
+        style={{ position: 'absolute', left: 0, bottom: 0 }}
         onPress={() => onPressforward(JANG)}
-        icon={<AntDesignIcon name="caretleft" size={30} color={'rgba(100,100,100,0.6)'} />}
+        icon={
+          <AntDesignIcon
+            name="caretleft"
+            size={30}
+            color={'rgba(100,100,100,0.6)'}
+          />
+        }
       />
       {route.params?.show && (
         <Button
-          alignSelf={'center'}
+          style={{
+            position: 'absolute',
+            left: Dimensions.get('screen').width / 2 - 60,
+            bottom: 5
+          }}
           borderRadius="full"
           bg={read ? color.bible : color.gray4}
-          fontSize={12}
-          _pressed={{}}
-          _hover={{}}
-          width={'120px'}
-          height={'30px'}
+          width={120}
+          height={10}
           onPress={onReadPress}
-          padding={0}
         >
-          <Text color={read ? color.white : color.black} fontSize={'10px'}>
+          <Text color={read ? color.white : color.black} fontSize={14}>
             {read ? '안읽음 체크' : '읽었음 체크'}
           </Text>
         </Button>
       )}
 
       <IconButton
+        style={{ position: 'absolute', right: 0, bottom: 0 }}
         onPress={() => onPressNext(JANG)}
-        icon={<AntDesignIcon name="caretright" size={30} color={'rgba(100,100,100,0.6)'} />}
+        icon={
+          <AntDesignIcon
+            name="caretright"
+            size={30}
+            color={'rgba(100,100,100,0.6)'}
+          />
+        }
       />
-    </HStack>
+    </>
   );
 }
