@@ -1,23 +1,22 @@
 import React, { useEffect } from 'react';
-import { FrameProvider } from './src/provider/baseFrame/FrameProvider';
-import { AppNavigator } from './src/components/navigator';
-import ReduxProvider from './src/provider/redux/ReduxProvider';
+import CodePush, { CodePushOptions } from 'react-native-code-push';
 import { MessageParams, requestUserPermission } from './src/utils/firebase';
-import Toast from 'react-native-toast-message';
+import { DisplayNotifee, SetBadgeNotifee } from './src/utils/notifee';
 
 import messaging from '@react-native-firebase/messaging';
-import { DisplayNotifee, SetBadgeNotifee, SetBage } from './src/utils/notifee';
-import { defaultStorage } from './src/utils/mmkv';
-import { color } from './src/utils';
-import TrackPlayer from 'react-native-track-player';
 import { NavigationContainer } from '@react-navigation/native';
-import CodePush, { CodePushOptions } from 'react-native-code-push';
 import codePush from 'react-native-code-push';
-import CustomStatusBar from './src/[CODEPUSH]/CustomStatusBar';
-import { AppCodePushUpdateScreen } from './src/[CODEPUSH]/AppCodePushUpdateScreen';
-import useCodePush from './src/[CODEPUSH]/useCodePush';
-import { ToastAndroid, Vibration } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import Toast from 'react-native-toast-message';
+import TrackPlayer from 'react-native-track-player';
+import { AppNavigator } from './src/components/navigator';
+import { FrameProvider } from './src/provider/baseFrame/FrameProvider';
+import ReduxProvider from './src/provider/redux/ReduxProvider';
+import { color } from './src/utils';
+import { defaultStorage } from './src/utils/mmkv';
+import { AppCodePushUpdateScreen } from './src/[CODEPUSH]/AppCodePushUpdateScreen';
+import CustomStatusBar from './src/[CODEPUSH]/CustomStatusBar';
+import useCodePush from './src/[CODEPUSH]/useCodePush';
 
 const codePushOptions: CodePushOptions = {
   installMode: CodePush.InstallMode.IMMEDIATE,
@@ -56,6 +55,8 @@ function App(): JSX.Element {
       !machingKey.includes(name) &&
         defaultStorage.set(name, JSON.stringify(mmkvValue[index]));
     });
+
+    defaultStorage.set('appActive', JSON.stringify(true));
 
     requestUserPermission();
     TrackPlayer.setupPlayer();

@@ -1,9 +1,9 @@
-import WebView, { WebViewMessageEvent } from 'react-native-webview';
 import { useEffect, useRef, useState } from 'react';
+import { AppState, Share } from 'react-native';
+import WebView, { WebViewMessageEvent } from 'react-native-webview';
 
 import NetInfo from '@react-native-community/netinfo';
 import { ScrollView } from 'native-base';
-import { Share } from 'react-native';
 import { WebViewProgressEvent } from 'react-native-webview/lib/WebViewTypes';
 import { defaultStorage } from '../../utils/mmkv';
 import useNativeNavigation from '../navigate/useNativeNavigation';
@@ -104,6 +104,24 @@ export const useWebview = ({
 
   console.log(realUrl, 'realUrl :::');
 
+  const [injectedJavaScript, setInjectedJavaScript] = useState<string>('');
+
+  useEffect(() => {
+    const appState = AppState.currentState;
+    const appActive = defaultStorage.getBoolean('appActive');
+
+    if (appState === 'active' && appActive === true) {
+      const script = `
+            (function() {
+                window.localStorage.removeItem('autoPlay');
+                window.localStorage.removeItem('random');
+            })();
+            `;
+      setInjectedJavaScript(script);
+    }
+    defaultStorage.set('appActive', false);
+  }, []);
+
   return {
     WebView: (
       <>
@@ -116,6 +134,7 @@ export const useWebview = ({
             onMessage={onReadMessage}
             onLoadProgress={onLoadProgress}
             javaScriptEnabled={true}
+            injectedJavaScript={injectedJavaScript}
             onError={handleWebViewError}
             onNavigationStateChange={handleNavigationStateChange}
             mediaPlaybackRequiresUserAction={false}
