@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AppState, Share } from 'react-native';
+import { Share } from 'react-native';
 import WebView, { WebViewMessageEvent } from 'react-native-webview';
 
 import NetInfo from '@react-native-community/netinfo';
@@ -104,24 +104,6 @@ export const useWebview = ({
 
   console.log(realUrl, 'realUrl :::');
 
-  const [injectedJavaScript, setInjectedJavaScript] = useState<string>('');
-
-  useEffect(() => {
-    const appState = AppState.currentState;
-    const appActive = defaultStorage.getBoolean('appActive');
-
-    if (appState === 'active' && appActive === true) {
-      const script = `
-            (function() {
-                window.localStorage.removeItem('autoPlay');
-                window.localStorage.removeItem('random');
-            })();
-            `;
-      setInjectedJavaScript(script);
-    }
-    defaultStorage.set('appActive', false);
-  }, []);
-
   return {
     WebView: (
       <>
@@ -134,11 +116,8 @@ export const useWebview = ({
             onMessage={onReadMessage}
             onLoadProgress={onLoadProgress}
             javaScriptEnabled={true}
-            injectedJavaScript={injectedJavaScript}
             onError={handleWebViewError}
             onNavigationStateChange={handleNavigationStateChange}
-            mediaPlaybackRequiresUserAction={false}
-            allowsInlineMediaPlayback={true}
             /*   scrollEnabled={route.name === 'HomeScreen' ? false : true} */
           />
         ) : (

@@ -1,12 +1,12 @@
-import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
-import { createDrawerNavigator } from '@react-navigation/drawer';
 import {
   CardStyleInterpolators,
   createStackNavigator
 } from '@react-navigation/stack';
-import DrawerLayout from '../layout/drawer/drawer';
+
+import { createDrawerNavigator } from '@react-navigation/drawer';
+import React from 'react';
 import { route } from '../../utils';
+import DrawerLayout from '../layout/drawer/drawer';
 import HeaderBackButton from '../section/headerBackButton';
 
 const DrawerNavigator = () => {
@@ -108,7 +108,10 @@ export const AppNavigator = () => {
         key={route[11].name}
         name={route[11].name}
         component={route[11].component}
-        options={{ header: () => <HeaderBackButton />, headerShown: false }}
+        options={{
+          header: () => <HeaderBackButton />,
+          headerShown: false
+        }}
       />
       <Stack.Screen
         key={route[12].name}
@@ -200,7 +203,7 @@ export const AppNavigator = () => {
         key={route[29].name}
         name={route[29].name}
         component={route[29].component}
-      // options={{ header: () => <HeaderBackButton />, headerShown: false }}
+        // options={{ header: () => <HeaderBackButton />, headerShown: false }}
       />
       <Stack.Screen
         key={route[30].name}
@@ -211,6 +214,11 @@ export const AppNavigator = () => {
         key={route[31].name}
         name={route[31].name}
         component={route[31].component}
+      />
+      <Stack.Screen
+        key={route[32].name}
+        name={route[32].name}
+        component={route[32].component}
       />
     </Stack.Navigator>
     // </NavigationContainer>

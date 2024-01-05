@@ -155,8 +155,9 @@ export const navigationData: navigationDataType = [
   {
     name: '수정요청 (오류, 개선)',
     svg: m_04,
-    route: 'CommonScreen',
-    type: 'board?type=3'
+    route: 'InquiryScreen'
+    // route: 'CommonScreen',
+    // type: 'board?type=3'
   }
 ];
 

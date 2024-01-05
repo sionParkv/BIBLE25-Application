@@ -1,35 +1,36 @@
-import BibleScreen from '../components/page/bible';
-import BibleStudyScreen from '../components/page/biblestudy';
 import ChapterScreen, { ChapterScreen2 } from '../components/page/chapter';
-import HomeScreen from '../components/page/home';
-import HymnScreen from '../components/page/hymn';
-import PhotoDetailScreen from '../components/page/photo';
-import SettingSrceen from '../components/page/setting';
-import WordScreen from '../components/page/words';
-import CommonScreen from '../components/page/common';
-import ReadingBibleScreen from '../components/page/reading';
-import ProgressScreen from '../components/page/progs';
-import MenuListScreen from '../components/page/menulist';
-import MenuDetailScreen from '../components/page/menudetail';
-import PreferencesScreen from '../components/page/prefer';
-import ManualScreen from '../components/page/manual';
-import TranslateScreen from '../components/page/translate';
+
 import AssociateScreen from '../components/page/associate';
-import SupportScreen from '../components/page/support';
-import VersionInfoScreen from '../components/page/version';
+import BibleScreen from '../components/page/bible';
+import BibleConectionScreen from '../components/page/bible/connection';
+import BibleStudyScreen from '../components/page/biblestudy';
 import BookMarkScreen from '../components/page/bookmark';
+import BookMarkDetailScreen from '../components/page/bookmarkdetail';
+import CommonScreen from '../components/page/common';
+import CopyRightScreen from '../components/page/copyright';
+import HomeScreen from '../components/page/home';
+import HomeFocusScreen from '../components/page/home/focus';
+import HymnScreen from '../components/page/hymn';
+import InquiryScreen from '../components/page/inquiry';
 import LightPenScreen from '../components/page/lightpen';
+import LightPenDetailScreen from '../components/page/lightpendetail';
 import MalSumNoteScreen from '../components/page/malsumnote';
 import MalSumNoteDetailScreen from '../components/page/malsumnotedetail';
-
-import BookMarkDetailScreen from '../components/page/bookmarkdetail';
-import LightPenDetailScreen from '../components/page/lightpendetail';
+import ManualScreen from '../components/page/manual';
+import MenuDetailScreen from '../components/page/menudetail';
+import MenuListScreen from '../components/page/menulist';
 import NoteScreen from '../components/page/note';
-import CopyRightScreen from '../components/page/copyright';
-import BibleConectionScreen from '../components/page/bible/connection';
-import HomeFocusScreen from '../components/page/home/focus';
+import PhotoDetailScreen from '../components/page/photo';
+import PreferencesScreen from '../components/page/prefer';
+import ProgressScreen from '../components/page/progs';
+import ReadingBibleScreen from '../components/page/reading';
+import SettingSrceen from '../components/page/setting';
 import IllDocSettingScreen from '../components/page/setting/illDoc';
+import SupportScreen from '../components/page/support';
+import TranslateScreen from '../components/page/translate';
 import IllDocTranslateScreen from '../components/page/translate/illDoc';
+import VersionInfoScreen from '../components/page/version';
+import WordScreen from '../components/page/words';
 
 export const route = [
   {
@@ -159,5 +160,9 @@ export const route = [
   {
     name: 'IllDocTranslateScreen',
     component: IllDocTranslateScreen
+  },
+  {
+    name: 'InquiryScreen',
+    component: InquiryScreen
   }
 ];

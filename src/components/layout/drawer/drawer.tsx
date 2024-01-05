@@ -69,7 +69,10 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
 
   const onPressCommunity = (url: string) => {
     navigation.navigate('WordScreen', {
-      data: { uri: 'https://cafe.naver.com/loveandsalvation', back: true }
+      data: {
+        uri: 'https://cafe.naver.com/loveandsalvation',
+        back: true
+      }
     });
     // const data = await baseAxios.get(url, {});
     // Linking.openURL(data.data.data.link);
@@ -85,7 +88,8 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
     ) {
       navigate(route, { name });
     } else if (name === '수정요청 (오류, 개선)') {
-      onPressCommunity(sub ?? '');
+      // onPressCommunity(sub ?? '');
+      navigate(route);
     } else if (sub) {
       navigate(route, { data: sub });
     } else {
