@@ -56,8 +56,6 @@ function App(): JSX.Element {
         defaultStorage.set(name, JSON.stringify(mmkvValue[index]));
     });
 
-    defaultStorage.set('appActive', JSON.stringify(true));
-
     requestUserPermission();
     TrackPlayer.setupPlayer();
 

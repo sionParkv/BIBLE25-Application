@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Share } from 'react-native';
 import WebView, { WebViewMessageEvent } from 'react-native-webview';
 
 import NetInfo from '@react-native-community/netinfo';
 import { ScrollView } from 'native-base';
+import { Share } from 'react-native';
 import { WebViewProgressEvent } from 'react-native-webview/lib/WebViewTypes';
 import { defaultStorage } from '../../utils/mmkv';
 import useNativeNavigation from '../navigate/useNativeNavigation';
@@ -118,6 +118,8 @@ export const useWebview = ({
             javaScriptEnabled={true}
             onError={handleWebViewError}
             onNavigationStateChange={handleNavigationStateChange}
+            mediaPlaybackRequiresUserAction={false}
+            allowsInlineMediaPlayback={true}
             /*   scrollEnabled={route.name === 'HomeScreen' ? false : true} */
           />
         ) : (
