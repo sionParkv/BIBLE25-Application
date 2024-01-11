@@ -5,19 +5,18 @@ import {
   Text,
   TextArea
 } from 'native-base';
-import EntypoIcon from 'react-native-vector-icons/Entypo';
-import { useBaseStyle, useSqlite } from '../../hooks';
 import { memo, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useBaseStyle } from '../../hooks';
 import {
   bibleSelectSlice,
   bibleTextSlice,
   menuSlice
 } from '../../provider/redux/slice';
-import { bibleSetting, defineSQL, formatDate } from '../../utils';
+import { bibleSetting, formatDate } from '../../utils';
+
+import { NativeModules, Platform } from 'react-native';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
-import { Platform } from 'react-native';
-import { NativeModules } from 'react-native';
 import { BibleStep } from '../../utils/define';
 import { defaultStorage } from '../../utils/mmkv';
 
@@ -42,8 +41,8 @@ export const MalsumNoteModal = ({ open, close, BOOK, JANG }: any) => {
   useEffect(() => {
     Platform.OS == 'ios'
       ? StatusBarManager.getHeight((statusBarFrameData: any) => {
-        setStatusBarHeight(statusBarFrameData.height);
-      })
+          setStatusBarHeight(statusBarFrameData.height);
+        })
       : null;
   }, []);
 
@@ -114,6 +113,7 @@ export const MalsumNoteModal = ({ open, close, BOOK, JANG }: any) => {
               w="100%"
               h="100%"
               minH={500}
+              fontSize={20}
               value={text}
               onChangeText={(event) => setText(event)}
             />
@@ -171,8 +171,8 @@ function NoteModal({ pageName, verseName, textState, menuState }: Props) {
   useEffect(() => {
     Platform.OS == 'ios'
       ? StatusBarManager.getHeight((statusBarFrameData: any) => {
-        setStatusBarHeight(statusBarFrameData.height);
-      })
+          setStatusBarHeight(statusBarFrameData.height);
+        })
       : null;
   }, []);
 
@@ -194,10 +194,11 @@ function NoteModal({ pageName, verseName, textState, menuState }: Props) {
     try {
       const today = formatDate(new Date());
       bibleSetting.transaction((tx) => {
-        const sqlQuery = `INSERT INTO bible_setting ('book', 'jang', 'bible', 'title', 'content', 'datetime', 'type') VALUES (${BOOK}, ${JANG},'${BibleStep[Number(BOOK) - 1].name
-          }', '${String(
-            textState.map(({ jul }: any) => jul)
-          )}','${text}','${today}', 3);`;
+        const sqlQuery = `INSERT INTO bible_setting ('book', 'jang', 'bible', 'title', 'content', 'datetime', 'type') VALUES (${BOOK}, ${JANG},'${
+          BibleStep[Number(BOOK) - 1].name
+        }', '${String(
+          textState.map(({ jul }: any) => jul)
+        )}','${text}','${today}', 3);`;
 
         tx.executeSql(sqlQuery, []);
       });

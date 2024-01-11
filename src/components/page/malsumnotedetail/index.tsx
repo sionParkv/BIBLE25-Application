@@ -1,25 +1,19 @@
-import {
-  HStack,
-  ScrollView,
-  VStack,
-  Text,
-  Button,
-  Menu,
-  Box
-} from 'native-base';
-import FooterLayout from '../../layout/footer/footer';
-import { useBaseStyle, useNativeNavigation } from '../../../hooks';
+import { Button, HStack, ScrollView, Text, VStack } from 'native-base';
 import { useEffect, useState } from 'react';
-import { BibleNewDB, bibleSetting, defineSQL, fetchSql } from '../../../utils';
-import { BibleStep } from '../../../utils/define';
-import { isEmpty } from 'lodash';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
+import { BibleNewDB, bibleSetting, fetchSql } from '../../../utils';
+
 import { useIsFocused } from '@react-navigation/native';
+import { isEmpty } from 'lodash';
 import { useDispatch } from 'react-redux';
-import BackHeaderLayout from '../../layout/header/backHeader';
 import { gBibleBook } from '../../../constant/global';
 import { defaultStorage } from '../../../utils/mmkv';
+import FooterLayout from '../../layout/footer/footer';
+import BackHeaderLayout from '../../layout/header/backHeader';
 
 export default function MalSumNoteDetailScreen() {
+  const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
+
   const { color } = useBaseStyle();
 
   const { navigation, route } = useNativeNavigation();
@@ -92,7 +86,7 @@ export default function MalSumNoteDetailScreen() {
             >
               <HStack padding={3} bg={color.white}>
                 <Text
-                  fontSize={'16px'}
+                  fontSize={fontStyle?.size}
                   margin={1}
                   fontWeight={900}
                   color={color.bible}
