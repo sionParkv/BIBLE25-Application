@@ -148,9 +148,9 @@ export const navigationData: navigationDataType = [
     route: 'ManualScreen'
   },
   {
-    name: '저작권',
-    svg: m_12,
-    route: 'CopyRightScreen'
+    name: '개선사항',
+    svg: m_14,
+    route: 'https://givemeprice.notion.site/25-0fcac5bd872048818deaed5db6994f78'
   },
   {
     name: '수정요청 (오류, 개선)',
@@ -158,6 +158,11 @@ export const navigationData: navigationDataType = [
     route: 'InquiryScreen'
     // route: 'CommonScreen',
     // type: 'board?type=3'
+  },
+  {
+    name: '저작권',
+    svg: m_12,
+    route: 'CopyRightScreen'
   }
 ];
 

@@ -3,7 +3,7 @@ import {
   DrawerContentScrollView
 } from '@react-navigation/drawer';
 import { Box, HStack, IconButton, StatusBar, Text } from 'native-base';
-import { Pressable, TouchableOpacity } from 'react-native';
+import { Linking, Pressable, TouchableOpacity } from 'react-native';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { navigationData, upDownIcon } from '../../../utils/nav';
 
@@ -69,10 +69,7 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
 
   const onPressCommunity = (url: string) => {
     navigation.navigate('WordScreen', {
-      data: {
-        uri: 'https://cafe.naver.com/loveandsalvation',
-        back: true
-      }
+      data: { uri: 'https://cafe.naver.com/loveandsalvation', back: true }
     });
     // const data = await baseAxios.get(url, {});
     // Linking.openURL(data.data.data.link);
@@ -80,6 +77,11 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
 
   const onMenuPress = (route: string, name: string, sub?: string) => {
     console.log(name, '::name');
+    if (name === '개선사항') {
+      Linking.openURL(route);
+      return;
+    }
+
     if (
       name === '북마크' ||
       name === '형광펜' ||
