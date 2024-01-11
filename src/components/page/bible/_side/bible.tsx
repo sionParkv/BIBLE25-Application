@@ -1,16 +1,16 @@
-import { BibleNewDB, color, fetchSql } from '../../../../utils';
+import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import { Text, View } from 'native-base';
 import { memo, useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useFocusEffect, useIsFocused } from '@react-navigation/native';
+import { BibleNewDB, color, fetchSql } from '../../../../utils';
 
-import ContainerFlatList from '../../../section/containerFlatList';
-import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
-import Highlighter from 'react-native-highlight-words';
 import { TouchableOpacity } from 'react-native';
+import Highlighter from 'react-native-highlight-words';
 import TrackPlayer from 'react-native-track-player';
+import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 import { bibleSelectSlice } from '../../../../provider/redux/slice';
 import { defaultStorage } from '../../../../utils/mmkv';
+import ContainerFlatList from '../../../section/containerFlatList';
 /**
  *
  * @link 성경 화면
@@ -147,8 +147,23 @@ const ListItem = ({
   changePage: any;
   components: any;
 }) => {
+  console.log('🚀 ~ file: bible.tsx:143 ~ fontStyle:', fontStyle);
   const dispatch = useDispatch();
   const { BOOK, JANG } = changePage;
+
+  const setLineHeight = (fontSize: number) => {
+    if (fontSize <= 20) {
+      return 23;
+    } else if (fontSize >= 20 && fontSize < 24) {
+      return 30;
+    } else if (fontSize >= 24 && fontSize < 29) {
+      return 35;
+    } else {
+      return 40;
+    }
+  };
+
+  const lineHeight = setLineHeight(fontStyle?.size);
 
   const [active, setActive] = useState(false);
   const reset = useSelector(
@@ -197,6 +212,7 @@ const ListItem = ({
           paddingBottom={2}
           fontSize={fontStyle?.size}
           fontFamily={fontStyle?.fontName}
+          lineHeight={lineHeight}
         >
           {item[0].jul}.
         </Text>
@@ -214,7 +230,8 @@ const ListItem = ({
               style={{
                 color: active ? '#B23C0A' : fontStyle.fontColor,
                 fontSize: fontStyle?.size,
-                fontFamily: fontStyle?.fontName
+                fontFamily: fontStyle?.fontName,
+                lineHeight
               }}
             />
             {components}
