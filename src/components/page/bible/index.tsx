@@ -1,44 +1,45 @@
-import FooterLayout from '../../layout/footer/footer';
-import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
-import BibleSubPage from './_side/bible';
-import { useDispatch, useSelector } from 'react-redux';
-import PlayFooterLayout from '../../layout/footer/playFooter';
-import {
-  bibleSelectSlice
-} from '../../../provider/redux/slice';
-import { MalsumNoteModal } from '../../modal/note';
-import { BibleStep } from '../../../utils/define';
-import {
-  bibleSetting, color,
-  fetchSql,
-  BibleNewDB
-} from '../../../utils';
-import SectionBibleHeaderLayout from '../../layout/header/sectionBibleHeader';
+import { useCallback, useLayoutEffect, useState } from 'react';
 import { Share, View } from 'react-native';
-import Clipboard from '@react-native-clipboard/clipboard';
-import { Toast } from 'react-native-toast-message/lib/src/Toast';
-import BookMarkModal from '../../modal/bookMarkModal';
-import BookLightModal from '../../modal/bookLightModal';
-import { defaultStorage } from '../../../utils/mmkv';
-import BibleList from '../../section/bibleList/index';
-import useSWR from 'swr';
-import OtherPage from './_side/other';
-import { FloatingAction } from 'react-native-floating-action';
+import { useDispatch, useSelector } from 'react-redux';
 import { bFloating, gFloating } from '../../../constant/global';
+import { BibleNewDB, bibleSetting, color, fetchSql } from '../../../utils';
+
+import Clipboard from '@react-native-clipboard/clipboard';
 import { useIsFocused } from '@react-navigation/native';
 import { Platform } from 'react-native';
+import { FloatingAction } from 'react-native-floating-action';
+import { Toast } from 'react-native-toast-message/lib/src/Toast';
+import useSWR from 'swr';
 import useWebview from '../../../hooks/webview/useWebview';
+import { bibleSelectSlice } from '../../../provider/redux/slice';
+import { BibleStep } from '../../../utils/define';
+import { defaultStorage } from '../../../utils/mmkv';
+import FooterLayout from '../../layout/footer/footer';
+import PlayFooterLayout from '../../layout/footer/playFooter';
+import SectionBibleHeaderLayout from '../../layout/header/sectionBibleHeader';
+import BookLightModal from '../../modal/bookLightModal';
+import BookMarkModal from '../../modal/bookMarkModal';
+import { MalsumNoteModal } from '../../modal/note';
+import BibleList from '../../section/bibleList/index';
+import BibleSubPage from './_side/bible';
+import OtherPage from './_side/other';
 
 export default function BibleScreen() {
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
 
   const book = defaultStorage.getNumber('bible_book') ?? 1;
   const jang = defaultStorage.getNumber('bible_jang') ?? 1;
 
-  dispatch(bibleSelectSlice.actions.changePage({ book, jang }))
+  dispatch(bibleSelectSlice.actions.changePage({ book, jang }));
 
-  const BOOK = useSelector((state: any) => state.bibleMenu.book, (left, right) => left.book !== right.book);
-  const JANG = useSelector((state: any) => state.bibleMenu.jang, (left, right) => left.jang !== right.jang);
+  const BOOK = useSelector(
+    (state: any) => state.bibleMenu.book,
+    (left, right) => left.book !== right.book
+  );
+  const JANG = useSelector(
+    (state: any) => state.bibleMenu.jang,
+    (left, right) => left.jang !== right.jang
+  );
   const selectSql = `SELECT type, color, jul FROM 'bible_setting'
   WHERE book = ${BOOK} and jang = ${JANG}`;
   const bibleName = `${BibleStep?.[BOOK - 1]?.name} ${JANG}장` ?? '';
@@ -53,7 +54,7 @@ export default function BibleScreen() {
     return data;
   };
 
-  // ! 하단 
+  // ! 하단
   const { data: markData, mutate } = useSWR(selectSql, fetcher);
 
   // ! 하단
@@ -92,10 +93,11 @@ export default function BibleScreen() {
       setMenuIndex(0);
       handleUpdateData();
     }
-
   }, [isFocused]);
 
-  const { WebView, isNetWork } = useWebview({ uri: 'https://bible25frontend.givemeprice.co.kr/bible' });
+  const { WebView, isNetWork } = useWebview({
+    uri: 'https://bible25frontend.givemeprice.co.kr/bible'
+  });
 
   return (
     <>
@@ -108,11 +110,7 @@ export default function BibleScreen() {
         }}
       />
 
-      <BibleList
-        vector={false}
-        menuIndex={menuIndex}
-        onPress={onMenuPress}
-      />
+      <BibleList vector={false} menuIndex={menuIndex} onPress={onMenuPress} />
 
       {menuIndex === 0 ? (
         <>
@@ -131,14 +129,12 @@ export default function BibleScreen() {
         JANG={JANG}
         handleUpdateData={handleUpdateData}
       />
-      <View style={{ width: 0, display: 'none' }}>
-        {WebView}
-      </View>
+      <View style={{ width: 0, display: 'none' }}>{WebView}</View>
     </>
   );
 }
 
-// ! 추후 분리 밑에 전부 
+// ! 추후 분리 밑에 전부
 const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
   const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
   const dispatch = useDispatch();
@@ -181,7 +177,7 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
       {isFloating && (
         <FloatingAction
           position="right"
-          distanceToEdge={{ vertical: 80, horizontal: 30 }}
+          distanceToEdge={{ vertical: 140, horizontal: 10 }}
           // actionsPaddingTopBottom={}
           // onPressBackdrop={false}
           // tintColor={color.bible}
@@ -195,7 +191,16 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
               : 'rgba(100,100,100,0.6)'
           }
           actions={fontStyle.julColor === color.bible ? gFloating : bFloating}
-          onPressItem={(text) => usebibleFloating(text as string, BOOK, JANG, totaljul, dispatch, setOpen)}
+          onPressItem={(text) =>
+            usebibleFloating(
+              text as string,
+              BOOK,
+              JANG,
+              totaljul,
+              dispatch,
+              setOpen
+            )
+          }
         />
       )}
     </>
@@ -264,11 +269,11 @@ const onCopy = async (txt: string | any) => {
 
 const onShare = async (txt: string | any) => {
   Share.share({
-    message: Platform.OS === 'ios' ?
-      `${await txt}
+    message:
+      Platform.OS === 'ios'
+        ? `${await txt}
       https://apps.apple.com/kr/app/바이블25/id814929019`
-      :
-      `${await txt}
+        : `${await txt}
       https://play.google.com/store/search?q=바이블25&c=apps&hl=ko-KR
       `
   });
