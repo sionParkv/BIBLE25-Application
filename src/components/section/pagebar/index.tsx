@@ -130,13 +130,7 @@ export default function PageBar() {
       <IconButton
         style={{ position: 'absolute', left: 0, bottom: 0 }}
         onPress={() => onPressforward(JANG)}
-        icon={
-          <AntDesignIcon
-            name="caretleft"
-            size={30}
-            color={'rgba(100,100,100,0.6)'}
-          />
-        }
+        icon={<AntDesignIcon name="caretleft" size={30} color={'#2AC1BC'} />}
       />
       {route.params?.show && (
         <Button
@@ -160,13 +154,7 @@ export default function PageBar() {
       <IconButton
         style={{ position: 'absolute', right: 0, bottom: 0 }}
         onPress={() => onPressNext(JANG)}
-        icon={
-          <AntDesignIcon
-            name="caretright"
-            size={30}
-            color={'rgba(100,100,100,0.6)'}
-          />
-        }
+        icon={<AntDesignIcon name="caretright" size={30} color={'#2AC1BC'} />}
       />
     </>
   );
