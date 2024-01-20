@@ -2,17 +2,16 @@
  * @format
  */
 
-import { Alert, AppRegistry, Platform } from 'react-native';
+import { AppRegistry, Platform } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import TrackPlayer from 'react-native-track-player';
 import App from './App';
 import appName from './app.json';
-import { FbBackgrdMsgHandler, MessageParams } from './src/utils/firebase';
-import TrackPlayer from 'react-native-track-player';
 import { PlaybackService } from './src/services';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { FbBackgrdMsgHandler } from './src/utils/firebase';
 
-import notifee, { AndroidImportance, EventType } from '@notifee/react-native';
+import notifee from '@notifee/react-native';
 import { firebase } from '@react-native-firebase/messaging';
-import { DisplayNotifee, SetBadgeNotifee } from './src/utils/notifee';
 
 function HeadlessCheck({ isHeadless }) {
   if (isHeadless) {
@@ -27,19 +26,19 @@ function HeadlessCheck({ isHeadless }) {
 }
 
 firebase.messaging().setBackgroundMessageHandler(async (remoteMessage) => {
-  console.log('Message handled in the background!', remoteMessage);
-  FbBackgrdMsgHandler()
-})
+  FbBackgrdMsgHandler();
+});
 
-notifee.onBackgroundEvent(async message => {
-  console.log('background', message);
+notifee.onBackgroundEvent(async (message) => {
   const { detail, headless, type } = message;
-  console.log(detail.notification.title, detail.notification.body, 'background test :::');
   // DisplayNotifee(MessageParams(detail))
   return true;
 });
 
 AppRegistry.registerComponent(appName[Platform.OS].name, () => HeadlessCheck);
-AppRegistry.registerHeadlessTask(appName[Platform.OS].name, async () => await FbBackgrdMsgHandler());
+AppRegistry.registerHeadlessTask(
+  appName[Platform.OS].name,
+  async () => await FbBackgrdMsgHandler()
+);
 
 TrackPlayer.registerPlaybackService(() => PlaybackService);

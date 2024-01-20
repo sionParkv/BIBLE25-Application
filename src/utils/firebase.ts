@@ -2,25 +2,22 @@ import messaging, {
   FirebaseMessagingTypes
 } from '@react-native-firebase/messaging';
 
-import { DisplayNotifee, SetBadgeNotifee } from './notifee';
 import { Alert, PermissionsAndroid, Platform } from 'react-native';
-import { PERMISSIONS, check, request } from 'react-native-permissions';
+import Geolocation from 'react-native-geolocation-service';
+import { check, PERMISSIONS, request } from 'react-native-permissions';
 import { baseAxios } from '../api';
 import { api } from '../api/define';
-import Geolocation from 'react-native-geolocation-service';
 import { defaultStorage } from './mmkv';
-import notifee, { AndroidImportance, EventType } from '@notifee/react-native';
+import { DisplayNotifee, SetBadgeNotifee } from './notifee';
 
 export const MessageParams = (
   remoteMessage: FirebaseMessagingTypes.RemoteMessage
 ) => {
   const { notification } = remoteMessage;
-
   const params = Object.assign({
     title: notification?.title ?? '',
     body: notification?.body ?? ''
   });
-  console.log(params)
   return params;
 };
 
@@ -51,17 +48,17 @@ export async function requestUserLocation() {
         defaultStorage.set(
           'latlon',
           position.coords.latitude.toString() +
-          '|' +
-          position.coords.longitude.toString()
+            '|' +
+            position.coords.longitude.toString()
         );
       },
       (error) => {
-        console.log(error.code, error.message);
+        console.error({ code: error.code, message: error.message });
       },
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 }
     );
   } else {
-    console.log('Location permission denied');
+    console.error('Location permission denied');
   }
 }
 
@@ -94,19 +91,23 @@ export async function requestUserOnlyLocation() {
       });
 
       console.log(
-        position.coords.latitude.toString(),
+        '🚀 ~ file: firebase.ts:89 ~ requestUserOnlyLocation ~ position.coords.longitude.toString():',
         position.coords.longitude.toString()
+      );
+      console.log(
+        '🚀 ~ file: firebase.ts:89 ~ requestUserOnlyLocation ~ position.coords.latitude.toString():',
+        position.coords.latitude.toString()
       );
 
       defaultStorage.set(
         'latlon',
         position.coords.latitude.toString() +
-        '|' +
-        position.coords.longitude.toString()
+          '|' +
+          position.coords.longitude.toString()
       );
     },
     (error) => {
-      console.log(error.code, error.message);
+      console.error({ code: error.code, message: error.message });
     },
     { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 }
   );
@@ -121,6 +122,10 @@ export async function requestUserPermission() {
     const result = await check(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
     await messaging().registerDeviceForRemoteMessages();
     const token = await FbGetFcmToken();
+    console.log(
+      '🚀 ~ file: firebase.ts:113 ~ androidReqPermission ~ android token:',
+      token
+    );
 
     try {
       baseAxios.post(api.POST_APP_PUSH_FCM_TOKEN, {
@@ -137,9 +142,9 @@ export async function requestUserPermission() {
       //   .catch(() => {
       //     console.log('거부');
       //   });
-    } catch (err) {
-      Alert.alert('permission err');
-      console.warn(err);
+    } catch (error) {
+      Alert.alert('permission error');
+      console.error(error);
     }
   };
 
@@ -154,23 +159,25 @@ export async function requestUserPermission() {
     if (enabled) {
       await messaging()
         .getToken()
-        .then(fcmToken => {
-          console.log(fcmToken);
+        .then((fcmToken) => {
+          console.log(
+            '🚀 ~ file: firebase.ts:148 ~ .then ~ ios Token:',
+            fcmToken
+          );
           baseAxios.post(api.POST_APP_PUSH_FCM_TOKEN, {
             deviceId: fcmToken,
             pushyn: 1
           });
         })
-        .catch(e => console.log('error: ', e));
+        .catch((error) => console.error(error));
     } else {
-      console.log('User has notification permissions disabled');
+      console.error('User has notification permissions disabled');
     }
-  }
+  };
 
   if (Platform.OS !== 'ios' && Platform.OS !== 'android') return;
   else if (Platform.OS === 'android') {
     await androidReqPermission();
-
   } else if (Platform.OS === 'ios') {
     await iosRequestPermission();
   }
@@ -188,8 +195,7 @@ export const FbGetFcmToken = async () => {
  */
 export const FbBackgrdMsgHandler = () => {
   messaging().setBackgroundMessageHandler(async (remoteMessage) => {
-    console.log(remoteMessage)
-    await DisplayNotifee(MessageParams(remoteMessage));
+    await DisplayNotifee(remoteMessage);
   });
   SetBadgeNotifee();
 };
@@ -197,7 +203,7 @@ export const FbBackgrdMsgHandler = () => {
  * @description message handler
  */
 export const FbDeviceHandler = messaging().onMessage(async (remoteMessage) => {
-  /* await */ DisplayNotifee(MessageParams(remoteMessage));
+  /* await */ DisplayNotifee(remoteMessage);
   await SetBadgeNotifee();
 });
 

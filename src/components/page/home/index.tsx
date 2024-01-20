@@ -1,24 +1,23 @@
-import React, { useEffect, useRef, useState } from 'react';
 import { useDisclose } from 'native-base';
-import Navigation from '../../section/snb';
-import HomeHeaderLayout from '../../layout/header/homeHeader';
-import FooterLayout from '../../layout/footer/footer';
-import useWebview from '../../../hooks/webview/useWebview';
-import { useGetSwr, useNativeNavigation, useSwrMutate } from '../../../hooks';
-import { api } from '../../../api/define';
-import FirstModal from '../../modal/first';
-import { AppState, BackHandler, Linking, Platform } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { BackHandler, Linking, Platform } from 'react-native';
 import SplashScreen from 'react-native-splash-screen';
+import { api } from '../../../api/define';
+import { useGetSwr, useNativeNavigation } from '../../../hooks';
+import useWebview from '../../../hooks/webview/useWebview';
+import FooterLayout from '../../layout/footer/footer';
+import HomeHeaderLayout from '../../layout/header/homeHeader';
+import FirstModal from '../../modal/first';
+import Navigation from '../../section/snb';
 // import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 // import { baseAxios } from '../../../api';
 // import { advertSlice, linkSlice } from '../../../provider/redux/slice';
 // import { isEmpty } from 'lodash';
-import ExitModal from '../../modal/exit';
 import RNExitApp from 'react-native-exit-app';
 import { defaultStorage } from '../../../utils/mmkv';
-import messaging from '@react-native-firebase/messaging';
+import ExitModal from '../../modal/exit';
 
-// FIXME: 리팩토링 필요 
+// FIXME: 리팩토링 필요
 export default function HomeScreen() {
   const [exit, setExit] = useState<boolean>(false);
 
@@ -28,16 +27,18 @@ export default function HomeScreen() {
   // const latData = latlon?.[0] ?? 0;
   // const lonData = latlon?.[1] ?? 0;
 
-  const { data: firstData, isLoading } = useGetSwr(
-    api.POST_BANNER_CLICK,
-    { type: 'first', lat: 0, lon: 0 },
-  );
-  const { data: lastData } = useGetSwr(
-    api.POST_BANNER_CLICK,
-    { type: 'last', lat: 0, lon: 0 },
-  );
+  const { data: firstData, isLoading } = useGetSwr(api.POST_BANNER_CLICK, {
+    type: 'first',
+    lat: 0,
+    lon: 0
+  });
+  const { data: lastData } = useGetSwr(api.POST_BANNER_CLICK, {
+    type: 'last',
+    lat: 0,
+    lon: 0
+  });
 
-  const uri = process.env.WEB_WIEW_BASE_URL!
+  const uri = process.env.WEB_WIEW_BASE_URL!;
   // process.env.NODE_ENV === 'production' ? : process.env.DEV_WIEW_BASE_URL!;
   const { navigation, route } = useNativeNavigation();
 
@@ -70,11 +71,11 @@ export default function HomeScreen() {
     onOpen();
     SplashScreen.hide();
 
-    messaging().onNotificationOpenedApp((remoteMessage) => {
-      if (remoteMessage && remoteMessage.data) {
-        navigation.navigate('HomeFocusScreen', {});
-      }
-    });
+    // messaging().onNotificationOpenedApp((remoteMessage) => {
+    //   if (remoteMessage && remoteMessage.data) {
+    //     navigation.navigate('HomeFocusScreen', {});
+    //   }
+    // });
 
     // if (isEmpty(advertState)) {
     //   (async () => {
@@ -141,11 +142,7 @@ export default function HomeScreen() {
       <HomeHeaderLayout />
       {!isNetWork && <Navigation />}
       {WebView}
-      <FirstModal
-        data={firstData}
-        isOpen={isOpen}
-        onClose={onClose}
-      />
+      <FirstModal data={firstData} isOpen={isOpen} onClose={onClose} />
 
       <FooterLayout />
     </>
