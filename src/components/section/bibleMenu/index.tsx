@@ -1,18 +1,16 @@
-import { Image, HStack, Pressable } from 'native-base';
+import { isEmpty } from 'lodash';
+import { HStack, Pressable } from 'native-base';
 import { useDispatch, useSelector } from 'react-redux';
-import { menuSlice } from '../../../provider/redux/slice';
+import setting_off from '../../../assets/svg/setting_off.svg';
+import souund_off from '../../../assets/svg/sound_off.svg';
+import souund_on from '../../../assets/svg/sound_on.svg';
+import star_off from '../../../assets/svg/star_off.svg';
+import star_on from '../../../assets/svg/star_on.svg';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import useAlert from '../../../hooks/modal/useAlert';
-import { isEmpty } from 'lodash';
+import { menuSlice } from '../../../provider/redux/slice';
 import { BIBLE_MESSAGE } from '../../../utils';
-import { WithLocalSvg } from 'react-native-svg';
-import souund_on from '../../../assets/svg/sound_on.svg';
-import souund_off from '../../../assets/svg/sound_off.svg';
-import star_on from '../../../assets/svg/star_on.svg';
-import star_off from '../../../assets/svg/star_off.svg';
-import note_on from '../../../assets/svg/note_on.svg';
-import note_off from '../../../assets/svg/note_off.svg';
-import setting_off from '../../../assets/svg/setting_off.svg';
+import Svg from '../../Svg';
 export default function BibleMenu() {
   const { color } = useBaseStyle();
   const stateMap = (state: combineType) => {
@@ -68,24 +66,16 @@ export default function BibleMenu() {
       >
         <Pressable onPress={() => onPress('sound')}>
           {datas.sound ? (
-            <WithLocalSvg
-              width={iconSize}
-              height={iconSize}
-              asset={souund_on}
-            />
+            <Svg width={iconSize} height={iconSize} Svg={souund_on} />
           ) : (
-            <WithLocalSvg
-              width={iconSize}
-              height={iconSize}
-              asset={souund_off}
-            />
+            <Svg width={iconSize} height={iconSize} Svg={souund_off} />
           )}
         </Pressable>
         <Pressable onPress={() => onPress('vector')}>
           {datas.vector ? (
-            <WithLocalSvg width={iconSize} height={iconSize} asset={star_on} />
+            <Svg width={iconSize} height={iconSize} Svg={star_on} />
           ) : (
-            <WithLocalSvg width={iconSize} height={iconSize} asset={star_off} />
+            <Svg width={iconSize} height={iconSize} Svg={star_off} />
           )}
         </Pressable>
         {/* <Pressable onPress={() => onPress('note')}>
@@ -96,11 +86,7 @@ export default function BibleMenu() {
           )}
         </Pressable> */}
         <Pressable onPress={() => onPress('setting')}>
-          <WithLocalSvg
-            width={iconSize}
-            height={iconSize}
-            asset={setting_off}
-          />
+          <Svg width={iconSize} height={iconSize} Svg={setting_off} />
         </Pressable>
       </HStack>
     </>

@@ -1,25 +1,25 @@
+import { useIsFocused } from '@react-navigation/native';
 import {
   Box,
   Button,
   Checkbox,
   HStack,
+  ScrollView,
   Slider,
   Text,
-  VStack,
   useDisclose,
-  ScrollView
+  VStack
 } from 'native-base';
+import { useEffect, useState } from 'react';
+import { TouchableOpacity } from 'react-native';
+import { gFontTitle } from '../../../constant/global';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
+import { defaultStorage } from '../../../utils/mmkv';
 import { navigationData } from '../../../utils/nav';
-import { WithLocalSvg } from 'react-native-svg';
-import FontSelectModal from '../../modal/font';
 import FooterLayout from '../../layout/footer/footer';
 import BackHeaderLayout from '../../layout/header/backHeader';
-import { useEffect, useState } from 'react';
-import { defaultStorage } from '../../../utils/mmkv';
-import { useIsFocused } from '@react-navigation/native';
-import { gFontTitle } from '../../../constant/global';
-import { TouchableOpacity } from 'react-native';
+import FontSelectModal from '../../modal/font';
+import Svg from '../../Svg';
 
 export default function SettingScreen() {
   const { color } = useBaseStyle();
@@ -152,11 +152,7 @@ export default function SettingScreen() {
                   justifyContent={'center'}
                   alignSelf={'center'}
                 >
-                  <WithLocalSvg
-                    width={23}
-                    height={23}
-                    asset={findSvg('북마크')}
-                  />
+                  <Svg width={23} height={23} Svg={findSvg('북마크')} />
                 </Box>
 
                 <Box w={'75%'} bg={color.white}>
@@ -190,11 +186,7 @@ export default function SettingScreen() {
                   justifyContent={'center'}
                   alignSelf={'center'}
                 >
-                  <WithLocalSvg
-                    width={22}
-                    height={22}
-                    asset={findSvg('형광펜')}
-                  />
+                  <Svg width={22} height={22} Svg={findSvg('형광펜')} />
                 </Box>
                 <Box w={'75%'} bg={color.white}>
                   <Text
@@ -228,11 +220,7 @@ export default function SettingScreen() {
                   justifyContent={'center'}
                   alignSelf={'center'}
                 >
-                  <WithLocalSvg
-                    width={22}
-                    height={22}
-                    asset={findSvg('말씀노트')}
-                  />
+                  <Svg width={22} height={22} Svg={findSvg('말씀노트')} />
                 </Box>
                 <Box w={'75%'} bg={color.white}>
                   <Text
@@ -257,7 +245,10 @@ export default function SettingScreen() {
           <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
             <TouchableOpacity
               onPress={
-                () => navigation.navigate('ManualScreen', { name: '말씀노트' })
+                () =>
+                  navigation.navigate('ManualScreen', {
+                    name: '말씀노트'
+                  })
                 // navigation.navigate('MalsumNoteScreen'), {})
               }
             >
@@ -268,11 +259,7 @@ export default function SettingScreen() {
                   justifyContent={'center'}
                   alignSelf={'center'}
                 >
-                  <WithLocalSvg
-                    width={22}
-                    height={22}
-                    asset={findSvg('사용설명서')}
-                  />
+                  <Svg width={22} height={22} Svg={findSvg('사용설명서')} />
                 </Box>
                 <Box w={'75%'} bg={color.white}>
                   <Text

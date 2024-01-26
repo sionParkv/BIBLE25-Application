@@ -1,11 +1,16 @@
 import { Box, Button, IconButton, StatusBar, Text } from 'native-base';
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
+
+import { memo } from 'react';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import { Image } from 'react-native';
+import SettingOff from '../../../assets/svg/SettingOff.svg';
+import SoundOff from '../../../assets/svg/SoundOff.svg';
+import SoundOn from '../../../assets/svg/SoundOn.svg';
 import { gFontTitle } from '../../../constant/global';
-import { memo } from 'react';
+
+import Svg from '../../Svg';
 
 interface Props {
   name: string;
@@ -100,27 +105,15 @@ function SectionBibleHeaderLayout({ name, darkmode, ...props }: any) {
           >
             <View style={styles.soundIcon}>
               {props.open ? (
-                // <WithLocalSvg width={24} height={24} asset={SoundOn} />
-                <Image
-                  source={require('../../../images/sound_on.png')}
-                  style={{ width: 24, height: 24 }}
-                />
+                <Svg width={24} height={24} Svg={SoundOn} />
               ) : (
-                // <WithLocalSvg width={24} height={24} asset={SoundOff} />
-                <Image
-                  source={require('../../../images/sound_off.png')}
-                  style={{ width: 24, height: 24 }}
-                />
+                <Svg width={24} height={24} Svg={SoundOff} />
               )}
             </View>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => onPressSetting()}>
             <View style={styles.settingIcon}>
-              {/* <WithLocalSvg width={24} height={24} asset={SettingOff} /> */}
-              <Image
-                source={require('../../../images/setting_off.png')}
-                style={{ width: 24, height: 24 }}
-              />
+              <Svg width={24} height={24} Svg={SettingOff} />
             </View>
           </TouchableOpacity>
         </View>

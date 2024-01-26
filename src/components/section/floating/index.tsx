@@ -1,8 +1,8 @@
 import { IconButton } from 'native-base';
-import { memo, useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import { Animated, Dimensions } from 'react-native';
-import { WithLocalSvg } from 'react-native-svg';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
+import Svg from '../../Svg';
 
 interface Props {
   count: number;
@@ -24,7 +24,7 @@ function FloatingButton({ count }: Props) {
       animationRef.current = Animated.timing(fadeAnim, {
         toValue: 100,
         duration: 5000,
-        useNativeDriver: true,
+        useNativeDriver: true
       });
 
       animationRef.current.start();
@@ -35,7 +35,7 @@ function FloatingButton({ count }: Props) {
       Animated.timing(fadeAnim, {
         toValue: 0,
         duration: 0,
-        useNativeDriver: true,
+        useNativeDriver: true
       }).start();
     }
   }, [count, fadeAnim]);
@@ -53,10 +53,10 @@ function FloatingButton({ count }: Props) {
         top={Dimensions.get('window').height - 180}
         onPress={onNavigation}
         icon={
-          <WithLocalSvg
+          <Svg
             width={30}
             height={30}
-            asset={require('../../../assets/svg/note_icon.svg')}
+            Svg={require('../../../assets/svg/note_icon.svg')}
           />
         }
       />

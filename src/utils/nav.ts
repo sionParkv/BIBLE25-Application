@@ -1,4 +1,4 @@
-import { ImageSourcePropType } from 'react-native';
+import { SvgProps } from 'react-native-svg';
 import m_01 from '../assets/svg/m_01.svg';
 import m_01_01 from '../assets/svg/m_01_01.svg';
 import m_01_02 from '../assets/svg/m_01_02.svg';
@@ -23,13 +23,13 @@ import up_down from '../assets/svg/up_down.svg';
 
 export type navigationDataType = {
   name: string;
-  svg: ImageSourcePropType;
+  svg: React.FC<SvgProps>;
   route: string;
   type?: string;
   menu?: '말씀노트' | '북마크' | '형광펜' | '즐겨찾기';
   sub?: {
     name: string;
-    svg: ImageSourcePropType;
+    svg: React.FC<SvgProps>;
     route: string;
     sub?: string;
   }[];

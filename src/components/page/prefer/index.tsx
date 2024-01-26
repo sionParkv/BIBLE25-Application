@@ -1,26 +1,16 @@
-import { Box, HStack, VStack, Text, ScrollView, Button } from 'native-base';
-import FooterLayout from '../../layout/footer/footer';
-import SectionHeaderLayout from '../../layout/header/sectionHeader';
-import { useBaseStyle, useNativeNavigation } from '../../../hooks';
-import { WithLocalSvg } from 'react-native-svg';
-import { useEffect, useState } from 'react';
-import ToggleSwitch from '../../section/toggle';
 import messaging from '@react-native-firebase/messaging';
-import {
-  PERMISSIONS,
-  check,
-  openSettings,
-  request
-} from 'react-native-permissions';
-import { PermissionsAndroid, Platform, TouchableOpacity } from 'react-native';
-import { FbGetFcmToken } from '../../../utils/firebase';
-import { api } from '../../../api/define';
+import { Box, HStack, ScrollView, Text, VStack } from 'native-base';
+import { useEffect, useState } from 'react';
+import { Platform, TouchableOpacity } from 'react-native';
 import { baseAxios } from '../../../api';
-import BackHeaderLayout from '../../layout/header/backHeader';
+import { api } from '../../../api/define';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
+import { FbGetFcmToken } from '../../../utils/firebase';
 import { defaultStorage } from '../../../utils/mmkv';
-import { TextDecoderStream } from 'stream/web';
-import { Linking } from 'react-native';
-import { gSupportUrl } from '../../../constant/global';
+import FooterLayout from '../../layout/footer/footer';
+import BackHeaderLayout from '../../layout/header/backHeader';
+import ToggleSwitch from '../../section/toggle';
+import Svg from '../../Svg';
 
 export default function PreferencesScreen() {
   const pushSetting = defaultStorage.getBoolean('pushSetting');
@@ -52,10 +42,10 @@ export default function PreferencesScreen() {
       }
     }
     defaultStorage.set('pushSetting', !alarm);
-    setAlarm(pre => !pre);
+    setAlarm((pre) => !pre);
     baseAxios.post(api.POST_APP_PUSH_FCM_TOKEN, {
       deviceId: token,
-      pushyn: !alarm ? 1 : 0,
+      pushyn: !alarm ? 1 : 0
     });
   };
 
@@ -75,7 +65,7 @@ export default function PreferencesScreen() {
       })();
     }
 
-    return () => { };
+    return () => {};
   }, []);
 
   // useEffect(() => {
@@ -101,10 +91,10 @@ export default function PreferencesScreen() {
               justifyContent={'center'}
               alignSelf={'center'}
             >
-              <WithLocalSvg
+              <Svg
                 width={22}
                 height={22}
-                asset={require('../../../assets/svg/alarm.svg')}
+                Svg={require('../../../assets/svg/alarm.svg')}
               />
             </Box>
             <Box w={'60%'}>
@@ -174,14 +164,16 @@ export default function PreferencesScreen() {
               justifyContent={'center'}
               alignSelf={'center'}
             >
-              <WithLocalSvg
+              <Svg
                 width={22}
                 height={22}
-                asset={require('../../../assets/svg/office.svg')}
+                Svg={require('../../../assets/svg/office.svg')}
               />
             </Box>
             <TouchableOpacity
-              onPress={() => {/* navigation.navigate('VersionInfoScreen', {}) */ }}
+              onPress={() => {
+                /* navigation.navigate('VersionInfoScreen', {}) */
+              }}
             >
               <Box w={'100%'} bg={color.white}>
                 <Text
@@ -209,12 +201,17 @@ export default function PreferencesScreen() {
           borderBottomWidth={1}
           bg={color.white}
         >
-          <TouchableOpacity onPress={() => {
-            // navigation.navigate('VersionInfoScreen', {})
-            navigation.navigate('WordScreen', {
-              data: { uri: 'https://www.ihappynanum.com/Nanum/B/L7Y849VB0V', back: true }
-            });
-          }}>
+          <TouchableOpacity
+            onPress={() => {
+              // navigation.navigate('VersionInfoScreen', {})
+              navigation.navigate('WordScreen', {
+                data: {
+                  uri: 'https://www.ihappynanum.com/Nanum/B/L7Y849VB0V',
+                  back: true
+                }
+              });
+            }}
+          >
             <HStack>
               <Box
                 w={'15%'}
@@ -222,10 +219,10 @@ export default function PreferencesScreen() {
                 justifyContent={'center'}
                 alignSelf={'center'}
               >
-                <WithLocalSvg
+                <Svg
                   width={22}
                   height={22}
-                  asset={require('../../../assets/svg/heart.svg')}
+                  Svg={require('../../../assets/svg/heart.svg')}
                 />
               </Box>
 

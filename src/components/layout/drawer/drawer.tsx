@@ -7,10 +7,10 @@ import { Linking, Pressable, TouchableOpacity } from 'react-native';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { navigationData, upDownIcon } from '../../../utils/nav';
 
-import { useState } from 'react';
-import { WithLocalSvg } from 'react-native-svg';
+import React, { useState } from 'react';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { gFontTitle } from '../../../constant/global';
+import Svg from '../../Svg';
 
 interface Props {
   props: DrawerContentComponentProps;
@@ -69,7 +69,10 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
 
   const onPressCommunity = (url: string) => {
     navigation.navigate('WordScreen', {
-      data: { uri: 'https://cafe.naver.com/loveandsalvation', back: true }
+      data: {
+        uri: 'https://cafe.naver.com/loveandsalvation',
+        back: true
+      }
     });
     // const data = await baseAxios.get(url, {});
     // Linking.openURL(data.data.data.link);
@@ -123,14 +126,12 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
                   justifyContent={'flex-start'}
                   alignItems={'center'}
                 >
-                  <WithLocalSvg width={18} height={18} asset={svg} />
+                  <Svg Svg={svg} />
                   <Text fontWeight={'medium'} fontSize={18}>
                     {name}
                   </Text>
                 </HStack>
-                {sub && (
-                  <WithLocalSvg width={18} height={18} asset={upDownIcon} />
-                )}
+                {sub && <Svg Svg={upDownIcon} />}
               </Box>
             </Pressable>
             {sub?.map(({ name: subName, route: subRoute, svg, sub }: any) => (
@@ -151,8 +152,7 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
                     justifyContent={'flex-start'}
                     alignItems={'center'}
                   >
-                    <WithLocalSvg width={18} height={18} asset={svg} />
-
+                    <Svg Svg={svg} />
                     <Text fontWeight={'medium'} fontSize={16}>
                       {subName}
                     </Text>
