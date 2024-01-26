@@ -1,3 +1,4 @@
+import React, { useEffect, useRef } from 'react';
 import {
   FlatList,
   FlatListProps,
@@ -6,22 +7,33 @@ import {
   View,
   ViewStyle
 } from 'react-native';
-import React, { useEffect, useRef } from 'react';
 
+import { defaultStorage } from '../../../utils/mmkv';
 import Advertisting from '../../section/advertising';
 import PageBar from '../pagebar';
-import { defaultStorage } from '../../../utils/mmkv';
 
 interface Props extends FlatListProps<any> {
   style?: StyleProp<ViewStyle>;
   contentContainerStyle?: StyleProp<ViewStyle>;
   onRefresh?: () => Promise<any>;
+  onPressNext: any;
+  onPressforward: any;
+  isPlaying: any;
+  setIsPlaying: any;
+  autoPlay: any;
+  setAutoPlay: any;
 }
 
 const ContainerFlatList = ({
   style,
   contentContainerStyle,
   onRefresh,
+  onPressforward,
+  onPressNext,
+  isPlaying,
+  setIsPlaying,
+  autoPlay,
+  setAutoPlay,
   ...rest
 }: Props) => {
   const scrollRef = useRef<FlatList>(null);
@@ -70,7 +82,14 @@ const ContainerFlatList = ({
         }
         {...rest}
       />
-      <PageBar />
+      <PageBar
+        onPressforward={onPressforward}
+        onPressNext={onPressNext}
+        isPlaying={isPlaying}
+        setIsPlaying={setIsPlaying}
+        autoPlay={autoPlay}
+        setAutoPlay={setAutoPlay}
+      />
     </View>
   );
 };

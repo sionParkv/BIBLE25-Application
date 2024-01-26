@@ -34,7 +34,16 @@ function organizeData(res?: any) {
   return result;
 }
 
-function BibleSubPage({ markData, ...props }: any) {
+function BibleSubPage({
+  markData,
+  onPressforward,
+  onPressNext,
+  isPlaying,
+  setIsPlaying,
+  autoPlay,
+  setAutoPlay,
+  ...props
+}: any) {
   const { BOOK, JANG } = props;
 
   const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
@@ -126,6 +135,12 @@ function BibleSubPage({ markData, ...props }: any) {
         keyExtractor={(item, index) => item + index}
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
+        onPressforward={onPressforward}
+        onPressNext={onPressNext}
+        isPlaying={isPlaying}
+        setIsPlaying={setIsPlaying}
+        autoPlay={autoPlay}
+        setAutoPlay={setAutoPlay}
       />
     </>
   );

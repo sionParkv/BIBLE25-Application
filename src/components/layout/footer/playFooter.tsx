@@ -1,18 +1,15 @@
 import { Box, Button, Slider, Text, VStack } from 'native-base';
-import { useBaseStyle, useNativeNavigation } from '../../../hooks';
-import FontAwesomeIcons from 'react-native-vector-icons/FontAwesome';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import FontAwesomeIcons from 'react-native-vector-icons/FontAwesome';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 
-import { BibleStep } from '../../../utils/define';
-import { AppState, TouchableOpacity } from 'react-native';
-import { defaultStorage } from '../../../utils/mmkv';
 import { useIsFocused } from '@react-navigation/native';
-import TrackPlayer, {
-  useActiveTrack,
-  useProgress
-} from 'react-native-track-player';
+import { AppState, TouchableOpacity } from 'react-native';
+import TrackPlayer, { useProgress } from 'react-native-track-player';
 import { useDispatch } from 'react-redux';
 import { bibleSelectSlice } from '../../../provider/redux/slice';
+import { BibleStep } from '../../../utils/define';
+import { defaultStorage } from '../../../utils/mmkv';
 
 export const bibleAudioList = [
   'Gen',
@@ -85,7 +82,7 @@ export const bibleAudioList = [
 
 interface Props {
   onTrigger: () => void;
-  openSound: boolean
+  openSound: boolean;
 }
 
 function PlayFooterLayout({ onTrigger, openSound }: Props) {
@@ -113,6 +110,7 @@ function PlayFooterLayout({ onTrigger, openSound }: Props) {
   };
 
   useEffect(() => {
+    TrackPlayer.reset();
     TrackPlayer.add([
       {
         id: 'bible',
@@ -216,11 +214,18 @@ function PlayFooterLayout({ onTrigger, openSound }: Props) {
       if (BOOK > 1) {
         defaultStorage.set('bible_book_connec', BOOK - 1);
         defaultStorage.set('bible_jang', BibleStep[BOOK - 2].count);
-        dispatch(bibleSelectSlice.actions.changePage({ book: BOOK - 1, jang: BibleStep[BOOK - 2].count }));
+        dispatch(
+          bibleSelectSlice.actions.changePage({
+            book: BOOK - 1,
+            jang: BibleStep[BOOK - 2].count
+          })
+        );
       }
     } else {
       defaultStorage.set('bible_jang', curJang);
-      dispatch(bibleSelectSlice.actions.changePage({ book: BOOK, jang: curJang }));
+      dispatch(
+        bibleSelectSlice.actions.changePage({ book: BOOK, jang: curJang })
+      );
     }
     onTrigger();
     setAutoPlay(true);
@@ -236,11 +241,15 @@ function PlayFooterLayout({ onTrigger, openSound }: Props) {
       } else {
         defaultStorage.set('bible_book', BOOK + 1);
         defaultStorage.set('bible_jang', 1);
-        dispatch(bibleSelectSlice.actions.changePage({ book: BOOK + 1, jang: 1 }));
+        dispatch(
+          bibleSelectSlice.actions.changePage({ book: BOOK + 1, jang: 1 })
+        );
       }
     } else {
       defaultStorage.set('bible_jang', curJang);
-      dispatch(bibleSelectSlice.actions.changePage({ book: BOOK, jang: jang + 1 }));
+      dispatch(
+        bibleSelectSlice.actions.changePage({ book: BOOK, jang: jang + 1 })
+      );
     }
     onTrigger();
     setAutoPlay(true);
@@ -262,7 +271,13 @@ function PlayFooterLayout({ onTrigger, openSound }: Props) {
 
   return (
     <>
-      <Box bg="white" width="100%" height={85} alignSelf="center" display={openSound ? 'flex' : 'none'}>
+      <Box
+        bg="white"
+        width="100%"
+        height={85}
+        alignSelf="center"
+        display={openSound ? 'flex' : 'none'}
+      >
         <VStack>
           <Slider
             w="100%"

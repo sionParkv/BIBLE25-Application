@@ -1,17 +1,18 @@
-import { useCallback, useLayoutEffect, useState } from 'react';
-import { Share, View } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
-import { bFloating, gFloating } from '../../../constant/global';
-import { BibleNewDB, bibleSetting, color, fetchSql } from '../../../utils';
-
 import Clipboard from '@react-native-clipboard/clipboard';
 import { useIsFocused } from '@react-navigation/native';
-import { Platform } from 'react-native';
+import { useCallback, useLayoutEffect, useState } from 'react';
+import { Platform, Share, View } from 'react-native';
 import { FloatingAction } from 'react-native-floating-action';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
+import { useDispatch, useSelector } from 'react-redux';
 import useSWR from 'swr';
+import { bFloating, gFloating } from '../../../constant/global';
 import useWebview from '../../../hooks/webview/useWebview';
-import { bibleSelectSlice } from '../../../provider/redux/slice';
+import {
+  bibleSelectSlice,
+  bibleTextSlice
+} from '../../../provider/redux/slice';
+import { BibleNewDB, bibleSetting, color, fetchSql } from '../../../utils';
 import { BibleStep } from '../../../utils/define';
 import { defaultStorage } from '../../../utils/mmkv';
 import FooterLayout from '../../layout/footer/footer';
@@ -27,8 +28,79 @@ import OtherPage from './_side/other';
 export default function BibleScreen() {
   const dispatch = useDispatch();
 
+  const [sound, setSound] = useState(false);
+  console.log('🚀 ~ BibleScreen ~ sound:', sound);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [autoPlay, setAutoPlay] = useState<boolean>(false);
   const book = defaultStorage.getNumber('bible_book') ?? 1;
   const jang = defaultStorage.getNumber('bible_jang') ?? 1;
+
+  const onPressforward = useCallback(
+    async (jang: number) => {
+      console.log('🚀 ~ onPressforward ~ sound:', sound);
+      const curJang = jang - 1;
+
+      if (curJang === 0) {
+        if (BOOK > 1) {
+          defaultStorage.set('bible_book', BOOK - 1);
+          defaultStorage.set('bible_jang', BibleStep[BOOK - 2].count);
+          dispatch(
+            bibleSelectSlice.actions.changePage({
+              book: BOOK - 1,
+              jang: BibleStep[BOOK - 2].count
+            })
+          );
+          defaultStorage.set('bible_book_connec', BOOK - 1);
+          defaultStorage.set('bible_jang', BibleStep[BOOK - 2].count);
+        }
+      } else {
+        defaultStorage.set('bible_jang', curJang);
+        dispatch(
+          bibleSelectSlice.actions.changePage({ book: BOOK, jang: curJang })
+        );
+      }
+
+      if (sound) {
+        handleUpdateData();
+        setAutoPlay(true);
+        setIsPlaying(false);
+      }
+      dispatch(bibleTextSlice.actions.reset());
+    },
+    [sound, jang]
+  );
+
+  const onPressNext = useCallback(
+    (jang: number) => {
+      console.log('🚀 ~ onPressforward ~ sound:', sound);
+      const curJang = jang + 1;
+      const totalJang = BibleStep[BOOK - 1].count;
+      if (curJang > totalJang) {
+        if (BOOK === 66) {
+          return;
+        } else {
+          defaultStorage.set('bible_book', BOOK + 1);
+          defaultStorage.set('bible_jang', 1);
+          dispatch(
+            bibleSelectSlice.actions.changePage({ book: BOOK + 1, jang: 1 })
+          );
+        }
+      } else {
+        defaultStorage.set('bible_jang', jang + 1);
+        dispatch(
+          bibleSelectSlice.actions.changePage({ book: BOOK, jang: jang + 1 })
+        );
+      }
+
+      if (sound) {
+        handleUpdateData();
+        setAutoPlay(true);
+        setIsPlaying(false);
+      }
+      dispatch(bibleTextSlice.actions.reset());
+    },
+    [sound, jang]
+  );
 
   dispatch(bibleSelectSlice.actions.changePage({ book, jang }));
 
@@ -45,7 +117,6 @@ export default function BibleScreen() {
   const bibleName = `${BibleStep?.[BOOK - 1]?.name} ${JANG}장` ?? '';
 
   const [menuIndex, setMenuIndex] = useState<number>(0);
-  const [sound, setSound] = useState(false);
 
   const isFocused = useIsFocused();
 
@@ -114,9 +185,32 @@ export default function BibleScreen() {
 
       {menuIndex === 0 ? (
         <>
-          <BibleSubPage {...{ BOOK, JANG, markData }} />
+          <BibleSubPage
+            {...{
+              BOOK,
+              JANG,
+              markData,
+              onPressforward,
+              onPressNext,
+              isPlaying,
+              setIsPlaying,
+              autoPlay,
+              setAutoPlay
+            }}
+          />
           {!sound && <FooterLayout />}
-          <PlayFooterLayout onTrigger={handleUpdateData} openSound={sound} />
+          <PlayFooterLayout
+            onTrigger={handleUpdateData}
+            openSound={sound}
+            onPressforward={onPressforward}
+            onPressNext={onPressNext}
+            isPlaying={isPlaying}
+            setIsPlaying={setIsPlaying}
+            autoPlay={autoPlay}
+            setAutoPlay={setAutoPlay}
+            BOOK={book}
+            JANG={jang}
+          />
         </>
       ) : (
         <>
