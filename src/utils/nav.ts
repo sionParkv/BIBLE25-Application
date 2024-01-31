@@ -16,7 +16,6 @@ import m_08 from '../assets/svg/m_08.svg';
 import m_10 from '../assets/svg/m_10.svg';
 import m_11 from '../assets/svg/m_11.svg';
 import m_12 from '../assets/svg/m_12.svg';
-import m_13 from '../assets/svg/m_13.svg';
 import m_14 from '../assets/svg/m_14.svg';
 import note_off from '../assets/svg/note_off.svg';
 import up_down from '../assets/svg/up_down.svg';
@@ -137,11 +136,11 @@ export const navigationData: navigationDataType = [
   //   svg: m_12,
   //   route: 'MenuListScreen'
   // },
-  {
-    name: '환경설정',
-    svg: m_13,
-    route: 'PreferencesScreen'
-  },
+  // {
+  //   name: '환경설정',
+  //   svg: m_13,
+  //   route: 'PreferencesScreen'
+  // },
   {
     name: '사용설명서',
     svg: m_14,
