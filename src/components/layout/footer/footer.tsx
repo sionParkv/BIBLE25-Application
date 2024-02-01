@@ -1,9 +1,9 @@
 import { Box, Center, HStack, Image, Pressable, Text } from 'native-base';
 import React from 'react';
-import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { Linking, Platform } from 'react-native';
-import { gFontTitle } from '../../../constant/global';
 import { shallowEqual, useSelector } from 'react-redux';
+import { gFontTitle } from '../../../constant/global';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 
 export default function FooterLayout() {
   const { color } = useBaseStyle();
@@ -37,6 +37,12 @@ export default function FooterLayout() {
       route: 'HymnScreen'
     },
     {
+      name: '뉴스',
+      open_img: require(`../../../assets/img/navbar_m06_on.png`),
+      off_img: require(`../../../assets/img/navbar_m06_off.png`),
+      route: 'NewsScreen'
+    },
+    {
       name: '후원쇼핑',
       open_img: require(`../../../assets/img/navbar_m04_on.png`),
       off_img: require(`../../../assets/img/navbar_m04_off.png`),
@@ -52,8 +58,7 @@ export default function FooterLayout() {
   /* linkState[1].link ?? '' */
   const onNavigate = (route: string | undefined, url: string | undefined) => {
     route && navigation.navigate(route, {});
-    url &&
-      Linking.openURL(url);
+    url && Linking.openURL(url);
     // navigation.navigate('WordScreen', {
     //   data: { uri: url, back: true }
     // });
@@ -80,7 +85,10 @@ export default function FooterLayout() {
         {object.map(({ name, open_img, off_img, route, url }) => (
           <Pressable
             key={name}
-            style={{ width: `${100 / object.length}%`, marginTop: 0 }}
+            style={{
+              width: `${100 / object.length}%`,
+              marginTop: 0
+            }}
             onPress={() => onNavigate(route, url)}
           >
             <Center>
