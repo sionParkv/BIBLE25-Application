@@ -220,6 +220,11 @@ export const AppNavigator = () => {
         name={route[32].name}
         component={route[32].component}
       />
+      <Stack.Screen
+        key={route[33].name}
+        name={route[33].name}
+        component={route[33].component}
+      />
     </Stack.Navigator>
     // </NavigationContainer>
   );
