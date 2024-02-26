@@ -1,5 +1,6 @@
+import axios from 'axios';
 import { Box, Center, HStack, Image, Pressable, Text } from 'native-base';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Linking, Platform } from 'react-native';
 import { shallowEqual, useSelector } from 'react-redux';
 import { gFontTitle } from '../../../constant/global';
@@ -16,6 +17,8 @@ export default function FooterLayout() {
   );
 
   const { name: routeName } = route;
+
+  const [link, setLink] = useState<string>('https://www.kdknews.com');
 
   const object = [
     {
@@ -40,7 +43,7 @@ export default function FooterLayout() {
       name: '뉴스',
       open_img: require(`../../../assets/img/navbar_m06_on.png`),
       off_img: require(`../../../assets/img/navbar_m06_off.png`),
-      route: 'NewsScreen'
+      url: link
     },
     {
       name: '후원쇼핑',
@@ -63,6 +66,14 @@ export default function FooterLayout() {
     //   data: { uri: url, back: true }
     // });
   };
+
+  useEffect(() => {
+    axios
+      .get('https://bible25backend.givemeprice.co.kr/board?type=6')
+      .then((res) => {
+        setLink(res.data.data.link);
+      });
+  }, []);
 
   return (
     <Box
