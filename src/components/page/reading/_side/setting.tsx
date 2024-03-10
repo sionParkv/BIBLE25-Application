@@ -1,21 +1,13 @@
-import {
-  Box,
-  Button,
-  Center,
-  HStack,
-  Progress,
-  Text,
-  VStack
-} from 'native-base';
+import { Box, Button, HStack, Progress, Text, VStack } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
 import Calender from '../../../section/calendar';
 
-import { useEffect, useState } from 'react';
 import dayjs from 'dayjs';
-import { defaultStorage } from '../../../../utils/mmkv';
-import { ScrollView } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Animated, ScrollView, View } from 'react-native';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import { bibleSetting, fetchSql } from '../../../../utils';
+import { defaultStorage } from '../../../../utils/mmkv';
 
 interface Props {
   readState: any;
@@ -162,7 +154,10 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
   }, []);
 
   const onNavigate = () => {
-    navigation.navigate('ProgressScreen', { parcent: s2Day(), total: s1Day() });
+    navigation.navigate('ProgressScreen', {
+      parcent: s2Day(),
+      total: s1Day()
+    });
   };
 
   const onReset = () => {
@@ -192,15 +187,7 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
               </Text>
             </Box>
 
-            <Box
-              // w={'100%'}
-              // paddingRight={6}
-              // height={'100%'}
-              // flex={1}
-              // justifyContent={'center'}
-              alignSelf={'center'}
-              // bg={{ color: 'red' }}
-            >
+            <Box alignSelf={'center'}>
               <Button
                 padding={0}
                 w={24}
@@ -228,13 +215,7 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
               </Text>
             </Box>
 
-            <Box
-              // w={'15%'}
-              // height={'100%'}
-              // flex={1}
-              // justifyContent={'center'}
-              alignSelf={'center'}
-            >
+            <Box alignSelf={'center'}>
               <Button
                 padding={0}
                 w={24}
@@ -282,13 +263,7 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
               </Text>
             </Box>
 
-            <Box
-              // w={'15%'}
-              // height={'100%'}
-              // flex={1}
-              // justifyContent={'center'}
-              alignSelf={'center'}
-            >
+            <Box alignSelf={'center'}>
               <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
                 {`${lapseDif()}%`}
               </Text>
@@ -335,35 +310,48 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
           </HStack>
         </VStack>
 
-        <Center mt={5}>
-          <Button
-            w={'80%'}
-            h={10}
-            bg={color.bible}
-            marginBottom={2}
-            onPress={onNavigate}
-            _pressed={{
-              bg: color.white
+        <View
+          style={{
+            flex: 1,
+            justifyContent: 'center',
+            alignItems: 'center',
+            marginTop: 40
+          }}
+        >
+          <Animated.View
+            style={{
+              width: '80%'
             }}
           >
-            진도현황
-          </Button>
-          <Button
-            w={'80%'}
-            h={10}
-            bg={color.white}
-            marginBottom={6}
-            borderColor={color.bible}
-            borderWidth={'1'}
-            padding={2}
-            onPress={onReset}
-            _pressed={{
-              bg: color.white
+            <Button
+              w={'100%'}
+              h={10}
+              bg={color.bible}
+              marginBottom={2}
+              onPress={onNavigate}
+            >
+              <Text color={color.white}>진도현황</Text>
+            </Button>
+          </Animated.View>
+          <Animated.View
+            style={{
+              width: '80%'
             }}
           >
-            <Text color={color.bible}>설정초기화</Text>
-          </Button>
-        </Center>
+            <Button
+              w={'100%'}
+              h={10}
+              bg={color.white}
+              marginBottom={6}
+              borderColor={color.bible}
+              borderWidth={'1'}
+              padding={2}
+              onPress={onReset}
+            >
+              <Text color={color.bible}>설정초기화</Text>
+            </Button>
+          </Animated.View>
+        </View>
       </Box>
     </ScrollView>
   );
