@@ -7,7 +7,7 @@ import {
 } from 'native-base';
 import { memo, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useBaseStyle } from '../../hooks';
+import { useBaseStyle, useNativeNavigation } from '../../hooks';
 import {
   bibleSelectSlice,
   bibleTextSlice,
@@ -30,6 +30,7 @@ export default memo(NoteModal);
 const { StatusBarManager } = NativeModules;
 
 export const MalsumNoteModal = ({ open, close, BOOK, JANG }: any) => {
+  const { navigation } = useNativeNavigation();
   const { color } = useBaseStyle();
 
   const [text, setText] = useState<string>('');
@@ -135,9 +136,24 @@ export const MalsumNoteModal = ({ open, close, BOOK, JANG }: any) => {
               width={'70px'}
               height={'40px'}
               marginLeft={2}
+              marginRight={2}
               onPress={close}
             >
               <Text style={{ color: color.gray7 }}>취소</Text>
+            </Button>
+            <Button
+              bg={color.bible}
+              width={'70px'}
+              height={'40px'}
+              onPress={
+                () => {
+                  close();
+                  navigation.navigate('MalSumNoteScreen', {});
+                }
+                // navigation.navigate("MalSumNoteScreen", {})
+              }
+            >
+              내역
             </Button>
           </Modal.Footer>
         </Modal.Content>

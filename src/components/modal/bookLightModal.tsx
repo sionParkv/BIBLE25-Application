@@ -2,21 +2,16 @@ import {
   Button,
   HStack,
   IconButton,
-  Input,
   KeyboardAvoidingView,
   Modal,
   Text
 } from 'native-base';
-import EntypoIcon from 'react-native-vector-icons/Entypo';
-import { useBaseStyle } from '../../hooks';
 import { memo, useEffect, useState } from 'react';
-import { bibleSetting, defineSQL, formatDate } from '../../utils';
+import { NativeModules, Platform } from 'react-native';
+import EntypoIcon from 'react-native-vector-icons/Entypo';
 import { useDispatch, useSelector } from 'react-redux';
+import { useBaseStyle, useNativeNavigation } from '../../hooks';
 import { bibleSelectSlice, bibleTextSlice } from '../../provider/redux/slice';
-import { BibleStep } from '../../utils/define';
-import { Platform } from 'react-native';
-import { NativeModules } from 'react-native';
-import { open } from 'fs';
 
 interface Props {
   BOOK: number;
@@ -36,6 +31,7 @@ function BookLightModal({
   onClose,
   onTrigger
 }: Props) {
+  const { navigation } = useNativeNavigation();
   const [lightColor, setLightColor] = useState<string>('');
 
   const mapState = (state: combineType) => ({
@@ -233,12 +229,21 @@ function BookLightModal({
               width={'70px'}
               height={'40px'}
               marginLeft={2}
+              marginRight={2}
               onPress={() => {
                 onClose();
                 setLightColor('');
               }}
             >
               <Text style={{ color: color.gray7 }}>취소</Text>
+            </Button>
+            <Button
+              bg={color.bible}
+              width={'70px'}
+              height={'40px'}
+              onPress={() => navigation.navigate('LightPenScreen', {})}
+            >
+              내역
             </Button>
           </Modal.Footer>
         </Modal.Content>

@@ -7,13 +7,12 @@ import {
   Modal,
   Text
 } from 'native-base';
-import EntypoIcon from 'react-native-vector-icons/Entypo';
-import { useBaseStyle } from '../../hooks';
 import { memo, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { NativeModules, Platform } from 'react-native';
+import EntypoIcon from 'react-native-vector-icons/Entypo';
+import { useDispatch } from 'react-redux';
+import { useBaseStyle, useNativeNavigation } from '../../hooks';
 import { bibleSelectSlice } from '../../provider/redux/slice';
-import { Platform } from 'react-native';
-import { NativeModules } from 'react-native';
 
 interface Props {
   BOOK: number;
@@ -33,6 +32,7 @@ function BookMarkModal({
   onClose,
   onTrigger
 }: Props) {
+  const { navigation } = useNativeNavigation();
   const [lightColor, setLightColor] = useState<string>('');
 
   // const mapState = (state: combineType) => ({
@@ -268,12 +268,27 @@ function BookMarkModal({
               width={'70px'}
               height={'40px'}
               marginLeft={2}
+              marginRight={2}
               onPress={() => {
                 setLightColor('');
                 onClose();
               }}
             >
               <Text style={{ color: color.gray7 }}>취소</Text>
+            </Button>
+            <Button
+              bg={color.bible}
+              width={'70px'}
+              height={'40px'}
+              onPress={() => {
+                {
+                  onClose();
+                  navigation.navigate('BookMarkScreen', {});
+                }
+              }}
+              _pressed={{ bg: color.white }}
+            >
+              내역
             </Button>
           </Modal.Footer>
         </Modal.Content>
