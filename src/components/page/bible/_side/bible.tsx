@@ -102,14 +102,7 @@ function BibleSubPage({
       if (!find) {
         return <></>;
       }
-      return (
-        <FontAwesomeIcon
-          size={20}
-          name="bookmark"
-          color={find?.color}
-          style={{ lineHeight: -10 }}
-        />
-      );
+      return <FontAwesomeIcon size={20} name="bookmark" color={find?.color} />;
     } else {
       return <></>;
     }
