@@ -1,3 +1,4 @@
+import { isEmpty } from 'lodash';
 import {
   Box,
   Button,
@@ -5,30 +6,32 @@ import {
   Flex,
   HStack,
   ScrollView,
+  Slider,
   Text,
   VStack
 } from 'native-base';
-import { useBaseStyle, useNativeNavigation } from '../../../hooks';
-import FooterLayout from '../../layout/footer/footer';
-import SectionHeaderLayout from '../../layout/header/sectionHeader';
-import { TouchableOpacity } from 'react-native';
-import { bibleSetting, defineSQL, fetchSql } from '../../../utils';
 import { useEffect, useState } from 'react';
-import { isEmpty } from 'lodash';
-import { BibleStep, groupObjectsByTwoCriteria } from '../../../utils/define';
+import { TouchableOpacity } from 'react-native';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
-import dayjs from 'dayjs';
 import { useDispatch } from 'react-redux';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
+import { bibleSetting, fetchSql } from '../../../utils';
+import { groupObjectsByTwoCriteria } from '../../../utils/define';
+import FooterLayout from '../../layout/footer/footer';
 // import { indexSlice } from '../../../provider/redux/slice';
+import { defaultStorage } from '../../../utils/mmkv';
 import BackHeaderLayout from '../../layout/header/backHeader';
-import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 
 export default function MalSumNoteScreen() {
+  const settingFontSize = JSON.parse(
+    defaultStorage.getString('settingFontStyle')!
+  ).size;
   const { color } = useBaseStyle();
   const { navigation, route } = useNativeNavigation();
   const dispatch = useDispatch();
   const [data, setData] = useState<any[]>([]);
   const [trigger, setTrigger] = useState<number>(1);
+  const [fSize, setFSize] = useState<number>(settingFontSize);
 
   const selectSql = `SELECT bible, book, color, content, datetime, jang, jul, title FROM bible_setting WHERE type = 3`;
 
@@ -89,8 +92,72 @@ export default function MalSumNoteScreen() {
       fetchSql(bibleSetting, delSql, []).then(sucMessage).catch(errMessage);
     };
 
+    useEffect(() => {
+      defaultStorage.set('settingFontStyle', JSON.stringify({ size: fSize }));
+    }, [fSize]);
+
     return (
       <>
+        <VStack
+          h={90}
+          borderBottomColor={color.status}
+          borderBottomWidth={1}
+          ml={3}
+        >
+          <HStack>
+            <Box>
+              <Box
+                w={'50%'}
+                bg={color.white}
+                flexDirection={'row'}
+                justifyContent={'space-between'}
+              >
+                <TouchableOpacity
+                  onPress={() => {
+                    fSize >= 16 && setFSize((pre: number) => pre - 1);
+                  }}
+                >
+                  <Text
+                    marginTop={3}
+                    fontSize={18}
+                    style={{ color: color.bible }}
+                    fontWeight={900}
+                  >
+                    작게
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => {
+                    fSize <= 30 && setFSize((pre: number) => pre + 2);
+                  }}
+                >
+                  <Text
+                    marginTop={3}
+                    fontSize={18}
+                    style={{ color: color.bible }}
+                    fontWeight={900}
+                  >
+                    크게
+                  </Text>
+                </TouchableOpacity>
+              </Box>
+              <Slider
+                w="50%"
+                minValue={16}
+                maxValue={30}
+                bg={color.white}
+                accessibilityLabel="set"
+                step={1}
+                height={'30px'}
+                value={fSize}
+              >
+                <Slider.Track>
+                  <Slider.FilledTrack bg={color.bible} />
+                </Slider.Track>
+              </Slider>
+            </Box>
+          </HStack>
+        </VStack>
         {data.map(({ title, bible, content, book, jang, datetime }, index) => (
           <VStack
             minH={'100px'}
@@ -109,11 +176,11 @@ export default function MalSumNoteScreen() {
               >
                 <Box>
                   <Flex>
-                    <Text fontSize={'16px'} margin={1} fontWeight={600}>
+                    <Text fontSize={fSize} margin={1} fontWeight={600}>
                       {bible}({title})
                     </Text>
                     <Text
-                      fontSize={'16px'}
+                      fontSize={fSize}
                       margin={1}
                       fontWeight={200}
                       color={'#464646'}
@@ -121,7 +188,7 @@ export default function MalSumNoteScreen() {
                     >
                       {content}
                     </Text>
-                    <Text fontSize={'12px'} margin={1} color={'#BCBCBC'}>
+                    <Text fontSize={fSize - 4} margin={1} color={'#BCBCBC'}>
                       {datetime}
                     </Text>
                   </Flex>
@@ -130,13 +197,13 @@ export default function MalSumNoteScreen() {
 
               <Button
                 bg={'#F68B87'}
-                w={'39px'}
-                h={'26px'}
+                w={`${fSize + 23}px`}
+                h={`${fSize + 10}px`}
                 padding={0}
                 marginTop={2}
               >
                 <Text
-                  fontSize={'14px'}
+                  fontSize={fSize - 2}
                   color={color.white}
                   onPress={() => onDeleteNote(book, jang, title, content)}
                 >
@@ -162,7 +229,7 @@ export default function MalSumNoteScreen() {
 }
 
 const sliceText = (text: string, maxLeng: number) => {
-
-  const new_txt = text.length > maxLeng ? `${text.substr(0, maxLeng + 1)}...` : text;
+  const new_txt =
+    text.length > maxLeng ? `${text.substr(0, maxLeng + 1)}...` : text;
   return new_txt;
 };

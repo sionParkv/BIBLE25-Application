@@ -94,15 +94,26 @@ function App(): JSX.Element {
       julColor: color.bible
     };
 
+    const settingFontStyle = {
+      size: 16
+    };
+
     const pushSetting = true;
     const mmkvKey = [
       'bibleNames',
       'fontStyle',
       'pushSetting',
-      'illDocFontStyle'
+      'illDocFontStyle',
+      'settingFontStyle'
     ];
 
-    const mmkvValue = [bibleNames, fontStyle, pushSetting, fontStyle];
+    const mmkvValue = [
+      bibleNames,
+      fontStyle,
+      pushSetting,
+      fontStyle,
+      settingFontStyle
+    ];
 
     const machingKey = defaultStorage.getAllKeys();
 
