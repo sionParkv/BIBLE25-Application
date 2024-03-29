@@ -98,8 +98,7 @@ export const BibleStep = [
   { count: 1, index: 65, name: '유다서' },
   { count: 22, index: 66, name: '요한계시록' }
 ];
-
-/* export const OldBible = [
+export const OldBibleStep = [
   { count: 50, index: 1, name: '창세기' },
   { count: 40, index: 2, name: '출애굽기' },
   { count: 27, index: 3, name: '레위기' },
@@ -139,7 +138,36 @@ export const BibleStep = [
   { count: 2, index: 37, name: '학개' },
   { count: 14, index: 38, name: '스가랴' },
   { count: 4, index: 39, name: '말라기' }
-]; */
+];
+export const NewBibleStep = [
+  { count: 28, index: 40, name: '마태복음' },
+  { count: 16, index: 41, name: '마가복음' },
+  { count: 24, index: 42, name: '누가복음' },
+  { count: 21, index: 43, name: '요한복음' },
+  { count: 28, index: 44, name: '사도행전' },
+  { count: 16, index: 45, name: '로마서' },
+  { count: 16, index: 46, name: '고린도전서' },
+  { count: 13, index: 47, name: '고린도후서' },
+  { count: 6, index: 48, name: '갈라디아서' },
+  { count: 6, index: 49, name: '에베소서' },
+  { count: 4, index: 50, name: '빌립보서' },
+  { count: 4, index: 51, name: '골로새서' },
+  { count: 5, index: 52, name: '데살로니가전서' },
+  { count: 3, index: 53, name: '데살로니가후서' },
+  { count: 6, index: 54, name: '디모데전서' },
+  { count: 4, index: 55, name: '디모데후서' },
+  { count: 3, index: 56, name: '디도서' },
+  { count: 1, index: 57, name: '빌레몬서' },
+  { count: 13, index: 58, name: '히브리서' },
+  { count: 5, index: 59, name: '야고보서' },
+  { count: 5, index: 60, name: '베드로전서' },
+  { count: 3, index: 61, name: '베드로후서' },
+  { count: 5, index: 62, name: '요한일서' },
+  { count: 1, index: 63, name: '요한이서' },
+  { count: 1, index: 64, name: '요한삼서' },
+  { count: 1, index: 65, name: '유다서' },
+  { count: 22, index: 66, name: '요한계시록' }
+];
 [
   'Gen',
   'Exo',
