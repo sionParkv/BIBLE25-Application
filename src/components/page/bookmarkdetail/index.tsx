@@ -1,41 +1,37 @@
+import { useIsFocused } from '@react-navigation/native';
+import { isEmpty } from 'lodash';
 import {
+  Box,
+  Button,
   HStack,
   ScrollView,
-  VStack,
+  Slider,
   Text,
-  Button,
-  Menu,
-  Box
+  VStack
 } from 'native-base';
-import FooterLayout from '../../layout/footer/footer';
-import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { useEffect, useState } from 'react';
-import { BibleNewDB, bibleSetting, defineSQL, fetchSql } from '../../../utils';
-import { BibleStep } from '../../../utils/define';
-import { isEmpty } from 'lodash';
-import { useIsFocused } from '@react-navigation/native';
-import { useDispatch } from 'react-redux';
-
-import BibleBackHeaderLayout from '../../layout/header/bibleBackHeader';
+import { TouchableOpacity } from 'react-native';
 import { gBibleBook } from '../../../constant/global';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
+import { BibleNewDB, fetchSql } from '../../../utils';
 import { defaultStorage } from '../../../utils/mmkv';
+import FooterLayout from '../../layout/footer/footer';
+import BibleBackHeaderLayout from '../../layout/header/bibleBackHeader';
 
 export default function BookMarkDetailScreen() {
+  const settingFontSize = JSON.parse(
+    defaultStorage.getString('settingFontStyle')!
+  ).size;
   const { color } = useBaseStyle();
   const { navigation, route } = useNativeNavigation();
-  const dispatch = useDispatch();
   const [data, setData] = useState<any>(null);
-  const [trigger] = useState<boolean>(false);
   const isFocused = useIsFocused();
+  const [fSize, setFSize] = useState<number>(settingFontSize);
 
   const { book, jang, jul } = route.params as any;
 
   const onMainNavigate = (book: number, jang: number) => {
     console.log(Number(book), Number(jang));
-
-    /*    defaultStorage.set('bible_book', Number(book));
-    defaultStorage.set('bible_jang', Number(jang)); */
-    // dispatch(indexSlice.actions.change({ BOOK: book, JANG: jang }));
     navigation.navigate('BibleScreen', {});
   };
 
@@ -51,9 +47,73 @@ export default function BookMarkDetailScreen() {
     isFocused && setData(null);
   }, [isFocused, route]);
 
+  useEffect(() => {
+    defaultStorage.set('settingFontStyle', JSON.stringify({ size: fSize }));
+  }, [fSize]);
+
   return (
     <>
       <BibleBackHeaderLayout title="북마크" />
+      <VStack
+        h={90}
+        borderBottomColor={color.status}
+        borderBottomWidth={1}
+        ml={3}
+      >
+        <HStack>
+          <Box>
+            <Box
+              w={'50%'}
+              bg={color.white}
+              flexDirection={'row'}
+              justifyContent={'space-between'}
+            >
+              <TouchableOpacity
+                onPress={() => {
+                  fSize >= 16 && setFSize((pre: number) => pre - 1);
+                }}
+              >
+                <Text
+                  marginTop={3}
+                  fontSize={18}
+                  style={{ color: color.bible }}
+                  fontWeight={900}
+                >
+                  작게
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => {
+                  fSize <= 30 && setFSize((pre: number) => pre + 2);
+                }}
+              >
+                <Text
+                  marginTop={3}
+                  fontSize={18}
+                  style={{ color: color.bible }}
+                  fontWeight={900}
+                >
+                  크게
+                </Text>
+              </TouchableOpacity>
+            </Box>
+            <Slider
+              w="50%"
+              minValue={16}
+              maxValue={30}
+              bg={color.white}
+              accessibilityLabel="set"
+              step={1}
+              height={'30px'}
+              value={fSize}
+            >
+              <Slider.Track>
+                <Slider.FilledTrack bg={color.bible} />
+              </Slider.Track>
+            </Slider>
+          </Box>
+        </HStack>
+      </VStack>
 
       {!isEmpty(data) ? (
         <>
@@ -63,13 +123,13 @@ export default function BookMarkDetailScreen() {
                 <HStack alignSelf={'center'} w={'94%'}>
                   <Text
                     style={{ color: color.bible }}
-                    fontSize={'16px'}
+                    fontSize={fSize}
                     fontWeight={900}
                     marginTop={1}
                   >
                     {jul}
                   </Text>
-                  <Text fontSize={'16px'} margin={1}>
+                  <Text fontSize={fSize} margin={1}>
                     {content}
                   </Text>
                 </HStack>
