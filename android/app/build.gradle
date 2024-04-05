@@ -99,8 +99,8 @@ android {
         applicationId "com.clsk.media"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 125
-        versionName "5.0.2"
+        versionCode 126
+        versionName "5.0.3"
     }
 
     splits {

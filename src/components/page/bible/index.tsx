@@ -56,7 +56,10 @@ export default function BibleScreen() {
       } else {
         defaultStorage.set('bible_jang', curJang);
         dispatch(
-          bibleSelectSlice.actions.changePage({ book: BOOK, jang: curJang })
+          bibleSelectSlice.actions.changePage({
+            book: BOOK,
+            jang: curJang
+          })
         );
       }
 
@@ -82,13 +85,19 @@ export default function BibleScreen() {
           defaultStorage.set('bible_book', BOOK + 1);
           defaultStorage.set('bible_jang', 1);
           dispatch(
-            bibleSelectSlice.actions.changePage({ book: BOOK + 1, jang: 1 })
+            bibleSelectSlice.actions.changePage({
+              book: BOOK + 1,
+              jang: 1
+            })
           );
         }
       } else {
         defaultStorage.set('bible_jang', jang + 1);
         dispatch(
-          bibleSelectSlice.actions.changePage({ book: BOOK, jang: jang + 1 })
+          bibleSelectSlice.actions.changePage({
+            book: BOOK,
+            jang: jang + 1
+          })
         );
       }
 
@@ -199,18 +208,7 @@ export default function BibleScreen() {
             }}
           />
           {!sound && <FooterLayout />}
-          <PlayFooterLayout
-            onTrigger={handleUpdateData}
-            openSound={sound}
-            onPressforward={onPressforward}
-            onPressNext={onPressNext}
-            isPlaying={isPlaying}
-            setIsPlaying={setIsPlaying}
-            autoPlay={autoPlay}
-            setAutoPlay={setAutoPlay}
-            BOOK={book}
-            JANG={jang}
-          />
+          <PlayFooterLayout onTrigger={handleUpdateData} openSound={sound} />
         </>
       ) : (
         <>
