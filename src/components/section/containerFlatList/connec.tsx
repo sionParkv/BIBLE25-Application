@@ -82,6 +82,7 @@ const ConectionContainerFlatList = ({
             name={'ildok'}
             isValidating={false}
             type="img"
+            style={{ marginBottom: 20 }}
           />
         }
         {...rest}

@@ -78,6 +78,7 @@ const ContainerFlatList = ({
             name={'bible'}
             isValidating={false}
             type="img"
+            style={{ marginBottom: 20 }}
           />
         }
         {...rest}
