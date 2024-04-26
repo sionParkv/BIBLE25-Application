@@ -1,7 +1,6 @@
-import { memo, useState } from 'react';
-import { useBaseStyle, useNativeNavigation } from '../../../hooks';
-import { Flex, Text, View, Pressable, ScrollView } from 'native-base';
+import { Flex, Pressable, ScrollView, Text, View } from 'native-base';
 import { useDispatch } from 'react-redux';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { bibleTextSlice } from '../../../provider/redux/slice';
 
 import { defaultStorage } from '../../../utils/mmkv';
@@ -31,21 +30,15 @@ function NumberList({ count, bookNumber, setActive }: Props) {
         <Flex
           flexDirection={'row'}
           flexWrap={'wrap'}
+          gap={3}
           margin={4}
-          // h={'100%'}
           marginTop={4}
           marginBottom={100}
-          justifyContent={'flex-start'}
-
-          // height={'auto'}
         >
           {Array.from({ length: count }).map((_, index) => {
             return (
               <Pressable
                 key={index}
-                margin={1}
-                w={9}
-                h={7}
                 borderRadius={'full'}
                 bg={color.white}
                 _pressed={{
@@ -53,7 +46,15 @@ function NumberList({ count, bookNumber, setActive }: Props) {
                 }}
                 onPress={() => onPressJang(index + 1)}
               >
-                <Text style={{ textAlign: 'center', padding: 1, margin: 1 }}>
+                <Text
+                  minW={9}
+                  minH={7}
+                  style={{
+                    textAlign: 'center',
+                    fontSize: 18
+                  }}
+                  lineHeight={20}
+                >
                   {index + 1}
                 </Text>
               </Pressable>
