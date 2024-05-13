@@ -1,101 +1,40 @@
-import {
-  Box,
-  Button,
-  Image,
-  Modal,
-  Text,
-  View,
-  useDisclose
-} from 'native-base';
+import { Box, Button, Modal } from 'native-base';
 // import { useBaseStyle, useSwrMutate } from '../../hooks';
-import { Linking, Pressable, StyleSheet, TouchableOpacity } from 'react-native';
-import { isEmpty } from 'lodash';
-import { color } from '../../utils';
-import { Link } from '@react-navigation/native';
-import { api } from '../../api/define';
-import { baseAxios } from '../../api';
-import { useCallback } from 'react';
-import Carousel from 'react-native-reanimated-carousel';
-import { err } from 'react-native-svg/lib/typescript/xml';
+import { StyleSheet } from 'react-native';
+import WebView from 'react-native-webview';
 
 interface Props {
-  data: any;
   isOpen: boolean;
   onCancel: () => void;
   onClose: () => void;
 }
 
-export default function ExitModal({
-  data,
-  isOpen,
-  onCancel,
-  onClose
-}: Props) {
-
-  console.log(data, 'data :::')
-
-  const onPressImage = (id: number, link: string) => {
-    baseAxios.post(api.POST_BANNER_CLICK, { id: id }).catch(err => console.log(err));
-    Linking.openURL(link);
-    return onClose();
-  };
-
-  const renderItem = useCallback(
-    ({ item }: { item: { image: string; link: string; id: number } }) => {
-      const { id, link, image } = item;
-      return (
-        <Pressable
-          key={image}
-          onPress={() => onPressImage(id, link)}
-        >
-          <Image
-            height={'100%'}
-            resizeMode="stretch"
-            source={{ uri: image }}
-            alt={link}
-          />
-        </Pressable>
-      );
-    },
-    []
-  );
-
+export default function ExitModal({ isOpen, onCancel, onClose }: Props) {
   return (
     <>
       <Modal isOpen={isOpen} onClose={onCancel} zIndex={20}>
         <Modal.Content height={500} width={300}>
-          {/* <Modal.CloseButton />
-          <Modal.Header borderBottomColor={'#F5F5F5'}>
-            <Text fontSize={'18px'} fontWeight={500}>
-              바이블 25
-            </Text>
-          </Modal.Header> */}
-
-          <View style={styles.container}>
-            <Carousel
-              loop
-              width={300}
-              // height={'100%'}
-              autoPlay={true}
-              autoPlayInterval={5000}
-              data={data}
-              scrollAnimationDuration={490}
-              renderItem={renderItem}
+          <Box width={'300px'} height={'150px'}>
+            <WebView
+              source={{
+                uri: 'https://ads-partners.coupang.com/widgets.html?id=778563&template=carousel&trackingCode=AF1619078&subId=&width=320&height=100&tsource='
+              }}
             />
-            {/* {!isEmpty(data) && (
-              <TouchableOpacity onPress={() => onPressImage()}>
-                <Image
-                  source={{
-                    uri: data
-                  }}
-                  w={'100%'}
-                  h={'100%'}
-                  alt={'alt'}
-                />
-              </TouchableOpacity>
-            )} */}
-          </View>
-
+          </Box>
+          <Box width={'300px'} height={'150px'}>
+            <WebView
+              source={{
+                uri: 'https://ads-partners.coupang.com/widgets.html?id=778606&template=carousel&trackingCode=AF1619078&subId=&width=320&height=100&tsource='
+              }}
+            />
+          </Box>
+          <Box width={'300px'} height={'150px'}>
+            <WebView
+              source={{
+                uri: 'https://ads-partners.coupang.com/widgets.html?id=778582&template=carousel&trackingCode=AF1619078&subId=&width=320&height=100&tsource='
+              }}
+            />
+          </Box>
           <Box bg={'#ffff'} height={'50px'}>
             <Button
               borderRadius={0}
