@@ -1,6 +1,6 @@
-import { Box, Button, Modal } from 'native-base';
+import { Box, Button, Flex, Modal, Text } from 'native-base';
 // import { useBaseStyle, useSwrMutate } from '../../hooks';
-import { StyleSheet } from 'react-native';
+import { Linking, StyleSheet } from 'react-native';
 import WebView from 'react-native-webview';
 
 interface Props {
@@ -10,6 +10,12 @@ interface Props {
 }
 
 export default function ExitModal({ isOpen, onCancel, onClose }: Props) {
+  const handleMoreButtonClick = () => {
+    const moreUrl = 'https://link.coupang.com/a/bBzAYm';
+    Linking.openURL(moreUrl).catch((err) =>
+      console.error('URL을 열 수 없습니다.', err)
+    );
+  };
   return (
     <>
       <Modal isOpen={isOpen} onClose={onCancel} zIndex={20}>
@@ -35,15 +41,31 @@ export default function ExitModal({ isOpen, onCancel, onClose }: Props) {
               }}
             />
           </Box>
-          <Box bg={'#ffff'} height={'50px'}>
-            <Button
-              borderRadius={0}
-              height={'50px'}
-              backgroundColor={'#2AC1BC'}
-              onPress={onClose}
-            >
-              종료
-            </Button>
+          <Box bg={'#fff'} height={'50px'}>
+            <Flex gap={'5px'} bg={'#fff'} flexDirection={'row'}>
+              <Button
+                width={'50%'}
+                borderRadius={0}
+                height={'50px'}
+                backgroundColor={'#f1f1f1'}
+                onPress={onClose}
+              >
+                <Text color={'#323232'} fontWeight={'bold'}>
+                  닫기
+                </Text>
+              </Button>
+              <Button
+                width={'50%'}
+                borderRadius={0}
+                height={'50px'}
+                backgroundColor={'#f1f1f1'}
+                onPress={handleMoreButtonClick}
+              >
+                <Text color={'#323232'} fontWeight={'bold'}>
+                  더보기
+                </Text>
+              </Button>
+            </Flex>
           </Box>
         </Modal.Content>
       </Modal>
