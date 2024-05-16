@@ -11,7 +11,7 @@ interface Props {
 
 export default function ExitModal({ isOpen, onCancel, onClose }: Props) {
   const handleMoreButtonClick = () => {
-    const moreUrl = 'https://link.coupang.com/a/bBzAYm';
+    const moreUrl = 'https://link.coupang.com/a/bBOdxK';
     Linking.openURL(moreUrl).catch((err) =>
       console.error('URL을 열 수 없습니다.', err)
     );
@@ -20,33 +20,33 @@ export default function ExitModal({ isOpen, onCancel, onClose }: Props) {
     <>
       <Modal isOpen={isOpen} onClose={onCancel} zIndex={20}>
         <Modal.Content height={500} width={300}>
-          <Box width={'300px'} height={'150px'}>
+          <Box width={300} height={'30%'}>
             <WebView
               source={{
-                uri: 'https://ads-partners.coupang.com/widgets.html?id=778563&template=carousel&trackingCode=AF1619078&subId=&width=320&height=100&tsource='
+                uri: 'https://ads-partners.coupang.com/widgets.html?id=779092&template=carousel&trackingCode=AF9183264&subId=&width=320&height=100&tsource='
               }}
             />
           </Box>
-          <Box width={'300px'} height={'150px'}>
+          <Box width={300} height={'30%'}>
             <WebView
               source={{
-                uri: 'https://ads-partners.coupang.com/widgets.html?id=778606&template=carousel&trackingCode=AF1619078&subId=&width=320&height=100&tsource='
+                uri: 'https://ads-partners.coupang.com/widgets.html?id=779093&template=carousel&trackingCode=AF9183264&subId=&width=320&height=100&tsource='
               }}
             />
           </Box>
-          <Box width={'300px'} height={'150px'}>
+          <Box width={300} height={'30%'}>
             <WebView
               source={{
-                uri: 'https://ads-partners.coupang.com/widgets.html?id=778582&template=carousel&trackingCode=AF1619078&subId=&width=320&height=100&tsource='
+                uri: 'https://ads-partners.coupang.com/widgets.html?id=779094&template=carousel&trackingCode=AF9183264&subId=&width=320&height=100&tsource='
               }}
             />
           </Box>
-          <Box bg={'#fff'} height={'50px'}>
+          <Box bg={'#fff'} height={'10%'}>
             <Flex gap={'5px'} bg={'#fff'} flexDirection={'row'}>
               <Button
                 width={'50%'}
                 borderRadius={0}
-                height={'50px'}
+                height={'100%'}
                 backgroundColor={'#f1f1f1'}
                 onPress={onClose}
               >
@@ -57,7 +57,7 @@ export default function ExitModal({ isOpen, onCancel, onClose }: Props) {
               <Button
                 width={'50%'}
                 borderRadius={0}
-                height={'50px'}
+                height={'100%'}
                 backgroundColor={'#f1f1f1'}
                 onPress={handleMoreButtonClick}
               >
