@@ -39,12 +39,12 @@ export default function FooterLayout() {
       off_img: require(`../../../assets/img/navbar_m03_off.png`),
       route: 'HymnScreen'
     },
-    // {
-    //   name: '뉴스',
-    //   open_img: require(`../../../assets/img/navbar_m06_on.png`),
-    //   off_img: require(`../../../assets/img/navbar_m06_off.png`),
-    //   url: link
-    // },
+    {
+      name: '뉴스',
+      open_img: require(`../../../assets/img/navbar_m06_on.png`),
+      off_img: require(`../../../assets/img/navbar_m06_off.png`),
+      url: link
+    },
     {
       name: '후원쇼핑',
       open_img: require(`../../../assets/img/navbar_m04_on.png`),
