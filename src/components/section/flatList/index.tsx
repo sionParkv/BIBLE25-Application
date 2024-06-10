@@ -1,11 +1,8 @@
 //import { Box, HStack, Text, ScrollView } from 'native-base';
 
-import { Text, ScrollView, FlatList, View, StyleSheet } from 'react-native';
-import { useBaseStyle } from '../../../hooks';
-import { BibleStep } from '../../../utils/define';
-import { TouchableOpacity } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
-import { color } from '../../../utils';
+import { Text, TouchableOpacity, View } from 'react-native';
+import { useBaseStyle } from '../../../hooks';
 
 interface Props {
   onPress: (index: number, active: number) => void;
@@ -24,8 +21,8 @@ export const bibleList = [
   '사무엘하',
   '열왕기상',
   '열왕기하',
-  '역대상',
-  '역대하',
+  '역대기상',
+  '역대기하',
   '에스라',
   '느헤미야',
   '에스더',

@@ -200,6 +200,7 @@ export const color: { [key: string]: string } = {
 };
 
 export const FONT_LIST = [
+  { name: 'NotoSansCJKkr-Bold', origin: 'NotoSansCJKkr-Bold' },
   { name: '에스코어드림(SCoreDream600)', origin: 'S-CoreDream-6Bold' }, // OK
   { name: '부크크명조체(Bold)', origin: 'bookk_mung_bold' }, // OK
   { name: '부크크고딕체(Bold)', origin: 'bookk_godic_bold' }, // OK
@@ -221,7 +222,6 @@ export const FONT_LIST = [
   // { name: 'KyoboHandwriting2022khn', origin: 'KyoboHandwriting2022khn' },
   // { name: 'LINESeedKR-Rg', origin: 'LINESeedKR-Rg' },
   // { name: 'NanumSquareNeoOTF-Rg', origin: 'NanumSquareNeoOTF-Rg' },
-  // { name: 'NotoSansKR-Regular', origin: 'NotoSansKR-Regular' },
   // { name: 'PyeongChang-Regular', origin: 'PyeongChang-Regular' },
   // { name: 'TAEBAEK milkyway', origin: 'TAEBAEK milkyway' },
   // { name: 'The Jamsil OTF 3 Regular', origin: 'The Jamsil OTF 3 Regular' },

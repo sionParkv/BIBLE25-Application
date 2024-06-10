@@ -86,16 +86,16 @@ function App(): JSX.Element {
     const bibleNames = ['nkrv'];
 
     const fontStyle = {
-      name: 'S-CoreDream-6Bold',
-      fontName: 'S-CoreDream-6Bold',
-      size: 16,
+      name: 'NotoSansCJKkr-Bold',
+      fontName: 'NotoSansCJKkr-Bold',
+      size: 20,
       backgroundColor: 'white',
       fontColor: 'black',
       julColor: color.bible
     };
 
     const settingFontStyle = {
-      size: 16
+      size: 22
     };
 
     const pushSetting = true;

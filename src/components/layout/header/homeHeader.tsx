@@ -1,23 +1,15 @@
-import {
-  Box,
-  Button,
-  HStack,
-  IconButton,
-  Image,
-  StatusBar,
-  Text
-} from 'native-base';
-import { useBaseStyle, useNativeNavigation } from '../../../hooks';
-import SearchBar from '../../section/search';
-import { useDispatch } from 'react-redux';
+import { Box, Button, HStack, Image, StatusBar, Text } from 'native-base';
 import { Dispatch, SetStateAction, useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { menuSlice } from '../../../provider/redux/slice';
+import SearchBar from '../../section/search';
 
-import { Share, TouchableOpacity } from 'react-native';
-import { APP_STORE_URL } from '../../../utils';
-import { gFontTitle } from '../../../constant/global';
 import { useNavigation } from '@react-navigation/native';
+import { Share, TouchableOpacity } from 'react-native';
+import { gFontTitle } from '../../../constant/global';
 import { hookNavigationProp } from '../../../hooks/navigate/useNativeNavigation.type';
+import { APP_STORE_URL } from '../../../utils';
 
 export default function HomeHeaderLayout() {
   const { route } = useNativeNavigation();
@@ -28,7 +20,7 @@ export default function HomeHeaderLayout() {
   const { color } = useBaseStyle();
 
   const onToggle = () => {
-    console.log(navigation?.toggleDrawer, 'click success')
+    console.log(navigation?.toggleDrawer, 'click success');
     navigation?.toggleDrawer();
   };
 
@@ -123,7 +115,10 @@ export default function HomeHeaderLayout() {
             height={'auto'}
             onPress={() => {
               navigation.navigate('WordScreen', {
-                data: { uri: process.env.WEB_WIEW_BASE_URL + '/board?type=2', back: true }
+                data: {
+                  uri: process.env.WEB_WIEW_BASE_URL + '/board?type=2',
+                  back: true
+                }
               });
               // navigation.navigate('CommonScreen', { data: `board?type=2` });
               // });
@@ -143,10 +138,14 @@ export default function HomeHeaderLayout() {
           <Button
             variant={'unstyled'}
             height={'auto'}
-            onPress={() =>
-              navigation.navigate('WordScreen', {
-                data: { uri: process.env.WEB_WIEW_BASE_URL + '/board?type=1', back: true }
-              })
+            onPress={
+              () =>
+                navigation.navigate('WordScreen', {
+                  data: {
+                    uri: process.env.WEB_WIEW_BASE_URL + '/board?type=1',
+                    back: true
+                  }
+                })
               // navigation.navigate('CommonScreen', { data: `board?type=1` })
             }
             paddingTop={1}
@@ -178,7 +177,7 @@ export default function HomeHeaderLayout() {
             </Text>
           </Button>
         </HStack>
-      </HStack >
+      </HStack>
       <Box
         style={{ backgroundColor: '#fff', width: '100%', paddingBottom: 10 }}
         paddingX={3}
