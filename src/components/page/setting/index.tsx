@@ -169,7 +169,7 @@ export default function SettingScreen() {
                     marginLeft={3}
                     style={{ color: color.gray8 }}
                   >
-                    북마크한 설경 페이지 목록 확인
+                    북마크한 설정 페이지 목록 확인
                   </Text>
                 </Box>
               </HStack>
