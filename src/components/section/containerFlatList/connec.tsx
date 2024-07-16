@@ -42,16 +42,7 @@ const ConectionContainerFlatList = ({
   const latData = latlon?.[0] ?? 0;
   const lonData = latlon?.[1] ?? 0;
 
-  // const mapState = (state: combineType) => {
-  //   return {
-  //     advertState: state.advert as advertType
-  //   };
-  // };
-
-  // const { advertState } = useSelector(mapState);
-
   const BOOK = defaultStorage.getNumber('bible_book_connec') ?? 1;
-
   const JANG = defaultStorage.getNumber('bible_jang_connec') ?? 1;
 
   useEffect(() => {
@@ -61,30 +52,36 @@ const ConectionContainerFlatList = ({
 
   return (
     <View style={[styles.container, style]}>
+      <Advertisting
+        default={{
+          lat: latData,
+          lon: lonData,
+          jang: JANG
+        }}
+        name={'ildok'}
+        isValidating={false}
+        type="img"
+        style={{
+          marginBottom: 20,
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 1000
+        }}
+      />
       <FlatList
         contentInsetAdjustmentBehavior="always"
         ref={scrollRef}
         contentContainerStyle={[
           styles.flexGrow,
           contentContainerStyle,
-          { paddingBottom: 30 }
+          { paddingTop: 100, paddingBottom: 30 } // 광고 위치 확보를 위해 paddingTop 추가
         ]}
         scrollEventThrottle={200}
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
-        ListHeaderComponent={
-          <Advertisting
-            default={{
-              lat: latData,
-              lon: lonData,
-              jang: JANG
-            }}
-            name={'ildok'}
-            isValidating={false}
-            type="img"
-            style={{ marginBottom: 20 }}
-          />
-        }
+        ListHeaderComponent={<View style={{ height: 20 }} />} // 광고 아래 공간 확보
         {...rest}
       />
       <ConectionPageBar
@@ -102,7 +99,8 @@ const ConectionContainerFlatList = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: 'white'
+    backgroundColor: 'white',
+    position: 'relative'
   },
   flexGrow: {
     flexGrow: 1
