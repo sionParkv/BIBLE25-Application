@@ -8,10 +8,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import useSWR from 'swr';
 import { bFloating, gFloating } from '../../../constant/global';
 import useWebview from '../../../hooks/webview/useWebview';
-import {
-  bibleSelectSlice,
-  bibleTextSlice
-} from '../../../provider/redux/slice';
+import { bibleSelectSlice } from '../../../provider/redux/slice';
 import { BibleNewDB, bibleSetting, color, fetchSql } from '../../../utils';
 import { BibleStep } from '../../../utils/define';
 import { defaultStorage } from '../../../utils/mmkv';
@@ -28,88 +25,8 @@ import OtherPage from './_side/other';
 export default function BibleScreen() {
   const dispatch = useDispatch();
 
-  const [sound, setSound] = useState(false);
-  console.log('🚀 ~ BibleScreen ~ sound:', sound);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [autoPlay, setAutoPlay] = useState<boolean>(false);
   const book = defaultStorage.getNumber('bible_book') ?? 1;
   const jang = defaultStorage.getNumber('bible_jang') ?? 1;
-
-  const onPressforward = useCallback(
-    async (jang: number) => {
-      console.log('🚀 ~ onPressforward ~ sound:', sound);
-      const curJang = jang - 1;
-
-      if (curJang === 0) {
-        if (BOOK > 1) {
-          defaultStorage.set('bible_book', BOOK - 1);
-          defaultStorage.set('bible_jang', BibleStep[BOOK - 2].count);
-          dispatch(
-            bibleSelectSlice.actions.changePage({
-              book: BOOK - 1,
-              jang: BibleStep[BOOK - 2].count
-            })
-          );
-          defaultStorage.set('bible_book_connec', BOOK - 1);
-          defaultStorage.set('bible_jang', BibleStep[BOOK - 2].count);
-        }
-      } else {
-        defaultStorage.set('bible_jang', curJang);
-        dispatch(
-          bibleSelectSlice.actions.changePage({
-            book: BOOK,
-            jang: curJang
-          })
-        );
-      }
-
-      if (sound) {
-        handleUpdateData();
-        setAutoPlay(true);
-        setIsPlaying(false);
-      }
-      dispatch(bibleTextSlice.actions.reset());
-    },
-    [sound, jang]
-  );
-
-  const onPressNext = useCallback(
-    (jang: number) => {
-      console.log('🚀 ~ onPressforward ~ sound:', sound);
-      const curJang = jang + 1;
-      const totalJang = BibleStep[BOOK - 1].count;
-      if (curJang > totalJang) {
-        if (BOOK === 66) {
-          return;
-        } else {
-          defaultStorage.set('bible_book', BOOK + 1);
-          defaultStorage.set('bible_jang', 1);
-          dispatch(
-            bibleSelectSlice.actions.changePage({
-              book: BOOK + 1,
-              jang: 1
-            })
-          );
-        }
-      } else {
-        defaultStorage.set('bible_jang', jang + 1);
-        dispatch(
-          bibleSelectSlice.actions.changePage({
-            book: BOOK,
-            jang: jang + 1
-          })
-        );
-      }
-
-      if (sound) {
-        handleUpdateData();
-        setAutoPlay(true);
-        setIsPlaying(false);
-      }
-      dispatch(bibleTextSlice.actions.reset());
-    },
-    [sound, jang]
-  );
 
   dispatch(bibleSelectSlice.actions.changePage({ book, jang }));
 
@@ -126,6 +43,7 @@ export default function BibleScreen() {
   const bibleName = `${BibleStep?.[BOOK - 1]?.name} ${JANG}장` ?? '';
 
   const [menuIndex, setMenuIndex] = useState<number>(0);
+  const [sound, setSound] = useState(false);
 
   const isFocused = useIsFocused();
 
@@ -194,19 +112,7 @@ export default function BibleScreen() {
 
       {menuIndex === 0 ? (
         <>
-          <BibleSubPage
-            {...{
-              BOOK,
-              JANG,
-              markData,
-              onPressforward,
-              onPressNext,
-              isPlaying,
-              setIsPlaying,
-              autoPlay,
-              setAutoPlay
-            }}
-          />
+          <BibleSubPage {...{ BOOK, JANG, markData }} />
           {!sound && <FooterLayout />}
           <PlayFooterLayout onTrigger={handleUpdateData} openSound={sound} />
         </>
@@ -269,7 +175,7 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
       {isFloating && (
         <FloatingAction
           position="right"
-          distanceToEdge={{ vertical: 140, horizontal: 10 }}
+          distanceToEdge={{ vertical: 80, horizontal: 30 }}
           // actionsPaddingTopBottom={}
           // onPressBackdrop={false}
           // tintColor={color.bible}
@@ -332,9 +238,24 @@ const getBibleSettingData = async (
   jang: number,
   totaljul: number[]
 ) => {
-  const sqlQuery = `SELECT jul, content FROM bible_${book} WHERE  type = "nkrv" and jang = ${jang} and jul in (${totaljul.join(
-    ','
-  )}) order by jul;`;
+  let sqlQuery;
+
+  const mmkv = defaultStorage.getString('bibleNames');
+
+  if (mmkv) {
+    sqlQuery = `SELECT jul, content FROM bible_${book} WHERE  type in(${JSON.parse(
+      mmkv
+    )
+      .map((val: string) => (val = "'" + val + "'"))
+      .join(',')}) and jang = ${jang} and jul in (${totaljul.join(
+      ','
+    )}) order by jul;`;
+  } else {
+    sqlQuery = `SELECT jul, content FROM bible_${book} WHERE  type = "nkrv" and jang = ${jang} and jul in (${totaljul.join(
+      ','
+    )}) order by jul;`;
+  }
+
   try {
     const result = await fetchSql(BibleNewDB, sqlQuery, []);
     return String(result.map(({ jul, content }: any) => `${jul} ${content}`));
@@ -344,6 +265,7 @@ const getBibleSettingData = async (
 };
 
 const onCopy = async (txt: string | any) => {
+  console.log('🚀 ~ onCopy ~ txt:', txt);
   try {
     Clipboard.setString(`${await txt}`);
     return Toast.show({

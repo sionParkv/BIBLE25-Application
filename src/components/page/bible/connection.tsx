@@ -1,19 +1,14 @@
 import Clipboard from '@react-native-clipboard/clipboard';
 import { useIsFocused } from '@react-navigation/native';
-import { useCallback, useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { Platform, Share, View } from 'react-native';
 import { FloatingAction } from 'react-native-floating-action';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import { useDispatch, useSelector } from 'react-redux';
 import useSWR from 'swr';
-import { bFloating, gFloating } from '../../../constant/global';
-import { useNativeNavigation } from '../../../hooks';
+import { gFloating } from '../../../constant/global';
 import useWebview from '../../../hooks/webview/useWebview';
-import {
-  bibleSelectSlice,
-  bibleTextSlice,
-  illdocSelectSlice
-} from '../../../provider/redux/slice';
+import { bibleSelectSlice } from '../../../provider/redux/slice';
 import { BibleNewDB, bibleSetting, color, fetchSql } from '../../../utils';
 import { BibleStep } from '../../../utils/define';
 import { defaultStorage } from '../../../utils/mmkv';
@@ -23,93 +18,9 @@ import IllDocBibleHeaderLayout from '../../layout/header/illDocBibleHeader';
 import BookLightModal from '../../modal/bookLightModal';
 import BookMarkModal from '../../modal/bookMarkModal';
 import { MalsumNoteModal } from '../../modal/note';
-import BibleList from '../../section/bibleList';
 import BibleConectionSubPage from './_side/bible_conec';
-import OtherPage from './_side/other';
 
 export default function BibleConectionScreen() {
-  const dispatch = useDispatch();
-  const isFocused = useIsFocused();
-  const [sound, setSound] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [autoPlay, setAutoPlay] = useState<boolean>(false);
-  const { navigation } = useNativeNavigation();
-  const book = defaultStorage.getNumber('bible_book_connec') ?? 1;
-  const jang = defaultStorage.getNumber('bible_jang_connec') ?? 1;
-
-  const onPressforward = useCallback(
-    async (jang: number) => {
-      const curJang = jang - 1;
-
-      if (curJang === 0) {
-        if (BOOK > 1) {
-          defaultStorage.set('bible_book_connec', BOOK - 1);
-          defaultStorage.set('bible_jang_connec', BibleStep[BOOK - 2].count);
-          dispatch(
-            illdocSelectSlice.actions.changePage({
-              book: BOOK - 1,
-              jang: BibleStep[BOOK - 2].count
-            })
-          );
-        }
-      } else {
-        defaultStorage.set('bible_jang_connec', curJang);
-        dispatch(
-          illdocSelectSlice.actions.changePage({
-            book: BOOK,
-            jang: curJang
-          })
-        );
-      }
-      if (sound) {
-        handleUpdateData();
-        setAutoPlay(true);
-        setIsPlaying(false);
-      }
-      dispatch(bibleTextSlice.actions.reset());
-    },
-    [sound, jang]
-  );
-
-  const onPressNext = useCallback(
-    (jang: number) => {
-      const curJang = jang + 1;
-      const totalJang = BibleStep[BOOK - 1].count;
-      if (curJang > totalJang) {
-        if (BOOK === 66) {
-          navigation.navigate('IllDocSettingScreen', {});
-        } else {
-          defaultStorage.set('bible_book_connec', BOOK + 1);
-          defaultStorage.set('bible_jang_connec', 1);
-          dispatch(
-            illdocSelectSlice.actions.changePage({
-              book: BOOK + 1,
-              jang: 1
-            })
-          );
-        }
-      } else {
-        defaultStorage.set('bible_jang_connec', jang + 1);
-        dispatch(
-          illdocSelectSlice.actions.changePage({
-            book: BOOK,
-            jang: jang + 1
-          })
-        );
-      }
-
-      if (sound) {
-        handleUpdateData();
-        setAutoPlay(true);
-        setIsPlaying(false);
-      }
-      dispatch(bibleTextSlice.actions.reset());
-    },
-    [sound, jang]
-  );
-
-  dispatch(illdocSelectSlice.actions.changePage({ book, jang }));
-
   const BOOK = useSelector(
     (state: any) => state.illDoc.book,
     (left, right) => left.book !== right.book
@@ -119,9 +30,13 @@ export default function BibleConectionScreen() {
     (left, right) => left.jang !== right.jang
   );
 
-  const selectSql = `SELECT type, color, jul FROM 'bible_setting'
-WHERE book = ${BOOK} and jang = ${JANG}`;
   const bibleName = `${BibleStep?.[BOOK - 1]?.name} ${JANG}장` ?? '';
+  const selectSql = `SELECT type, color, jul FROM 'bible_setting'
+  WHERE book = ${BOOK} and jang = ${JANG}`;
+
+  const isFocused = useIsFocused();
+
+  const [sound, setSound] = useState(false);
 
   const fetcher = async (url: string) => {
     const data = await fetchSql(bibleSetting, url, []);
@@ -133,36 +48,11 @@ WHERE book = ${BOOK} and jang = ${JANG}`;
 
   console.log(markData, 'datadatadata :::');
 
-  const handleUpdateData = useCallback(async () => {
+  const handleUpdateData = async () => {
     const data = await fetchSql(bibleSetting, selectSql, []);
 
-    return mutate(selectSql, data);
-  }, [BOOK, JANG]);
-
-  const [menuIndex, setMenuIndex] = useState<number>(0);
-  const onMenuPress = useCallback(
-    (index: number) => {
-      setMenuIndex(index);
-    },
-    [menuIndex]
-  );
-
-  const MenusRenderIndex = useCallback(() => {
-    switch (menuIndex) {
-      case 1:
-        return `${process.env.WEB_WIEW_BASE_URL}/bible/study?book=${BOOK}&jang=${JANG}`;
-      case 2:
-        return `${process.env.WEB_WIEW_BASE_URL}/bible/note?book=${BOOK}&jang=${JANG}`;
-      case 3:
-        return `${process.env.WEB_WIEW_BASE_URL}/bible/mook?book=${BOOK}&jang=${JANG}`;
-      case 4:
-        return `${process.env.WEB_WIEW_BASE_URL}/bible/qa?book=${BOOK}&jang=${JANG}`;
-      case 5:
-        return `${process.env.WEB_WIEW_BASE_URL}/bible/photo?book=${BOOK}&jang=${JANG}`;
-      default:
-        return '';
-    }
-  }, [menuIndex, BOOK, JANG]);
+    mutate(selectSql, data);
+  };
 
   useLayoutEffect(() => {
     if (isFocused) {
@@ -184,36 +74,10 @@ WHERE book = ${BOOK} and jang = ${JANG}`;
           darkmode: false
         }}
       />
-      <BibleList vector={false} menuIndex={menuIndex} onPress={onMenuPress} />
 
-      {menuIndex === 0 ? (
-        <>
-          <BibleConectionSubPage
-            {...{
-              BOOK,
-              JANG,
-              markData,
-              onPressforward,
-              onPressNext,
-              isPlaying,
-              setIsPlaying,
-              autoPlay,
-              setAutoPlay
-            }}
-          />
-          {!sound && <FooterLayout />}
-          <IllDocPlayFooterLayout
-            onTrigger={handleUpdateData}
-            openSound={sound}
-          />
-        </>
-      ) : (
-        <>
-          <OtherPage uri={MenusRenderIndex()} />
-          <FooterLayout />
-        </>
-      )}
-
+      <BibleConectionSubPage {...{ BOOK, JANG, markData }} />
+      {!sound && <FooterLayout />}
+      <IllDocPlayFooterLayout onTrigger={handleUpdateData} openSound={sound} />
       <FloatingActionContainer
         BOOK={BOOK}
         JANG={JANG}
@@ -264,7 +128,7 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
       {isFloating && (
         <FloatingAction
           position="right"
-          distanceToEdge={{ vertical: 140, horizontal: 10 }}
+          distanceToEdge={{ vertical: 80, horizontal: 30 }}
           showBackground={false}
           color={
             fontStyle.julColor === color.bible
@@ -272,7 +136,7 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
               : 'rgba(100,100,100,0.6)'
           }
           buttonSize={45}
-          actions={fontStyle.julColor === color.bible ? gFloating : bFloating}
+          actions={gFloating}
           onPressItem={(text) => {
             usebibleFloating(
               text as string,
@@ -322,9 +186,23 @@ const getBibleSettingData = async (
   jang: number,
   totaljul: number[]
 ) => {
-  const sqlQuery = `SELECT jul, content FROM bible_${book} WHERE  type = "nkrv" and jang = ${jang} and jul in (${totaljul.join(
-    ','
-  )}) order by jul;`;
+  let sqlQuery;
+
+  const mmkv = defaultStorage.getString('bibleNames');
+
+  if (mmkv) {
+    sqlQuery = `SELECT jul, content FROM bible_${book} WHERE  type in(${JSON.parse(
+      mmkv
+    )
+      .map((val: string) => (val = "'" + val + "'"))
+      .join(',')}) and jang = ${jang} and jul in (${totaljul.join(
+      ','
+    )}) order by jul;`;
+  } else {
+    sqlQuery = `SELECT jul, content FROM bible_${book} WHERE  type = "nkrv" and jang = ${jang} and jul in (${totaljul.join(
+      ','
+    )}) order by jul;`;
+  }
   try {
     const result = await fetchSql(BibleNewDB, sqlQuery, []);
     return String(result.map(({ jul, content }: any) => `${jul} ${content}`));
