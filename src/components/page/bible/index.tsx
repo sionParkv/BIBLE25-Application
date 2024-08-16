@@ -326,16 +326,28 @@ const usebibleFloating = (
   }
 };
 
-//const sqlQuery = `SELECT jul,  FROM bible_1 WHERE jang = ${jang} jul in (1, 2) order by jul ;  //북장에서 북마크 형광펜 둘다 가져오기
-//const sqlQuery = `SELECT jul, title, color, bible FROM bible_setting WHERE type in (1, 2) and book =${book} and jang = ${jang};`;  //북장에서 북마크 형광펜 둘다 가져오기
 const getBibleSettingData = async (
   book: number,
   jang: number,
   totaljul: number[]
 ) => {
-  const sqlQuery = `SELECT jul, content FROM bible_${book} WHERE  type = "nkrv" and jang = ${jang} and jul in (${totaljul.join(
-    ','
-  )}) order by jul;`;
+  let sqlQuery;
+
+  const mmkv = defaultStorage.getString('bibleNames');
+
+  if (mmkv) {
+    sqlQuery = `SELECT jul, content FROM bible_${book} WHERE  type in(${JSON.parse(
+      mmkv
+    )
+      .map((val: string) => (val = "'" + val + "'"))
+      .join(',')}) and jang = ${jang} and jul in (${totaljul.join(
+      ','
+    )}) order by jul;`;
+  } else {
+    sqlQuery = `SELECT jul, content FROM bible_${book} WHERE  type = "nkrv" and jang = ${jang} and jul in (${totaljul.join(
+      ','
+    )}) order by jul;`;
+  }
 
   try {
     const result = await fetchSql(BibleNewDB, sqlQuery, []);
