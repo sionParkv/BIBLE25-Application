@@ -1,21 +1,17 @@
 import { useDisclose } from 'native-base';
 import React, { useEffect, useState } from 'react';
 import { BackHandler, Linking, Platform } from 'react-native';
+import RNExitApp from 'react-native-exit-app';
 import SplashScreen from 'react-native-splash-screen';
 import { api } from '../../../api/define';
 import { useGetSwr, useNativeNavigation } from '../../../hooks';
 import useWebview from '../../../hooks/webview/useWebview';
+import { defaultStorage } from '../../../utils/mmkv';
 import FooterLayout from '../../layout/footer/footer';
 import HomeHeaderLayout from '../../layout/header/homeHeader';
+import ExitModal from '../../modal/exit';
 import FirstModal from '../../modal/first';
 import Navigation from '../../section/snb';
-// import { shallowEqual, useDispatch, useSelector } from 'react-redux';
-// import { baseAxios } from '../../../api';
-// import { advertSlice, linkSlice } from '../../../provider/redux/slice';
-// import { isEmpty } from 'lodash';
-import RNExitApp from 'react-native-exit-app';
-import { defaultStorage } from '../../../utils/mmkv';
-import ExitModal from '../../modal/exit';
 
 export default function HomeFocusScreen() {
   const [exit, setExit] = useState<boolean>(false);
@@ -25,11 +21,14 @@ export default function HomeFocusScreen() {
   const latData = latlon?.[0] ?? 0;
   const lonData = latlon?.[1] ?? 0;
 
-  const { data: firstData, isLoading } = useGetSwr(api.POST_BANNER_CLICK, {
+  // 앱 시작 광고
+  const { data: firstData } = useGetSwr(api.POST_BANNER_CLICK, {
     type: 'first',
     lat: latData,
     lon: lonData
   });
+
+  // 앱 종료 광고
   const { data: lastData } = useGetSwr(api.POST_BANNER_CLICK, {
     type: 'last',
     lat: latData,
@@ -43,14 +42,6 @@ export default function HomeFocusScreen() {
   const { navigation, route } = useNativeNavigation();
 
   const { isOpen, onOpen, onClose } = useDisclose();
-
-  // const mapState = (state: combineType) => ({
-  //   advertState: state.advert,
-  //   linkState: state.link
-  // });
-  // const { advertState, linkState } = useSelector(mapState, shallowEqual);
-
-  // const dispatch = useDispatch();
 
   const exitApp = () => {
     BackHandler.exitApp();
@@ -69,25 +60,6 @@ export default function HomeFocusScreen() {
   useEffect(() => {
     onOpen();
     SplashScreen.hide();
-
-    // if (isEmpty(advertState)) {
-    //   (async () => {
-    //     const url =
-    //       api.GET_MARKET_NATIVE_BIBLE + `?lat=${latData}&lon=${lonData}`;
-    //     const result = await baseAxios.get(url);
-    //     dispatch(advertSlice.actions.in(result.data.data));
-    //   })();
-    // }
-    // if (isEmpty(linkState[0].link) || isEmpty(linkState[1].link)) {
-    //   (async () => {
-    //     const url = api.GET_SUPPORT_LINK;
-    //     const result = await baseAxios.get(url);
-
-    //     const { data } = result.data;
-
-    //     dispatch(linkSlice.actions.in(data));
-    //   })();
-    // }
     BackHandler.addEventListener('hardwareBackPress', backAction);
     return () => {
       BackHandler.removeEventListener('hardwareBackPress', backAction);
@@ -104,9 +76,6 @@ export default function HomeFocusScreen() {
     } else {
       if (event?.name === 'billboard') {
         Linking.openURL(event.link);
-        // navigation.navigate('WordScreen', {
-        //   data: { uri: event.link, back: true }
-        // });
       } else if (event?.name === '성경') {
         navigation.navigate('BibleScreen', {});
       } else if (event?.name === '찬송') {

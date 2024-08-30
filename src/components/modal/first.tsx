@@ -1,12 +1,12 @@
-import { Box, Button, Image, Modal, Text, View } from 'native-base';
-import { Linking, Platform, Pressable, StyleSheet, TouchableOpacity } from 'react-native';
+import axios from 'axios';
 import { isEmpty } from 'lodash';
-import { api } from '../../api/define';
-import { baseAxios } from '../../api';
-import { useNativeNavigation } from '../../hooks';
-import { useCallback, useEffect, useRef } from 'react';
+import { Box, Button, Image, Modal } from 'native-base';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Dimensions, Linking, Pressable, TouchableOpacity } from 'react-native';
 import Carousel from 'react-native-reanimated-carousel';
-import { Dimensions } from 'react-native';
+import { baseAxios } from '../../api';
+import { api } from '../../api/define';
+import { useNativeNavigation } from '../../hooks';
 
 interface Props {
   data: any;
@@ -14,32 +14,97 @@ interface Props {
   onClose: () => void;
 }
 
+interface AdData {
+  img_path: string;
+  landing_url: string;
+  id: string; // id 타입을 문자열로 변경
+  impression_api: string;
+  click_api: string;
+}
+
 export default function FirstModal({ data, isOpen, onClose }: Props) {
+  const [error, setError] = useState(5);
+
   const windowWidth = Dimensions.get('window').width;
   const windowHight = Dimensions.get('window').height;
 
-  // console.log(windowWidth, '가로 :::')
-  // console.log(Math.floor(windowHight), '높이 :::')
-
   const { navigation, route } = useNativeNavigation();
   const ref = useRef<any>(null);
+  const [data2, setData2] = useState<AdData[]>([]);
 
   const onPressImage = (id: number, link: string) => {
-    baseAxios.post(api.POST_BANNER_CLICK, { id }).catch(err => console.log(err));
+    baseAxios
+      .post(api.POST_BANNER_CLICK, { id })
+      .catch((err) => console.log(err));
     onClose();
     navigation.navigate('WordScreen', {
       data: { uri: link, back: true }
     });
   };
 
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        const response = await axios.get(
+          `http://mtag.mman.kr/get_ad.mezzo/?e_version=2&a_publisher=1765&a_media=33376&a_section=808938&i_response_format=json&d_used_type=api`
+        );
+
+        const ads = response.data.adsinfo.ad;
+        const errorCode = Number(response.data.adsinfo.error_code);
+
+        if (errorCode === 0 && ads.length > 0) {
+          const adData = ads.map((ad: any) => ({
+            img_path: ad.img_path,
+            click_api: ad.click_api,
+            id: ad.cmp_no,
+            impression_api: ad.impression_api,
+            landing_url: ad.landing_url
+          }));
+
+          setError(errorCode);
+          setData2(adData);
+        } else {
+          setError(errorCode);
+          setData2([]); // 에러가 있거나 광고가 없으면 빈 배열로 설정
+        }
+      } catch (error) {
+        console.error('Fetch Data Error:', error);
+        setError(5); // 네트워크 오류 시 기본값으로 5 설정
+        setData2([]);
+      }
+    }
+
+    fetchData();
+  }, []);
+
+  useEffect(() => {
+    async function fetchImpression() {
+      if (data2.length > 0 && data2[0].impression_api) {
+        try {
+          await axios.get(data2[0].impression_api);
+        } catch (error) {
+          console.error('Impression API Error:', error);
+        }
+      }
+    }
+
+    fetchImpression();
+  }, [data2]);
+
+  const clickApi = async () => {
+    try {
+      await axios.get(data2[0].click_api);
+      Linking.openURL(data2[0].click_api);
+    } catch (error) {
+      console.error('Error in clickApi:', error);
+    }
+  };
+
   const renderItem = useCallback(
     ({ item }: { item: { image: string; link: string; id: number } }) => {
       const { id, link, image } = item;
       return (
-        <Pressable
-          key={image}
-          onPress={() => onPressImage(id, link)}
-        >
+        <Pressable key={image} onPress={() => onPressImage(id, link)}>
           <Image
             height={'100%'}
             width={300}
@@ -54,15 +119,14 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
   );
 
   useEffect(() => {
-    console.log(ref.current?.offsetWidth, '#########################')
-  }, [ref])
+    console.log(ref.current?.offsetWidth, '#########################');
+  }, [ref]);
 
   return (
     <>
       {!isEmpty(data) && isOpen && (
         <Modal isOpen={isOpen} onClose={onClose} zIndex={20}>
           <Modal.Content height={500} width={300}>
-            {/* <View style={styles.container}> */}
             <Carousel
               loop
               width={300}
@@ -73,6 +137,22 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
               scrollAnimationDuration={490}
               renderItem={renderItem}
             />
+            {error !== 0 ? (
+              <></>
+            ) : (
+              <Box height={'90px'}>
+                {data2 && data2.length > 0 && (
+                  <TouchableOpacity onPress={clickApi}>
+                    <Image
+                      height={'100%'}
+                      resizeMode="stretch"
+                      source={{ uri: data2[0].img_path }}
+                      alt={data2[0].click_api}
+                    />
+                  </TouchableOpacity>
+                )}
+              </Box>
+            )}
             {/* </View> */}
             <Box bg={'#ffff'} height={'50px'}>
               <Button
@@ -86,61 +166,7 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
             </Box>
           </Modal.Content>
         </Modal>
-
-        // <Modal isOpen={isOpen} onClose={onClose} zIndex={20}>
-        //   <Modal.Content
-        //     ref={ref}
-        //     height={windowHight}
-        //     width={windowWidth}
-        //   >
-        //     {/*<Modal.CloseButton />
-        //     <Modal.Header borderBottomColor={'#F5F5F5'}>
-        //       <Text fontSize={'18px'} fontWeight={500}>
-        //         바이블 25 후원광고
-        //       </Text>
-        //     </Modal.Header> */}
-        //     <View style={styles.container}>
-        //       {/* <Carousel
-        //         loop
-        //         style={{}}
-        //         width={300}
-        //         // height={'100%'}
-        //         autoPlay={true}
-        //         autoPlayInterval={7000}
-        //         data={data}
-        //         scrollAnimationDuration={490}
-        //         renderItem={renderItem}
-        //       /> */}
-        //       <TouchableOpacity onPress={() => onPressImage(data[0]?.id, data[0]?.link)}>
-        //         <Image
-        //           height={'100%'}
-        //           // width={'100%'}
-        //           source={
-        //             { uri: data[0]?.image }
-        //           }
-        //           alt={'광고 이미지'}
-        //         />
-        //       </TouchableOpacity>
-        //     </View>
-        //     <Box bg={'#ffff'} height={'50px'}>
-        //       <Button
-        //         borderRadius={0}
-        //         height={'50px'}
-        //         backgroundColor={'#2AC1BC'}
-        //         onPress={onClose}
-        //       >
-        //         닫기
-        //       </Button>
-        //     </Box>
-        //   </Modal.Content>
-        // </Modal>
       )}
     </>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1
-  }
-});

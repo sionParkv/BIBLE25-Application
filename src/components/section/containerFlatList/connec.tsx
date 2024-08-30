@@ -1,6 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import Advertisting from '../../section/advertising';
-
 import {
   FlatList,
   FlatListProps,
@@ -10,6 +8,7 @@ import {
   ViewStyle
 } from 'react-native';
 import { defaultStorage } from '../../../utils/mmkv';
+import Advertisting from '../../section/advertising';
 
 import ConectionPageBar from '../pagebar/connec';
 
