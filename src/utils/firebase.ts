@@ -1,13 +1,10 @@
 import messaging, {
   FirebaseMessagingTypes
 } from '@react-native-firebase/messaging';
-
-import { Alert, PermissionsAndroid, Platform } from 'react-native';
-import Geolocation from 'react-native-geolocation-service';
+import { Alert, Platform } from 'react-native';
 import { check, PERMISSIONS, request } from 'react-native-permissions';
 import { baseAxios } from '../api';
 import { api } from '../api/define';
-import { defaultStorage } from './mmkv';
 import { DisplayNotifee, SetBadgeNotifee } from './notifee';
 
 export const MessageParams = (
@@ -20,101 +17,6 @@ export const MessageParams = (
   });
   return params;
 };
-
-export async function requestUserLocation() {
-  const granted = await PermissionsAndroid.request(
-    PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
-    {
-      title: 'Location Permission',
-      message: 'show my location need Location permission',
-      buttonNeutral: 'Ask Me Later',
-      buttonNegative: 'Cancel',
-      buttonPositive: 'OK'
-    }
-  );
-
-  const token = await FbGetFcmToken();
-
-  if (granted === PermissionsAndroid.RESULTS.GRANTED) {
-    Geolocation.getCurrentPosition(
-      (position) => {
-        baseAxios.post(api.POST_APP_PUSH_FCM_TOKEN, {
-          deviceId: token,
-          pushyn: 1,
-          lat: position.coords.latitude.toString(),
-          lon: position.coords.longitude.toString()
-        });
-
-        defaultStorage.set(
-          'latlon',
-          position.coords.latitude.toString() +
-            '|' +
-            position.coords.longitude.toString()
-        );
-      },
-      (error) => {
-        console.error({ code: error.code, message: error.message });
-      },
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 }
-    );
-  } else {
-    console.error('Location permission denied');
-  }
-}
-
-export async function requestUserOnlyLocation() {
-  const token = await FbGetFcmToken();
-  let granted;
-  if (Platform.OS === 'ios') {
-    granted = await Geolocation.requestAuthorization('whenInUse');
-  } else {
-    granted = await PermissionsAndroid.request(
-      PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
-      {
-        title: 'Location Permission',
-        message: 'show my location need Location permission',
-        buttonNeutral: 'Ask Me Later',
-        buttonNegative: 'Cancel',
-        buttonPositive: 'OK'
-      }
-    );
-  }
-
-  // if (granted === PermissionsAndroid.RESULTS.GRANTED) {
-  Geolocation.getCurrentPosition(
-    (position) => {
-      baseAxios.post(api.POST_APP_PUSH_FCM_TOKEN, {
-        deviceId: token,
-        pushyn: 1,
-        lat: position.coords.latitude.toString(),
-        lon: position.coords.longitude.toString()
-      });
-
-      console.log(
-        '🚀 ~ file: firebase.ts:89 ~ requestUserOnlyLocation ~ position.coords.longitude.toString():',
-        position.coords.longitude.toString()
-      );
-      console.log(
-        '🚀 ~ file: firebase.ts:89 ~ requestUserOnlyLocation ~ position.coords.latitude.toString():',
-        position.coords.latitude.toString()
-      );
-
-      defaultStorage.set(
-        'latlon',
-        position.coords.latitude.toString() +
-          '|' +
-          position.coords.longitude.toString()
-      );
-    },
-    (error) => {
-      console.error({ code: error.code, message: error.message });
-    },
-    { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 }
-  );
-  // } else {
-  //   console.log('Location permission denied');
-  // }
-}
 
 export async function requestUserPermission() {
   const androidReqPermission = async () => {
@@ -134,14 +36,6 @@ export async function requestUserPermission() {
       });
 
       if (result === 'denied') await request(platformPermissions);
-      // // result === 'denied' &&
-      // request(platformPermissions)
-      //   .then(() => {
-
-      //   })
-      //   .catch(() => {
-      //     console.log('거부');
-      //   });
     } catch (error) {
       Alert.alert('permission error');
       console.error(error);
@@ -181,8 +75,6 @@ export async function requestUserPermission() {
   } else if (Platform.OS === 'ios') {
     await iosRequestPermission();
   }
-
-  return await requestUserOnlyLocation();
 }
 
 export const FbGetFcmToken = async () => {
