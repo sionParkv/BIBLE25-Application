@@ -10,7 +10,7 @@
 		005060D5278743AB995D53C4 /* PyeongChang-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 887FAD69B76943BF89968FA1 /* PyeongChang-Regular.otf */; };
 		00E356F31AD99517003FC87E /* bible_app_projectTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* bible_app_projectTests.m */; };
 		03BF83AD5C56455DA42DF499 /* ChosunCentennial_otf.otf in Resources */ = {isa = PBXBuildFile; fileRef = DFBDC242C43A4E209EEF116A /* ChosunCentennial_otf.otf */; };
-		05E14D0B57D948FC91449B2B /* 휴먼범석체.otf in Resources */ = {isa = PBXBuildFile; fileRef = 386EFDBBCF6E466788211C6C /* 휴먼범석체.otf */; };
+		05E14D0B57D948FC91449B2B /* 휴먼범석체.otf in Resources */ = {isa = PBXBuildFile; fileRef = 386EFDBBCF6E466788211C6C /* 휴먼범석체.otf */; };
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
@@ -20,19 +20,17 @@
 		39013BA0DB8E44E08BDCA4D2 /* NanumBarunGothic.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8DEFAE93DD0F44F0966CAD6B /* NanumBarunGothic.otf */; };
 		40A41D3E2A6FA28400D79205 /* launch_screen.png in Resources */ = {isa = PBXBuildFile; fileRef = 40A41D3D2A6FA28400D79205 /* launch_screen.png */; };
 		4115CF9D190B477FBB37AF5F /* KOTRA HOPE.otf in Resources */ = {isa = PBXBuildFile; fileRef = B062B9D8A75447F3B7F6DA6F /* KOTRA HOPE.otf */; };
-		42C69EC388404C0C99F30D33 /* KCCDodamdodam_OTF(MAC용).otf in Resources */ = {isa = PBXBuildFile; fileRef = FD9F59995E3147C5A599C24B /* KCCDodamdodam_OTF(MAC용).otf */; };
-		445F245AF9B664FA956ADB02 /* Pods_bible_app_project_bible_app_projectTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9FA06BECDFFF0C564BAD99D5 /* Pods_bible_app_project_bible_app_projectTests.framework */; };
+		42C69EC388404C0C99F30D33 /* KCCDodamdodam_OTF(MAC용).otf in Resources */ = {isa = PBXBuildFile; fileRef = FD9F59995E3147C5A599C24B /* KCCDodamdodam_OTF(MAC용).otf */; };
 		4F622ED276444B60A357B174 /* S-CoreDream-6Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 11622F23119A4616A238CC5F /* S-CoreDream-6Bold.otf */; };
 		53E69655F543495E91654403 /* KNPSKkomi.otf in Resources */ = {isa = PBXBuildFile; fileRef = 00EC61E230474FA293FF032C /* KNPSKkomi.otf */; };
+		620C22FAEBA1DEC804D708A0 /* Pods_bible_app_project_bible_app_projectTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AEEE2E24BFB5CFE906D51F84 /* Pods_bible_app_project_bible_app_projectTests.framework */; };
 		69EAE50DD284463AA3919048 /* The Jamsil OTF 3 Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = CEA1477B01764F6D970DA607 /* The Jamsil OTF 3 Regular.otf */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		95092D0FFDAB30AC43B17E95 /* Pods_bible_app_project.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3AAE892A0DAEF524189FF3DB /* Pods_bible_app_project.framework */; };
 		9849212692204F80933D9EAE /* SCDream3.otf in Resources */ = {isa = PBXBuildFile; fileRef = FA907C9553F74F1EB765D880 /* SCDream3.otf */; };
 		99B9B4C4F9094F2A948DE131 /* TAEBAEK milkyway.otf in Resources */ = {isa = PBXBuildFile; fileRef = 5D8FD9B755144F1990DAE416 /* TAEBAEK milkyway.otf */; };
-		A199392B2AE752FD001691C9 /* www in Resources */ = {isa = PBXBuildFile; fileRef = A199392A2AE752FD001691C9 /* www */; };
-		A199392D2AE75394001691C9 /* www in Resources */ = {isa = PBXBuildFile; fileRef = A199392C2AE75394001691C9 /* www */; };
 		A67A44EACF1F488EBFB29CEC /* NanumMyeongjo.otf in Resources */ = {isa = PBXBuildFile; fileRef = D5413087071949CE9D1CD8B1 /* NanumMyeongjo.otf */; };
 		AB2D955016004032A7434FDA /* KyoboHandwriting2020pdy.otf in Resources */ = {isa = PBXBuildFile; fileRef = B3467DCD29724318B9C8584F /* KyoboHandwriting2020pdy.otf */; };
-		B0449CA71D0CC57B65E3FF47 /* Pods_bible_app_project.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3D59F5EC3F54EC80FE4A40EC /* Pods_bible_app_project.framework */; };
 		BE30C7BCAE434A7B93FDA80E /* NotoSansKR-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 76D7D8B2AA4240C1BD814F67 /* NotoSansKR-Regular.otf */; };
 		C31CDE402A1B24330042EBA3 /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = C31CDE3F2A1B24330042EBA3 /* fonts */; };
 		C320263F2A2B14DE00B5FF31 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = C320263E2A2B14DE00B5FF31 /* GoogleService-Info.plist */; };
@@ -60,7 +58,7 @@
 		00E356EE1AD99517003FC87E /* bible_app_projectTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = bible_app_projectTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* bible_app_projectTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = bible_app_projectTests.m; sourceTree = "<group>"; };
-		00EC61E230474FA293FF032C /* KNPSKkomi.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = KNPSKkomi.otf; path = ../src/assets/fonts/KNPSKkomi.otf; sourceTree = "<group>"; };
+		00EC61E230474FA293FF032C /* KNPSKkomi.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = KNPSKkomi.otf; path = ../src/assets/fonts/KNPSKkomi.otf; sourceTree = "<group>"; };
 		11622F23119A4616A238CC5F /* S-CoreDream-6Bold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "S-CoreDream-6Bold.otf"; path = "../src/assets/fonts/S-CoreDream-6Bold.otf"; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* bible_app_project.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = bible_app_project.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = bible_app_project/AppDelegate.h; sourceTree = "<group>"; };
@@ -68,43 +66,43 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = bible_app_project/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = bible_app_project/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = bible_app_project/main.m; sourceTree = "<group>"; };
-		1E895692B3B449D5975D32C6 /* KyoboHandwriting2022khn.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = KyoboHandwriting2022khn.otf; path = ../src/assets/fonts/KyoboHandwriting2022khn.otf; sourceTree = "<group>"; };
-		386EFDBBCF6E466788211C6C /* 휴먼범석체.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "휴먼범석체.otf"; path = "../src/assets/fonts/휴먼범석체.otf"; sourceTree = "<group>"; };
-		3B4392A12AC88292D35C810B /* Pods-bible_app_project.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-bible_app_project.debug.xcconfig"; path = "Target Support Files/Pods-bible_app_project/Pods-bible_app_project.debug.xcconfig"; sourceTree = "<group>"; };
-		3D59F5EC3F54EC80FE4A40EC /* Pods_bible_app_project.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_bible_app_project.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		1E895692B3B449D5975D32C6 /* KyoboHandwriting2022khn.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = KyoboHandwriting2022khn.otf; path = ../src/assets/fonts/KyoboHandwriting2022khn.otf; sourceTree = "<group>"; };
+		2B6C59D05878EC56C5AACF75 /* Pods-bible_app_project.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-bible_app_project.release.xcconfig"; path = "Target Support Files/Pods-bible_app_project/Pods-bible_app_project.release.xcconfig"; sourceTree = "<group>"; };
+		386EFDBBCF6E466788211C6C /* 휴먼범석체.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "휴먼범석체.otf"; path = "../src/assets/fonts/휴먼범석체.otf"; sourceTree = "<group>"; };
+		3AAE892A0DAEF524189FF3DB /* Pods_bible_app_project.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_bible_app_project.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		40A41D3D2A6FA28400D79205 /* launch_screen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = launch_screen.png; path = bible_app_project/launch_screen.png; sourceTree = "<group>"; };
-		466A5E8A885B42BE80A6AA99 /* NanumBarunpenR.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = NanumBarunpenR.otf; path = ../src/assets/fonts/NanumBarunpenR.otf; sourceTree = "<group>"; };
-		472091ECCCD14A6DA0E395F1 /* NanumBarunGothicBold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = NanumBarunGothicBold.otf; path = ../src/assets/fonts/NanumBarunGothicBold.otf; sourceTree = "<group>"; };
-		51D3C326FFDC4265830EC1CC /* IM_Hyemin.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = IM_Hyemin.otf; path = ../src/assets/fonts/IM_Hyemin.otf; sourceTree = "<group>"; };
-		5709B34CF0A7D63546082F79 /* Pods-bible_app_project.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-bible_app_project.release.xcconfig"; path = "Target Support Files/Pods-bible_app_project/Pods-bible_app_project.release.xcconfig"; sourceTree = "<group>"; };
-		5B7EB9410499542E8C5724F5 /* Pods-bible_app_project-bible_app_projectTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-bible_app_project-bible_app_projectTests.debug.xcconfig"; path = "Target Support Files/Pods-bible_app_project-bible_app_projectTests/Pods-bible_app_project-bible_app_projectTests.debug.xcconfig"; sourceTree = "<group>"; };
-		5D8FD9B755144F1990DAE416 /* TAEBAEK milkyway.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "TAEBAEK milkyway.otf"; path = "../src/assets/fonts/TAEBAEK milkyway.otf"; sourceTree = "<group>"; };
-		76D7D8B2AA4240C1BD814F67 /* NotoSansKR-Regular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "NotoSansKR-Regular.otf"; path = "../src/assets/fonts/NotoSansKR-Regular.otf"; sourceTree = "<group>"; };
+		466A5E8A885B42BE80A6AA99 /* NanumBarunpenR.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = NanumBarunpenR.otf; path = ../src/assets/fonts/NanumBarunpenR.otf; sourceTree = "<group>"; };
+		472091ECCCD14A6DA0E395F1 /* NanumBarunGothicBold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = NanumBarunGothicBold.otf; path = ../src/assets/fonts/NanumBarunGothicBold.otf; sourceTree = "<group>"; };
+		51D3C326FFDC4265830EC1CC /* IM_Hyemin.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = IM_Hyemin.otf; path = ../src/assets/fonts/IM_Hyemin.otf; sourceTree = "<group>"; };
+		5D8FD9B755144F1990DAE416 /* TAEBAEK milkyway.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "TAEBAEK milkyway.otf"; path = "../src/assets/fonts/TAEBAEK milkyway.otf"; sourceTree = "<group>"; };
+		76D7D8B2AA4240C1BD814F67 /* NotoSansKR-Regular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "NotoSansKR-Regular.otf"; path = "../src/assets/fonts/NotoSansKR-Regular.otf"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = bible_app_project/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		8866B91851894199890A8CF7 /* NanumGothic.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = NanumGothic.otf; path = ../src/assets/fonts/NanumGothic.otf; sourceTree = "<group>"; };
-		887FAD69B76943BF89968FA1 /* PyeongChang-Regular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "PyeongChang-Regular.otf"; path = "../src/assets/fonts/PyeongChang-Regular.otf"; sourceTree = "<group>"; };
-		89C6BE57DB24E9ADA2F236DE /* Pods-bible_app_project-bible_app_projectTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-bible_app_project-bible_app_projectTests.release.xcconfig"; path = "Target Support Files/Pods-bible_app_project-bible_app_projectTests/Pods-bible_app_project-bible_app_projectTests.release.xcconfig"; sourceTree = "<group>"; };
-		8DEFAE93DD0F44F0966CAD6B /* NanumBarunGothic.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = NanumBarunGothic.otf; path = ../src/assets/fonts/NanumBarunGothic.otf; sourceTree = "<group>"; };
-		9620F4DC83DE4F3D944C2E0B /* KCC-Chassam.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "KCC-Chassam.otf"; path = "../src/assets/fonts/KCC-Chassam.otf"; sourceTree = "<group>"; };
-		9FA06BECDFFF0C564BAD99D5 /* Pods_bible_app_project_bible_app_projectTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_bible_app_project_bible_app_projectTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		882B83FE44AD06DF63562020 /* Pods-bible_app_project-bible_app_projectTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-bible_app_project-bible_app_projectTests.release.xcconfig"; path = "Target Support Files/Pods-bible_app_project-bible_app_projectTests/Pods-bible_app_project-bible_app_projectTests.release.xcconfig"; sourceTree = "<group>"; };
+		8866B91851894199890A8CF7 /* NanumGothic.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = NanumGothic.otf; path = ../src/assets/fonts/NanumGothic.otf; sourceTree = "<group>"; };
+		887FAD69B76943BF89968FA1 /* PyeongChang-Regular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "PyeongChang-Regular.otf"; path = "../src/assets/fonts/PyeongChang-Regular.otf"; sourceTree = "<group>"; };
+		8BDDBC1D82B3414733DB5921 /* Pods-bible_app_project-bible_app_projectTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-bible_app_project-bible_app_projectTests.debug.xcconfig"; path = "Target Support Files/Pods-bible_app_project-bible_app_projectTests/Pods-bible_app_project-bible_app_projectTests.debug.xcconfig"; sourceTree = "<group>"; };
+		8DEFAE93DD0F44F0966CAD6B /* NanumBarunGothic.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = NanumBarunGothic.otf; path = ../src/assets/fonts/NanumBarunGothic.otf; sourceTree = "<group>"; };
+		9620F4DC83DE4F3D944C2E0B /* KCC-Chassam.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "KCC-Chassam.otf"; path = "../src/assets/fonts/KCC-Chassam.otf"; sourceTree = "<group>"; };
 		A199392A2AE752FD001691C9 /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; name = www; path = bible_app_project/www; sourceTree = "<group>"; };
 		A199392C2AE75394001691C9 /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; name = www; path = bible_app_project/www; sourceTree = "<group>"; };
-		A3C92A73515A4F3CB2C30A2D /* NanumPen.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = NanumPen.otf; path = ../src/assets/fonts/NanumPen.otf; sourceTree = "<group>"; };
-		B062B9D8A75447F3B7F6DA6F /* KOTRA HOPE.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "KOTRA HOPE.otf"; path = "../src/assets/fonts/KOTRA HOPE.otf"; sourceTree = "<group>"; };
-		B3467DCD29724318B9C8584F /* KyoboHandwriting2020pdy.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = KyoboHandwriting2020pdy.otf; path = ../src/assets/fonts/KyoboHandwriting2020pdy.otf; sourceTree = "<group>"; };
-		C170C5A3D3DE41A38F3DBB1E /* NotoSansCJKkr-Bold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "NotoSansCJKkr-Bold.otf"; path = "../src/assets/fonts/NotoSansCJKkr-Bold.otf"; sourceTree = "<group>"; };
+		A3C92A73515A4F3CB2C30A2D /* NanumPen.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = NanumPen.otf; path = ../src/assets/fonts/NanumPen.otf; sourceTree = "<group>"; };
+		AEEE2E24BFB5CFE906D51F84 /* Pods_bible_app_project_bible_app_projectTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_bible_app_project_bible_app_projectTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B062B9D8A75447F3B7F6DA6F /* KOTRA HOPE.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "KOTRA HOPE.otf"; path = "../src/assets/fonts/KOTRA HOPE.otf"; sourceTree = "<group>"; };
+		B343A3051E19524A3A47EF3B /* Pods-bible_app_project.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-bible_app_project.debug.xcconfig"; path = "Target Support Files/Pods-bible_app_project/Pods-bible_app_project.debug.xcconfig"; sourceTree = "<group>"; };
+		B3467DCD29724318B9C8584F /* KyoboHandwriting2020pdy.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = KyoboHandwriting2020pdy.otf; path = ../src/assets/fonts/KyoboHandwriting2020pdy.otf; sourceTree = "<group>"; };
+		C170C5A3D3DE41A38F3DBB1E /* NotoSansCJKkr-Bold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "NotoSansCJKkr-Bold.otf"; path = "../src/assets/fonts/NotoSansCJKkr-Bold.otf"; sourceTree = "<group>"; };
 		C31CDE3F2A1B24330042EBA3 /* fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; path = fonts; sourceTree = "<group>"; };
 		C320263E2A2B14DE00B5FF31 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		C3D478BB2A2B1CB8008354EB /* bible_app_project.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = bible_app_project.entitlements; path = bible_app_project/bible_app_project.entitlements; sourceTree = "<group>"; };
-		CEA1477B01764F6D970DA607 /* The Jamsil OTF 3 Regular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "The Jamsil OTF 3 Regular.otf"; path = "../src/assets/fonts/The Jamsil OTF 3 Regular.otf"; sourceTree = "<group>"; };
-		D5413087071949CE9D1CD8B1 /* NanumMyeongjo.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = NanumMyeongjo.otf; path = ../src/assets/fonts/NanumMyeongjo.otf; sourceTree = "<group>"; };
-		DECB6FEB49E84923BD9F8BAF /* KyoboHandwriting2021sjy.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = KyoboHandwriting2021sjy.otf; path = ../src/assets/fonts/KyoboHandwriting2021sjy.otf; sourceTree = "<group>"; };
-		DFBDC242C43A4E209EEF116A /* ChosunCentennial_otf.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = ChosunCentennial_otf.otf; path = ../src/assets/fonts/ChosunCentennial_otf.otf; sourceTree = "<group>"; };
-		E96870375F524951AAAF93FF /* NanumSquareNeoOTF-Rg.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "NanumSquareNeoOTF-Rg.otf"; path = "../src/assets/fonts/NanumSquareNeoOTF-Rg.otf"; sourceTree = "<group>"; };
+		CEA1477B01764F6D970DA607 /* The Jamsil OTF 3 Regular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "The Jamsil OTF 3 Regular.otf"; path = "../src/assets/fonts/The Jamsil OTF 3 Regular.otf"; sourceTree = "<group>"; };
+		D5413087071949CE9D1CD8B1 /* NanumMyeongjo.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = NanumMyeongjo.otf; path = ../src/assets/fonts/NanumMyeongjo.otf; sourceTree = "<group>"; };
+		DECB6FEB49E84923BD9F8BAF /* KyoboHandwriting2021sjy.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = KyoboHandwriting2021sjy.otf; path = ../src/assets/fonts/KyoboHandwriting2021sjy.otf; sourceTree = "<group>"; };
+		DFBDC242C43A4E209EEF116A /* ChosunCentennial_otf.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = ChosunCentennial_otf.otf; path = ../src/assets/fonts/ChosunCentennial_otf.otf; sourceTree = "<group>"; };
+		E96870375F524951AAAF93FF /* NanumSquareNeoOTF-Rg.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "NanumSquareNeoOTF-Rg.otf"; path = "../src/assets/fonts/NanumSquareNeoOTF-Rg.otf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		F9DFD536B8B4478BA660B189 /* LINESeedKR-Rg.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "LINESeedKR-Rg.otf"; path = "../src/assets/fonts/LINESeedKR-Rg.otf"; sourceTree = "<group>"; };
-		FA907C9553F74F1EB765D880 /* SCDream3.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = SCDream3.otf; path = ../src/assets/fonts/SCDream3.otf; sourceTree = "<group>"; };
-		FD9F59995E3147C5A599C24B /* KCCDodamdodam_OTF(MAC용).otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "KCCDodamdodam_OTF(MAC용).otf"; path = "../src/assets/fonts/KCCDodamdodam_OTF(MAC용).otf"; sourceTree = "<group>"; };
+		F9DFD536B8B4478BA660B189 /* LINESeedKR-Rg.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "LINESeedKR-Rg.otf"; path = "../src/assets/fonts/LINESeedKR-Rg.otf"; sourceTree = "<group>"; };
+		FA907C9553F74F1EB765D880 /* SCDream3.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = SCDream3.otf; path = ../src/assets/fonts/SCDream3.otf; sourceTree = "<group>"; };
+		FD9F59995E3147C5A599C24B /* KCCDodamdodam_OTF(MAC용).otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "KCCDodamdodam_OTF(MAC용).otf"; path = "../src/assets/fonts/KCCDodamdodam_OTF(MAC용).otf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -112,7 +110,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				445F245AF9B664FA956ADB02 /* Pods_bible_app_project_bible_app_projectTests.framework in Frameworks */,
+				620C22FAEBA1DEC804D708A0 /* Pods_bible_app_project_bible_app_projectTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -120,7 +118,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B0449CA71D0CC57B65E3FF47 /* Pods_bible_app_project.framework in Frameworks */,
+				95092D0FFDAB30AC43B17E95 /* Pods_bible_app_project.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -163,8 +161,8 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				3D59F5EC3F54EC80FE4A40EC /* Pods_bible_app_project.framework */,
-				9FA06BECDFFF0C564BAD99D5 /* Pods_bible_app_project_bible_app_projectTests.framework */,
+				3AAE892A0DAEF524189FF3DB /* Pods_bible_app_project.framework */,
+				AEEE2E24BFB5CFE906D51F84 /* Pods_bible_app_project_bible_app_projectTests.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -212,7 +210,7 @@
 				DFBDC242C43A4E209EEF116A /* ChosunCentennial_otf.otf */,
 				51D3C326FFDC4265830EC1CC /* IM_Hyemin.otf */,
 				9620F4DC83DE4F3D944C2E0B /* KCC-Chassam.otf */,
-				FD9F59995E3147C5A599C24B /* KCCDodamdodam_OTF(MAC용).otf */,
+				FD9F59995E3147C5A599C24B /* KCCDodamdodam_OTF(MAC용).otf */,
 				00EC61E230474FA293FF032C /* KNPSKkomi.otf */,
 				B062B9D8A75447F3B7F6DA6F /* KOTRA HOPE.otf */,
 				B3467DCD29724318B9C8584F /* KyoboHandwriting2020pdy.otf */,
@@ -232,7 +230,7 @@
 				FA907C9553F74F1EB765D880 /* SCDream3.otf */,
 				5D8FD9B755144F1990DAE416 /* TAEBAEK milkyway.otf */,
 				CEA1477B01764F6D970DA607 /* The Jamsil OTF 3 Regular.otf */,
-				386EFDBBCF6E466788211C6C /* 휴먼범석체.otf */,
+				386EFDBBCF6E466788211C6C /* 휴먼범석체.otf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -240,10 +238,10 @@
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				3B4392A12AC88292D35C810B /* Pods-bible_app_project.debug.xcconfig */,
-				5709B34CF0A7D63546082F79 /* Pods-bible_app_project.release.xcconfig */,
-				5B7EB9410499542E8C5724F5 /* Pods-bible_app_project-bible_app_projectTests.debug.xcconfig */,
-				89C6BE57DB24E9ADA2F236DE /* Pods-bible_app_project-bible_app_projectTests.release.xcconfig */,
+				B343A3051E19524A3A47EF3B /* Pods-bible_app_project.debug.xcconfig */,
+				2B6C59D05878EC56C5AACF75 /* Pods-bible_app_project.release.xcconfig */,
+				8BDDBC1D82B3414733DB5921 /* Pods-bible_app_project-bible_app_projectTests.debug.xcconfig */,
+				882B83FE44AD06DF63562020 /* Pods-bible_app_project-bible_app_projectTests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -255,12 +253,12 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "bible_app_projectTests" */;
 			buildPhases = (
-				A55EABD7B0C7F3A422A6CC61 /* [CP] Check Pods Manifest.lock */,
+				A54B684321378AE8538050FD /* [CP] Check Pods Manifest.lock */,
 				00E356EA1AD99517003FC87E /* Sources */,
 				00E356EB1AD99517003FC87E /* Frameworks */,
 				00E356EC1AD99517003FC87E /* Resources */,
-				C59DA0FBD6956966B86A3779 /* [CP] Embed Pods Frameworks */,
-				F6A41C54EA430FDDC6A6ED99 /* [CP] Copy Pods Resources */,
+				E6CCA7DB9945D0CC91CEAB93 /* [CP] Embed Pods Frameworks */,
+				EE85746F417F608E024D70B1 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -276,15 +274,15 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "bible_app_project" */;
 			buildPhases = (
-				C38B50BA6285516D6DCD4F65 /* [CP] Check Pods Manifest.lock */,
+				4C49A4B1CFF1201FB092C2BC /* [CP] Check Pods Manifest.lock */,
 				FD10A7F022414F080027D42C /* Start Packager */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
-				00EEFC60759A1932668264C0 /* [CP] Embed Pods Frameworks */,
-				E235C05ADACE081382539298 /* [CP] Copy Pods Resources */,
-				8AB71A9A4DE06FC75B716FAD /* [CP-User] [RNFB] Core Configuration */,
+				50612D08897CB049B3722520 /* [CP] Embed Pods Frameworks */,
+				7B19CB67E3F53186666354D1 /* [CP] Copy Pods Resources */,
+				A6F0127A76D58BBC98DCBA13 /* [CP-User] [RNFB] Core Configuration */,
 			);
 			buildRules = (
 			);
@@ -343,9 +341,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A199392D2AE75394001691C9 /* www in Resources */,
 				C31CDE402A1B24330042EBA3 /* fonts in Resources */,
-				A199392B2AE752FD001691C9 /* www in Resources */,
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				C320263F2A2B14DE00B5FF31 /* GoogleService-Info.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
@@ -354,7 +350,7 @@
 				03BF83AD5C56455DA42DF499 /* ChosunCentennial_otf.otf in Resources */,
 				17D35AECC4F743C8B6FF8049 /* IM_Hyemin.otf in Resources */,
 				2BB9F94FF7314E7FA7B36C73 /* KCC-Chassam.otf in Resources */,
-				42C69EC388404C0C99F30D33 /* KCCDodamdodam_OTF(MAC용).otf in Resources */,
+				42C69EC388404C0C99F30D33 /* KCCDodamdodam_OTF(MAC용).otf in Resources */,
 				53E69655F543495E91654403 /* KNPSKkomi.otf in Resources */,
 				4115CF9D190B477FBB37AF5F /* KOTRA HOPE.otf in Resources */,
 				AB2D955016004032A7434FDA /* KyoboHandwriting2020pdy.otf in Resources */,
@@ -374,7 +370,7 @@
 				9849212692204F80933D9EAE /* SCDream3.otf in Resources */,
 				99B9B4C4F9094F2A948DE131 /* TAEBAEK milkyway.otf in Resources */,
 				69EAE50DD284463AA3919048 /* The Jamsil OTF 3 Regular.otf in Resources */,
-				05E14D0B57D948FC91449B2B /* 휴먼범석체.otf in Resources */,
+				05E14D0B57D948FC91449B2B /* 휴먼범석체.otf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -397,59 +393,7 @@
 			shellPath = /bin/sh;
 			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"../node_modules/react-native/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"../node_modules/react-native/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT $REACT_NATIVE_XCODE\"\n";
 		};
-		00EEFC60759A1932668264C0 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-bible_app_project/Pods-bible_app_project-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-bible_app_project/Pods-bible_app_project-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-bible_app_project/Pods-bible_app_project-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		8AB71A9A4DE06FC75B716FAD /* [CP-User] [RNFB] Core Configuration */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
-			);
-			name = "[CP-User] [RNFB] Core Configuration";
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "#!/usr/bin/env bash\n#\n# Copyright (c) 2016-present Invertase Limited & Contributors\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this library except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#   http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\nset -e\n\n_MAX_LOOKUPS=2;\n_SEARCH_RESULT=''\n_RN_ROOT_EXISTS=''\n_CURRENT_LOOKUPS=1\n_JSON_ROOT=\"'react-native'\"\n_JSON_FILE_NAME='firebase.json'\n_JSON_OUTPUT_BASE64='e30=' # { }\n_CURRENT_SEARCH_DIR=${PROJECT_DIR}\n_PLIST_BUDDY=/usr/libexec/PlistBuddy\n_TARGET_PLIST=\"${BUILT_PRODUCTS_DIR}/${INFOPLIST_PATH}\"\n_DSYM_PLIST=\"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist\"\n\n# plist arrays\n_PLIST_ENTRY_KEYS=()\n_PLIST_ENTRY_TYPES=()\n_PLIST_ENTRY_VALUES=()\n\nfunction setPlistValue {\n  echo \"info:      setting plist entry '$1' of type '$2' in file '$4'\"\n  ${_PLIST_BUDDY} -c \"Add :$1 $2 '$3'\" $4 || echo \"info:      '$1' already exists\"\n}\n\nfunction getFirebaseJsonKeyValue () {\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    ruby -Ku -e \"require 'rubygems';require 'json'; output=JSON.parse('$1'); puts output[$_JSON_ROOT]['$2']\"\n  else\n    echo \"\"\n  fi;\n}\n\nfunction jsonBoolToYesNo () {\n  if [[ $1 == \"false\" ]]; then\n    echo \"NO\"\n  elif [[ $1 == \"true\" ]]; then\n    echo \"YES\"\n  else echo \"NO\"\n  fi\n}\n\necho \"info: -> RNFB build script started\"\necho \"info: 1) Locating ${_JSON_FILE_NAME} file:\"\n\nif [[ -z ${_CURRENT_SEARCH_DIR} ]]; then\n  _CURRENT_SEARCH_DIR=$(pwd)\nfi;\n\nwhile true; do\n  _CURRENT_SEARCH_DIR=$(dirname \"$_CURRENT_SEARCH_DIR\")\n  if [[ \"$_CURRENT_SEARCH_DIR\" == \"/\" ]] || [[ ${_CURRENT_LOOKUPS} -gt ${_MAX_LOOKUPS} ]]; then break; fi;\n  echo \"info:      ($_CURRENT_LOOKUPS of $_MAX_LOOKUPS) Searching in '$_CURRENT_SEARCH_DIR' for a ${_JSON_FILE_NAME} file.\"\n  _SEARCH_RESULT=$(find \"$_CURRENT_SEARCH_DIR\" -maxdepth 2 -name ${_JSON_FILE_NAME} -print | /usr/bin/head -n 1)\n  if [[ ${_SEARCH_RESULT} ]]; then\n    echo \"info:      ${_JSON_FILE_NAME} found at $_SEARCH_RESULT\"\n    break;\n  fi;\n  _CURRENT_LOOKUPS=$((_CURRENT_LOOKUPS+1))\ndone\n\nif [[ ${_SEARCH_RESULT} ]]; then\n  _JSON_OUTPUT_RAW=$(cat \"${_SEARCH_RESULT}\")\n  _RN_ROOT_EXISTS=$(ruby -Ku -e \"require 'rubygems';require 'json'; output=JSON.parse('$_JSON_OUTPUT_RAW'); puts output[$_JSON_ROOT]\" || echo '')\n\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    if ! python3 --version >/dev/null 2>&1; then echo \"python3 not found, firebase.json file processing error.\" && exit 1; fi\n    _JSON_OUTPUT_BASE64=$(python3 -c 'import json,sys,base64;print(base64.b64encode(bytes(json.dumps(json.loads(open('\"'${_SEARCH_RESULT}'\"', '\"'rb'\"').read())['${_JSON_ROOT}']), '\"'utf-8'\"')).decode())' || echo \"e30=\")\n  fi\n\n  _PLIST_ENTRY_KEYS+=(\"firebase_json_raw\")\n  _PLIST_ENTRY_TYPES+=(\"string\")\n  _PLIST_ENTRY_VALUES+=(\"$_JSON_OUTPUT_BASE64\")\n\n  # config.app_data_collection_default_enabled\n  _APP_DATA_COLLECTION_ENABLED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"app_data_collection_default_enabled\")\n  if [[ $_APP_DATA_COLLECTION_ENABLED ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseDataCollectionDefaultEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_APP_DATA_COLLECTION_ENABLED\")\")\n  fi\n\n  # config.analytics_auto_collection_enabled\n  _ANALYTICS_AUTO_COLLECTION=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_auto_collection_enabled\")\n  if [[ $_ANALYTICS_AUTO_COLLECTION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FIREBASE_ANALYTICS_COLLECTION_ENABLED\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_AUTO_COLLECTION\")\")\n  fi\n\n  # config.analytics_collection_deactivated\n  _ANALYTICS_DEACTIVATED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_collection_deactivated\")\n  if [[ $_ANALYTICS_DEACTIVATED ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FIREBASE_ANALYTICS_COLLECTION_DEACTIVATED\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_DEACTIVATED\")\")\n  fi\n\n  # config.analytics_idfv_collection_enabled\n  _ANALYTICS_IDFV_COLLECTION=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_idfv_collection_enabled\")\n  if [[ $_ANALYTICS_IDFV_COLLECTION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_IDFV_COLLECTION_ENABLED\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_IDFV_COLLECTION\")\")\n  fi\n\n  # config.analytics_default_allow_ad_personalization_signals\n  _ANALYTICS_PERSONALIZATION=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_default_allow_ad_personalization_signals\")\n  if [[ $_ANALYTICS_PERSONALIZATION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_PERSONALIZATION\")\")\n  fi\n\n  # config.analytics_registration_with_ad_network_enabled\n  _ANALYTICS_REGISTRATION_WITH_AD_NETWORK=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"google_analytics_registration_with_ad_network_enabled\")\n  if [[ $_ANALYTICS_REGISTRATION_WITH_AD_NETWORK ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_REGISTRATION_WITH_AD_NETWORK_ENABLED\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_REGISTRATION_WITH_AD_NETWORK\")\")\n  fi\n\n  # config.google_analytics_automatic_screen_reporting_enabled\n  _ANALYTICS_AUTO_SCREEN_REPORTING=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"google_analytics_automatic_screen_reporting_enabled\")\n  if [[ $_ANALYTICS_AUTO_SCREEN_REPORTING ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseAutomaticScreenReportingEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_AUTO_SCREEN_REPORTING\")\")\n  fi\n\n  # config.perf_auto_collection_enabled\n  _PERF_AUTO_COLLECTION=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"perf_auto_collection_enabled\")\n  if [[ $_PERF_AUTO_COLLECTION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"firebase_performance_collection_enabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_PERF_AUTO_COLLECTION\")\")\n  fi\n\n  # config.perf_collection_deactivated\n  _PERF_DEACTIVATED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"perf_collection_deactivated\")\n  if [[ $_PERF_DEACTIVATED ]]; then\n    _PLIST_ENTRY_KEYS+=(\"firebase_performance_collection_deactivated\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_PERF_DEACTIVATED\")\")\n  fi\n\n  # config.messaging_auto_init_enabled\n  _MESSAGING_AUTO_INIT=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"messaging_auto_init_enabled\")\n  if [[ $_MESSAGING_AUTO_INIT ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseMessagingAutoInitEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_MESSAGING_AUTO_INIT\")\")\n  fi\n\n  # config.in_app_messaging_auto_colllection_enabled\n  _FIAM_AUTO_INIT=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"in_app_messaging_auto_collection_enabled\")\n  if [[ $_FIAM_AUTO_INIT ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseInAppMessagingAutomaticDataCollectionEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_FIAM_AUTO_INIT\")\")\n  fi\n\n  # config.app_check_token_auto_refresh\n  _APP_CHECK_TOKEN_AUTO_REFRESH=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"app_check_token_auto_refresh\")\n  if [[ $_APP_CHECK_TOKEN_AUTO_REFRESH ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseAppCheckTokenAutoRefreshEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_APP_CHECK_TOKEN_AUTO_REFRESH\")\")\n  fi\n\n  # config.crashlytics_disable_auto_disabler - undocumented for now - mainly for debugging, document if becomes useful\n  _CRASHLYTICS_AUTO_DISABLE_ENABLED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"crashlytics_disable_auto_disabler\")\n  if [[ $_CRASHLYTICS_AUTO_DISABLE_ENABLED == \"true\" ]]; then\n    echo \"Disabled Crashlytics auto disabler.\" # do nothing\n  else\n    _PLIST_ENTRY_KEYS+=(\"FirebaseCrashlyticsCollectionEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"NO\")\n  fi\nelse\n  _PLIST_ENTRY_KEYS+=(\"firebase_json_raw\")\n  _PLIST_ENTRY_TYPES+=(\"string\")\n  _PLIST_ENTRY_VALUES+=(\"$_JSON_OUTPUT_BASE64\")\n  echo \"warning:   A firebase.json file was not found, whilst this file is optional it is recommended to include it to configure firebase services in React Native Firebase.\"\nfi;\n\necho \"info: 2) Injecting Info.plist entries: \"\n\n# Log out the keys we're adding\nfor i in \"${!_PLIST_ENTRY_KEYS[@]}\"; do\n  echo \"    ->  $i) ${_PLIST_ENTRY_KEYS[$i]}\" \"${_PLIST_ENTRY_TYPES[$i]}\" \"${_PLIST_ENTRY_VALUES[$i]}\"\ndone\n\nfor plist in \"${_TARGET_PLIST}\" \"${_DSYM_PLIST}\" ; do\n  if [[ -f \"${plist}\" ]]; then\n\n    # paths with spaces break the call to setPlistValue. temporarily modify\n    # the shell internal field separator variable (IFS), which normally\n    # includes spaces, to consist only of line breaks\n    oldifs=$IFS\n    IFS=\"\n\"\n\n    for i in \"${!_PLIST_ENTRY_KEYS[@]}\"; do\n      setPlistValue \"${_PLIST_ENTRY_KEYS[$i]}\" \"${_PLIST_ENTRY_TYPES[$i]}\" \"${_PLIST_ENTRY_VALUES[$i]}\" \"${plist}\"\n    done\n\n    # restore the original internal field separator value\n    IFS=$oldifs\n  else\n    echo \"warning:   A Info.plist build output file was not found (${plist})\"\n  fi\ndone\n\necho \"info: <- RNFB build script finished\"\n";
-		};
-		A55EABD7B0C7F3A422A6CC61 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-bible_app_project-bible_app_projectTests-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		C38B50BA6285516D6DCD4F65 /* [CP] Check Pods Manifest.lock */ = {
+		4C49A4B1CFF1201FB092C2BC /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -471,24 +415,24 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		C59DA0FBD6956966B86A3779 /* [CP] Embed Pods Frameworks */ = {
+		50612D08897CB049B3722520 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-bible_app_project-bible_app_projectTests/Pods-bible_app_project-bible_app_projectTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-bible_app_project/Pods-bible_app_project-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-bible_app_project-bible_app_projectTests/Pods-bible_app_project-bible_app_projectTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-bible_app_project/Pods-bible_app_project-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-bible_app_project-bible_app_projectTests/Pods-bible_app_project-bible_app_projectTests-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-bible_app_project/Pods-bible_app_project-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		E235C05ADACE081382539298 /* [CP] Copy Pods Resources */ = {
+		7B19CB67E3F53186666354D1 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -505,7 +449,59 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-bible_app_project/Pods-bible_app_project-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		F6A41C54EA430FDDC6A6ED99 /* [CP] Copy Pods Resources */ = {
+		A54B684321378AE8538050FD /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-bible_app_project-bible_app_projectTests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		A6F0127A76D58BBC98DCBA13 /* [CP-User] [RNFB] Core Configuration */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "[CP-User] [RNFB] Core Configuration";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "#!/usr/bin/env bash\n#\n# Copyright (c) 2016-present Invertase Limited & Contributors\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this library except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#   http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\nset -e\n\n_MAX_LOOKUPS=2;\n_SEARCH_RESULT=''\n_RN_ROOT_EXISTS=''\n_CURRENT_LOOKUPS=1\n_JSON_ROOT=\"'react-native'\"\n_JSON_FILE_NAME='firebase.json'\n_JSON_OUTPUT_BASE64='e30=' # { }\n_CURRENT_SEARCH_DIR=${PROJECT_DIR}\n_PLIST_BUDDY=/usr/libexec/PlistBuddy\n_TARGET_PLIST=\"${BUILT_PRODUCTS_DIR}/${INFOPLIST_PATH}\"\n_DSYM_PLIST=\"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist\"\n\n# plist arrays\n_PLIST_ENTRY_KEYS=()\n_PLIST_ENTRY_TYPES=()\n_PLIST_ENTRY_VALUES=()\n\nfunction setPlistValue {\n  echo \"info:      setting plist entry '$1' of type '$2' in file '$4'\"\n  ${_PLIST_BUDDY} -c \"Add :$1 $2 '$3'\" $4 || echo \"info:      '$1' already exists\"\n}\n\nfunction getFirebaseJsonKeyValue () {\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    ruby -Ku -e \"require 'rubygems';require 'json'; output=JSON.parse('$1'); puts output[$_JSON_ROOT]['$2']\"\n  else\n    echo \"\"\n  fi;\n}\n\nfunction jsonBoolToYesNo () {\n  if [[ $1 == \"false\" ]]; then\n    echo \"NO\"\n  elif [[ $1 == \"true\" ]]; then\n    echo \"YES\"\n  else echo \"NO\"\n  fi\n}\n\necho \"info: -> RNFB build script started\"\necho \"info: 1) Locating ${_JSON_FILE_NAME} file:\"\n\nif [[ -z ${_CURRENT_SEARCH_DIR} ]]; then\n  _CURRENT_SEARCH_DIR=$(pwd)\nfi;\n\nwhile true; do\n  _CURRENT_SEARCH_DIR=$(dirname \"$_CURRENT_SEARCH_DIR\")\n  if [[ \"$_CURRENT_SEARCH_DIR\" == \"/\" ]] || [[ ${_CURRENT_LOOKUPS} -gt ${_MAX_LOOKUPS} ]]; then break; fi;\n  echo \"info:      ($_CURRENT_LOOKUPS of $_MAX_LOOKUPS) Searching in '$_CURRENT_SEARCH_DIR' for a ${_JSON_FILE_NAME} file.\"\n  _SEARCH_RESULT=$(find \"$_CURRENT_SEARCH_DIR\" -maxdepth 2 -name ${_JSON_FILE_NAME} -print | /usr/bin/head -n 1)\n  if [[ ${_SEARCH_RESULT} ]]; then\n    echo \"info:      ${_JSON_FILE_NAME} found at $_SEARCH_RESULT\"\n    break;\n  fi;\n  _CURRENT_LOOKUPS=$((_CURRENT_LOOKUPS+1))\ndone\n\nif [[ ${_SEARCH_RESULT} ]]; then\n  _JSON_OUTPUT_RAW=$(cat \"${_SEARCH_RESULT}\")\n  _RN_ROOT_EXISTS=$(ruby -Ku -e \"require 'rubygems';require 'json'; output=JSON.parse('$_JSON_OUTPUT_RAW'); puts output[$_JSON_ROOT]\" || echo '')\n\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    if ! python3 --version >/dev/null 2>&1; then echo \"python3 not found, firebase.json file processing error.\" && exit 1; fi\n    _JSON_OUTPUT_BASE64=$(python3 -c 'import json,sys,base64;print(base64.b64encode(bytes(json.dumps(json.loads(open('\"'${_SEARCH_RESULT}'\"', '\"'rb'\"').read())['${_JSON_ROOT}']), '\"'utf-8'\"')).decode())' || echo \"e30=\")\n  fi\n\n  _PLIST_ENTRY_KEYS+=(\"firebase_json_raw\")\n  _PLIST_ENTRY_TYPES+=(\"string\")\n  _PLIST_ENTRY_VALUES+=(\"$_JSON_OUTPUT_BASE64\")\n\n  # config.app_data_collection_default_enabled\n  _APP_DATA_COLLECTION_ENABLED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"app_data_collection_default_enabled\")\n  if [[ $_APP_DATA_COLLECTION_ENABLED ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseDataCollectionDefaultEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_APP_DATA_COLLECTION_ENABLED\")\")\n  fi\n\n  # config.analytics_auto_collection_enabled\n  _ANALYTICS_AUTO_COLLECTION=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_auto_collection_enabled\")\n  if [[ $_ANALYTICS_AUTO_COLLECTION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FIREBASE_ANALYTICS_COLLECTION_ENABLED\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_AUTO_COLLECTION\")\")\n  fi\n\n  # config.analytics_collection_deactivated\n  _ANALYTICS_DEACTIVATED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_collection_deactivated\")\n  if [[ $_ANALYTICS_DEACTIVATED ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FIREBASE_ANALYTICS_COLLECTION_DEACTIVATED\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_DEACTIVATED\")\")\n  fi\n\n  # config.analytics_idfv_collection_enabled\n  _ANALYTICS_IDFV_COLLECTION=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_idfv_collection_enabled\")\n  if [[ $_ANALYTICS_IDFV_COLLECTION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_IDFV_COLLECTION_ENABLED\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_IDFV_COLLECTION\")\")\n  fi\n\n  # config.analytics_default_allow_ad_personalization_signals\n  _ANALYTICS_PERSONALIZATION=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_default_allow_ad_personalization_signals\")\n  if [[ $_ANALYTICS_PERSONALIZATION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_PERSONALIZATION\")\")\n  fi\n\n  # config.analytics_registration_with_ad_network_enabled\n  _ANALYTICS_REGISTRATION_WITH_AD_NETWORK=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"google_analytics_registration_with_ad_network_enabled\")\n  if [[ $_ANALYTICS_REGISTRATION_WITH_AD_NETWORK ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_REGISTRATION_WITH_AD_NETWORK_ENABLED\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_REGISTRATION_WITH_AD_NETWORK\")\")\n  fi\n\n  # config.google_analytics_automatic_screen_reporting_enabled\n  _ANALYTICS_AUTO_SCREEN_REPORTING=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"google_analytics_automatic_screen_reporting_enabled\")\n  if [[ $_ANALYTICS_AUTO_SCREEN_REPORTING ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseAutomaticScreenReportingEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_AUTO_SCREEN_REPORTING\")\")\n  fi\n\n  # config.perf_auto_collection_enabled\n  _PERF_AUTO_COLLECTION=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"perf_auto_collection_enabled\")\n  if [[ $_PERF_AUTO_COLLECTION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"firebase_performance_collection_enabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_PERF_AUTO_COLLECTION\")\")\n  fi\n\n  # config.perf_collection_deactivated\n  _PERF_DEACTIVATED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"perf_collection_deactivated\")\n  if [[ $_PERF_DEACTIVATED ]]; then\n    _PLIST_ENTRY_KEYS+=(\"firebase_performance_collection_deactivated\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_PERF_DEACTIVATED\")\")\n  fi\n\n  # config.messaging_auto_init_enabled\n  _MESSAGING_AUTO_INIT=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"messaging_auto_init_enabled\")\n  if [[ $_MESSAGING_AUTO_INIT ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseMessagingAutoInitEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_MESSAGING_AUTO_INIT\")\")\n  fi\n\n  # config.in_app_messaging_auto_colllection_enabled\n  _FIAM_AUTO_INIT=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"in_app_messaging_auto_collection_enabled\")\n  if [[ $_FIAM_AUTO_INIT ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseInAppMessagingAutomaticDataCollectionEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_FIAM_AUTO_INIT\")\")\n  fi\n\n  # config.app_check_token_auto_refresh\n  _APP_CHECK_TOKEN_AUTO_REFRESH=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"app_check_token_auto_refresh\")\n  if [[ $_APP_CHECK_TOKEN_AUTO_REFRESH ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseAppCheckTokenAutoRefreshEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_APP_CHECK_TOKEN_AUTO_REFRESH\")\")\n  fi\n\n  # config.crashlytics_disable_auto_disabler - undocumented for now - mainly for debugging, document if becomes useful\n  _CRASHLYTICS_AUTO_DISABLE_ENABLED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"crashlytics_disable_auto_disabler\")\n  if [[ $_CRASHLYTICS_AUTO_DISABLE_ENABLED == \"true\" ]]; then\n    echo \"Disabled Crashlytics auto disabler.\" # do nothing\n  else\n    _PLIST_ENTRY_KEYS+=(\"FirebaseCrashlyticsCollectionEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"NO\")\n  fi\nelse\n  _PLIST_ENTRY_KEYS+=(\"firebase_json_raw\")\n  _PLIST_ENTRY_TYPES+=(\"string\")\n  _PLIST_ENTRY_VALUES+=(\"$_JSON_OUTPUT_BASE64\")\n  echo \"warning:   A firebase.json file was not found, whilst this file is optional it is recommended to include it to configure firebase services in React Native Firebase.\"\nfi;\n\necho \"info: 2) Injecting Info.plist entries: \"\n\n# Log out the keys we're adding\nfor i in \"${!_PLIST_ENTRY_KEYS[@]}\"; do\n  echo \"    ->  $i) ${_PLIST_ENTRY_KEYS[$i]}\" \"${_PLIST_ENTRY_TYPES[$i]}\" \"${_PLIST_ENTRY_VALUES[$i]}\"\ndone\n\nfor plist in \"${_TARGET_PLIST}\" \"${_DSYM_PLIST}\" ; do\n  if [[ -f \"${plist}\" ]]; then\n\n    # paths with spaces break the call to setPlistValue. temporarily modify\n    # the shell internal field separator variable (IFS), which normally\n    # includes spaces, to consist only of line breaks\n    oldifs=$IFS\n    IFS=\"\n\"\n\n    for i in \"${!_PLIST_ENTRY_KEYS[@]}\"; do\n      setPlistValue \"${_PLIST_ENTRY_KEYS[$i]}\" \"${_PLIST_ENTRY_TYPES[$i]}\" \"${_PLIST_ENTRY_VALUES[$i]}\" \"${plist}\"\n    done\n\n    # restore the original internal field separator value\n    IFS=$oldifs\n  else\n    echo \"warning:   A Info.plist build output file was not found (${plist})\"\n  fi\ndone\n\necho \"info: <- RNFB build script finished\"\n";
+		};
+		E6CCA7DB9945D0CC91CEAB93 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-bible_app_project-bible_app_projectTests/Pods-bible_app_project-bible_app_projectTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-bible_app_project-bible_app_projectTests/Pods-bible_app_project-bible_app_projectTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-bible_app_project-bible_app_projectTests/Pods-bible_app_project-bible_app_projectTests-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		EE85746F417F608E024D70B1 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -574,7 +570,7 @@
 /* Begin XCBuildConfiguration section */
 		00E356F61AD99517003FC87E /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5B7EB9410499542E8C5724F5 /* Pods-bible_app_project-bible_app_projectTests.debug.xcconfig */;
+			baseConfigurationReference = 8BDDBC1D82B3414733DB5921 /* Pods-bible_app_project-bible_app_projectTests.debug.xcconfig */;
 			buildSettings = {
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
@@ -600,7 +596,7 @@
 		};
 		00E356F71AD99517003FC87E /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 89C6BE57DB24E9ADA2F236DE /* Pods-bible_app_project-bible_app_projectTests.release.xcconfig */;
+			baseConfigurationReference = 882B83FE44AD06DF63562020 /* Pods-bible_app_project-bible_app_projectTests.release.xcconfig */;
 			buildSettings = {
 				COPY_PHASE_STRIP = NO;
 				INFOPLIST_FILE = bible_app_projectTests/Info.plist;
@@ -623,7 +619,7 @@
 		};
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 3B4392A12AC88292D35C810B /* Pods-bible_app_project.debug.xcconfig */;
+			baseConfigurationReference = B343A3051E19524A3A47EF3B /* Pods-bible_app_project.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -654,7 +650,7 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5709B34CF0A7D63546082F79 /* Pods-bible_app_project.release.xcconfig */;
+			baseConfigurationReference = 2B6C59D05878EC56C5AACF75 /* Pods-bible_app_project.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -722,6 +718,7 @@
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
 					"$(inherited)",
+					_LIBCPP_ENABLE_CXX17_REMOVED_UNARY_BINARY_FUNCTION,
 				);
 				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -748,6 +745,7 @@
 					"-DFOLLY_MOBILE=1",
 					"-DFOLLY_USE_LIBCPP=1",
 				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 			};
@@ -789,6 +787,10 @@
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = i386;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					_LIBCPP_ENABLE_CXX17_REMOVED_UNARY_BINARY_FUNCTION,
+				);
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
@@ -812,6 +814,7 @@
 					"-DFOLLY_MOBILE=1",
 					"-DFOLLY_USE_LIBCPP=1",
 				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				VALIDATE_PRODUCT = YES;
