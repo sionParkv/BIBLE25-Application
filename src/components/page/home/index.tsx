@@ -1,3 +1,5 @@
+import ReactNativeIdfaAaid from '@sparkfabrik/react-native-idfa-aaid';
+import axios from 'axios';
 import { useDisclose } from 'native-base';
 import React, { useEffect, useState } from 'react';
 import { BackHandler, Linking, Platform } from 'react-native';
@@ -35,6 +37,21 @@ export default function HomeScreen() {
   const { navigation, route } = useNativeNavigation();
 
   const { isOpen, onOpen, onClose } = useDisclose();
+
+  useEffect(() => {
+    (async () => {
+      const adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+      const response = await axios.get(
+        `https://bible25backend.givemeprice.co.kr/login/finduser`,
+        {
+          params: { adid: adid.id }
+        }
+      );
+      if (!response.data) {
+        navigation.navigate('KakaoScreen', {});
+      }
+    })();
+  }, []);
 
   const exitApp = () => {
     BackHandler.exitApp();
@@ -97,7 +114,6 @@ export default function HomeScreen() {
       {!isNetWork && <Navigation />}
       {WebView}
       <FirstModal data={firstData} isOpen={isOpen} onClose={onClose} />
-
       <FooterLayout />
     </>
   );

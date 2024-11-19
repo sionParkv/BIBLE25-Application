@@ -42,6 +42,7 @@
 		CBD5BCD651064835904C530F /* LINESeedKR-Rg.otf in Resources */ = {isa = PBXBuildFile; fileRef = F9DFD536B8B4478BA660B189 /* LINESeedKR-Rg.otf */; };
 		CF38DD4EE7604496AE39199B /* KyoboHandwriting2021sjy.otf in Resources */ = {isa = PBXBuildFile; fileRef = DECB6FEB49E84923BD9F8BAF /* KyoboHandwriting2021sjy.otf */; };
 		D80B0E6456BC4B42AE1FED29 /* NanumSquareNeoOTF-Rg.otf in Resources */ = {isa = PBXBuildFile; fileRef = E96870375F524951AAAF93FF /* NanumSquareNeoOTF-Rg.otf */; };
+		DB2929DE2CE4486E002B3183 /* SwiftBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB2929DD2CE4486E002B3183 /* SwiftBridge.swift */; };
 		ED5FC7EFF30F42C6B5859186 /* NanumBarunGothicBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 472091ECCCD14A6DA0E395F1 /* NanumBarunGothicBold.otf */; };
 		F3B243ADE814453285136D89 /* KyoboHandwriting2022khn.otf in Resources */ = {isa = PBXBuildFile; fileRef = 1E895692B3B449D5975D32C6 /* KyoboHandwriting2022khn.otf */; };
 /* End PBXBuildFile section */
@@ -60,7 +61,7 @@
 		00E356EE1AD99517003FC87E /* bible_app_projectTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = bible_app_projectTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* bible_app_projectTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = bible_app_projectTests.m; sourceTree = "<group>"; };
-		00EC61E230474FA293FF032C /* KNPSKkomi.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = KNPSKkomi.otf; path = ../src/assets/fonts/KNPSKkomi.otf; sourceTree = "<group>"; };
+		00EC61E230474FA293FF032C /* KNPSKkomi.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = KNPSKkomi.otf; path = ../src/assets/fonts/KNPSKkomi.otf; sourceTree = "<group>"; };
 		11622F23119A4616A238CC5F /* S-CoreDream-6Bold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "S-CoreDream-6Bold.otf"; path = "../src/assets/fonts/S-CoreDream-6Bold.otf"; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* bible_app_project.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = bible_app_project.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = bible_app_project/AppDelegate.h; sourceTree = "<group>"; };
@@ -68,43 +69,45 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = bible_app_project/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = bible_app_project/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = bible_app_project/main.m; sourceTree = "<group>"; };
-		1E895692B3B449D5975D32C6 /* KyoboHandwriting2022khn.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = KyoboHandwriting2022khn.otf; path = ../src/assets/fonts/KyoboHandwriting2022khn.otf; sourceTree = "<group>"; };
-		386EFDBBCF6E466788211C6C /* 휴먼범석체.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "휴먼범석체.otf"; path = "../src/assets/fonts/휴먼범석체.otf"; sourceTree = "<group>"; };
+		1E895692B3B449D5975D32C6 /* KyoboHandwriting2022khn.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = KyoboHandwriting2022khn.otf; path = ../src/assets/fonts/KyoboHandwriting2022khn.otf; sourceTree = "<group>"; };
+		386EFDBBCF6E466788211C6C /* 휴먼범석체.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "휴먼범석체.otf"; path = "../src/assets/fonts/휴먼범석체.otf"; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-bible_app_project.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-bible_app_project.debug.xcconfig"; path = "Target Support Files/Pods-bible_app_project/Pods-bible_app_project.debug.xcconfig"; sourceTree = "<group>"; };
 		3D59F5EC3F54EC80FE4A40EC /* Pods_bible_app_project.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_bible_app_project.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		40A41D3D2A6FA28400D79205 /* launch_screen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = launch_screen.png; path = bible_app_project/launch_screen.png; sourceTree = "<group>"; };
-		466A5E8A885B42BE80A6AA99 /* NanumBarunpenR.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = NanumBarunpenR.otf; path = ../src/assets/fonts/NanumBarunpenR.otf; sourceTree = "<group>"; };
-		472091ECCCD14A6DA0E395F1 /* NanumBarunGothicBold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = NanumBarunGothicBold.otf; path = ../src/assets/fonts/NanumBarunGothicBold.otf; sourceTree = "<group>"; };
-		51D3C326FFDC4265830EC1CC /* IM_Hyemin.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = IM_Hyemin.otf; path = ../src/assets/fonts/IM_Hyemin.otf; sourceTree = "<group>"; };
+		466A5E8A885B42BE80A6AA99 /* NanumBarunpenR.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = NanumBarunpenR.otf; path = ../src/assets/fonts/NanumBarunpenR.otf; sourceTree = "<group>"; };
+		472091ECCCD14A6DA0E395F1 /* NanumBarunGothicBold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = NanumBarunGothicBold.otf; path = ../src/assets/fonts/NanumBarunGothicBold.otf; sourceTree = "<group>"; };
+		51D3C326FFDC4265830EC1CC /* IM_Hyemin.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = IM_Hyemin.otf; path = ../src/assets/fonts/IM_Hyemin.otf; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-bible_app_project.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-bible_app_project.release.xcconfig"; path = "Target Support Files/Pods-bible_app_project/Pods-bible_app_project.release.xcconfig"; sourceTree = "<group>"; };
 		5B7EB9410499542E8C5724F5 /* Pods-bible_app_project-bible_app_projectTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-bible_app_project-bible_app_projectTests.debug.xcconfig"; path = "Target Support Files/Pods-bible_app_project-bible_app_projectTests/Pods-bible_app_project-bible_app_projectTests.debug.xcconfig"; sourceTree = "<group>"; };
-		5D8FD9B755144F1990DAE416 /* TAEBAEK milkyway.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "TAEBAEK milkyway.otf"; path = "../src/assets/fonts/TAEBAEK milkyway.otf"; sourceTree = "<group>"; };
-		76D7D8B2AA4240C1BD814F67 /* NotoSansKR-Regular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "NotoSansKR-Regular.otf"; path = "../src/assets/fonts/NotoSansKR-Regular.otf"; sourceTree = "<group>"; };
+		5D8FD9B755144F1990DAE416 /* TAEBAEK milkyway.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "TAEBAEK milkyway.otf"; path = "../src/assets/fonts/TAEBAEK milkyway.otf"; sourceTree = "<group>"; };
+		76D7D8B2AA4240C1BD814F67 /* NotoSansKR-Regular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "NotoSansKR-Regular.otf"; path = "../src/assets/fonts/NotoSansKR-Regular.otf"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = bible_app_project/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		8866B91851894199890A8CF7 /* NanumGothic.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = NanumGothic.otf; path = ../src/assets/fonts/NanumGothic.otf; sourceTree = "<group>"; };
-		887FAD69B76943BF89968FA1 /* PyeongChang-Regular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "PyeongChang-Regular.otf"; path = "../src/assets/fonts/PyeongChang-Regular.otf"; sourceTree = "<group>"; };
+		8866B91851894199890A8CF7 /* NanumGothic.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = NanumGothic.otf; path = ../src/assets/fonts/NanumGothic.otf; sourceTree = "<group>"; };
+		887FAD69B76943BF89968FA1 /* PyeongChang-Regular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "PyeongChang-Regular.otf"; path = "../src/assets/fonts/PyeongChang-Regular.otf"; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-bible_app_project-bible_app_projectTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-bible_app_project-bible_app_projectTests.release.xcconfig"; path = "Target Support Files/Pods-bible_app_project-bible_app_projectTests/Pods-bible_app_project-bible_app_projectTests.release.xcconfig"; sourceTree = "<group>"; };
-		8DEFAE93DD0F44F0966CAD6B /* NanumBarunGothic.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = NanumBarunGothic.otf; path = ../src/assets/fonts/NanumBarunGothic.otf; sourceTree = "<group>"; };
-		9620F4DC83DE4F3D944C2E0B /* KCC-Chassam.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "KCC-Chassam.otf"; path = "../src/assets/fonts/KCC-Chassam.otf"; sourceTree = "<group>"; };
+		8DEFAE93DD0F44F0966CAD6B /* NanumBarunGothic.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = NanumBarunGothic.otf; path = ../src/assets/fonts/NanumBarunGothic.otf; sourceTree = "<group>"; };
+		9620F4DC83DE4F3D944C2E0B /* KCC-Chassam.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "KCC-Chassam.otf"; path = "../src/assets/fonts/KCC-Chassam.otf"; sourceTree = "<group>"; };
 		9FA06BECDFFF0C564BAD99D5 /* Pods_bible_app_project_bible_app_projectTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_bible_app_project_bible_app_projectTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		A199392A2AE752FD001691C9 /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; name = www; path = bible_app_project/www; sourceTree = "<group>"; };
 		A199392C2AE75394001691C9 /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; name = www; path = bible_app_project/www; sourceTree = "<group>"; };
-		A3C92A73515A4F3CB2C30A2D /* NanumPen.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = NanumPen.otf; path = ../src/assets/fonts/NanumPen.otf; sourceTree = "<group>"; };
-		B062B9D8A75447F3B7F6DA6F /* KOTRA HOPE.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "KOTRA HOPE.otf"; path = "../src/assets/fonts/KOTRA HOPE.otf"; sourceTree = "<group>"; };
-		B3467DCD29724318B9C8584F /* KyoboHandwriting2020pdy.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = KyoboHandwriting2020pdy.otf; path = ../src/assets/fonts/KyoboHandwriting2020pdy.otf; sourceTree = "<group>"; };
-		C170C5A3D3DE41A38F3DBB1E /* NotoSansCJKkr-Bold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "NotoSansCJKkr-Bold.otf"; path = "../src/assets/fonts/NotoSansCJKkr-Bold.otf"; sourceTree = "<group>"; };
+		A3C92A73515A4F3CB2C30A2D /* NanumPen.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = NanumPen.otf; path = ../src/assets/fonts/NanumPen.otf; sourceTree = "<group>"; };
+		B062B9D8A75447F3B7F6DA6F /* KOTRA HOPE.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "KOTRA HOPE.otf"; path = "../src/assets/fonts/KOTRA HOPE.otf"; sourceTree = "<group>"; };
+		B3467DCD29724318B9C8584F /* KyoboHandwriting2020pdy.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = KyoboHandwriting2020pdy.otf; path = ../src/assets/fonts/KyoboHandwriting2020pdy.otf; sourceTree = "<group>"; };
+		C170C5A3D3DE41A38F3DBB1E /* NotoSansCJKkr-Bold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "NotoSansCJKkr-Bold.otf"; path = "../src/assets/fonts/NotoSansCJKkr-Bold.otf"; sourceTree = "<group>"; };
 		C31CDE3F2A1B24330042EBA3 /* fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; path = fonts; sourceTree = "<group>"; };
 		C320263E2A2B14DE00B5FF31 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		C3D478BB2A2B1CB8008354EB /* bible_app_project.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = bible_app_project.entitlements; path = bible_app_project/bible_app_project.entitlements; sourceTree = "<group>"; };
-		CEA1477B01764F6D970DA607 /* The Jamsil OTF 3 Regular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "The Jamsil OTF 3 Regular.otf"; path = "../src/assets/fonts/The Jamsil OTF 3 Regular.otf"; sourceTree = "<group>"; };
-		D5413087071949CE9D1CD8B1 /* NanumMyeongjo.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = NanumMyeongjo.otf; path = ../src/assets/fonts/NanumMyeongjo.otf; sourceTree = "<group>"; };
-		DECB6FEB49E84923BD9F8BAF /* KyoboHandwriting2021sjy.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = KyoboHandwriting2021sjy.otf; path = ../src/assets/fonts/KyoboHandwriting2021sjy.otf; sourceTree = "<group>"; };
-		DFBDC242C43A4E209EEF116A /* ChosunCentennial_otf.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = ChosunCentennial_otf.otf; path = ../src/assets/fonts/ChosunCentennial_otf.otf; sourceTree = "<group>"; };
-		E96870375F524951AAAF93FF /* NanumSquareNeoOTF-Rg.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "NanumSquareNeoOTF-Rg.otf"; path = "../src/assets/fonts/NanumSquareNeoOTF-Rg.otf"; sourceTree = "<group>"; };
+		CEA1477B01764F6D970DA607 /* The Jamsil OTF 3 Regular.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "The Jamsil OTF 3 Regular.otf"; path = "../src/assets/fonts/The Jamsil OTF 3 Regular.otf"; sourceTree = "<group>"; };
+		D5413087071949CE9D1CD8B1 /* NanumMyeongjo.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = NanumMyeongjo.otf; path = ../src/assets/fonts/NanumMyeongjo.otf; sourceTree = "<group>"; };
+		DB2929DC2CE4486D002B3183 /* bible_app_project-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "bible_app_project-Bridging-Header.h"; sourceTree = "<group>"; };
+		DB2929DD2CE4486E002B3183 /* SwiftBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftBridge.swift; sourceTree = "<group>"; };
+		DECB6FEB49E84923BD9F8BAF /* KyoboHandwriting2021sjy.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = KyoboHandwriting2021sjy.otf; path = ../src/assets/fonts/KyoboHandwriting2021sjy.otf; sourceTree = "<group>"; };
+		DFBDC242C43A4E209EEF116A /* ChosunCentennial_otf.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = ChosunCentennial_otf.otf; path = ../src/assets/fonts/ChosunCentennial_otf.otf; sourceTree = "<group>"; };
+		E96870375F524951AAAF93FF /* NanumSquareNeoOTF-Rg.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "NanumSquareNeoOTF-Rg.otf"; path = "../src/assets/fonts/NanumSquareNeoOTF-Rg.otf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		F9DFD536B8B4478BA660B189 /* LINESeedKR-Rg.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "LINESeedKR-Rg.otf"; path = "../src/assets/fonts/LINESeedKR-Rg.otf"; sourceTree = "<group>"; };
-		FA907C9553F74F1EB765D880 /* SCDream3.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = SCDream3.otf; path = ../src/assets/fonts/SCDream3.otf; sourceTree = "<group>"; };
-		FD9F59995E3147C5A599C24B /* KCCDodamdodam_OTF(MAC용).otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "KCCDodamdodam_OTF(MAC용).otf"; path = "../src/assets/fonts/KCCDodamdodam_OTF(MAC용).otf"; sourceTree = "<group>"; };
+		F9DFD536B8B4478BA660B189 /* LINESeedKR-Rg.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "LINESeedKR-Rg.otf"; path = "../src/assets/fonts/LINESeedKR-Rg.otf"; sourceTree = "<group>"; };
+		FA907C9553F74F1EB765D880 /* SCDream3.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = SCDream3.otf; path = ../src/assets/fonts/SCDream3.otf; sourceTree = "<group>"; };
+		FD9F59995E3147C5A599C24B /* KCCDodamdodam_OTF(MAC용).otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "KCCDodamdodam_OTF(MAC용).otf"; path = "../src/assets/fonts/KCCDodamdodam_OTF(MAC용).otf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -151,10 +154,12 @@
 				C3D478BB2A2B1CB8008354EB /* bible_app_project.entitlements */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
+				DB2929DD2CE4486E002B3183 /* SwiftBridge.swift */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				13B07FB71A68108700A75B9A /* main.m */,
+				DB2929DC2CE4486D002B3183 /* bible_app_project-Bridging-Header.h */,
 			);
 			name = bible_app_project;
 			sourceTree = "<group>";
@@ -308,7 +313,7 @@
 						TestTargetID = 13B07F861A680F5B00A75B9A;
 					};
 					13B07F861A680F5B00A75B9A = {
-						LastSwiftMigration = 1120;
+						LastSwiftMigration = 1520;
 					};
 				};
 			};
@@ -558,6 +563,7 @@
 			files = (
 				13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
+				DB2929DE2CE4486E002B3183 /* SwiftBridge.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -576,6 +582,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 5B7EB9410499542E8C5724F5 /* Pods-bible_app_project-bible_app_projectTests.debug.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
 					"$(inherited)",
@@ -602,6 +609,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 89C6BE57DB24E9ADA2F236DE /* Pods-bible_app_project-bible_app_projectTests.release.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				COPY_PHASE_STRIP = NO;
 				INFOPLIST_FILE = bible_app_projectTests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.4;
@@ -646,6 +654,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.clskmedia.bible25app;
 				PRODUCT_NAME = bible_app_project;
+				SWIFT_OBJC_BRIDGING_HEADER = "bible_app_project-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -676,6 +685,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.clskmedia.bible25app;
 				PRODUCT_NAME = bible_app_project;
+				SWIFT_OBJC_BRIDGING_HEADER = "bible_app_project-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};

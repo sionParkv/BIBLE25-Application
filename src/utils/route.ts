@@ -27,6 +27,7 @@ import BookMarkDetailScreen from '../components/page/bookmarkdetail';
 import CopyRightScreen from '../components/page/copyright';
 import HomeFocusScreen from '../components/page/home/focus';
 import InquiryScreen from '../components/page/inquiry';
+import KakaoScreen from '../components/page/kakao';
 import LightPenDetailScreen from '../components/page/lightpendetail';
 import NewsScreen from '../components/page/news';
 import NoteScreen from '../components/page/note';
@@ -169,5 +170,9 @@ export const route = [
   {
     name: 'NewsScreen',
     component: NewsScreen
+  },
+  {
+    name: 'KakaoScreen',
+    component: KakaoScreen
   }
 ];

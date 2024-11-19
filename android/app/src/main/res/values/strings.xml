@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">바이블25</string>
     <string moduleConfig="true" name="CodePushDeploymentKey">kxEwNxxIAkSTCC18S2pOhEqKtb_EvzhpjULTR</string>
+    <string name="kakao_app_key">08723c1dbafd222d2245c279262c3ae6</string>
 </resources>
