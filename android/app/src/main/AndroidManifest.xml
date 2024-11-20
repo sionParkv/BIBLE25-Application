@@ -33,7 +33,7 @@
         <category android:name="android.intent.category.BROWSABLE" />
         <!-- Redirect URI: "kakao{NATIVE_APP_KEY}://oauth“ -->
         <data android:host="oauth"
-            android:scheme="kakao08723c1dbafd222d2245c279262c3ae6" />
+            android:scheme="kakao28a89768be0fbdb0e663bcfcab8b3ae8" />
       </intent-filter>
     </activity>
     </application>

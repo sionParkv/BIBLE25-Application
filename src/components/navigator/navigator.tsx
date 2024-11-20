@@ -4,13 +4,29 @@ import {
 } from '@react-navigation/stack';
 
 import { createDrawerNavigator } from '@react-navigation/drawer';
-import React from 'react';
+import ReactNativeIdfaAaid from '@sparkfabrik/react-native-idfa-aaid';
+import axios from 'axios';
+import React, { useEffect, useState } from 'react';
 import { route } from '../../utils';
 import DrawerLayout from '../layout/drawer/drawer';
 import HeaderBackButton from '../section/headerBackButton';
 
 const DrawerNavigator = () => {
   const Drawer = createDrawerNavigator();
+  const [isAdid, setIsAdid] = useState<boolean>(false);
+  useEffect(() => {
+    (async () => {
+      const adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+      const response = await axios.get(
+        `https://bible25backend.givemeprice.co.kr/login/finduser`,
+        {
+          params: { adid: adid.id }
+        }
+      );
+      response.data ? setIsAdid(true) : setIsAdid(false);
+    })();
+    return () => {};
+  }, []);
   return (
     <Drawer.Navigator
       initialRouteName="HomeScreen"
@@ -24,11 +40,19 @@ const DrawerNavigator = () => {
         swipeEnabled: false
       }}
     >
-      <Drawer.Screen
-        key={route[0].name}
-        name={route[0].name}
-        component={route[0].component}
-      />
+      {isAdid ? (
+        <Drawer.Screen
+          key={route[0].name}
+          name={route[0].name}
+          component={route[0].component}
+        />
+      ) : (
+        <Drawer.Screen
+          key={route[34].name}
+          name={route[34].name}
+          component={route[34].component}
+        />
+      )}
       <Drawer.Screen
         key={route[9].name}
         name={route[9].name}
@@ -53,6 +77,11 @@ export const AppNavigator = () => {
         key={'DrawerScreens'}
         name={'DrawerScreens'}
         component={DrawerNavigator}
+      />
+      <Stack.Screen
+        key={route[0].name}
+        name={route[0].name}
+        component={route[0].component}
       />
       <Stack.Screen
         key={route[1].name}
