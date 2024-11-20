@@ -1,6 +1,7 @@
 import {
   getProfile as getKakaoProfile,
-  login
+  login,
+  unlink
 } from '@react-native-seoul/kakao-login';
 import ReactNativeIdfaAaid from '@sparkfabrik/react-native-idfa-aaid';
 import axios from 'axios';
@@ -16,13 +17,26 @@ export default function KakaoScreen() {
   const { isOpen, onOpen, onClose } = useDisclose();
   const { navigation, route } = useNativeNavigation();
 
+  const unlinkKakao = async (): Promise<void> => {
+    try {
+      await unlink();
+      console.log('카카오 계정 연결 해제 성공');
+    } catch (error) {
+      console.error('카카오 계정 연결 해제 실패:', error);
+    }
+  };
+
   const signInWithKakao = async (): Promise<void> => {
     try {
       let adid: { id: string | null; isAdTrackingLimited: boolean } = {
         id: '',
         isAdTrackingLimited: false
       };
+
+      await unlinkKakao();
+
       await login();
+
       const profile = await getKakaoProfile();
       if (Platform.OS === 'android') {
         adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
@@ -43,9 +57,9 @@ export default function KakaoScreen() {
           account_email: profile.email,
           name: profile.name,
           adid: adid?.id,
-          phone_number: profile.phoneNumber,
-          age: profile.ageRange,
-          gender: profile.gender
+          phone_number: profile?.phoneNumber,
+          age: profile?.ageRange,
+          gender: profile?.gender
         }
       );
     } catch (err) {
@@ -89,6 +103,7 @@ export default function KakaoScreen() {
     </View>
   );
 }
+
 const styles = StyleSheet.create({
   container: {
     height: '100%',
