@@ -40,7 +40,10 @@ export default function KakaoScreen() {
           profile_nickname: profile.nickname,
           account_email: profile.email,
           name: profile.name,
-          adid: adid?.id
+          adid: adid?.id,
+          gender: profile?.gender,
+          phone_number: profile?.phoneNumber,
+          age: profile?.ageRange
         }
       );
       navigation.navigate('HomeScreen', {});
