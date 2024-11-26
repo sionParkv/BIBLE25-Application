@@ -88,6 +88,7 @@ export default function HomeScreen() {
     <>
       {route.name === 'HomeScreen' && Platform.OS === 'android' && (
         <ExitModal
+          data={lastData}
           isOpen={exit}
           onCancel={() => setExit(false)}
           onClose={exitApp}
