@@ -64,7 +64,6 @@ export default function ExitModal({ data, isOpen, onCancel, onClose }: Props) {
       {!isEmpty(data) && isOpen && (
         <Modal isOpen={isOpen} onClose={onCancel} zIndex={20}>
           <Modal.Content height={500} width={300}>
-            //! 외주광고
             <Carousel
               loop
               width={300}
@@ -84,7 +83,6 @@ export default function ExitModal({ data, isOpen, onCancel, onClose }: Props) {
                 />
               </TouchableOpacity>
             </Box>
-            //! 쿠팡 광고
             {/* <Box width={300} height={'60%'}>
               <Box width={300} height={'50%'}>
                 <WebView
