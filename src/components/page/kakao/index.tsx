@@ -8,6 +8,7 @@ import axios from 'axios';
 import { Text, useDisclose, View } from 'native-base';
 import { useEffect } from 'react';
 import { BackHandler, Platform, Pressable, StyleSheet } from 'react-native';
+import DeviceInfo from 'react-native-device-info';
 import RNExitApp from 'react-native-exit-app';
 import { ScrollView } from 'react-native-gesture-handler';
 import SplashScreen from 'react-native-splash-screen';
@@ -38,6 +39,9 @@ export default function KakaoScreen() {
       await login();
 
       const profile = await getKakaoProfile();
+      const model = DeviceInfo.getModel(); // 동기 호출
+      const carrier = await DeviceInfo.getCarrier(); // 비동기 호출
+
       if (Platform.OS === 'android') {
         adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
       } else if (Platform.OS === 'ios') {
@@ -59,7 +63,9 @@ export default function KakaoScreen() {
           adid: adid?.id,
           phone_number: profile?.phoneNumber,
           age: profile?.ageRange,
-          gender: profile?.gender
+          gender: profile?.gender,
+          model: model || '',
+          carrier: carrier || ''
         }
       );
     } catch (err) {

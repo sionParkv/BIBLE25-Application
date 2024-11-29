@@ -42,17 +42,14 @@ function App(): JSX.Element {
 
   const checkForUpdate = useCallback(async () => {
     try {
-      const currentVersion = DeviceInfo.getVersion(); // 현재 앱 버전
-      const latestVersion = '5.1.2'; // 서버에서 가져온 최신 버전 (예시)
+      const currentVersion = DeviceInfo.getVersion(); // 기기 앱 버전
+      const latestVersion = '5.1.1'; // 플레이 스토어 앱 버전
 
       if (currentVersion !== latestVersion) {
         Alert.alert(
           '업데이트 필요',
           '새로운 업데이트가 있습니다. 최신 버전으로 업데이트해주세요.',
-          [
-            { text: '나중에 하기', style: 'cancel' },
-            { text: '업데이트', onPress: redirectToPlayStore }
-          ]
+          [{ text: '업데이트', onPress: redirectToPlayStore }]
         );
       }
     } catch (error) {
