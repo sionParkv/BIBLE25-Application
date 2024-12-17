@@ -10,7 +10,7 @@
 		005060D5278743AB995D53C4 /* PyeongChang-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 887FAD69B76943BF89968FA1 /* PyeongChang-Regular.otf */; };
 		00E356F31AD99517003FC87E /* bible_app_projectTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* bible_app_projectTests.m */; };
 		03BF83AD5C56455DA42DF499 /* ChosunCentennial_otf.otf in Resources */ = {isa = PBXBuildFile; fileRef = DFBDC242C43A4E209EEF116A /* ChosunCentennial_otf.otf */; };
-		05E14D0B57D948FC91449B2B /* 휴먼범석체.otf in Resources */ = {isa = PBXBuildFile; fileRef = 386EFDBBCF6E466788211C6C /* 휴먼범석체.otf */; };
+		05E14D0B57D948FC91449B2B /* 휴먼범석체.otf in Resources */ = {isa = PBXBuildFile; fileRef = 386EFDBBCF6E466788211C6C /* 휴먼범석체.otf */; };
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
@@ -20,7 +20,7 @@
 		39013BA0DB8E44E08BDCA4D2 /* NanumBarunGothic.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8DEFAE93DD0F44F0966CAD6B /* NanumBarunGothic.otf */; };
 		40A41D3E2A6FA28400D79205 /* launch_screen.png in Resources */ = {isa = PBXBuildFile; fileRef = 40A41D3D2A6FA28400D79205 /* launch_screen.png */; };
 		4115CF9D190B477FBB37AF5F /* KOTRA HOPE.otf in Resources */ = {isa = PBXBuildFile; fileRef = B062B9D8A75447F3B7F6DA6F /* KOTRA HOPE.otf */; };
-		42C69EC388404C0C99F30D33 /* KCCDodamdodam_OTF(MAC용).otf in Resources */ = {isa = PBXBuildFile; fileRef = FD9F59995E3147C5A599C24B /* KCCDodamdodam_OTF(MAC용).otf */; };
+		42C69EC388404C0C99F30D33 /* KCCDodamdodam_OTF(MAC용).otf in Resources */ = {isa = PBXBuildFile; fileRef = FD9F59995E3147C5A599C24B /* KCCDodamdodam_OTF(MAC용).otf */; };
 		4F622ED276444B60A357B174 /* S-CoreDream-6Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 11622F23119A4616A238CC5F /* S-CoreDream-6Bold.otf */; };
 		53E69655F543495E91654403 /* KNPSKkomi.otf in Resources */ = {isa = PBXBuildFile; fileRef = 00EC61E230474FA293FF032C /* KNPSKkomi.otf */; };
 		620C22FAEBA1DEC804D708A0 /* Pods_bible_app_project_bible_app_projectTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AEEE2E24BFB5CFE906D51F84 /* Pods_bible_app_project_bible_app_projectTests.framework */; };
@@ -68,7 +68,7 @@
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = bible_app_project/main.m; sourceTree = "<group>"; };
 		1E895692B3B449D5975D32C6 /* KyoboHandwriting2022khn.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = KyoboHandwriting2022khn.otf; path = ../src/assets/fonts/KyoboHandwriting2022khn.otf; sourceTree = "<group>"; };
 		2B6C59D05878EC56C5AACF75 /* Pods-bible_app_project.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-bible_app_project.release.xcconfig"; path = "Target Support Files/Pods-bible_app_project/Pods-bible_app_project.release.xcconfig"; sourceTree = "<group>"; };
-		386EFDBBCF6E466788211C6C /* 휴먼범석체.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "휴먼범석체.otf"; path = "../src/assets/fonts/휴먼범석체.otf"; sourceTree = "<group>"; };
+		386EFDBBCF6E466788211C6C /* 휴먼범석체.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "휴먼범석체.otf"; path = "../src/assets/fonts/휴먼범석체.otf"; sourceTree = "<group>"; };
 		3AAE892A0DAEF524189FF3DB /* Pods_bible_app_project.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_bible_app_project.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		40A41D3D2A6FA28400D79205 /* launch_screen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = launch_screen.png; path = bible_app_project/launch_screen.png; sourceTree = "<group>"; };
 		466A5E8A885B42BE80A6AA99 /* NanumBarunpenR.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = NanumBarunpenR.otf; path = ../src/assets/fonts/NanumBarunpenR.otf; sourceTree = "<group>"; };
@@ -102,7 +102,7 @@
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		F9DFD536B8B4478BA660B189 /* LINESeedKR-Rg.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "LINESeedKR-Rg.otf"; path = "../src/assets/fonts/LINESeedKR-Rg.otf"; sourceTree = "<group>"; };
 		FA907C9553F74F1EB765D880 /* SCDream3.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = SCDream3.otf; path = ../src/assets/fonts/SCDream3.otf; sourceTree = "<group>"; };
-		FD9F59995E3147C5A599C24B /* KCCDodamdodam_OTF(MAC용).otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "KCCDodamdodam_OTF(MAC용).otf"; path = "../src/assets/fonts/KCCDodamdodam_OTF(MAC용).otf"; sourceTree = "<group>"; };
+		FD9F59995E3147C5A599C24B /* KCCDodamdodam_OTF(MAC용).otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "KCCDodamdodam_OTF(MAC용).otf"; path = "../src/assets/fonts/KCCDodamdodam_OTF(MAC용).otf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -210,7 +210,7 @@
 				DFBDC242C43A4E209EEF116A /* ChosunCentennial_otf.otf */,
 				51D3C326FFDC4265830EC1CC /* IM_Hyemin.otf */,
 				9620F4DC83DE4F3D944C2E0B /* KCC-Chassam.otf */,
-				FD9F59995E3147C5A599C24B /* KCCDodamdodam_OTF(MAC용).otf */,
+				FD9F59995E3147C5A599C24B /* KCCDodamdodam_OTF(MAC용).otf */,
 				00EC61E230474FA293FF032C /* KNPSKkomi.otf */,
 				B062B9D8A75447F3B7F6DA6F /* KOTRA HOPE.otf */,
 				B3467DCD29724318B9C8584F /* KyoboHandwriting2020pdy.otf */,
@@ -230,7 +230,7 @@
 				FA907C9553F74F1EB765D880 /* SCDream3.otf */,
 				5D8FD9B755144F1990DAE416 /* TAEBAEK milkyway.otf */,
 				CEA1477B01764F6D970DA607 /* The Jamsil OTF 3 Regular.otf */,
-				386EFDBBCF6E466788211C6C /* 휴먼범석체.otf */,
+				386EFDBBCF6E466788211C6C /* 휴먼범석체.otf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -350,7 +350,7 @@
 				03BF83AD5C56455DA42DF499 /* ChosunCentennial_otf.otf in Resources */,
 				17D35AECC4F743C8B6FF8049 /* IM_Hyemin.otf in Resources */,
 				2BB9F94FF7314E7FA7B36C73 /* KCC-Chassam.otf in Resources */,
-				42C69EC388404C0C99F30D33 /* KCCDodamdodam_OTF(MAC용).otf in Resources */,
+				42C69EC388404C0C99F30D33 /* KCCDodamdodam_OTF(MAC용).otf in Resources */,
 				53E69655F543495E91654403 /* KNPSKkomi.otf in Resources */,
 				4115CF9D190B477FBB37AF5F /* KOTRA HOPE.otf in Resources */,
 				AB2D955016004032A7434FDA /* KyoboHandwriting2020pdy.otf in Resources */,
@@ -370,7 +370,7 @@
 				9849212692204F80933D9EAE /* SCDream3.otf in Resources */,
 				99B9B4C4F9094F2A948DE131 /* TAEBAEK milkyway.otf in Resources */,
 				69EAE50DD284463AA3919048 /* The Jamsil OTF 3 Regular.otf in Resources */,
-				05E14D0B57D948FC91449B2B /* 휴먼범석체.otf in Resources */,
+				05E14D0B57D948FC91449B2B /* 휴먼범석체.otf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -745,7 +745,10 @@
 					"-DFOLLY_MOBILE=1",
 					"-DFOLLY_USE_LIBCPP=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 			};
@@ -814,7 +817,10 @@
 					"-DFOLLY_MOBILE=1",
 					"-DFOLLY_USE_LIBCPP=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				VALIDATE_PRODUCT = YES;

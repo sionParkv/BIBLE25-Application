@@ -97,7 +97,7 @@ android {
     namespace "com.clsk.media"
     defaultConfig {
         applicationId "com.clsk.media"
-        minSdk 21
+        minSdk 23
         targetSdk 34
         versionCode 133
         versionName "5.1.1"
