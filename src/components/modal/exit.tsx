@@ -25,20 +25,20 @@ export default function ExitModal({ data, isOpen, onCancel, onClose }: Props) {
 
   const handleMoreButtonClick = () => {
     //! 쿠팡
-    // const moreUrl = 'https://link.coupang.com/a/bBOdxK';
-    // Linking.openURL(moreUrl).catch((err) =>
-    //   console.error('URL을 열 수 없습니다.', err)
-    // );
+    const moreUrl = 'https://link.coupang.com/a/bBOdxK';
+    Linking.openURL(moreUrl).catch((err) =>
+      console.error('URL을 열 수 없습니다.', err)
+    );
     //! 외주 광고
-    baseAxios
-      .patch(
-        `https://bible25backend.givemeprice.co.kr/advertisement?id=${data[0].id}`
-      )
-      .then(() => {
-        Linking.openURL(data[0].link);
-        onClose();
-      })
-      .catch((err) => console.log(err));
+    // baseAxios
+    //   .patch(
+    //     `https://bible25backend.givemeprice.co.kr/advertisement?id=${data[0].id}`
+    //   )
+    //   .then(() => {
+    //     Linking.openURL(data[0].link);
+    //     onClose();
+    //   })
+    //   .catch((err) => console.log(err));
   };
 
   const renderItem = useCallback(
@@ -98,14 +98,15 @@ export default function ExitModal({ data, isOpen, onCancel, onClose }: Props) {
                   }}
                 />
               </Box>
-            </Box>
-            <Box width={300} height={'30%'}>
-              <WebView
-                source={{
-                  uri: 'https://ads-partners.coupang.com/widgets.html?id=779094&template=carousel&trackingCode=AF9183264&subId=&width=320&height=100&tsource='
-                }}
-              />
+              <Box width={300} height={'30%'}>
+                <WebView
+                  source={{
+                    uri: 'https://ads-partners.coupang.com/widgets.html?id=779094&template=carousel&trackingCode=AF9183264&subId=&width=320&height=100&tsource='
+                  }}
+                />
+              </Box>
             </Box> */}
+
             <Box bg={'#fff'} height={'50px'}>
               <Flex bg={'#fff'} flexDirection={'row'}>
                 <Button

@@ -1,15 +1,23 @@
+import { unlink } from '@react-native-seoul/kakao-login';
 import {
   DrawerContentComponentProps,
   DrawerContentScrollView
 } from '@react-navigation/drawer';
+import ReactNativeIdfaAaid from '@sparkfabrik/react-native-idfa-aaid';
+import axios from 'axios';
 import { Box, HStack, IconButton, StatusBar, Text } from 'native-base';
-import { Linking, Pressable, TouchableOpacity } from 'react-native';
-import { useBaseStyle, useNativeNavigation } from '../../../hooks';
-import { navigationData, upDownIcon } from '../../../utils/nav';
-
 import React, { useState } from 'react';
+import {
+  Linking,
+  NativeModules,
+  Platform,
+  Pressable,
+  TouchableOpacity
+} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { gFontTitle } from '../../../constant/global';
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
+import { navigationData, upDownIcon } from '../../../utils/nav';
 import Svg from '../../Svg';
 
 interface Props {
@@ -41,7 +49,7 @@ export default function DrawerLayout({ props }: Props) {
           icon={<Icon name="close" color={color.white} size={20} />}
           onPress={onClose}
         />
-        <TouchableOpacity onPress={() => onMenuPress('HomeScreen')}>
+        <TouchableOpacity onPress={() => onMenuPress('DrawerScreens')}>
           <Text
             fontSize="24"
             marginTop={'18px'}
@@ -79,8 +87,50 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
   };
 
   const onMenuPress = (route: string, name: string, sub?: string) => {
-    console.log(name, '::name');
-    if (name === '개선사항') {
+    if (name === '로그아웃') {
+      (async () => {
+        try {
+          let adid: { id: string | null; isAdTrackingLimited: boolean } = {
+            id: '',
+            isAdTrackingLimited: false
+          };
+          if (Platform.OS === 'android') {
+            adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+          } else if (Platform.OS === 'ios') {
+            const { IDFAModule } = NativeModules;
+            try {
+              const idfa = await IDFAModule.getIDFA();
+              adid.id = idfa;
+            } catch (error) {
+              adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+              if (!adid) {
+                adid =
+                  await ReactNativeIdfaAaid.getAdvertisingInfoAndCheckAuthorization(
+                    true
+                  );
+              }
+            }
+          }
+          adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+          await axios.delete(
+            `https://bible25backend.givemeprice.co.kr/login/deleteid`,
+            {
+              params: { adid: adid.id }
+            }
+          );
+        } catch (error) {
+          console.log(error);
+        }
+      })();
+      unlink();
+      navigation.replace(route);
+      return;
+    }
+    if (
+      name === '개선사항' ||
+      name === '개인정보처리방침' ||
+      name === '이용약관'
+    ) {
       Linking.openURL(route);
       return;
     }
@@ -92,7 +142,7 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
       name === '말씀노트'
     ) {
       navigate(route, { name });
-    } else if (name === '수정요청 (오류, 개선)') {
+    } else if (name === '문의요청') {
       // onPressCommunity(sub ?? '');
       navigate(route);
     } else if (sub) {

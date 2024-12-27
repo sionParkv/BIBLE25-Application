@@ -25,7 +25,7 @@ export default function FooterLayout() {
       name: '홈',
       open_img: require(`../../../assets/img/navbar_m01_on.png`),
       off_img: require(`../../../assets/img/navbar_m01_off.png`),
-      route: 'HomeScreen'
+      route: 'DrawerScreens'
     },
     {
       name: '성경',

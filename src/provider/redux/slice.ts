@@ -19,10 +19,10 @@ const initialState: StateType = {
   reset: false
 };
 
-const illDocState: { book: number, jang: number } = {
+const illDocState: { book: number; jang: number } = {
   book: 1,
-  jang: 1,
-}
+  jang: 1
+};
 
 export const menuSlice = createSlice({
   name: 'menu',
@@ -41,18 +41,17 @@ export const menuSlice = createSlice({
   }
 });
 
-
 // ! 일독 전용 슬라이스
 export const illdocSelectSlice = createSlice({
   name: 'illDocSelectSlice',
   initialState: illDocState,
   reducers: {
     changePage(state, action) {
-      state.book = action.payload.book
-      state.jang = action.payload.jang
-    },
+      state.book = action.payload.book;
+      state.jang = action.payload.jang;
+    }
   }
-})
+});
 
 //! 기본 성경 전용 슬라이스
 export const bibleSelectSlice = createSlice({
@@ -71,38 +70,29 @@ export const bibleSelectSlice = createSlice({
       state.jul = state.jul.filter((item) => item !== action.payload);
       state.jul.length === 0 && (state.firstRead = false);
     },
-
     changePage(state: StateType, action) {
-      state.book = action.payload.book
-      state.jang = action.payload.jang
+      state.book = action.payload.book;
+      state.jang = action.payload.jang;
     },
-
     reset: (state: StateType) => {
       state.book = 1;
       state.jang = 1;
       state.jul = [];
       state.reset = !state.reset;
     },
-
     resetAction: (state: StateType) => {
       state.jul = [];
     },
-
     deleteQuery(state: StateType, action: PayloadAction<any>) {
       const { book, jang, jul, type } = action.payload;
-
       bibleSetting.transaction((tx) => {
         const delSql = `DELETE FROM bible_setting WHERE book = ${book} and jang = ${jang} and jul in(${jul}) and type = ${type};`;
-
         tx.executeSql(delSql, []);
       });
     },
-
     mMalSumQuery(state: StateType, action: PayloadAction<any>) {
       const { title, content, type, book, jang } = action.payload;
-
       const today = formatDate(new Date());
-
       bibleSetting.transaction(async (tx) => {
         const sqlQuery = `INSERT INTO bible_setting ('book', 'jang', 'bible', 'title', 'content', 'datetime',  'type') VALUES (${book}, ${jang},
         '${BibleStep[book - 1].name} ${jang}장',
@@ -113,15 +103,11 @@ export const bibleSelectSlice = createSlice({
 
         await tx.executeSql(sqlQuery, []);
       });
-
       state.reset = !state.reset;
     },
-
     mQuery(state: StateType, action: PayloadAction<any>) {
       const { title, content, color, type, book, jang } = action.payload;
-
       const today = formatDate(new Date());
-
       const selectBibleSetting = async ({
         book,
         jang,
@@ -137,7 +123,6 @@ export const bibleSelectSlice = createSlice({
         const data = await fetchSql(bibleSetting, sqlQuery, []);
         return data;
       };
-
       state.jul.forEach(async (i) => {
         const result = await selectBibleSetting({
           book: book,
@@ -168,7 +153,6 @@ export const bibleSelectSlice = createSlice({
           });
         }
       });
-
       state.reset = !state.reset;
     }
   }
@@ -211,13 +195,10 @@ export const bibleTextSlice = createSlice({
   reducers: {
     innerData: (state, action: PayloadAction<any>) => {
       const { jul, content } = action.payload;
-
       const checked = state.value.find((data) => data.jul === jul);
-
       const result = checked
         ? state.value.filter((data) => data.jul !== jul)
         : state.value.concat({ jul, content });
-
       return { ...{ value: result } };
     },
     reset: () => ({ value: [] })
@@ -248,7 +229,6 @@ export const fontSlice = createSlice({
       state.name = name;
       state.fontName = fontName;
     },
-
     changeSize: (state, action) => {
       state.size = action.payload;
     },
@@ -269,6 +249,20 @@ export const linkSlice = createSlice({
   reducers: {
     in: (_, action) => {
       return action.payload;
+    }
+  }
+});
+// first popup slice type
+const firstPopupState: { isFirst: boolean } = {
+  isFirst: false
+};
+// first popup slice
+export const firstPopupSlice = createSlice({
+  name: 'firstPopupSlice',
+  initialState: firstPopupState,
+  reducers: {
+    changeState(state, action) {
+      state.isFirst = action.payload.isFirst;
     }
   }
 });

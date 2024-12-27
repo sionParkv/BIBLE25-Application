@@ -1,16 +1,24 @@
 import {
   getProfile as getKakaoProfile,
   login,
+  serviceTerms,
   unlink
 } from '@react-native-seoul/kakao-login';
 import ReactNativeIdfaAaid from '@sparkfabrik/react-native-idfa-aaid';
 import axios from 'axios';
-import { Text, useDisclose, View } from 'native-base';
+import { useDisclose } from 'native-base';
 import { useEffect } from 'react';
-import { BackHandler, Platform, Pressable, StyleSheet } from 'react-native';
+import {
+  BackHandler,
+  Image,
+  ImageBackground,
+  NativeModules,
+  Platform,
+  Pressable,
+  StyleSheet
+} from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import RNExitApp from 'react-native-exit-app';
-import { ScrollView } from 'react-native-gesture-handler';
 import SplashScreen from 'react-native-splash-screen';
 import { useNativeNavigation } from '../../../hooks';
 
@@ -39,23 +47,30 @@ export default function KakaoScreen() {
       await login();
 
       const profile = await getKakaoProfile();
+      const service = await serviceTerms();
       const model = DeviceInfo.getModel(); // 동기 호출
       const carrier = await DeviceInfo.getCarrier(); // 비동기 호출
 
       if (Platform.OS === 'android') {
         adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
       } else if (Platform.OS === 'ios') {
-        if (Platform.Version === '17.4') {
-          adid =
-            await ReactNativeIdfaAaid.getAdvertisingInfoAndCheckAuthorization(
-              true
-            );
-        } else {
+        const { IDFAModule } = NativeModules;
+        try {
+          const idfa = await IDFAModule.getIDFA();
+          adid.id = idfa;
+        } catch (error) {
           adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+          if (!adid) {
+            adid =
+              await ReactNativeIdfaAaid.getAdvertisingInfoAndCheckAuthorization(
+                true
+              );
+          }
         }
       }
+
       await axios.post(
-        `https://bible25backend.givemeprice.co.kr/login/kakaoid`,
+        'https://bible25backend.givemeprice.co.kr/login/kakaoid',
         {
           profile_nickname: profile.nickname,
           account_email: profile.email,
@@ -65,13 +80,45 @@ export default function KakaoScreen() {
           age: profile?.ageRange,
           gender: profile?.gender,
           model: model || '',
-          carrier: carrier || ''
+          carrier: carrier || '',
+          marketing_information:
+            (service.serviceTerms?.find(
+              (terms) => terms.tag === 'marketing_information'
+            )?.agreed as unknown as boolean) === true
+              ? 1
+              : 0,
+          receive_marketing:
+            (service.serviceTerms?.find(
+              (terms) => terms.tag === 'receive_marketing'
+            )?.agreed as unknown as boolean) === true
+              ? 1
+              : 0,
+          email:
+            (service.serviceTerms?.find((terms) => terms.tag === 'email')
+              ?.agreed as unknown as boolean) === true
+              ? 1
+              : 0,
+          sms:
+            (service.serviceTerms?.find((terms) => terms.tag === 'sms')
+              ?.agreed as unknown as boolean) === true
+              ? 1
+              : 0,
+          telephone:
+            (service.serviceTerms?.find((terms) => terms.tag === 'telephone')
+              ?.agreed as unknown as boolean) === true
+              ? 1
+              : 0,
+          location:
+            (service.serviceTerms?.find((terms) => terms.tag === 'location')
+              ?.agreed as unknown as boolean) === true
+              ? 1
+              : 0
         }
       );
+      navigation.replace('DrawerScreens');
     } catch (err) {
       console.error(err);
     }
-    navigation.replace('DrawerScreens');
   };
 
   useEffect(() => {
@@ -92,47 +139,29 @@ export default function KakaoScreen() {
   }, []);
 
   return (
-    <View style={styles.container}>
-      <View style={styles.resultContainer}>
-        <ScrollView>
-          <View style={{ height: 100 }} />
-        </ScrollView>
-      </View>
+    <ImageBackground
+      style={styles.wrapper}
+      source={require('../../../assets/img/login.png')}
+    >
       <Pressable
-        style={styles.button}
         onPress={() => {
           signInWithKakao();
         }}
       >
-        <Text style={styles.text}>카카오 로그인</Text>
+        <Image
+          style={styles.button}
+          source={require('../../../assets/img/login_btn.png')}
+        />
       </Pressable>
-    </View>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    height: '100%',
-    justifyContent: 'flex-end',
-    alignItems: 'center',
-    paddingBottom: 100
+  wrapper: {
+    flex: 1,
+    flexDirection: 'column-reverse',
+    alignItems: 'center'
   },
-  resultContainer: {
-    flexDirection: 'column',
-    width: '100%',
-    padding: 24
-  },
-  button: {
-    backgroundColor: '#FEE500',
-    borderRadius: 40,
-    borderWidth: 1,
-    width: 250,
-    height: 40,
-    paddingHorizontal: 20,
-    paddingVertical: 10,
-    marginTop: 10
-  },
-  text: {
-    textAlign: 'center'
-  }
+  button: { marginBottom: 100 }
 });

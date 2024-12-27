@@ -1,12 +1,13 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import {
   advertSlice,
-  bibleTextSlice,
-  fontSlice,
-  menuSlice,
-  linkSlice,
   bibleSelectSlice,
-  illdocSelectSlice
+  bibleTextSlice,
+  firstPopupSlice,
+  fontSlice,
+  illdocSelectSlice,
+  linkSlice,
+  menuSlice
 } from './slice';
 
 const rootReducer = combineReducers({
@@ -16,7 +17,8 @@ const rootReducer = combineReducers({
   biblefont: fontSlice.reducer,
   link: linkSlice.reducer,
   bibleMenu: bibleSelectSlice.reducer,
-  illDoc: illdocSelectSlice.reducer
+  illDoc: illdocSelectSlice.reducer,
+  firstPopup: firstPopupSlice.reducer
 });
 
 export const store = configureStore({

@@ -1,14 +1,17 @@
+import ReactNativeIdfaAaid from '@sparkfabrik/react-native-idfa-aaid';
+import axios from 'axios';
 import { useDisclose } from 'native-base';
 import React, { useEffect, useState } from 'react';
-import { BackHandler, Linking, Platform } from 'react-native';
+import { BackHandler, Linking, NativeModules, Platform } from 'react-native';
 import RNExitApp from 'react-native-exit-app';
 import SplashScreen from 'react-native-splash-screen';
+import { useDispatch, useSelector } from 'react-redux';
 import { api } from '../../../api/define';
 import { useGetSwr, useNativeNavigation } from '../../../hooks';
 import useWebview from '../../../hooks/webview/useWebview';
+import { firstPopupSlice } from '../../../provider/redux/slice';
 import { defaultStorage } from '../../../utils/mmkv';
 import FooterLayout from '../../layout/footer/footer';
-import HomeHeaderLayout from '../../layout/header/homeHeader';
 import ExitModal from '../../modal/exit';
 import FirstModal from '../../modal/first';
 import Navigation from '../../section/snb';
@@ -16,6 +19,12 @@ import Navigation from '../../section/snb';
 // FIXME: 리팩토링 필요
 export default function HomeScreen() {
   const [exit, setExit] = useState<boolean>(false);
+  const [isUser, setIsUser] = useState<boolean>(false);
+  const dispatch = useDispatch();
+  const mapState = (state: combineType) => ({
+    firstPopup: state.firstPopup as firstPopupType
+  });
+  const { firstPopup } = useSelector(mapState);
 
   const latlon = defaultStorage.getString('latlon')?.split('|');
 
@@ -36,6 +45,49 @@ export default function HomeScreen() {
 
   const { isOpen, onOpen, onClose } = useDisclose();
 
+  useEffect(() => {
+    (async () => {
+      SplashScreen.hide();
+      try {
+        let adid: { id: string | null; isAdTrackingLimited: boolean } = {
+          id: '',
+          isAdTrackingLimited: false
+        };
+        if (Platform.OS === 'android') {
+          adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+        } else if (Platform.OS === 'ios') {
+          const { IDFAModule } = NativeModules;
+          try {
+            const idfa = await IDFAModule.getIDFA();
+            adid.id = idfa;
+          } catch (error) {
+            adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+            if (!adid) {
+              adid =
+                await ReactNativeIdfaAaid.getAdvertisingInfoAndCheckAuthorization(
+                  true
+                );
+            }
+          }
+        }
+        const response = await axios.get(
+          `https://bible25backend.givemeprice.co.kr/login/finduser`,
+          {
+            params: { adid: adid.id }
+          }
+        );
+        if (response.data) {
+          setIsUser(true);
+        } else {
+          setIsUser(false);
+          navigation.replace('KakaoScreen');
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    })();
+  }, [isUser]);
+
   const exitApp = () => {
     BackHandler.exitApp();
     RNExitApp.exitApp();
@@ -52,7 +104,6 @@ export default function HomeScreen() {
 
   useEffect(() => {
     onOpen();
-    SplashScreen.hide();
     BackHandler.addEventListener('hardwareBackPress', backAction);
     return () => {
       BackHandler.removeEventListener('hardwareBackPress', backAction);
@@ -84,6 +135,15 @@ export default function HomeScreen() {
 
   const { WebView, isNetWork } = useWebview({ uri, onMessage });
 
+  const handleFirstModalClose = () => {
+    dispatch(
+      firstPopupSlice.actions.changeState({
+        isFirst: true
+      })
+    );
+    onClose();
+  };
+
   return (
     <>
       {route.name === 'HomeScreen' && Platform.OS === 'android' && (
@@ -94,10 +154,16 @@ export default function HomeScreen() {
           onClose={exitApp}
         />
       )}
-      <HomeHeaderLayout />
+      {/* <HomeHeaderLayout /> */}
       {!isNetWork && <Navigation />}
       {WebView}
-      <FirstModal data={firstData} isOpen={isOpen} onClose={onClose} />
+      {!firstPopup.isFirst && (
+        <FirstModal
+          data={firstData}
+          isOpen={isOpen}
+          onClose={handleFirstModalClose}
+        />
+      )}
       <FooterLayout />
     </>
   );

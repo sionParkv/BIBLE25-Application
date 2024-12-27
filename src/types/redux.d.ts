@@ -7,13 +7,14 @@ type combineType = {
   translate: stirng[];
   link: linkStateType[];
   bibleMenu: bibleMenuType;
+  firstPopup: firstPopupType;
 };
 
 type bibleMenuType = {
-  jul: Array<number>,
-  book: number,
-  jang: number
-}
+  jul: Array<number>;
+  book: number;
+  jang: number;
+};
 
 type menuStateType = {
   option: { sound: boolean; vector: boolean; note: boolean; search: boolean };
@@ -43,3 +44,4 @@ type fontStateType = {
 };
 
 type linkStateType = { id: number; link: string };
+type firstPopupType = { isFirst: boolean };

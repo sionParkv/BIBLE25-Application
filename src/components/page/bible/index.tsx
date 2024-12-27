@@ -1,6 +1,6 @@
 import Clipboard from '@react-native-clipboard/clipboard';
 import { useIsFocused } from '@react-navigation/native';
-import { useCallback, useLayoutEffect, useState } from 'react';
+import React, { useCallback, useLayoutEffect, useState } from 'react';
 import { Platform, Share, View } from 'react-native';
 import { FloatingAction } from 'react-native-floating-action';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';

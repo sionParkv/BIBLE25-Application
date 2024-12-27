@@ -152,7 +152,7 @@ export const navigationData: navigationDataType = [
     route: 'https://givemeprice.notion.site/25-0fcac5bd872048818deaed5db6994f78'
   },
   {
-    name: '수정요청 (오류, 개선)',
+    name: '문의요청',
     svg: m_04,
     route: 'InquiryScreen'
     // route: 'CommonScreen',
@@ -162,6 +162,21 @@ export const navigationData: navigationDataType = [
     name: '저작권',
     svg: m_12,
     route: 'CopyRightScreen'
+  },
+  {
+    name: '개인정보처리방침',
+    svg: m_14,
+    route: 'https://bible25frontend.givemeprice.co.kr/terms'
+  },
+  {
+    name: '이용약관',
+    svg: m_14,
+    route: 'https://bible25frontend.givemeprice.co.kr/terms'
+  },
+  {
+    name: '로그아웃',
+    svg: m_14,
+    route: 'KakaoScreen'
   }
 ];
 

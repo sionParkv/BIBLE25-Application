@@ -4,24 +4,24 @@ import { NavigationContainer } from '@react-navigation/native';
 import React, { useCallback, useEffect } from 'react';
 import { Alert, Linking, Platform } from 'react-native';
 import {
-  CodePushOptions,
   default as CodePush,
-  default as codePush
+  default as codePush,
+  CodePushOptions
 } from 'react-native-code-push';
 import DeviceInfo from 'react-native-device-info';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Toast from 'react-native-toast-message';
 import TrackPlayer from 'react-native-track-player';
 import * as RootNavigation from './RootNavigation';
+import { AppCodePushUpdateScreen } from './src/[CODEPUSH]/AppCodePushUpdateScreen';
+import CustomStatusBar from './src/[CODEPUSH]/CustomStatusBar';
+import useCodePush from './src/[CODEPUSH]/useCodePush';
 import { AppNavigator } from './src/components/navigator';
 import { FrameProvider } from './src/provider/baseFrame/FrameProvider';
 import ReduxProvider from './src/provider/redux/ReduxProvider';
 import { color } from './src/utils';
 import { requestUserPermission } from './src/utils/firebase';
 import { defaultStorage } from './src/utils/mmkv';
-import { AppCodePushUpdateScreen } from './src/[CODEPUSH]/AppCodePushUpdateScreen';
-import CustomStatusBar from './src/[CODEPUSH]/CustomStatusBar';
-import useCodePush from './src/[CODEPUSH]/useCodePush';
 
 const codePushOptions: CodePushOptions = {
   installMode: CodePush.InstallMode.IMMEDIATE,
@@ -41,9 +41,13 @@ function App(): JSX.Element {
   }, []);
 
   const checkForUpdate = useCallback(async () => {
+    if (Platform.OS !== 'android') {
+      return; // iOS에서는 업데이트 확인 로직을 실행하지 않음
+    }
+
     try {
       const currentVersion = DeviceInfo.getVersion(); // 기기 앱 버전
-      const latestVersion = '5.1.1'; // 플레이 스토어 앱 버전
+      const latestVersion = '5.1.5'; // 플레이 스토어 앱 버전
 
       if (currentVersion !== latestVersion) {
         Alert.alert(
@@ -67,12 +71,6 @@ function App(): JSX.Element {
     const parseLocalUrl = JSON.parse(localUrl);
     const screen = parseLocalUrl.screen;
     const { book, jang } = parseLocalUrl.data;
-    // setTimeout(() => {
-    // 	RootNavigation.navigate(`${screen}`, {
-    // 		BOOK: Number(book),
-    // 		JANG: Number(jang),
-    // 	});
-    // }, 2000);
     setTimeout(() => {
       RootNavigation.navigate(`${screen}`);
     }, 2500);
@@ -173,9 +171,8 @@ function App(): JSX.Element {
 
     if (Platform.OS === 'android') {
       androidRemoteMessage();
+      checkForUpdate();
     }
-
-    checkForUpdate();
 
     return firebaseUnsubscribe;
   }, []);

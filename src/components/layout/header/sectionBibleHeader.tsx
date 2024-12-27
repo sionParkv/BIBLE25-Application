@@ -19,24 +19,18 @@ interface Props {
 
 function SectionBibleHeaderLayout({ name, darkmode, ...props }: any) {
   // const dispatch = useDispatch()
-
   // const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
   // const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
-
   // dispatch(bibleSelectSlice.actions.changePage({ book: BOOK, jang: JANG }))
-
   const { color } = useBaseStyle();
-
   const { navigation } = useNativeNavigation();
-
   const onGoBack = () => {
-    navigation.navigate('HomeScreen', {});
+    navigation.navigate('DrawerScreens', {});
+    // navigation.goBack();
   };
-
   const onNavigate = () => {
     navigation.navigate('TranslateScreen', {});
   };
-
   const onPressSound = () => {
     // dispatch(menuSlice.actions.change({ option: result }));
   };
@@ -44,16 +38,13 @@ function SectionBibleHeaderLayout({ name, darkmode, ...props }: any) {
     // dispatch(menuSlice.actions.change({ option: result }));
     navigation.navigate('SettingScreen', {});
   };
-
   const onPressTitle = () => {
     navigation.navigate('ChapterScreen', {});
   };
-
   return (
     <>
       <StatusBar barStyle="light-content" />
       <Box safeAreaTop bg={color.status} />
-
       <View style={styles.container}>
         <View style={styles.firstView}>
           <IconButton
@@ -71,11 +62,9 @@ function SectionBibleHeaderLayout({ name, darkmode, ...props }: any) {
             }
             onPress={() => onGoBack()}
           />
-
           <TouchableOpacity onPress={() => onPressTitle()}>
             <Text
               // marginLeft={2}
-
               style={{
                 color: darkmode ? color.white : color.black
               }}
@@ -86,7 +75,6 @@ function SectionBibleHeaderLayout({ name, darkmode, ...props }: any) {
             </Text>
           </TouchableOpacity>
         </View>
-
         <View style={styles.secondView}>
           <Button
             bg={color.status}
@@ -132,7 +120,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffff',
     alignItems: 'center'
   },
-
   firstView: {
     height: 60,
     flexDirection: 'row',

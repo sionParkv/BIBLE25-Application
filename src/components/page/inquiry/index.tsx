@@ -10,9 +10,7 @@ export default function InquiryScreen() {
   const { navigation } = useNativeNavigation();
   const onMessage = (event: any) => {
     const { name, link } = event;
-    name &&
-      name === '수정요청 (오류, 개선)' &&
-      navigation.navigate('InquiryScreen', {});
+    name && name === '문의요청' && navigation.navigate('InquiryScreen', {});
     name && name === 'main' && navigation.goBack();
   };
 
