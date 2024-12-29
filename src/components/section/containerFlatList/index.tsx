@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import {
   FlatList,
-  FlatListProps,
+  FlatListProps, Platform,
   StyleProp,
   StyleSheet,
   View,
@@ -11,6 +11,7 @@ import {
 import { defaultStorage } from '../../../utils/mmkv';
 import Advertisting from '../../section/advertising';
 import PageBar from '../pagebar';
+import AdView from "../../../ads/adpopcornssp/AdView"
 
 interface Props extends FlatListProps<any> {
   style?: StyleProp<ViewStyle>;
@@ -51,24 +52,25 @@ const ContainerFlatList = ({
 
   return (
     <View style={[styles.container, style]}>
-      <Advertisting
-        default={{
-          lat: latData,
-          lon: lonData,
-          jang: JANG
-        }}
-        name={'bible'}
-        isValidating={false}
-        type="img"
-        style={{
-          marginBottom: 20,
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          zIndex: 1000
-        }}
-      />
+      {/*<Advertisting*/}
+      {/*  default={{*/}
+      {/*    lat: latData,*/}
+      {/*    lon: lonData,*/}
+      {/*    jang: JANG*/}
+      {/*  }}*/}
+      {/*  name={'bible'}*/}
+      {/*  isValidating={false}*/}
+      {/*  type="img"*/}
+      {/*  style={{*/}
+      {/*    marginBottom: 20,*/}
+      {/*    position: 'absolute',*/}
+      {/*    top: 0,*/}
+      {/*    left: 0,*/}
+      {/*    right: 0,*/}
+      {/*    zIndex: 1000*/}
+      {/*  }}*/}
+      {/*/>*/}
+      {Platform.OS && <AdView />}
       <FlatList
         contentInsetAdjustmentBehavior="always"
         ref={scrollRef}

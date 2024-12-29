@@ -615,6 +615,8 @@ DEPENDENCIES:
   - RNScreens (from `../node_modules/react-native-screens`)
   - RNSVG (from `../node_modules/react-native-svg`)
   - RNVectorIcons (from `../node_modules/react-native-vector-icons`)
+  - "sparkfabrik-react-native-idfa-aaid (from `../node_modules/@sparkfabrik/react-native-idfa-aaid`)"
+  - SwiftAudioEx (= 1.0.0-rc.4)
   - Yoga (from `../node_modules/react-native/ReactCommon/yoga`)
 
 SPEC REPOS:
@@ -857,6 +859,6 @@ SPEC CHECKSUMS:
   SwiftAudioEx: f7f6dcce121133b6858012eec9a9ff4b1876f930
   Yoga: 065f0b74dba4832d6e328238de46eb72c5de9556
 
-PODFILE CHECKSUM: ec1387dd3de60832d7842a475038c3a9b45db881
+PODFILE CHECKSUM: 1f30a6fba3c662495d5436b6654b3e581e2a2d6f
 
-COCOAPODS: 1.13.0
+COCOAPODS: 1.16.2

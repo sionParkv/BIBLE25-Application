@@ -13,6 +13,7 @@ import com.microsoft.codepush.react.CodePush;
 import java.util.List;
 import org.pgsqlite.SQLitePluginPackage;
 import com.github.wumke.RNExitApp.RNExitAppPackage;
+import com.clsk.media.adpopcorn.RNAdPopcornSSPPackage;
 
 public class MainApplication extends Application implements ReactApplication {
 
@@ -28,6 +29,7 @@ public class MainApplication extends Application implements ReactApplication {
           @SuppressWarnings("UnnecessaryLocalVariable")
           List<ReactPackage> packages = new PackageList(this).getPackages();
           new RNExitAppPackage();
+          packages.add(new RNAdPopcornSSPPackage());
           // Packages that cannot be autolinked yet can be added manually here, for example:
           // packages.add(new MyReactNativePackage());
           return packages;

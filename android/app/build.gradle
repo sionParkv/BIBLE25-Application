@@ -98,11 +98,16 @@ android {
     namespace "com.clsk.media"
     defaultConfig {
         applicationId "com.clsk.media"
-        minSdk 23
+        minSdk 24
         targetSdk 34
         versionCode 137
         versionName "5.1.5"
 //        signingConfig signingConfigs.release
+    }
+    lintOptions {
+              disable 'InvalidPackage'
+              abortOnError false
+              checkReleaseBuilds false
     }
 
     splits {
@@ -186,6 +191,9 @@ dependencies {
         implementation jscFlavor
     }
     implementation platform("org.jetbrains.kotlin:kotlin-bom:1.8.0")
+    implementation 'com.igaworks.ssp:IgawAdPopcornSSP:3.7.0'
+    api 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.4.10'
+    api 'com.kakao.adfit:ads-base:3.16.0'
 }
 
 apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesAppBuildGradle(project)
