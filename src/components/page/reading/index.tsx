@@ -45,7 +45,7 @@ export default function ReadingBibleScreen() {
           onMenuChange
         }}
       />
-      {Platform.OS && <AdView />}
+      {Platform.OS === 'android' && <AdView />}
       {menuIndex === 0 ? (
         <>
           {isFocused && mark && <Old readState={mark} menuIndex={menuIndex} />}

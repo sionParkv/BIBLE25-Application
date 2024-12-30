@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import {
   FlatList,
-  FlatListProps,
+  FlatListProps, Platform,
   StyleProp,
   StyleSheet,
   View,
@@ -11,6 +11,7 @@ import { defaultStorage } from '../../../utils/mmkv';
 import Advertisting from '../../section/advertising';
 
 import ConectionPageBar from '../pagebar/connec';
+import AdView from "../../../ads/adpopcornssp/AdView";
 
 interface Props extends FlatListProps<any> {
   style?: StyleProp<ViewStyle>;
@@ -51,36 +52,37 @@ const ConectionContainerFlatList = ({
 
   return (
     <View style={[styles.container, style]}>
-      <Advertisting
-        default={{
-          lat: latData,
-          lon: lonData,
-          jang: JANG
-        }}
-        name={'ildok'}
-        isValidating={false}
-        type="img"
-        style={{
-          marginBottom: 20,
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          zIndex: 1000
-        }}
-      />
+      {/*<Advertisting*/}
+      {/*  default={{*/}
+      {/*    lat: latData,*/}
+      {/*    lon: lonData,*/}
+      {/*    jang: JANG*/}
+      {/*  }}*/}
+      {/*  name={'ildok'}*/}
+      {/*  isValidating={false}*/}
+      {/*  type="img"*/}
+      {/*  style={{*/}
+      {/*    marginBottom: 20,*/}
+      {/*    position: 'absolute',*/}
+      {/*    top: 0,*/}
+      {/*    left: 0,*/}
+      {/*    right: 0,*/}
+      {/*    zIndex: 1000*/}
+      {/*  }}*/}
+      {/*/>*/}
+      {Platform.OS === 'android' && <AdView />}
       <FlatList
         contentInsetAdjustmentBehavior="always"
         ref={scrollRef}
         contentContainerStyle={[
           styles.flexGrow,
           contentContainerStyle,
-          { paddingTop: 100, paddingBottom: 30 } // 광고 위치 확보를 위해 paddingTop 추가
+          { paddingTop: 10 } // 광고 위치 확보를 위해 paddingTop 추가
         ]}
         scrollEventThrottle={200}
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
-        ListHeaderComponent={<View style={{ height: 20 }} />} // 광고 아래 공간 확보
+        // ListHeaderComponent={<View style={{ height: 20 }} />} // 광고 아래 공간 확보
         {...rest}
       />
       <ConectionPageBar

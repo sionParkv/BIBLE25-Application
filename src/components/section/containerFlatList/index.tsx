@@ -70,14 +70,14 @@ const ContainerFlatList = ({
       {/*    zIndex: 1000*/}
       {/*  }}*/}
       {/*/>*/}
-      {Platform.OS && <AdView />}
+      {Platform.OS==='android' && <AdView />}
       <FlatList
         contentInsetAdjustmentBehavior="always"
         ref={scrollRef}
         contentContainerStyle={[
           styles.flexGrow,
           contentContainerStyle,
-          { paddingTop: 120 } // 광고 위치 확보를 위해 paddingTop 추가
+          // { paddingTop: 120 } // 광고 위치 확보를 위해 paddingTop 추가
         ]}
         scrollEventThrottle={200}
         showsVerticalScrollIndicator={false}
