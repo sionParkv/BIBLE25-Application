@@ -47,7 +47,7 @@ function App(): JSX.Element {
 
     try {
       const currentVersion = DeviceInfo.getVersion(); // 기기 앱 버전
-      const latestVersion = '5.1.5'; // 플레이 스토어 앱 버전
+      const latestVersion = '5.1.6'; // 플레이 스토어 앱 버전
 
       if (currentVersion !== latestVersion) {
         Alert.alert(

@@ -77,7 +77,7 @@ const ConectionContainerFlatList = ({
         contentContainerStyle={[
           styles.flexGrow,
           contentContainerStyle,
-          { paddingTop: 10 } // 광고 위치 확보를 위해 paddingTop 추가
+          { paddingTop: 30 } // 광고 위치 확보를 위해 paddingTop 추가
         ]}
         scrollEventThrottle={200}
         showsVerticalScrollIndicator={false}
