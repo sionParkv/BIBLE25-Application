@@ -6,7 +6,7 @@ import ReadingHeaderLayout from '../../layout/header/readingHeader';
 import New from './_side/new';
 import Old from './_side/old';
 import SettingSidePage from './_side/setting';
-import {Platform} from "react-native";
+import {Platform, View} from "react-native";
 import AdView from "../../../ads/adpopcornssp/AdView";
 
 export default function ReadingBibleScreen() {
@@ -45,7 +45,11 @@ export default function ReadingBibleScreen() {
           onMenuChange
         }}
       />
-      {Platform.OS === 'android' && <AdView />}
+      {Platform.OS === 'android' && (
+        <View style={{ marginTop: 10 }}>
+          <AdView />
+        </View>
+      )}
       {menuIndex === 0 ? (
         <>
           {isFocused && mark && <Old readState={mark} menuIndex={menuIndex} />}

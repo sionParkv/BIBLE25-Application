@@ -70,7 +70,11 @@ const ContainerFlatList = ({
       {/*    zIndex: 1000*/}
       {/*  }}*/}
       {/*/>*/}
-      {Platform.OS==='android' && <AdView />}
+      {Platform.OS === 'android' && (
+        <View style={{ marginTop: 10 }}>
+          <AdView />
+        </View>
+      )}
       <FlatList
         contentInsetAdjustmentBehavior="always"
         ref={scrollRef}
@@ -101,7 +105,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: 'white',
-    position: 'relative'
+    position: 'relative',
   },
   flexGrow: {
     flexGrow: 1

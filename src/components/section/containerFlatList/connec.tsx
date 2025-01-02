@@ -70,7 +70,11 @@ const ConectionContainerFlatList = ({
       {/*    zIndex: 1000*/}
       {/*  }}*/}
       {/*/>*/}
-      {Platform.OS === 'android' && <AdView />}
+      {Platform.OS === 'android' && (
+        <View style={{ marginTop: 10 }}>
+          <AdView />
+        </View>
+      )}
       <FlatList
         contentInsetAdjustmentBehavior="always"
         ref={scrollRef}
