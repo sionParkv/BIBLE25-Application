@@ -1,16 +1,17 @@
 import React, { memo } from 'react';
-import { View } from 'react-native';
+import { View, Dimensions } from 'react-native';
 import {AdPopcornNativeView} from "../../native/AdPopcornNative.ts";
 
 
+const windowWidth = Dimensions.get('window').width;
 
 const AdView = memo(() => (
-    <View style={{ width: '100%' }}>
+    <View>
         <AdPopcornNativeView
             style={{ width: '100%', height: 80 }}
             placementId="4H8Bn3n05bzACG1"
             appKey="755912846"
-            nativeWidth={410}
+            nativeWidth={windowWidth}
             nativeHeight={85}
         />
     </View>
