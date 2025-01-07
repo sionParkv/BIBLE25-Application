@@ -1,16 +1,17 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from "react";
 import {
   FlatList,
-  FlatListProps, Platform,
+  FlatListProps,
+  Platform,
   StyleProp,
   StyleSheet,
   View,
-  ViewStyle
-} from 'react-native';
-import { defaultStorage } from '../../../utils/mmkv';
-import Advertisting from '../../section/advertising';
+  ViewStyle,
+} from "react-native";
+import { defaultStorage } from "../../../utils/mmkv";
+import Advertisting from "../../section/advertising";
 
-import ConectionPageBar from '../pagebar/connec';
+import ConectionPageBar from "../pagebar/connec";
 import AdView from "../../../ads/adpopcornssp/AdView";
 
 interface Props extends FlatListProps<any> {
@@ -38,12 +39,12 @@ const ConectionContainerFlatList = ({
   ...rest
 }: Props) => {
   const scrollRef = useRef<FlatList>(null);
-  const latlon = defaultStorage.getString('latlon')?.split('|');
+  const latlon = defaultStorage.getString("latlon")?.split("|");
   const latData = latlon?.[0] ?? 0;
   const lonData = latlon?.[1] ?? 0;
 
-  const BOOK = defaultStorage.getNumber('bible_book_connec') ?? 1;
-  const JANG = defaultStorage.getNumber('bible_jang_connec') ?? 1;
+  const BOOK = defaultStorage.getNumber("bible_book_connec") ?? 1;
+  const JANG = defaultStorage.getNumber("bible_jang_connec") ?? 1;
 
   useEffect(() => {
     scrollRef.current &&
@@ -70,8 +71,8 @@ const ConectionContainerFlatList = ({
       {/*    zIndex: 1000*/}
       {/*  }}*/}
       {/*/>*/}
-      {Platform.OS === 'android' && (
-        <View style={{ marginTop: 10 }}>
+      {Platform.OS === "android" && (
+        <View style={{ marginTop: 5 }}>
           <AdView />
         </View>
       )}
@@ -81,7 +82,7 @@ const ConectionContainerFlatList = ({
         contentContainerStyle={[
           styles.flexGrow,
           contentContainerStyle,
-          { paddingTop: 30 } // 광고 위치 확보를 위해 paddingTop 추가
+          { paddingTop: 30, paddingBottom: 30 }, // 광고 위치 확보를 위해 paddingTop 추가
         ]}
         scrollEventThrottle={200}
         showsVerticalScrollIndicator={false}
@@ -104,15 +105,15 @@ const ConectionContainerFlatList = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: 'white',
-    position: 'relative'
+    backgroundColor: "white",
+    position: "relative",
   },
   flexGrow: {
-    flexGrow: 1
+    flexGrow: 1,
   },
   flex: {
-    flex: 1
-  }
+    flex: 1,
+  },
 });
 
 export default ConectionContainerFlatList;

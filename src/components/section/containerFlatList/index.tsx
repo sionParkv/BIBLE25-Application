@@ -1,17 +1,18 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from "react";
 import {
   FlatList,
-  FlatListProps, Platform,
+  FlatListProps,
+  Platform,
   StyleProp,
   StyleSheet,
   View,
-  ViewStyle
-} from 'react-native';
+  ViewStyle,
+} from "react-native";
 
-import { defaultStorage } from '../../../utils/mmkv';
-import Advertisting from '../../section/advertising';
-import PageBar from '../pagebar';
-import AdView from "../../../ads/adpopcornssp/AdView"
+import { defaultStorage } from "../../../utils/mmkv";
+import Advertisting from "../../section/advertising";
+import PageBar from "../pagebar";
+import AdView from "../../../ads/adpopcornssp/AdView";
 
 interface Props extends FlatListProps<any> {
   style?: StyleProp<ViewStyle>;
@@ -38,12 +39,12 @@ const ContainerFlatList = ({
   ...rest
 }: Props) => {
   const scrollRef = useRef<FlatList>(null);
-  const latlon = defaultStorage.getString('latlon')?.split('|');
+  const latlon = defaultStorage.getString("latlon")?.split("|");
   const latData = latlon?.[0] ?? 0;
   const lonData = latlon?.[1] ?? 0;
 
-  const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
-  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
+  const BOOK = defaultStorage.getNumber("bible_book") ?? 1;
+  const JANG = defaultStorage.getNumber("bible_jang") ?? 1;
 
   useEffect(() => {
     scrollRef.current &&
@@ -70,8 +71,8 @@ const ContainerFlatList = ({
       {/*    zIndex: 1000*/}
       {/*  }}*/}
       {/*/>*/}
-      {Platform.OS === 'android' && (
-        <View style={{ marginTop: 10 }}>
+      {Platform.OS === "android" && (
+        <View style={{ marginTop: 5 }}>
           <AdView />
         </View>
       )}
@@ -104,15 +105,15 @@ const ContainerFlatList = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: 'white',
-    position: 'relative',
+    backgroundColor: "white",
+    position: "relative",
   },
   flexGrow: {
-    flexGrow: 1
+    flexGrow: 1,
   },
   flex: {
-    flex: 1
-  }
+    flex: 1,
+  },
 });
 
 export default ContainerFlatList;

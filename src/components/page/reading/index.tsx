@@ -1,12 +1,12 @@
-import { useIsFocused } from '@react-navigation/native';
-import { useCallback, useEffect, useState } from 'react';
-import { bibleSetting, defineSQL, fetchSql } from '../../../utils';
-import FooterLayout from '../../layout/footer/footer';
-import ReadingHeaderLayout from '../../layout/header/readingHeader';
-import New from './_side/new';
-import Old from './_side/old';
-import SettingSidePage from './_side/setting';
-import {Platform, View} from "react-native";
+import { useIsFocused } from "@react-navigation/native";
+import { useCallback, useEffect, useState } from "react";
+import { bibleSetting, defineSQL, fetchSql } from "../../../utils";
+import FooterLayout from "../../layout/footer/footer";
+import ReadingHeaderLayout from "../../layout/header/readingHeader";
+import New from "./_side/new";
+import Old from "./_side/old";
+import SettingSidePage from "./_side/setting";
+import { Platform, View } from "react-native";
 import AdView from "../../../ads/adpopcornssp/AdView";
 
 export default function ReadingBibleScreen() {
@@ -19,19 +19,19 @@ export default function ReadingBibleScreen() {
     },
     [menuIndex]
   );
-  const settingSelectSql = `${defineSQL(['*'], 'SELECT', 'reading_table', {
-    WHERE: { read: '?' }
+  const settingSelectSql = `${defineSQL(["*"], "SELECT", "reading_table", {
+    WHERE: { read: "?" },
   })}`;
   useEffect(() => {
     if (isFocused) {
       console.log(isFocused);
-      fetchSql(bibleSetting, settingSelectSql, ['true']).then((res) => {
+      fetchSql(bibleSetting, settingSelectSql, ["true"]).then((res) => {
         setmark(res);
       });
     }
   }, [isFocused]);
   const handleChangeUpdateData = async () => {
-    const data = await fetchSql(bibleSetting, settingSelectSql, ['true']);
+    const data = await fetchSql(bibleSetting, settingSelectSql, ["true"]);
     console.log(data);
     setmark(data);
   };
@@ -40,13 +40,13 @@ export default function ReadingBibleScreen() {
     <>
       <ReadingHeaderLayout
         {...{
-          list: ['구약', '신약', '설정'],
+          list: ["구약", "신약", "설정"],
           menuIndex,
-          onMenuChange
+          onMenuChange,
         }}
       />
-      {Platform.OS === 'android' && (
-        <View style={{ marginTop: 10 }}>
+      {Platform.OS === "android" && (
+        <View style={{ marginTop: 5 }}>
           <AdView />
         </View>
       )}
