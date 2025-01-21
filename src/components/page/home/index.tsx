@@ -39,7 +39,7 @@ export default function HomeScreen() {
     lon: 0
   });
 
-  const uri = process.env.WEB_WIEW_BASE_URL!;
+  const uri = "https://dev25frontend.givemeprice.co.kr";
 
   const { navigation, route } = useNativeNavigation();
 

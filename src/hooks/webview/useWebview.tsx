@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import WebView, { WebViewMessageEvent } from 'react-native-webview';
-
 import NetInfo from '@react-native-community/netinfo';
 import { ScrollView } from 'native-base';
 import {NativeModules, Platform, Share} from 'react-native';
@@ -9,6 +8,7 @@ import { defaultStorage } from '../../utils/mmkv';
 import useNativeNavigation from '../navigate/useNativeNavigation';
 import ReactNativeIdfaAaid from "@sparkfabrik/react-native-idfa-aaid";
 
+
 interface Props {
   uri: string;
   onMessage?: (event?: any) => void;
@@ -16,29 +16,36 @@ interface Props {
 }
 
 export const useWebview = ({
-  uri,
-  onMessage,
-  onPostMessage = () => {
-    return '';
-  }
-}: Props) => {
-  let webRef = useRef<WebView>(null);
+                             uri,
+                             onMessage,
+                             onPostMessage = () => {
+                               return '';
+                             }
+                           }: Props) => {
+  let webRef = useRef<WebView | any>(null);
+  console.log("webRef",webRef)
+  const handleSetRef = (_ref: any) => {
+    console.log("_ref",_ref)
+    webRef = _ref;
+
+  };
+
 
   const { route } = useNativeNavigation();
 
   const [currentUrl, setCurrentUrl] = useState<string>('');
 
   const [isNetWork, setIsNetWork] = useState<boolean>(true);
+
   const [adidId,setAdidId] = useState<any>(null)
-  const handleSetRef = (_ref: any) => {
-    webRef = _ref;
+
+  const checkNetworkStatus = async () => {
+    const netInfo = await NetInfo.fetch();
+    setIsNetWork(netInfo.isConnected ?? true);
   };
-  const onLoad = () => {
-    if (webRef.current) {
-      webRef.current.postMessage(adidId);
-      console.log('웹뷰에 전송된 데이터:', adidId);
-    }
-  };
+
+
+
   useEffect(() => {
     (async () => {
       try {
@@ -73,16 +80,11 @@ export const useWebview = ({
   }, []);
 
 
-  const checkNetworkStatus = async () => {
-    const netInfo = await NetInfo.fetch();
-    setIsNetWork(netInfo.isConnected ?? true);
-  };
-
   const onShare = ({
-    title,
-    message,
-    url
-  }: {
+                     title,
+                     message,
+                     url
+                   }: {
     title: string;
     message: string;
     url: string;
@@ -96,6 +98,7 @@ export const useWebview = ({
 
   const onReadMessage = (e: WebViewMessageEvent) => {
     const event = JSON.parse(e.nativeEvent.data);
+    console.log("event",event)
 
     if (event.name === 'share') {
       onShare({
@@ -109,12 +112,24 @@ export const useWebview = ({
       onMessage && onMessage(event);
     }
   };
+  const onLoad=()=>{
+
+
+    webRef.postMessage(adidId);
+
+
+    console.log('웹뷰에 전송된 데이터:', adidId);
+  }
 
   const onLoadProgress = (e: WebViewProgressEvent) => {
+
+
     if (e.nativeEvent.progress === 1) {
       if (webRef.current) {
         webRef.current?.goBack();
         webRef.current.postMessage(onPostMessage(e));
+        webRef.current.postMessage(adidId);
+
       }
     }
   };
@@ -127,11 +142,18 @@ export const useWebview = ({
     const { url } = navState;
     setCurrentUrl(url);
   };
+  useEffect(() => {
+    if (adidId) {
+      console.log('adidId updated:', adidId);
+
+    }
+  }, [adidId]);
 
   useEffect(() => {
     checkNetworkStatus();
-
-    return () => {};
+    if ( webRef.current){
+      webRef.current.postMessage(adidId);
+    }
   }, []);
 
   const latlon = defaultStorage.getString('latlon')?.split('|');
@@ -139,34 +161,33 @@ export const useWebview = ({
   const lon = latlon?.[1] ? latlon?.[1] : 0;
 
   const realUrl = uri.includes('?')
-    ? uri + '&lat=' + lat + '&lon=' + lon
-    : uri + '?lat=' + lat + '&lon=' + lon;
+      ? uri + '&lat=' + lat + '&lon=' + lon
+      : uri + '?lat=' + lat + '&lon=' + lon;
 
-  console.log(realUrl, 'realUrl :::');
 
   return {
     WebView: (
-      <>
-        {isNetWork ? (
-          <WebView
-            webRef={handleSetRef}
-            source={{
-              uri: realUrl
-            }}
-            onLoad={onLoad}
-            onMessage={onReadMessage}
-            onLoadProgress={onLoadProgress}
-            javaScriptEnabled={true}
-            onError={handleWebViewError}
-            onNavigationStateChange={handleNavigationStateChange}
-            mediaPlaybackRequiresUserAction={false}
-            allowsInlineMediaPlayback={true}
-            /*   scrollEnabled={route.name === 'HomeScreen' ? false : true} */
-          />
-        ) : (
-          <ScrollView />
-        )}
-      </>
+        <>
+          {isNetWork ? (
+              <WebView
+                  ref={handleSetRef}
+                  source={{
+                    uri: realUrl
+                  }}
+                  onLoad={onLoad}
+                  onMessage={onReadMessage}
+                  onLoadProgress={onLoadProgress}
+                  javaScriptEnabled={true}
+                  onError={handleWebViewError}
+                  onNavigationStateChange={handleNavigationStateChange}
+                  mediaPlaybackRequiresUserAction={false}
+                  allowsInlineMediaPlayback={true}
+
+              />
+          ) : (
+              <ScrollView />
+          )}
+        </>
     ),
     currentUrl,
     isNetWork
