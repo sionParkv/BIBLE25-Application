@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, {useEffect, useRef, useState} from "react";
 import {
   FlatList,
   FlatListProps,
@@ -26,6 +26,16 @@ interface Props extends FlatListProps<any> {
   setAutoPlay: any;
 }
 
+const AdViewWrapper = ({ adKey }: { adKey: number }) => {
+  if (Platform.OS !== "android") return null;
+
+  return (
+      <View style={{ marginTop: 5 }}>
+        <AdView key={adKey} />
+      </View>
+  );
+};
+
 const ContainerFlatList = ({
   style,
   contentContainerStyle,
@@ -40,6 +50,7 @@ const ContainerFlatList = ({
 }: Props) => {
   const scrollRef = useRef<FlatList>(null);
   const latlon = defaultStorage.getString("latlon")?.split("|");
+  const [adKey, setAdKey] = useState(0);
   const latData = latlon?.[0] ?? 0;
   const lonData = latlon?.[1] ?? 0;
 
@@ -50,6 +61,15 @@ const ContainerFlatList = ({
     scrollRef.current &&
       scrollRef.current.scrollToOffset({ offset: 0, animated: false });
   }, [BOOK, JANG]);
+  const handlePressNext = (...args: any[]) => {
+    setAdKey(prev => prev + 1); // 광고 리로드
+    onPressNext(...args);
+  };
+
+  const handlePressForward = (...args: any[]) => {
+    setAdKey(prev => prev + 1); // 광고 리로드
+    onPressforward(...args);
+  };
 
   return (
     <View style={[styles.container, style]}>
@@ -73,7 +93,7 @@ const ContainerFlatList = ({
       {/*/>*/}
       {Platform.OS === "android" && (
         <View style={{ marginTop: 5 }}>
-          <AdView />
+          <AdViewWrapper adKey={adKey}/>
         </View>
       )}
       <FlatList
@@ -91,8 +111,8 @@ const ContainerFlatList = ({
         {...rest}
       />
       <PageBar
-        onPressforward={onPressforward}
-        onPressNext={onPressNext}
+          onPressforward={handlePressForward}
+          onPressNext={handlePressNext}
         isPlaying={isPlaying}
         setIsPlaying={setIsPlaying}
         autoPlay={autoPlay}

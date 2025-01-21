@@ -23,9 +23,9 @@ export const useWebview = ({
                              }
                            }: Props) => {
   let webRef = useRef<WebView | any>(null);
-  console.log("webRef",webRef)
+
   const handleSetRef = (_ref: any) => {
-    console.log("_ref",_ref)
+
     webRef = _ref;
 
   };
