@@ -3,10 +3,11 @@ import WebView, { WebViewMessageEvent } from 'react-native-webview';
 
 import NetInfo from '@react-native-community/netinfo';
 import { ScrollView } from 'native-base';
-import { Share } from 'react-native';
+import {NativeModules, Platform, Share} from 'react-native';
 import { WebViewProgressEvent } from 'react-native-webview/lib/WebViewTypes';
 import { defaultStorage } from '../../utils/mmkv';
 import useNativeNavigation from '../navigate/useNativeNavigation';
+import ReactNativeIdfaAaid from "@sparkfabrik/react-native-idfa-aaid";
 
 interface Props {
   uri: string;
@@ -28,10 +29,49 @@ export const useWebview = ({
   const [currentUrl, setCurrentUrl] = useState<string>('');
 
   const [isNetWork, setIsNetWork] = useState<boolean>(true);
-
+  const [adidId,setAdidId] = useState<any>(null)
   const handleSetRef = (_ref: any) => {
     webRef = _ref;
   };
+  const onLoad = () => {
+    if (webRef.current) {
+      webRef.current.postMessage(adidId);
+      console.log('웹뷰에 전송된 데이터:', adidId);
+    }
+  };
+  useEffect(() => {
+    (async () => {
+      try {
+        let adid: { id: string | null; isAdTrackingLimited: boolean } = {
+          id: '',
+          isAdTrackingLimited: false
+        };
+        if (Platform.OS === 'android') {
+          adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+        } else if (Platform.OS === 'ios') {
+          const { IDFAModule } = NativeModules;
+          try {
+            const idfa = await IDFAModule.getIDFA();
+            adid.id = idfa;
+          } catch (error) {
+            adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+            if (!adid) {
+              adid =
+                  await ReactNativeIdfaAaid.getAdvertisingInfoAndCheckAuthorization(
+                      true
+                  );
+            }
+          }
+        }
+        setAdidId(adid.id);
+
+
+      } catch (error) {
+        console.log(error);
+      }
+    })();
+  }, []);
+
 
   const checkNetworkStatus = async () => {
     const netInfo = await NetInfo.fetch();
@@ -113,6 +153,7 @@ export const useWebview = ({
             source={{
               uri: realUrl
             }}
+            onLoad={onLoad}
             onMessage={onReadMessage}
             onLoadProgress={onLoadProgress}
             javaScriptEnabled={true}
