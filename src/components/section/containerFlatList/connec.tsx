@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   FlatList,
   FlatListProps,
@@ -29,9 +29,9 @@ const AdViewWrapper = ({ adKey }: { adKey: number }) => {
   if (Platform.OS !== "android") return null;
 
   return (
-      <View style={{ marginTop: 5 }}>
-        <AdView key={adKey} />
-      </View>
+    <View>
+      <AdView key={adKey} />
+    </View>
   );
 };
 
@@ -60,12 +60,12 @@ const ConectionContainerFlatList = ({
       scrollRef.current.scrollToOffset({ offset: 0, animated: false });
   }, [BOOK, JANG]);
   const handlePressNext = (...args: any[]) => {
-    setAdKey(prev => prev + 1); // 광고 리로드
+    setAdKey((prev) => prev + 1); // 광고 리로드
     onPressNext(...args);
   };
 
   const handlePressForward = (...args: any[]) => {
-    setAdKey(prev => prev + 1); // 광고 리로드
+    setAdKey((prev) => prev + 1); // 광고 리로드
     onPressforward(...args);
   };
 
@@ -90,9 +90,9 @@ const ConectionContainerFlatList = ({
       {/*  }}*/}
       {/*/>*/}
       {Platform.OS === "android" && (
-          <View style={{ marginTop: 5 }}>
-            <AdViewWrapper adKey={adKey}/>
-          </View>
+        <View style={{ marginTop: 5 }}>
+          <AdViewWrapper adKey={adKey} />
+        </View>
       )}
       <FlatList
         contentInsetAdjustmentBehavior="always"

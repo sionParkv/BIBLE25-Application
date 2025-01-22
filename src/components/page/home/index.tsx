@@ -1,20 +1,20 @@
-import ReactNativeIdfaAaid from '@sparkfabrik/react-native-idfa-aaid';
-import axios from 'axios';
-import { useDisclose } from 'native-base';
-import React, { useEffect, useState } from 'react';
-import { BackHandler, Linking, NativeModules, Platform } from 'react-native';
-import RNExitApp from 'react-native-exit-app';
-import SplashScreen from 'react-native-splash-screen';
-import { useDispatch, useSelector } from 'react-redux';
-import { api } from '../../../api/define';
-import { useGetSwr, useNativeNavigation } from '../../../hooks';
-import useWebview from '../../../hooks/webview/useWebview';
-import { firstPopupSlice } from '../../../provider/redux/slice';
-import { defaultStorage } from '../../../utils/mmkv';
-import FooterLayout from '../../layout/footer/footer';
-import ExitModal from '../../modal/exit';
-import FirstModal from '../../modal/first';
-import Navigation from '../../section/snb';
+import ReactNativeIdfaAaid from "@sparkfabrik/react-native-idfa-aaid";
+import axios from "axios";
+import { useDisclose } from "native-base";
+import React, { useEffect, useState } from "react";
+import { BackHandler, Linking, NativeModules, Platform } from "react-native";
+import RNExitApp from "react-native-exit-app";
+import SplashScreen from "react-native-splash-screen";
+import { useDispatch, useSelector } from "react-redux";
+import { api } from "../../../api/define";
+import { useGetSwr, useNativeNavigation } from "../../../hooks";
+import useWebview from "../../../hooks/webview/useWebview";
+import { firstPopupSlice } from "../../../provider/redux/slice";
+import { defaultStorage } from "../../../utils/mmkv";
+import FooterLayout from "../../layout/footer/footer";
+import ExitModal from "../../modal/exit";
+import FirstModal from "../../modal/first";
+import Navigation from "../../section/snb";
 
 // FIXME: 리팩토링 필요
 export default function HomeScreen() {
@@ -22,24 +22,24 @@ export default function HomeScreen() {
   const [isUser, setIsUser] = useState<boolean>(false);
   const dispatch = useDispatch();
   const mapState = (state: combineType) => ({
-    firstPopup: state.firstPopup as firstPopupType
+    firstPopup: state.firstPopup as firstPopupType,
   });
   const { firstPopup } = useSelector(mapState);
 
-  const latlon = defaultStorage.getString('latlon')?.split('|');
+  const latlon = defaultStorage.getString("latlon")?.split("|");
 
   const { data: firstData, isLoading } = useGetSwr(api.POST_BANNER_CLICK, {
-    type: 'first',
+    type: "first",
     lat: 0,
-    lon: 0
+    lon: 0,
   });
   const { data: lastData } = useGetSwr(api.POST_BANNER_CLICK, {
-    type: 'last',
+    type: "last",
     lat: 0,
-    lon: 0
+    lon: 0,
   });
 
-  const uri = "https://dev25frontend.givemeprice.co.kr";
+  const uri = process.env.WEB_WIEW_BASE_URL!;
 
   const { navigation, route } = useNativeNavigation();
 
@@ -50,12 +50,12 @@ export default function HomeScreen() {
       SplashScreen.hide();
       try {
         let adid: { id: string | null; isAdTrackingLimited: boolean } = {
-          id: '',
-          isAdTrackingLimited: false
+          id: "",
+          isAdTrackingLimited: false,
         };
-        if (Platform.OS === 'android') {
+        if (Platform.OS === "android") {
           adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
-        } else if (Platform.OS === 'ios') {
+        } else if (Platform.OS === "ios") {
           const { IDFAModule } = NativeModules;
           try {
             const idfa = await IDFAModule.getIDFA();
@@ -73,14 +73,14 @@ export default function HomeScreen() {
         const response = await axios.get(
           `https://bible25backend.givemeprice.co.kr/login/finduser`,
           {
-            params: { adid: adid.id }
+            params: { adid: adid.id },
           }
         );
         if (response.data) {
           setIsUser(true);
         } else {
           setIsUser(false);
-          navigation.replace('KakaoScreen');
+          navigation.replace("KakaoScreen");
         }
       } catch (error) {
         console.log(error);
@@ -95,7 +95,7 @@ export default function HomeScreen() {
   };
 
   const backAction = () => {
-    if (route.name === 'HomeScreen') {
+    if (route.name === "HomeScreen") {
       setExit(true);
     }
 
@@ -104,31 +104,31 @@ export default function HomeScreen() {
 
   useEffect(() => {
     onOpen();
-    BackHandler.addEventListener('hardwareBackPress', backAction);
+    BackHandler.addEventListener("hardwareBackPress", backAction);
     return () => {
-      BackHandler.removeEventListener('hardwareBackPress', backAction);
+      BackHandler.removeEventListener("hardwareBackPress", backAction);
     };
   }, []);
 
   const onMessage = (event: any) => {
-    if (event?.key === 'billBoard') {
-      navigation.navigate('WordScreen', {
-        data: { uri: event?.url, back: true }
+    if (event?.key === "billBoard") {
+      navigation.navigate("WordScreen", {
+        data: { uri: event?.url, back: true },
       });
     } else if (event?.iconUrl) {
-      navigation.navigate('CommonScreen', { data: event?.iconUrl });
+      navigation.navigate("CommonScreen", { data: event?.iconUrl });
     } else {
-      if (event?.name === 'billboard') {
+      if (event?.name === "billboard") {
         Linking.openURL(event.link);
-      } else if (event?.name === '성경') {
-        navigation.navigate('BibleScreen', {});
-      } else if (event?.name === '찬송') {
-        navigation.navigate('HymnScreen', {});
-      } else if (event?.name === '성경일독') {
-        navigation.navigate('ReadingBibleScreen', {});
-      } else if (event?.name === 'share') {
+      } else if (event?.name === "성경") {
+        navigation.navigate("BibleScreen", {});
+      } else if (event?.name === "찬송") {
+        navigation.navigate("HymnScreen", {});
+      } else if (event?.name === "성경일독") {
+        navigation.navigate("ReadingBibleScreen", {});
+      } else if (event?.name === "share") {
       } else {
-        navigation.navigate('WordScreen', { data: { uri: event?.url } });
+        navigation.navigate("WordScreen", { data: { uri: event?.url } });
       }
     }
   };
@@ -138,7 +138,7 @@ export default function HomeScreen() {
   const handleFirstModalClose = () => {
     dispatch(
       firstPopupSlice.actions.changeState({
-        isFirst: true
+        isFirst: true,
       })
     );
     onClose();
@@ -146,7 +146,7 @@ export default function HomeScreen() {
 
   return (
     <>
-      {route.name === 'HomeScreen' && Platform.OS === 'android' && (
+      {route.name === "HomeScreen" && Platform.OS === "android" && (
         <ExitModal
           data={lastData}
           isOpen={exit}
