@@ -7,7 +7,7 @@ import New from "./_side/new";
 import Old from "./_side/old";
 import SettingSidePage from "./_side/setting";
 import { Platform, View } from "react-native";
-import AdView from "../../../ads/adpopcornssp/AdView";
+import AdViewIldok from "../../../ads/adpopcornssp/AdViewIldok";
 
 export default function ReadingBibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(0);
@@ -47,7 +47,7 @@ export default function ReadingBibleScreen() {
       />
       {Platform.OS === "android" && (
         <View style={{ marginTop: 5 }}>
-          <AdView />
+          <AdViewIldok />
         </View>
       )}
       {menuIndex === 0 ? (

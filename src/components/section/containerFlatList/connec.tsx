@@ -12,7 +12,7 @@ import { defaultStorage } from "../../../utils/mmkv";
 import Advertisting from "../../section/advertising";
 
 import ConectionPageBar from "../pagebar/connec";
-import AdView from "../../../ads/adpopcornssp/AdView";
+import AdViewIldok from "../../../ads/adpopcornssp/AdViewIldok";
 
 interface Props extends FlatListProps<any> {
   style?: StyleProp<ViewStyle>;
@@ -30,7 +30,7 @@ const AdViewWrapper = ({ adKey }: { adKey: number }) => {
 
   return (
     <View>
-      <AdView key={adKey} />
+      <AdViewIldok key={adKey} />
     </View>
   );
 };
