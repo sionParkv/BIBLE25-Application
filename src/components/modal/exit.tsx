@@ -43,24 +43,6 @@ export default function ExitModal({ data, isOpen, onCancel, onClose }: Props) {
     //   .catch((err) => console.log(err));
   };
 
-  const renderItem = useCallback(
-    ({ item }: { item: { image: string; link: string; id: number } }) => {
-      const { id, link, image } = item;
-      return (
-        <Pressable key={image} onPress={() => onPressImage(id, link)}>
-          <Image
-            height={"100%"}
-            width={300}
-            resizeMode="stretch"
-            source={{ uri: image }}
-            alt={link}
-          />
-        </Pressable>
-      );
-    },
-    []
-  );
-
   const [adidData, setAdidData] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
 
@@ -91,6 +73,25 @@ export default function ExitModal({ data, isOpen, onCancel, onClose }: Props) {
 
   const windowWidth = Dimensions.get("window").width;
   const windowHeight = Dimensions.get("window").height;
+  const imageHeight = windowWidth * (250 / 300);
+
+  const renderItem = useCallback(
+    ({ item }: { item: { image: string; link: string; id: number } }) => {
+      const { id, link, image } = item;
+      return (
+        <Pressable key={image} onPress={() => onPressImage(id, link)}>
+          <Image
+            width={windowWidth - 20}
+            height={imageHeight}
+            resizeMode="contain"
+            source={{ uri: image }}
+            alt={link}
+          />
+        </Pressable>
+      );
+    },
+    []
+  );
 
   return (
     <>
@@ -99,23 +100,18 @@ export default function ExitModal({ data, isOpen, onCancel, onClose }: Props) {
           isOpen={isOpen}
           onClose={onCancel}
           zIndex={20}
-          paddingTop={"20px"}
+          borderTopLeftRadius={50}
+          borderTopRightRadius={50}
+          marginTop={"25%"}
+          paddingTop={"10%"}
+          backgroundColor={"#fff"}
           width={windowWidth}
           height={windowHeight}
         >
-          <Pressable onPress={() => onPressCoupang(phoneLink)}>
-            <Image
-              w={windowWidth}
-              h={"92px"}
-              marginBottom={"25px"}
-              resizeMode="stretch"
-              source={require("../../assets/img/exitBottom.png")}
-            />
-          </Pressable>
-          <Modal.Content height={500} width={300}>
+          <Modal.Content height={imageHeight - 10} width={windowWidth - 20}>
             <Carousel
               loop
-              width={300}
+              width={windowWidth - 20}
               style={{ flex: 1 }}
               autoPlay={true}
               autoPlayInterval={5000}
@@ -126,73 +122,80 @@ export default function ExitModal({ data, isOpen, onCancel, onClose }: Props) {
             <Box>
               <TouchableOpacity>
                 <Image
-                  resizeMode="stretch"
+                  resizeMode="contain"
                   source={{ uri: data.image }}
                   alt="이미지"
                 />
               </TouchableOpacity>
             </Box>
-            {/* <Box width={300} height={'60%'}>
-              <Box width={300} height={'50%'}>
-                <WebView
-                  source={{
-                    uri: 'https://ads-partners.coupang.com/widgets.html?id=779092&template=carousel&trackingCode=AF9183264&subId=&width=320&height=100&tsource='
-                  }}
-                />
-              </Box>
-              <Box width={300} height={'50%'}>
-                <WebView
-                  source={{
-                    uri: 'https://ads-partners.coupang.com/widgets.html?id=779093&template=carousel&trackingCode=AF9183264&subId=&width=320&height=100&tsource='
-                  }}
-                />
-              </Box>
-              <Box width={300} height={'30%'}>
-                <WebView
-                  source={{
-                    uri: 'https://ads-partners.coupang.com/widgets.html?id=779094&template=carousel&trackingCode=AF9183264&subId=&width=320&height=100&tsource='
-                  }}
-                />
-              </Box>
-            </Box> */}
-
-            <Box bg={"#fff"} height={"50px"}>
-              <Flex bg={"#fff"} flexDirection={"row"}>
-                <Button
-                  width={"50%"}
-                  marginRight={"5px"}
-                  borderRadius={0}
-                  height={"50px"}
-                  backgroundColor={"#f1f1f1"}
-                  onPress={onClose}
-                >
-                  <Text color={"#323232"} fontWeight={"bold"}>
-                    닫기
-                  </Text>
-                </Button>
-                <Button
-                  width={"50%"}
-                  borderRadius={0}
-                  height={"50px"}
-                  backgroundColor={"#f1f1f1"}
-                  onPress={handleMoreButtonClick}
-                >
-                  <Text color={"#323232"} fontWeight={"bold"}>
-                    더보기
-                  </Text>
-                </Button>
-              </Flex>
-            </Box>
           </Modal.Content>
-          <Pressable onPress={() => onPressCoupang(coupangLink)}>
-            <Image
-              source={require("../../assets/img/close_bot.png")}
-              w={windowWidth}
-              h={"92px"}
-              marginTop={"70px"}
-              resizeMode="stretch"
-            />
-          </Pressable>
+          <Box width={windowWidth} height={"17%"}>
+            <Pressable onPress={() => onPressCoupang(phoneLink)}>
+              <Image
+                w={windowWidth}
+                height={"100%"}
+                resizeMode="stretch"
+                source={require("../../assets/img/exit_top.png")}
+              />
+            </Pressable>
+          </Box>
+          <Box width={windowWidth} height={"17%"}>
+            <Pressable onPress={() => onPressCoupang(coupangLink)}>
+              <Image
+                source={require("../../assets/img/exit_bottom.png")}
+                height={"100%"}
+                w={windowWidth}
+                resizeMode="stretch"
+              />
+            </Pressable>
+          </Box>
+          <Box
+            bg={"#fff"}
+            height={"18%"}
+            width={windowWidth}
+            marginTop={"10px"}
+            paddingLeft={"10px"}
+            paddingRight={"10px"}
+          >
+            <Flex
+              bg={"#fff"}
+              flexDirection={"row"}
+              width={windowWidth}
+              height={"100%"}
+            >
+              <Button
+                width={"45%"}
+                height={"40%"}
+                marginRight={"5px"}
+                marginLeft={"10px"}
+                display={"flex"}
+                justifyItems={"center"}
+                alignItems={"center"}
+                borderRadius={15}
+                backgroundColor={"#f1f1f1"}
+                onPress={onClose}
+              >
+                <Text color={"#323232"} fontWeight={"bold"} fontSize={"20px"}>
+                  앱종료
+                </Text>
+              </Button>
+              <Button
+                width={"45%"}
+                height={"40%"}
+                display={"flex"}
+                marginRight={"10px"}
+                justifyItems={"center"}
+                alignItems={"center"}
+                borderRadius={15}
+                backgroundColor={"#f1f1f1"}
+                onPress={handleMoreButtonClick}
+              >
+                <Text color={"#323232"} fontWeight={"bold"} fontSize={"20px"}>
+                  더보기
+                </Text>
+              </Button>
+            </Flex>
+          </Box>
         </Modal>
       )}
     </>
