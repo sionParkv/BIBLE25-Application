@@ -91,8 +91,8 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
           zIndex={20}
           borderTopLeftRadius={50}
           borderTopRightRadius={50}
-          marginTop={"25%"}
-          paddingTop={"10%"}
+          marginTop={"90%"}
+          paddingBottom={"50%"}
           backgroundColor={"#fff"}
           width={windowWidth}
           height={windowHeight}
@@ -117,10 +117,9 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
                 />
               </TouchableOpacity>
             </Box>
-
-            {/* </View> */}
           </Modal.Content>
-          <Box width={windowWidth} height={"17%"}>
+
+          {/* <Box width={windowWidth} height={"17%"}>
             <Pressable onPress={() => onPressCoupang(phoneLink)}>
               <Image
                 w={windowWidth}
@@ -139,12 +138,13 @@ export default function FirstModal({ data, isOpen, onClose }: Props) {
                 resizeMode="stretch"
               />
             </Pressable>
-          </Box>
+          </Box> */}
           <Box
             bg={"#ffff"}
-            height={"18%"}
+            height={"23%"}
             width={windowWidth}
-            marginTop={"10px"}
+            marginTop={"30px"}
+            marginBottom={"30px"}
             paddingLeft={"10px"}
           >
             <Button
