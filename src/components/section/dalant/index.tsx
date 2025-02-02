@@ -86,8 +86,8 @@ const styles = StyleSheet.create({
         color: '#333333',
     },
     moneyBagImage: {
-        width: 80,
-        height: 80,
+        width: 97,
+        height: 124,
     },
     subContainer: {
         flexDirection: 'row',
