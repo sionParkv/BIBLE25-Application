@@ -17,6 +17,7 @@ import m_10 from '../assets/svg/m_10.svg';
 import m_11 from '../assets/svg/m_11.svg';
 import m_12 from '../assets/svg/m_12.svg';
 import m_14 from '../assets/svg/m_14.svg';
+import user from '../assets/svg/user_off.svg';
 import note_off from '../assets/svg/note_off.svg';
 import up_down from '../assets/svg/up_down.svg';
 
@@ -35,6 +36,11 @@ export type navigationDataType = {
 }[];
 export const upDownIcon = up_down;
 export const navigationData: navigationDataType = [
+  {
+    name: '마이페이지',
+    svg: user,
+    route: 'MyPageScreen'
+  },
   {
     name: '오늘',
     svg: m_01,
@@ -141,43 +147,43 @@ export const navigationData: navigationDataType = [
   //   svg: m_13,
   //   route: 'PreferencesScreen'
   // },
-  {
-    name: '사용설명서',
-    svg: m_14,
-    route: 'ManualScreen'
-  },
-  {
-    name: '개선사항',
-    svg: m_14,
-    route: 'https://givemeprice.notion.site/25-0fcac5bd872048818deaed5db6994f78'
-  },
-  {
-    name: '문의요청',
-    svg: m_04,
-    route: 'InquiryScreen'
-    // route: 'CommonScreen',
-    // type: 'board?type=3'
-  },
-  {
-    name: '저작권',
-    svg: m_12,
-    route: 'CopyRightScreen'
-  },
-  {
-    name: '개인정보처리방침',
-    svg: m_14,
-    route: 'https://bible25frontend.givemeprice.co.kr/terms'
-  },
-  {
-    name: '이용약관',
-    svg: m_14,
-    route: 'https://bible25frontend.givemeprice.co.kr/terms'
-  },
-  {
-    name: '로그아웃',
-    svg: m_14,
-    route: 'KakaoScreen'
-  }
+  // {
+  //   name: '사용설명서',
+  //   svg: m_14,
+  //   route: 'ManualScreen'
+  // },
+  // {
+  //   name: '개선사항',
+  //   svg: m_14,
+  //   route: 'https://givemeprice.notion.site/25-0fcac5bd872048818deaed5db6994f78'
+  // },
+  // {
+  //   name: '문의요청',
+  //   svg: m_04,
+  //   route: 'InquiryScreen'
+  //   // route: 'CommonScreen',
+  //   // type: 'board?type=3'
+  // },
+  // {
+  //   name: '저작권',
+  //   svg: m_12,
+  //   route: 'CopyRightScreen'
+  // },
+  // {
+  //   name: '개인정보처리방침',
+  //   svg: m_14,
+  //   route: 'https://bible25frontend.givemeprice.co.kr/terms'
+  // },
+  // {
+  //   name: '이용약관',
+  //   svg: m_14,
+  //   route: 'https://bible25frontend.givemeprice.co.kr/terms'
+  // },
+  // {
+  //   name: '로그아웃',
+  //   svg: m_14,
+  //   route: 'KakaoScreen'
+  // }
 ];
 
 export const sectionNavigationData = [

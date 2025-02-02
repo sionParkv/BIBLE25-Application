@@ -33,11 +33,16 @@ import NewsScreen from '../components/page/news';
 import NoteScreen from '../components/page/note';
 import IllDocSettingScreen from '../components/page/setting/illDoc';
 import IllDocTranslateScreen from '../components/page/translate/illDoc';
+import MyPageScreen from "../components/page/mypage";
 
 export const route = [
   {
     name: 'HomeScreen',
     component: HomeScreen
+  },
+  {
+    name: 'MyPageScreen',
+    component: MyPageScreen
   },
   {
     name: 'BibleScreen',
