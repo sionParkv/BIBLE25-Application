@@ -13,6 +13,7 @@ export default function Dalant() {
                 </View>
                 <Image source={require("../../../assets/img/daller.png")} style={styles.moneyBagImage}/>
             </View>
+            <View style={styles.divider} />
             <View style={styles.subContainer}>
                 <Text style={styles.subTitle}>안 쓴 달란트</Text>
                 <View style={styles.subPointContainer}>
@@ -30,7 +31,7 @@ export default function Dalant() {
                     </View>
                 </View>
                 <View style={styles.bottomItem}>
-                    <Text style={styles.bottomTitle}>쓴은 달란트(누적)</Text>
+                    <Text style={styles.bottomTitle}>얻은 달란트(누적)</Text>
                     <View style={styles.bottomPointContainer}>
                         <Image source={require("../../../assets/img/D34.png")} style={styles.bottomIcon}/>
                         <Text style={styles.bottomPoints}>0원</Text>
@@ -122,15 +123,18 @@ const styles = StyleSheet.create({
     },
     bottomItem: {
         flex: 1,
+        alignItems: 'center'
     },
     bottomTitle: {
         fontSize: 14,
         color: '#666666',
         marginBottom: 8,
+        justifyContent:'center'
     },
     bottomPointContainer: {
         flexDirection: 'row',
         alignItems: 'center',
+        justifyContent:'center'
     },
     bottomIcon: {
         width: 23,

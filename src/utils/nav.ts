@@ -17,7 +17,7 @@ import m_10 from '../assets/svg/m_10.svg';
 import m_11 from '../assets/svg/m_11.svg';
 import m_12 from '../assets/svg/m_12.svg';
 import m_14 from '../assets/svg/m_14.svg';
-import user from '../assets/svg/user_off.svg';
+import user from '../assets/svg/user.svg';
 import note_off from '../assets/svg/note_off.svg';
 import up_down from '../assets/svg/up_down.svg';
 
