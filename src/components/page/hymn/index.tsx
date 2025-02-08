@@ -5,6 +5,8 @@ import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { Box, StatusBar } from 'native-base';
 import { useIsFocused } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
+import BannerAdComponent from "../../../adforus";
+import {Text} from "react-native";
 
 
 export default function HymnScreen() {
@@ -39,7 +41,9 @@ export default function HymnScreen() {
     <>
       <StatusBar barStyle="light-content" />
       <Box safeAreaTop bg={color.status} />
+
       {WebView}
+      <BannerAdComponent/>
       {isNaN(Number(currentUrl.split('/')?.[4])) && <FooterLayout />}
     </>
   );
