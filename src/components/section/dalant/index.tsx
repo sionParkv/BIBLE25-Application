@@ -1,6 +1,12 @@
 import {Image, StyleSheet, Text, View} from "react-native";
 
-export default function Dalant() {
+
+interface DalantProps {
+    point?: number
+}
+
+export default function Dalant({point}: DalantProps) {
+    console.log("pointssss", point);
     return (
         <View style={styles.dalantCard}>
             <View style={styles.titleContainer}>
@@ -9,11 +15,11 @@ export default function Dalant() {
             <View style={styles.mainContent}>
                 <View style={styles.pointContainer}>
                     <Image source={require("../../../assets/img/D34.png")} style={styles.mainIcon}/>
-                    <Text style={styles.mainPoints}>0원</Text>
+                    <Text style={styles.mainPoints}>{point}원</Text>
                 </View>
                 <Image source={require("../../../assets/img/daller.png")} style={styles.moneyBagImage}/>
             </View>
-            <View style={styles.divider} />
+            <View style={styles.divider}/>
             <View style={styles.subContainer}>
                 <Text style={styles.subTitle}>안 쓴 달란트</Text>
                 <View style={styles.subPointContainer}>
@@ -21,7 +27,7 @@ export default function Dalant() {
                     <Text style={styles.subPoints}>0원</Text>
                 </View>
             </View>
-            <View style={styles.divider} />
+            <View style={styles.divider}/>
             <View style={styles.bottomContainer}>
                 <View style={styles.bottomItem}>
                     <Text style={styles.bottomTitle}>번 달란트(누적)</Text>
@@ -129,12 +135,12 @@ const styles = StyleSheet.create({
         fontSize: 14,
         color: '#666666',
         marginBottom: 8,
-        justifyContent:'center'
+        justifyContent: 'center'
     },
     bottomPointContainer: {
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent:'center'
+        justifyContent: 'center'
     },
     bottomIcon: {
         width: 23,
