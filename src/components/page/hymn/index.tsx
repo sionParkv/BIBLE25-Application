@@ -6,7 +6,7 @@ import { Box, StatusBar } from "native-base";
 import { useIsFocused } from "@react-navigation/native";
 import { useEffect, useState } from "react";
 import BannerAdComponent from "../../../adforus";
-import { Dimensions, StyleSheet, Text, View } from "react-native";
+import { Dimensions, Platform, StyleSheet, Text, View } from "react-native";
 import React from "react";
 
 export default function HymnScreen() {
@@ -17,6 +17,7 @@ export default function HymnScreen() {
   const { navigation } = useNativeNavigation();
 
   const isFocused = useIsFocused();
+  const [adKey, setAdKey] = useState(0);
 
   const onMessage = (event: any) => {
     const { name, link } = event;
@@ -35,6 +36,10 @@ export default function HymnScreen() {
     onMessage,
   });
 
+  useEffect(() => {
+    setAdKey((prev) => prev + 1);
+  }, [currentUrl]);
+
   return (
     <>
       <View style={styles.container}>
@@ -43,7 +48,7 @@ export default function HymnScreen() {
         <View style={styles.webviewContainer}>{WebView}</View>
 
         <View style={styles.adContainer}>
-          <BannerAdComponent />
+          <BannerAdComponent key={adKey} />
         </View>
 
         {isNaN(Number(currentUrl.split("/")?.[4])) && <FooterLayout />}
