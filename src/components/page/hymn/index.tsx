@@ -10,8 +10,8 @@ import { Dimensions, StyleSheet, Text, View } from "react-native";
 import React from "react";
 
 export default function HymnScreen() {
-  // const uri = process.env.WEB_WIEW_BASE_URL!;
-  const uri = "https://dev25frontend.givemeprice.co.kr";
+  const uri = process.env.WEB_WIEW_BASE_URL!;
+  // const uri = "https://dev25frontend.givemeprice.co.kr";
   const { color } = useBaseStyle();
 
   const { navigation } = useNativeNavigation();
