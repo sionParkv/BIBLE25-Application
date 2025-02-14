@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useBaseStyle, useNativeNavigation } from "../../../hooks";
 import useWebview from "../../../hooks/webview/useWebview";
 import FooterLayout from "../../layout/footer/footer";
+import { Linking } from "react-native";
 
 export default function CommonScreen() {
   const { color } = useBaseStyle();
@@ -21,9 +22,10 @@ export default function CommonScreen() {
   }, [isFocused, SUB_URL]);
 
   const onMessage = (event: any) => {
-    const { side, name } = event;
+    const { side, name, link } = event;
     console.log(event);
     !!name && name === "main" && navigation.goBack();
+    name && name === "billboard" && Linking.openURL(link);
   };
 
   const { WebView } = useWebview({
