@@ -14,7 +14,10 @@ export default function WordScreen() {
   const [uri, setUri] = useState<string>(``);
   const { color } = useBaseStyle();
   const [back, setBack] = useState<boolean>(false);
+  const [adKey, setAdKey] = useState(0);
+
   const isFocused = useIsFocused();
+
   useEffect(() => {
     const data = route.params as any;
     const routeUri = data?.data?.uri;
@@ -27,6 +30,7 @@ export default function WordScreen() {
       : setUri("");
     setBack(data?.data?.back ? data?.data?.back : false);
   }, [route, isFocused]);
+
   const onMessage = (event: any) => {
     const { side, name, link } = event;
     name && name === "main" && navigation.navigate("DrawerScreens", {});
@@ -36,7 +40,13 @@ export default function WordScreen() {
     // });
     side && navigation.toggleDrawer();
   };
+
   const { WebView } = useWebview({ uri, onMessage });
+
+  useEffect(() => {
+    setAdKey((prev) => prev + 1);
+  }, [uri]);
+
   return (
     <>
       <View style={styles.container}>
@@ -53,7 +63,7 @@ export default function WordScreen() {
         )}
         <View style={styles.webviewContainer}>{WebView}</View>
         <View style={styles.adContainer}>
-          <BannerAdToday />
+          <BannerAdToday key={adKey} />
         </View>
         {!back && <FooterLayout />}
       </View>
