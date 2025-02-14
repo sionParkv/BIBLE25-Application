@@ -1,65 +1,65 @@
-import Clipboard from '@react-native-clipboard/clipboard';
-import { useIsFocused } from '@react-navigation/native';
-import React, { useCallback, useLayoutEffect, useState } from 'react';
-import { Platform, Share, View } from 'react-native';
-import { FloatingAction } from 'react-native-floating-action';
-import { Toast } from 'react-native-toast-message/lib/src/Toast';
-import { useDispatch, useSelector } from 'react-redux';
-import useSWR from 'swr';
-import { bFloating, gFloating } from '../../../constant/global';
-import useWebview from '../../../hooks/webview/useWebview';
+import Clipboard from "@react-native-clipboard/clipboard";
+import { useIsFocused } from "@react-navigation/native";
+import React, { useCallback, useLayoutEffect, useState } from "react";
+import { Platform, Share, View } from "react-native";
+import { FloatingAction } from "react-native-floating-action";
+import { Toast } from "react-native-toast-message/lib/src/Toast";
+import { useDispatch, useSelector } from "react-redux";
+import useSWR from "swr";
+import { bFloating, gFloating } from "../../../constant/global";
+import useWebview from "../../../hooks/webview/useWebview";
 import {
   bibleSelectSlice,
-  bibleTextSlice
-} from '../../../provider/redux/slice';
-import { BibleNewDB, bibleSetting, color, fetchSql } from '../../../utils';
-import { BibleStep } from '../../../utils/define';
-import { defaultStorage } from '../../../utils/mmkv';
-import FooterLayout from '../../layout/footer/footer';
-import PlayFooterLayout from '../../layout/footer/playFooter';
-import SectionBibleHeaderLayout from '../../layout/header/sectionBibleHeader';
-import BookLightModal from '../../modal/bookLightModal';
-import BookMarkModal from '../../modal/bookMarkModal';
-import { MalsumNoteModal } from '../../modal/note';
-import BibleList from '../../section/bibleList/index';
-import BibleSubPage from './_side/bible';
-import OtherPage from './_side/other';
+  bibleTextSlice,
+} from "../../../provider/redux/slice";
+import { BibleNewDB, bibleSetting, color, fetchSql } from "../../../utils";
+import { BibleStep } from "../../../utils/define";
+import { defaultStorage } from "../../../utils/mmkv";
+import FooterLayout from "../../layout/footer/footer";
+import PlayFooterLayout from "../../layout/footer/playFooter";
+import SectionBibleHeaderLayout from "../../layout/header/sectionBibleHeader";
+import BookLightModal from "../../modal/bookLightModal";
+import BookMarkModal from "../../modal/bookMarkModal";
+import { MalsumNoteModal } from "../../modal/note";
+import BibleList from "../../section/bibleList/index";
+import BibleSubPage from "./_side/bible";
+import OtherPage from "./_side/other";
 
 export default function BibleScreen() {
   const dispatch = useDispatch();
 
   const [sound, setSound] = useState(false);
-  console.log('🚀 ~ BibleScreen ~ sound:', sound);
+  console.log("🚀 ~ BibleScreen ~ sound:", sound);
   const [isPlaying, setIsPlaying] = useState(false);
   const [autoPlay, setAutoPlay] = useState<boolean>(false);
 
-  const book = defaultStorage.getNumber('bible_book') ?? 1;
-  const jang = defaultStorage.getNumber('bible_jang') ?? 1;
+  const book = defaultStorage.getNumber("bible_book") ?? 1;
+  const jang = defaultStorage.getNumber("bible_jang") ?? 1;
 
   const onPressforward = useCallback(
     async (jang: number) => {
-      console.log('🚀 ~ onPressforward ~ sound:', sound);
+      console.log("🚀 ~ onPressforward ~ sound:", sound);
       const curJang = jang - 1;
 
       if (curJang === 0) {
         if (BOOK > 1) {
-          defaultStorage.set('bible_book', BOOK - 1);
-          defaultStorage.set('bible_jang', BibleStep[BOOK - 2].count);
+          defaultStorage.set("bible_book", BOOK - 1);
+          defaultStorage.set("bible_jang", BibleStep[BOOK - 2].count);
           dispatch(
             bibleSelectSlice.actions.changePage({
               book: BOOK - 1,
-              jang: BibleStep[BOOK - 2].count
+              jang: BibleStep[BOOK - 2].count,
             })
           );
-          defaultStorage.set('bible_book_connec', BOOK - 1);
-          defaultStorage.set('bible_jang', BibleStep[BOOK - 2].count);
+          defaultStorage.set("bible_book_connec", BOOK - 1);
+          defaultStorage.set("bible_jang", BibleStep[BOOK - 2].count);
         }
       } else {
-        defaultStorage.set('bible_jang', curJang);
+        defaultStorage.set("bible_jang", curJang);
         dispatch(
           bibleSelectSlice.actions.changePage({
             book: BOOK,
-            jang: curJang
+            jang: curJang,
           })
         );
       }
@@ -76,28 +76,28 @@ export default function BibleScreen() {
 
   const onPressNext = useCallback(
     (jang: number) => {
-      console.log('🚀 ~ onPressforward ~ sound:', sound);
+      console.log("🚀 ~ onPressforward ~ sound:", sound);
       const curJang = jang + 1;
       const totalJang = BibleStep[BOOK - 1].count;
       if (curJang > totalJang) {
         if (BOOK === 66) {
           return;
         } else {
-          defaultStorage.set('bible_book', BOOK + 1);
-          defaultStorage.set('bible_jang', 1);
+          defaultStorage.set("bible_book", BOOK + 1);
+          defaultStorage.set("bible_jang", 1);
           dispatch(
             bibleSelectSlice.actions.changePage({
               book: BOOK + 1,
-              jang: 1
+              jang: 1,
             })
           );
         }
       } else {
-        defaultStorage.set('bible_jang', jang + 1);
+        defaultStorage.set("bible_jang", jang + 1);
         dispatch(
           bibleSelectSlice.actions.changePage({
             book: BOOK,
-            jang: jang + 1
+            jang: jang + 1,
           })
         );
       }
@@ -124,7 +124,7 @@ export default function BibleScreen() {
   );
   const selectSql = `SELECT type, color, jul FROM 'bible_setting'
   WHERE book = ${BOOK} and jang = ${JANG}`;
-  const bibleName = `${BibleStep?.[BOOK - 1]?.name} ${JANG}장` ?? '';
+  const bibleName = `${BibleStep?.[BOOK - 1]?.name} ${JANG}장` ?? "";
 
   const [menuIndex, setMenuIndex] = useState<number>(0);
 
@@ -165,7 +165,7 @@ export default function BibleScreen() {
       case 5:
         return `${process.env.WEB_WIEW_BASE_URL}/bible/photo?book=${BOOK}&jang=${JANG}`;
       default:
-        return '';
+        return "";
     }
   }, [menuIndex, BOOK, JANG]);
 
@@ -177,7 +177,7 @@ export default function BibleScreen() {
   }, [isFocused]);
 
   const { WebView, isNetWork } = useWebview({
-    uri: 'https://bible25frontend.givemeprice.co.kr/bible'
+    uri: "https://bible25frontend.givemeprice.co.kr/bible",
   });
 
   return (
@@ -187,7 +187,7 @@ export default function BibleScreen() {
           open: sound,
           setOpen: setSound,
           name: bibleName,
-          darkmode: false
+          darkmode: false,
         }}
       />
 
@@ -205,7 +205,7 @@ export default function BibleScreen() {
               isPlaying,
               setIsPlaying,
               autoPlay,
-              setAutoPlay
+              setAutoPlay,
             }}
           />
           {!sound && <FooterLayout />}
@@ -222,14 +222,14 @@ export default function BibleScreen() {
         JANG={JANG}
         handleUpdateData={handleUpdateData}
       />
-      <View style={{ width: 0, display: 'none' }}>{WebView}</View>
+      <View style={{ width: 0, display: "none" }}>{WebView}</View>
     </>
   );
 }
 
 // ! 추후 분리 밑에 전부
 const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
-  const fontStyle = JSON.parse(defaultStorage.getString('fontStyle') ?? '');
+  const fontStyle = JSON.parse(defaultStorage.getString("fontStyle") ?? "");
   const dispatch = useDispatch();
   const [open, setOpen] = useState(0);
 
@@ -280,8 +280,8 @@ const FloatingActionContainer = ({ BOOK, JANG, handleUpdateData }: any) => {
           showBackground={false}
           color={
             fontStyle.julColor === color.bible
-              ? 'rgba(42,193,188,0.8)'
-              : 'rgba(100,100,100,0.6)'
+              ? "rgba(42,193,188,0.8)"
+              : "rgba(100,100,100,0.6)"
           }
           actions={fontStyle.julColor === color.bible ? gFloating : bFloating}
           onPressItem={(text) =>
@@ -309,17 +309,17 @@ const usebibleFloating = (
   setOpen: any
 ) => {
   switch (text) {
-    case '복사':
+    case "복사":
       onCopy(getBibleSettingData(book, jang, totaljul));
       return dispatch(bibleSelectSlice.actions.reset());
-    case '공유':
+    case "공유":
       onShare(getBibleSettingData(book, jang, totaljul));
       return dispatch(bibleSelectSlice.actions.reset());
-    case '북마크':
+    case "북마크":
       return setOpen(1);
-    case '형광펜':
+    case "형광펜":
       return setOpen(2);
-    case '말씀노트':
+    case "말씀노트":
       return setOpen(3);
     default:
       break;
@@ -333,19 +333,19 @@ const getBibleSettingData = async (
 ) => {
   let sqlQuery;
 
-  const mmkv = defaultStorage.getString('bibleNames');
+  const mmkv = defaultStorage.getString("bibleNames");
 
   if (mmkv) {
     sqlQuery = `SELECT jul, content FROM bible_${book} WHERE  type in(${JSON.parse(
       mmkv
     )
       .map((val: string) => (val = "'" + val + "'"))
-      .join(',')}) and jang = ${jang} and jul in (${totaljul.join(
-      ','
+      .join(",")}) and jang = ${jang} and jul in (${totaljul.join(
+      ","
     )}) order by jul;`;
   } else {
     sqlQuery = `SELECT jul, content FROM bible_${book} WHERE  type = "nkrv" and jang = ${jang} and jul in (${totaljul.join(
-      ','
+      ","
     )}) order by jul;`;
   }
 
@@ -361,14 +361,14 @@ const onCopy = async (txt: string | any) => {
   try {
     Clipboard.setString(`${await txt}`);
     return Toast.show({
-      type: 'success',
-      text1: '복사했습니다.'
+      type: "success",
+      text1: "복사했습니다.",
     });
     // dispatch(bibleTextSlice.actions.reset());
   } catch (error) {
     return Toast.show({
-      type: 'error',
-      text1: '실패했습니다.'
+      type: "error",
+      text1: "실패했습니다.",
     });
   }
 };
@@ -376,11 +376,11 @@ const onCopy = async (txt: string | any) => {
 const onShare = async (txt: string | any) => {
   Share.share({
     message:
-      Platform.OS === 'ios'
+      Platform.OS === "ios"
         ? `${await txt}
       https://apps.apple.com/kr/app/바이블25/id814929019`
         : `${await txt}
       https://play.google.com/store/search?q=바이블25&c=apps&hl=ko-KR
-      `
+      `,
   });
 };

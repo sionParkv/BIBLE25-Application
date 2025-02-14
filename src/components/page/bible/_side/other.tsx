@@ -1,7 +1,9 @@
-import { Linking } from 'react-native';
-import useWebview from '../../../../hooks/webview/useWebview';
-import { defaultStorage } from '../../../../utils/mmkv';
-import { useNativeNavigation } from '../../../../hooks';
+import { Linking, StyleSheet, View } from "react-native";
+import useWebview from "../../../../hooks/webview/useWebview";
+import { defaultStorage } from "../../../../utils/mmkv";
+import { useNativeNavigation } from "../../../../hooks";
+import React, { useEffect, useState } from "react";
+import BannerAdBible from "../../../../adforus/BannerAdBible";
 
 interface Props {
   uri: string;
@@ -9,15 +11,16 @@ interface Props {
 
 export default function OtherPage({ uri }: Props) {
   const { navigation } = useNativeNavigation();
+  const [adKey, setAdKey] = useState(0);
 
   const onPress = ({ name, img }: { name: string; img: string }) => {
-    navigation.navigate('PhotoDetailScreen', { name, img });
+    navigation.navigate("PhotoDetailScreen", { name, img });
   };
 
   const onMessage = (e: any) => {
     const { name, url, link } = e;
 
-    if (!!name && name === 'billboard') {
+    if (!!name && name === "billboard") {
       Linking.openURL(link);
       // navigation.navigate('WordScreen', {
       //   data: { uri: link, back: true }
@@ -28,5 +31,37 @@ export default function OtherPage({ uri }: Props) {
   };
   const { WebView } = useWebview({ uri, onMessage });
 
-  return <>{WebView}</>;
+  useEffect(() => {
+    setAdKey((prev) => prev + 1);
+  }, [uri]);
+
+  return (
+    <>
+      <View style={styles.container}>
+        <View style={styles.webviewContainer}>{WebView}</View>
+
+        <View style={styles.adContainer}>
+          <BannerAdBible key={adKey} />
+        </View>
+      </View>
+    </>
+  );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  webviewContainer: {
+    flex: 1,
+  },
+  adContainer: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 10,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+});

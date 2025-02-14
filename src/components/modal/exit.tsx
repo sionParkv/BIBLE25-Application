@@ -6,6 +6,8 @@ import Carousel from "react-native-reanimated-carousel";
 import { baseAxios } from "../../api";
 import axios from "axios";
 import ReactNativeIdfaAaid from "@sparkfabrik/react-native-idfa-aaid";
+import React from "react";
+import BannerAdExit from "../../adforus/BannerAdExit";
 
 interface Props {
   data: any;
@@ -102,7 +104,7 @@ export default function ExitModal({ data, isOpen, onCancel, onClose }: Props) {
           zIndex={20}
           borderTopLeftRadius={50}
           borderTopRightRadius={50}
-          marginTop={"25%"}
+          marginTop={"18%"}
           paddingTop={"10%"}
           backgroundColor={"#fff"}
           width={windowWidth}
@@ -129,6 +131,9 @@ export default function ExitModal({ data, isOpen, onCancel, onClose }: Props) {
               </TouchableOpacity>
             </Box>
           </Modal.Content>
+          <Box width={windowWidth}>
+            <BannerAdExit />
+          </Box>
           <Box width={windowWidth} height={"17%"}>
             <Pressable onPress={() => onPressCoupang(phoneLink)}>
               <Image

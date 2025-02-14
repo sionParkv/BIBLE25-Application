@@ -1,16 +1,17 @@
-import { useIsFocused } from '@react-navigation/native';
-import { Box, StatusBar } from 'native-base';
-import { useEffect, useState } from 'react';
-import { Linking } from 'react-native';
-import { useBaseStyle, useNativeNavigation } from '../../../hooks';
-import useWebview from '../../../hooks/webview/useWebview';
-import FooterLayout from '../../layout/footer/footer';
-import SectionHeaderLayout from '../../layout/header/sectionHeader';
+import { useIsFocused } from "@react-navigation/native";
+import { Box, StatusBar } from "native-base";
+import { useEffect, useState } from "react";
+import { Linking, StyleSheet, View } from "react-native";
+import { useBaseStyle, useNativeNavigation } from "../../../hooks";
+import useWebview from "../../../hooks/webview/useWebview";
+import FooterLayout from "../../layout/footer/footer";
+import SectionHeaderLayout from "../../layout/header/sectionHeader";
+import BannerAdToday from "../../../adforus/BannerAdToday";
+import React from "react";
 
 export default function WordScreen() {
   const { navigation, route } = useNativeNavigation();
   const [uri, setUri] = useState<string>(``);
-  // const uri = route?.params?.data.uri ? route?.params?.data.uri : process.env.DEV_WIEW_BASE_URL!;
   const { color } = useBaseStyle();
   const [back, setBack] = useState<boolean>(false);
   const isFocused = useIsFocused();
@@ -20,16 +21,16 @@ export default function WordScreen() {
     routeUri
       ? isFocused
         ? setUri(routeUri)
-        : setUri('')
+        : setUri("")
       : isFocused
       ? setUri(`${process.env.WEB_WIEW_BASE_URL}/malsumlist`)
-      : setUri('');
+      : setUri("");
     setBack(data?.data?.back ? data?.data?.back : false);
   }, [route, isFocused]);
   const onMessage = (event: any) => {
     const { side, name, link } = event;
-    name && name === 'main' && navigation.navigate('DrawerScreens', {});
-    name && name === 'billboard' && Linking.openURL(link);
+    name && name === "main" && navigation.navigate("DrawerScreens", {});
+    name && name === "billboard" && Linking.openURL(link);
     // navigation.navigate('WordScreen', {
     //   data: { uri: link, back: true }
     // });
@@ -38,19 +39,43 @@ export default function WordScreen() {
   const { WebView } = useWebview({ uri, onMessage });
   return (
     <>
-      <StatusBar barStyle="light-content" />
-      <Box safeAreaTop bg={color.status} />
-      {back && (
-        <SectionHeaderLayout
-          {...{
-            name: '',
-            type: 'back',
-            darkmode: false
-          }}
-        />
-      )}
-      {WebView}
-      {!back && <FooterLayout />}
+      <View style={styles.container}>
+        <StatusBar barStyle="light-content" />
+        <Box safeAreaTop bg={color.status} />
+        {back && (
+          <SectionHeaderLayout
+            {...{
+              name: "",
+              type: "back",
+              darkmode: false,
+            }}
+          />
+        )}
+        <View style={styles.webviewContainer}>{WebView}</View>
+        <View style={styles.adContainer}>
+          <BannerAdToday />
+        </View>
+        {!back && <FooterLayout />}
+      </View>
     </>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  webviewContainer: {
+    flex: 1,
+  },
+  adContainer: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    marginTop: 55,
+    zIndex: 10,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+});
