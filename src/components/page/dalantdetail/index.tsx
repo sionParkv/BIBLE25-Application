@@ -1,8 +1,10 @@
-import { StyleSheet, Text, View, Image, FlatList, TouchableOpacity,Modal } from 'react-native';
+import { StyleSheet, Text, View, Image, FlatList, TouchableOpacity } from 'react-native';
 import BackMypageHeaderLayout from "../../layout/header/backMypageHeaer";
 import { useRoute } from "@react-navigation/native";
-import {useState} from "react";
-
+import {useCallback, useState} from 'react';
+import DropDownPicker from 'react-native-dropdown-picker';
+import { format, subDays, subMonths, parseISO, isAfter, isSameDay } from 'date-fns';
+import {toZonedTime } from 'date-fns-tz';
 
 interface RouteParams {
     point?: {
@@ -29,49 +31,73 @@ interface RouteParams {
 export default function PointHistoryScreen() {
     const route = useRoute();
     const { point, user } = route.params as RouteParams;
-    const [isFilterModalVisible, setFilterModalVisible] = useState(false);
-    const [selectedFilter, setSelectedFilter] = useState('달란트 재적립(쿠폰환불)');
+    const getKoreanDate = () => {
+        return toZonedTime(new Date(), 'Asia/Seoul');
+    };
 
-    const filterOptions = [
-        '달란트 재적립(쿠폰환불)',
-        '달란트 재적립(주문완료)',
-        '달란트 재적립(상품환불)',
-        '달란트 재적립(관리자)'
-    ];
-    const renderFilterModal = () => (
-        <Modal
-            animationType="fade"
-            transparent={true}
-            visible={isFilterModalVisible}
-            onRequestClose={() => setFilterModalVisible(false)}
-        >
-            <TouchableOpacity
-                style={styles.modalOverlay}
-                activeOpacity={1}
-                onPress={() => setFilterModalVisible(false)}
-            >
-                <View style={styles.modalContent}>
-                    {filterOptions.map((option, index) => (
-                        <TouchableOpacity
-                            key={index}
-                            style={styles.modalOption}
-                            onPress={() => {
-                                setSelectedFilter(option);
-                                setFilterModalVisible(false);
-                            }}
-                        >
-                            <Text style={[
-                                styles.modalOptionText,
-                                selectedFilter === option && styles.modalOptionTextSelected
-                            ]}>
-                                {option}
-                            </Text>
-                        </TouchableOpacity>
-                    ))}
-                </View>
-            </TouchableOpacity>
-        </Modal>
-    );
+    // 첫 번째 드롭다운 상태
+    const [open, setOpen] = useState(false);
+    const [value, setValue] = useState('전체');
+    const [items, setItems] = useState([
+        { label: '전체', value: '전체' },
+        { label: '쓴', value: '쓴 달란트' },
+        { label: '번', value: '번 달란트' },
+        { label: '만기', value: '만기 달란트' },
+    ]);
+
+    // 두 번째 드롭다운 상태
+    const [open2, setOpen2] = useState(false);
+    const [value2, setValue2] = useState('전체');
+    const [items2, setItems2] = useState([
+        { label: '전체', value: '전체' },
+        { label: '일주일', value: '일주일' },
+        { label: '한달', value: '한달' },
+        { label: '세달', value: '세달' },
+    ]);
+    const getFilteredData = useCallback(() => {
+        const koreanToday = getKoreanDate();
+
+        // 포인트 타입 필터링
+        let filtered = user.filter(item => {
+            if (value === '전체') return true;
+            return item.point_type === value;
+        });
+
+        // 날짜 필터링
+        filtered = filtered.filter(item => {
+            const itemDate = parseISO(item.today);
+
+            switch (value2) {
+                case '일주일': {
+                    const weekAgo = subDays(koreanToday, 7);
+                    return isAfter(itemDate, weekAgo) || isSameDay(itemDate, weekAgo);
+                }
+                case '한달': {
+                    const monthAgo = subMonths(koreanToday, 1);
+                    return isAfter(itemDate, monthAgo) || isSameDay(itemDate, monthAgo);
+                }
+                case '세달': {
+                    const threeMonthsAgo = subMonths(koreanToday, 3);
+                    return isAfter(itemDate, threeMonthsAgo) || isSameDay(itemDate, threeMonthsAgo);
+                }
+                default:
+                    return true;
+            }
+        });
+
+        // 날짜순으로 정렬 (최신순)
+        return filtered.sort((a, b) => {
+            const dateA = parseISO(a.today);
+            const dateB = parseISO(b.today);
+            return dateB.getTime() - dateA.getTime();
+        });
+    }, [user, value, value2]);
+
+    const filteredData = getFilteredData();
+    // const filteredData = user.filter(item => {
+    //     if (value === '전체') return true;
+    //     return item.point_type === value;
+    // });
 
     return (
         <View style={styles.container}>
@@ -143,21 +169,43 @@ export default function PointHistoryScreen() {
                     <Text style={styles.totalCountText}>건</Text>
                 </View>
                 <View style={styles.filterButtons}>
-                    <TouchableOpacity style={styles.filterButton}>
-                        <Text style={styles.filterButtonText}>달란트 제작림(쿠폰환불)</Text>
-                        <Text style={styles.filterArrow}>▼</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity style={styles.filterButton}>
-                        <Text style={styles.filterButtonText}>전체</Text>
-                        <Text style={styles.filterArrow}>▼</Text>
-                    </TouchableOpacity>
+                    <View style={styles.dropdownContainer}>
+                        <DropDownPicker
+                            open={open}
+                            value={value}
+                            items={items}
+                            setOpen={setOpen}
+                            setValue={setValue}
+                            setItems={setItems}
+                            style={styles.dropdown}
+                            textStyle={styles.dropdownText}
+                            dropDownContainerStyle={styles.dropdownPanel}
+                            listItemContainerStyle={styles.dropdownItemContainer}
+                            // placeholder="달란트 재적립"
+                            zIndex={2000}
+                        />
+                    </View>
+                    <View style={styles.dropdownContainer}>
+                        <DropDownPicker
+                            open={open2}
+                            value={value2}
+                            items={items2}
+                            setOpen={setOpen2}
+                            setValue={setValue2}
+                            setItems={setItems2}
+                            style={styles.dropdown}
+                            textStyle={styles.dropdownText}
+                            dropDownContainerStyle={styles.dropdownPanel}
+                            listItemContainerStyle={styles.dropdownItemContainer}
+                            zIndex={1000}
+                        />
+                    </View>
                 </View>
             </View>
 
-
             {/* 포인트 내역 리스트 */}
             <FlatList
-                data={user}
+                data={filteredData}
                 renderItem={({ item }) => (
                     <View style={styles.historyItemCard}>
                         <Text style={styles.historyDateTime}>
@@ -180,9 +228,7 @@ export default function PointHistoryScreen() {
                 contentContainerStyle={styles.historyListContent}
                 showsVerticalScrollIndicator={false}
             />
-            {renderFilterModal()}
         </View>
-
     );
 }
 
@@ -210,7 +256,9 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        marginBottom: 24,
+        paddingBottom: 24,
+        borderBottomWidth:1,
+        borderBottomColor: '#EEEEEE',
     },
     currentPointSection: {
         flex: 1,
@@ -291,6 +339,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         marginBottom: 16,
         paddingHorizontal: 4,
+        zIndex: 100,
     },
     totalCount: {
         flexDirection: 'row',
@@ -308,24 +357,42 @@ const styles = StyleSheet.create({
     },
     filterButtons: {
         flexDirection: 'row',
-        gap: 8,
+        justifyContent: 'flex-end',
+        zIndex: 2000,
     },
-    filterButton: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        backgroundColor: 'white',
-        paddingVertical: 8,
-        paddingHorizontal: 12,
+    dropdownContainer: {
+        width: 100,
+        marginHorizontal: 4,
+        borderWidth: 1,
+        borderColor: '#E5E5E5',
         borderRadius: 8,
-        gap: 4,
     },
-    filterButtonText: {
+    dropdown: {
+        backgroundColor: 'white',
+        borderWidth: 1,
+        borderColor: '#E5E5E5',
+        borderRadius: 8,
+        paddingHorizontal: 12,
+        paddingVertical: 8,
+        minHeight: 40,
+    },
+    dropdownPanel: {
+        backgroundColor: 'white',
+        borderWidth: 1,
+        borderColor: '#E5E5E5',
+        borderRadius: 8,
+        position: 'absolute',
+        left: 0,
+        right: 0,
+    },
+    dropdownText: {
         fontSize: 13,
         color: '#333',
     },
-    filterArrow: {
-        fontSize: 12,
-        color: '#666',
+    dropdownItemContainer: {
+        borderBottomWidth: 1,
+        borderBottomColor: '#E5E5E5',
+        paddingVertical: 10,
     },
     historyList: {
         flex: 1,
@@ -367,32 +434,4 @@ const styles = StyleSheet.create({
         color: '#333',
         fontWeight: '600',
     },
-    modalOverlay: {
-        flex: 1,
-        backgroundColor: 'rgba(0, 0, 0, 0.5)',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    modalContent: {
-        backgroundColor: 'white',
-        borderRadius: 12,
-        padding: 8,
-        width: '80%',
-        maxHeight: '70%',
-    },
-    modalOption: {
-        paddingVertical: 12,
-        paddingHorizontal: 16,
-        borderBottomWidth: 1,
-        borderBottomColor: '#EEEEEE',
-    },
-    modalOptionText: {
-        fontSize: 14,
-        color: '#333',
-    },
-    modalOptionTextSelected: {
-        color: '#75C2B8',
-        fontWeight: '600',
-    },
-
 });
