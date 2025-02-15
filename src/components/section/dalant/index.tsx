@@ -1,21 +1,40 @@
-import {Image, StyleSheet, Text, View} from "react-native";
+import {Image, StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {navigate} from "../../../../RootNavigation";
+import {useNavigation} from "@react-navigation/native";
 
 
 interface DalantProps {
-    point?: number
+    point?: {
+        account_email: string;
+        adid: string;
+        delete_points: number;
+        get_points: number;
+        lose_points: number;
+        name: string;
+        points: number;
+        profile_nickname: string;
+        userId: string;
+    };
+    user?:{company: string, id: number, point_type: string, points: number, time: string, today: string} | null;
 }
 
-export default function Dalant({point}: DalantProps) {
-    console.log("pointssss", point);
+export default function Dalant({point,user}: DalantProps) {
+    const navigation = useNavigation();
+    const onclick=  ()=>{
+        navigation.navigate('PointHistoryScreen', {
+            point: point,
+            user: user
+        });
+    }
     return (
-        <View style={styles.dalantCard}>
+        <TouchableOpacity style={styles.dalantCard} onPress={onclick}>
             <View style={styles.titleContainer}>
                 <Text style={styles.title}>홍길동님 총 누적 달란트</Text>
             </View>
             <View style={styles.mainContent}>
                 <View style={styles.pointContainer}>
                     <Image source={require("../../../assets/img/D34.png")} style={styles.mainIcon}/>
-                    <Text style={styles.mainPoints}>{point}원</Text>
+                    <Text style={styles.mainPoints}>{point?.points}원</Text>
                 </View>
                 <Image source={require("../../../assets/img/daller.png")} style={styles.moneyBagImage}/>
             </View>
@@ -44,7 +63,7 @@ export default function Dalant({point}: DalantProps) {
                     </View>
                 </View>
             </View>
-        </View>
+        </TouchableOpacity>
     );
 }
 

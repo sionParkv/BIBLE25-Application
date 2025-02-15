@@ -34,6 +34,7 @@ import NoteScreen from '../components/page/note';
 import IllDocSettingScreen from '../components/page/setting/illDoc';
 import IllDocTranslateScreen from '../components/page/translate/illDoc';
 import MyPageScreen from "../components/page/mypage";
+import PointHistoryScreen from "../components/page/dalantdetail";
 
 export const route = [
   {
@@ -44,6 +45,7 @@ export const route = [
     name: 'MyPageScreen',
     component: MyPageScreen
   },
+
   {
     name: 'BibleScreen',
     component: BibleScreen
@@ -179,5 +181,9 @@ export const route = [
   {
     name: 'KakaoScreen',
     component: KakaoScreen
-  }
+  },
+  {
+    name: 'PointHistoryScreen',
+    component : PointHistoryScreen
+  },
 ];
