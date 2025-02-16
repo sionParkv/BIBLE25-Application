@@ -1,6 +1,25 @@
 import {StyleSheet, Text, View, Image, TouchableOpacity} from "react-native";
+import {useNavigation} from "@react-navigation/native";
 
 export default function SettingsTab() {
+    const navigation = useNavigation();
+
+    const handlePrivacyPress = () => {
+        navigation.navigate('WordScreen', {
+            data: {
+                uri: 'https://bible25frontend.givemeprice.co.kr/terms',
+                back: true
+            }
+        });
+    };
+    const handleUsePress = () => {
+        navigation.navigate('WordScreen', {
+            data: {
+                uri: 'https://bible25frontend.givemeprice.co.kr/terms',
+                back: true
+            }
+        });
+    };
     return (
         <View style={styles.container}>
             {/* 앱 정보 섹션 */}
@@ -23,19 +42,21 @@ export default function SettingsTab() {
             {/* 앱정보 섹션 */}
             <View style={styles.section}>
                 <Text style={styles.sectionTitle}>앱정보</Text>
-                <MenuItems items={[
-                    "공지사항",
-                    "FAQ",
-                    "개인정보 취급 방침",
-                    "서비스 이용약관",
-                    "마케팅 정보 수집 방침"
-                ]} />
+                <MenuItems
+                    items={[
+                        { title: "공지사항", onPress: () => {} },
+                        { title: "FAQ", onPress: () => {} },
+                        { title: "개인정보 취급 방침", onPress: handlePrivacyPress },
+                        { title: "서비스 이용약관", onPress: handlePrivacyPress },
+                        { title: "마케팅 정보 수집 방침", onPress: handlePrivacyPress }
+                    ]}
+                />
             </View>
 
             {/* 기타 섹션 */}
             <View style={styles.section}>
                 <Text style={styles.sectionTitle}>기타</Text>
-                <MenuItems items={["로그아웃"]} />
+                <MenuItems items={[ { title: "로그아웃", onPress: () => {} }]} />
             </View>
         </View>
     );
@@ -49,8 +70,9 @@ const MenuItems = ({ items }:any) => {
                 <TouchableOpacity
                     key={index}
                     style={styles.menuItem}
+                    onPress={item.onPress}
                 >
-                    <Text style={styles.menuText}>{item}</Text>
+                    <Text style={styles.menuText}>{item.title}</Text>
                     <Text style={styles.menuArrow}>›</Text>
                 </TouchableOpacity>
             ))}

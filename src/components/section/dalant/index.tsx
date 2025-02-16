@@ -34,7 +34,8 @@ export default function Dalant({point,user}: DalantProps) {
             <View style={styles.mainContent}>
                 <View style={styles.pointContainer}>
                     <Image source={require("../../../assets/img/D34.png")} style={styles.mainIcon}/>
-                    <Text style={styles.mainPoints}>{point?.points}원</Text>
+                    <Text style={styles.mainPoints}>{point?.points}</Text>
+                    <Text style={{fontSize:14,marginTop:100}}>원</Text>
                 </View>
                 <Image source={require("../../../assets/img/daller.png")} style={styles.moneyBagImage}/>
             </View>
@@ -81,6 +82,7 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.08,
         shadowRadius: 8,
         elevation: 3,
+
     },
     titleContainer: {
         marginBottom: 16,
@@ -104,9 +106,11 @@ const styles = StyleSheet.create({
         width: 34,
         height: 34,
         marginRight: 8,
+        marginTop:90,
     },
     mainPoints: {
-        fontSize: 24,
+        marginTop:90,
+        fontSize: 30,
         fontWeight: 'bold',
         color: '#333333',
     },
