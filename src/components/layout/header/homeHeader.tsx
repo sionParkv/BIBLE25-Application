@@ -1,15 +1,15 @@
-import { Box, Button, HStack, Image, StatusBar, Text } from 'native-base';
-import { Dispatch, SetStateAction, useEffect } from 'react';
-import { useDispatch } from 'react-redux';
-import { useBaseStyle, useNativeNavigation } from '../../../hooks';
-import { menuSlice } from '../../../provider/redux/slice';
-import SearchBar from '../../section/search';
+import { Box, Button, HStack, Image, StatusBar, Text } from "native-base";
+import { Dispatch, SetStateAction, useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { useBaseStyle, useNativeNavigation } from "../../../hooks";
+import { menuSlice } from "../../../provider/redux/slice";
+import SearchBar from "../../section/search";
 
-import { useNavigation } from '@react-navigation/native';
-import { Share, TouchableOpacity } from 'react-native';
-import { gFontTitle } from '../../../constant/global';
-import { hookNavigationProp } from '../../../hooks/navigate/useNativeNavigation.type';
-import { APP_STORE_URL } from '../../../utils';
+import { useNavigation } from "@react-navigation/native";
+import { Share, TouchableOpacity } from "react-native";
+import { gFontTitle } from "../../../constant/global";
+import { hookNavigationProp } from "../../../hooks/navigate/useNativeNavigation.type";
+import { APP_STORE_URL } from "../../../utils";
 
 export default function HomeHeaderLayout() {
   const { route } = useNativeNavigation();
@@ -20,12 +20,12 @@ export default function HomeHeaderLayout() {
   const { color } = useBaseStyle();
 
   const onToggle = () => {
-    console.log(navigation?.toggleDrawer, 'click success');
+    console.log(navigation?.toggleDrawer, "click success");
     navigation?.toggleDrawer();
   };
 
   useEffect(() => {
-    route.name !== 'BibleScreen' &&
+    route.name !== "BibleScreen" &&
       (() => {
         dispatch(menuSlice.actions.reset());
       })();
@@ -33,7 +33,7 @@ export default function HomeHeaderLayout() {
 
   const onShare = () => {
     Share.share({
-      message: APP_STORE_URL
+      message: APP_STORE_URL,
     });
   };
 
@@ -42,8 +42,8 @@ export default function HomeHeaderLayout() {
     setInputValue: Dispatch<SetStateAction<string>>
   ) => {
     !!data &&
-      navigation.navigate('CommonScreen', { data: `search/${data.trim()}` });
-    setInputValue('');
+      navigation.navigate("CommonScreen", { data: `search/${data.trim()}` });
+    setInputValue("");
   };
 
   return (
@@ -66,11 +66,11 @@ export default function HomeHeaderLayout() {
               backgroundColor: color.bible,
               width: 35,
               height: 35,
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              paddingVertical: 8
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              alignItems: "center",
+              paddingVertical: 8,
             }}
             onPress={onToggle}
           >
@@ -79,7 +79,7 @@ export default function HomeHeaderLayout() {
                 width: 20,
                 height: 3,
                 backgroundColor: color.white,
-                borderRadius: 5
+                borderRadius: 5,
               }}
             ></Box>
             <Box
@@ -87,7 +87,7 @@ export default function HomeHeaderLayout() {
                 width: 20,
                 height: 3,
                 backgroundColor: color.white,
-                borderRadius: 5
+                borderRadius: 5,
               }}
             ></Box>
             <Box
@@ -95,7 +95,7 @@ export default function HomeHeaderLayout() {
                 width: 20,
                 height: 3,
                 backgroundColor: color.white,
-                borderRadius: 5
+                borderRadius: 5,
               }}
             ></Box>
           </TouchableOpacity>
@@ -111,14 +111,14 @@ export default function HomeHeaderLayout() {
 
         <HStack marginRight={2}>
           <Button
-            variant={'unstyled'}
-            height={'auto'}
+            variant={"unstyled"}
+            height={"auto"}
             onPress={() => {
-              navigation.navigate('WordScreen', {
+              navigation.navigate("WordScreen", {
                 data: {
-                  uri: process.env.WEB_WIEW_BASE_URL + '/board?type=2',
-                  back: true
-                }
+                  uri: process.env.WEB_WIEW_BASE_URL + "/board?type=2",
+                  back: true,
+                },
               });
               // navigation.navigate('CommonScreen', { data: `board?type=2` });
               // });
@@ -128,23 +128,23 @@ export default function HomeHeaderLayout() {
           >
             <Image
               size={8}
-              source={require('../../../assets/img/associate_icon.png')}
+              source={require("../../../assets/img/associate_icon.png")}
               alt="1"
             />
-            <Text fontSize="12" textAlign={'center'}>
+            <Text fontSize="12" textAlign={"center"}>
               제휴
             </Text>
           </Button>
           <Button
-            variant={'unstyled'}
-            height={'auto'}
+            variant={"unstyled"}
+            height={"auto"}
             onPress={
               () =>
-                navigation.navigate('WordScreen', {
+                navigation.navigate("WordScreen", {
                   data: {
-                    uri: process.env.WEB_WIEW_BASE_URL + '/board?type=1',
-                    back: true
-                  }
+                    uri: process.env.WEB_WIEW_BASE_URL + "/board?type=1",
+                    back: true,
+                  },
                 })
               // navigation.navigate('CommonScreen', { data: `board?type=1` })
             }
@@ -153,33 +153,33 @@ export default function HomeHeaderLayout() {
           >
             <Image
               size={8}
-              source={require('../../../assets/img/love_icon.png')}
+              source={require("../../../assets/img/love_icon.png")}
               alt="2"
             />
-            <Text fontSize="12" textAlign={'center'}>
+            <Text fontSize="12" textAlign={"center"}>
               후원
             </Text>
           </Button>
           <Button
-            variant={'unstyled'}
-            height={'auto'}
+            variant={"unstyled"}
+            height={"auto"}
             onPress={onShare}
             paddingTop={1}
             size={8}
           >
             <Image
               size={8}
-              source={require('../../../assets/img/like_icon.png')}
+              source={require("../../../assets/img/like_icon.png")}
               alt="3"
             />
-            <Text fontSize="12" textAlign={'center'}>
+            <Text fontSize="12" textAlign={"center"}>
               추천
             </Text>
           </Button>
         </HStack>
       </HStack>
       <Box
-        style={{ backgroundColor: '#fff', width: '100%', paddingBottom: 10 }}
+        style={{ backgroundColor: "#fff", width: "100%", paddingBottom: 10 }}
         paddingX={3}
       >
         <SearchBar placeholder="성경 단어 검색" onPress={onSearch} />

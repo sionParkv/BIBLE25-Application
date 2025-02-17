@@ -1,21 +1,28 @@
-import { Text, TextArea } from 'native-base';
-import { useEffect, useRef, useState } from 'react';
-import { Platform, NativeModules, View, Button, ScrollView } from 'react-native';
-import { Toast } from 'react-native-toast-message/lib/src/Toast';
-import { useDispatch, useSelector } from 'react-redux';
+import { Text, TextArea } from "native-base";
+import { useEffect, useRef, useState } from "react";
+import {
+  Platform,
+  NativeModules,
+  View,
+  Button,
+  ScrollView,
+} from "react-native";
+import { Toast } from "react-native-toast-message/lib/src/Toast";
+import { useDispatch, useSelector } from "react-redux";
 
-import { useBaseStyle, useNativeNavigation } from '../../../hooks';
-import { bibleTextSlice } from '../../../provider/redux/slice';
-import { bibleSetting, formatDate } from '../../../utils';
-import { BibleStep } from '../../../utils/define';
-import { defaultStorage } from '../../../utils/mmkv';
-import BackHeaderLayout from '../../layout/header/backHeader';
-import { KeyboardAvoidingView } from 'react-native';
+import { useBaseStyle, useNativeNavigation } from "../../../hooks";
+import { bibleTextSlice } from "../../../provider/redux/slice";
+import { bibleSetting, formatDate } from "../../../utils";
+import { BibleStep } from "../../../utils/define";
+import { defaultStorage } from "../../../utils/mmkv";
+import BackHeaderLayout from "../../layout/header/backHeader";
+import { KeyboardAvoidingView } from "react-native";
+import React from "react";
 
 export default function NoteScreen() {
   const { color } = useBaseStyle();
 
-  const [text, setText] = useState<string>('');
+  const [text, setText] = useState<string>("");
 
   const { navigation } = useNativeNavigation();
 
@@ -23,8 +30,8 @@ export default function NoteScreen() {
 
   const { StatusBarManager } = NativeModules;
 
-  const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
-  const JANG = defaultStorage.getNumber('bible_jang') ?? 1;
+  const BOOK = defaultStorage.getNumber("bible_book") ?? 1;
+  const JANG = defaultStorage.getNumber("bible_jang") ?? 1;
 
   const mapState = (state: combineType) => ({
     textState: state.bible as bibleTextType,
@@ -34,15 +41,15 @@ export default function NoteScreen() {
 
   const sucMessage = () => {
     Toast.show({
-      type: 'success',
-      text1: '말씀노트 저장에 성공했습니다.',
+      type: "success",
+      text1: "말씀노트 저장에 성공했습니다.",
     });
   };
 
   const errMessage = () => {
     Toast.show({
-      type: 'error',
-      text1: '말씀노트 저장에 실패했습니다.',
+      type: "error",
+      text1: "말씀노트 저장에 실패했습니다.",
     });
   };
   const onSave = () => {
@@ -51,7 +58,9 @@ export default function NoteScreen() {
       bibleSetting.transaction((tx) => {
         const sqlQuery = `INSERT INTO bible_setting ('book', 'jang', 'bible', 'title', 'content', 'datetime', 'type') VALUES (${BOOK}, ${JANG},'${
           BibleStep[Number(BOOK) - 1].name
-        }', '${String(textState.value.map(({ jul }: any) => jul))}','${text}','${today}', 3);`;
+        }', '${String(
+          textState.value.map(({ jul }: any) => jul)
+        )}','${text}','${today}', 3);`;
 
         tx.executeSql(sqlQuery, []);
       });
@@ -66,7 +75,7 @@ export default function NoteScreen() {
   const [statusBarHeight, setStatusBarHeight] = useState(0);
 
   useEffect(() => {
-    Platform.OS == 'ios'
+    Platform.OS == "ios"
       ? StatusBarManager.getHeight((statusBarFrameData: any) => {
           setStatusBarHeight(statusBarFrameData.height);
         })
@@ -76,9 +85,12 @@ export default function NoteScreen() {
   return (
     <>
       <BackHeaderLayout title="말씀노트 작성" />
-      <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={statusBarHeight}>
+      <KeyboardAvoidingView
+        behavior="padding"
+        keyboardVerticalOffset={statusBarHeight}
+      >
         <TextArea
-          autoCompleteType={'off'}
+          autoCompleteType={"off"}
           placeholder="내용입력"
           borderWidth={0}
           w="100%"
