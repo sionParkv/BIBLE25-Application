@@ -104,13 +104,17 @@ export default function ExitModal({ data, isOpen, onCancel, onClose }: Props) {
           zIndex={20}
           borderTopLeftRadius={50}
           borderTopRightRadius={50}
-          marginTop={"18%"}
-          paddingTop={"10%"}
+          marginTop={"10%"}
+          paddingTop={"20%"}
           backgroundColor={"#fff"}
           width={windowWidth}
           height={windowHeight}
         >
-          <Modal.Content height={imageHeight - 10} width={windowWidth - 20}>
+          <Modal.Content
+            height={imageHeight - 10}
+            width={windowWidth - 20}
+            marginBottom={3}
+          >
             <Carousel
               loop
               width={windowWidth - 20}
