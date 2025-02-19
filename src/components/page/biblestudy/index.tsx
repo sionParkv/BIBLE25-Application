@@ -14,8 +14,6 @@ export default function BibleStudyScreen() {
 
   const [uri, setUri] = useState<string>("");
 
-  const [adKey, setAdKey] = useState(0);
-
   const isFocused = useIsFocused();
 
   const { navigation } = useNativeNavigation();
@@ -31,10 +29,6 @@ export default function BibleStudyScreen() {
 
   const { WebView } = useWebview({ uri, onMessage });
 
-  useEffect(() => {
-    setAdKey((prev) => prev + 1);
-  }, [uri]);
-
   return (
     <>
       <View style={styles.container}>
@@ -43,7 +37,7 @@ export default function BibleStudyScreen() {
         <View style={styles.webviewContainer}>{WebView}</View>
 
         <View style={styles.adContainer}>
-          <BannerAdLab key={adKey} />
+          <BannerAdLab />
         </View>
 
         <FooterLayout />

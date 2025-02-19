@@ -15,6 +15,7 @@ import FooterLayout from "../../layout/footer/footer";
 import ExitModal from "../../modal/exit";
 import FirstModal from "../../modal/first";
 import Navigation from "../../section/snb";
+import BannerAdToday from "../../../adforus/BannerAdToday";
 
 // FIXME: 리팩토링 필요
 export default function HomeScreen() {
@@ -156,6 +157,7 @@ export default function HomeScreen() {
       )}
       {/* <HomeHeaderLayout /> */}
       {!isNetWork && <Navigation />}
+      {/* <BannerAdToday /> */}
       {WebView}
       {!firstPopup.isFirst && (
         <FirstModal

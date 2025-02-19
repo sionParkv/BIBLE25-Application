@@ -17,7 +17,6 @@ export default function HymnScreen() {
   const { navigation } = useNativeNavigation();
 
   const isFocused = useIsFocused();
-  const [adKey, setAdKey] = useState(0);
 
   const onMessage = (event: any) => {
     const { name, link } = event;
@@ -36,10 +35,6 @@ export default function HymnScreen() {
     onMessage,
   });
 
-  useEffect(() => {
-    setAdKey((prev) => prev + 1);
-  }, [currentUrl]);
-
   return (
     <>
       <View style={styles.container}>
@@ -48,7 +43,7 @@ export default function HymnScreen() {
         <View style={styles.webviewContainer}>{WebView}</View>
 
         <View style={styles.adContainer}>
-          <BannerAdComponent key={adKey} />
+          <BannerAdComponent />
         </View>
 
         {isNaN(Number(currentUrl.split("/")?.[4])) && <FooterLayout />}

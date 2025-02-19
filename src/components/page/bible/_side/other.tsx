@@ -11,7 +11,6 @@ interface Props {
 
 export default function OtherPage({ uri }: Props) {
   const { navigation } = useNativeNavigation();
-  const [adKey, setAdKey] = useState(0);
 
   const onPress = ({ name, img }: { name: string; img: string }) => {
     navigation.navigate("PhotoDetailScreen", { name, img });
@@ -31,17 +30,13 @@ export default function OtherPage({ uri }: Props) {
   };
   const { WebView } = useWebview({ uri, onMessage });
 
-  useEffect(() => {
-    setAdKey((prev) => prev + 1);
-  }, [uri]);
-
   return (
     <>
       <View style={styles.container}>
         <View style={styles.webviewContainer}>{WebView}</View>
 
         <View style={styles.adContainer}>
-          <BannerAdBible key={adKey} />
+          <BannerAdBible />
         </View>
       </View>
     </>
