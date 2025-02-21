@@ -10,12 +10,10 @@ import { api } from "../../../api/define";
 import { useGetSwr, useNativeNavigation } from "../../../hooks";
 import useWebview from "../../../hooks/webview/useWebview";
 import { firstPopupSlice } from "../../../provider/redux/slice";
-import { defaultStorage } from "../../../utils/mmkv";
 import FooterLayout from "../../layout/footer/footer";
 import ExitModal from "../../modal/exit";
 import FirstModal from "../../modal/first";
 import Navigation from "../../section/snb";
-import BannerAdToday from "../../../adforus/BannerAdToday";
 
 // FIXME: 리팩토링 필요
 export default function HomeScreen() {
@@ -27,9 +25,7 @@ export default function HomeScreen() {
   });
   const { firstPopup } = useSelector(mapState);
 
-  const latlon = defaultStorage.getString("latlon")?.split("|");
-
-  const { data: firstData, isLoading } = useGetSwr(api.POST_BANNER_CLICK, {
+  const { data: firstData } = useGetSwr(api.POST_BANNER_CLICK, {
     type: "first",
     lat: 0,
     lon: 0,
@@ -157,7 +153,6 @@ export default function HomeScreen() {
       )}
       {/* <HomeHeaderLayout /> */}
       {!isNetWork && <Navigation />}
-      {/* <BannerAdToday /> */}
       {WebView}
       {!firstPopup.isFirst && (
         <FirstModal

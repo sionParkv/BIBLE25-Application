@@ -34,9 +34,7 @@ export default function WordScreen() {
     const { side, name, link } = event;
     name && name === "main" && navigation.navigate("DrawerScreens", {});
     name && name === "billboard" && Linking.openURL(link);
-    // navigation.navigate('WordScreen', {
-    //   data: { uri: link, back: true }
-    // });
+
     side && navigation.toggleDrawer();
   };
 

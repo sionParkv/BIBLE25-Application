@@ -6,7 +6,7 @@ import useWebview from "../../../hooks/webview/useWebview";
 import { useIsFocused } from "@react-navigation/native";
 import FooterLayout from "../../layout/footer/footer";
 import { StyleSheet, View } from "react-native";
-import BannerAdLab from "../../../adforus/BannerAdLab";
+import BannerAdMain from "../../../adforus/BannerAdMain";
 import React from "react";
 
 export default function BibleStudyScreen() {
@@ -37,7 +37,7 @@ export default function BibleStudyScreen() {
         <View style={styles.webviewContainer}>{WebView}</View>
 
         <View style={styles.adContainer}>
-          <BannerAdLab />
+          <BannerAdMain />
         </View>
 
         <FooterLayout />

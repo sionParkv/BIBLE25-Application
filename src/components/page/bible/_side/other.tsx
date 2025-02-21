@@ -1,8 +1,7 @@
 import { Linking, StyleSheet, View } from "react-native";
 import useWebview from "../../../../hooks/webview/useWebview";
-import { defaultStorage } from "../../../../utils/mmkv";
 import { useNativeNavigation } from "../../../../hooks";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import BannerAdBible from "../../../../adforus/BannerAdBible";
 
 interface Props {
@@ -21,9 +20,6 @@ export default function OtherPage({ uri }: Props) {
 
     if (!!name && name === "billboard") {
       Linking.openURL(link);
-      // navigation.navigate('WordScreen', {
-      //   data: { uri: link, back: true }
-      // });
     } else {
       onPress({ name: name, img: url });
     }

@@ -7,12 +7,15 @@ import { useIsFocused } from "@react-navigation/native";
 import { useEffect, useState } from "react";
 import BannerAdComponent from "../../../adforus";
 import { Dimensions, Platform, StyleSheet, Text, View } from "react-native";
+import { useWindowDimensions } from "react-native";
 import React from "react";
 
 export default function HymnScreen() {
   const uri = process.env.WEB_WIEW_BASE_URL!;
   // const uri = "https://dev25frontend.givemeprice.co.kr";
   const { color } = useBaseStyle();
+  const { width, height } = useWindowDimensions();
+  const isLandscape = width > height;
 
   const { navigation } = useNativeNavigation();
 
@@ -42,7 +45,7 @@ export default function HymnScreen() {
         <Box safeAreaTop bg={color.status} />
         <View style={styles.webviewContainer}>{WebView}</View>
 
-        <View style={styles.adContainer}>
+        <View style={[styles.adContainer, isLandscape && { marginTop: 0 }]}>
           <BannerAdComponent />
         </View>
 
