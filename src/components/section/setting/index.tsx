@@ -1,8 +1,56 @@
-import {StyleSheet, Text, View, Image, TouchableOpacity} from "react-native";
+import {StyleSheet, Text, View, Image, TouchableOpacity, Platform, NativeModules, Linking} from "react-native";
 import {useNavigation} from "@react-navigation/native";
+import ReactNativeIdfaAaid from "@sparkfabrik/react-native-idfa-aaid";
+import axios from "axios";
+import {unlink} from "@react-native-seoul/kakao-login";
+import {useEffect, useState} from "react";
+import VersionCheck from "react-native-version-check";
+import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 
 export default function SettingsTab() {
-    const navigation = useNavigation();
+    const { navigation, route } = useNativeNavigation();
+    const [currentVersion, setCurrentVersion] = useState('');
+    const [latestVersion, setLatestVersion] = useState('');
+    const [needsUpdate, setNeedsUpdate] = useState(false);
+    useEffect(() => {
+        // 버전 정보 가져오기
+        const getVersionInfo = async () => {
+            try {
+                const currentV = VersionCheck.getCurrentVersion();
+                const latestV = await VersionCheck.getLatestVersion();
+
+                setCurrentVersion(currentV);
+                setLatestVersion(latestV);
+
+                // 업데이트 필요 여부 확인
+                const needUpdate = await VersionCheck.needUpdate();
+                setNeedsUpdate(needUpdate.isNeeded);
+            } catch (error) {
+                console.error('버전 체크 에러:', error);
+            }
+        };
+
+        getVersionInfo();
+    }, []);
+
+
+    const handleFAQ = () => {
+        navigation.navigate('WordScreen', {
+            data: {
+                uri: 'https://cafe.naver.com/loveandsalvation',
+                back: true
+            }
+        });
+    };
+
+    const handleNoticePress = () => {
+        navigation.navigate('WordScreen', {
+            data: {
+                uri: 'https://givemeprice.notion.site/25-0fcac5bd872048818deaed5db6994f78?pvs=4',
+                back: true
+            }
+        });
+    }
 
     const handlePrivacyPress = () => {
         navigation.navigate('WordScreen', {
@@ -12,13 +60,18 @@ export default function SettingsTab() {
             }
         });
     };
-    const handleUsePress = () => {
-        navigation.navigate('WordScreen', {
-            data: {
-                uri: 'https://bible25frontend.givemeprice.co.kr/terms',
-                back: true
+    const handleLogout = async () => {
+        navigation.replace("KakaoScreen");
+    };
+    const handleUpdate = async () => {
+        if (needsUpdate) {
+            try {
+                const storeUrl = await VersionCheck.getStoreUrl();
+                Linking.openURL(storeUrl);
+            } catch (error) {
+                console.error('스토어 열기 실패:', error);
             }
-        });
+        }
     };
     return (
         <View style={styles.container}>
@@ -31,11 +84,16 @@ export default function SettingsTab() {
                     />
                     <View style={styles.appTextContainer}>
                         <Text style={styles.appName}>바이블25</Text>
-                        <Text style={styles.appVersion}>현재버전 5.1.7 · 최신버전 5.1.7</Text>
+                        <Text style={styles.appVersion}>현재버전 {currentVersion} · 최신버전 {latestVersion}</Text>
                     </View>
                 </View>
-                <TouchableOpacity style={styles.updateButton}>
-                    <Text style={styles.updateButtonText}>업데이트</Text>
+                <TouchableOpacity style={styles.updateButton} onPress={handleUpdate}>
+                    <Text style={[
+                        styles.updateButtonText,
+                        needsUpdate && styles.updateButtonTextActive
+                    ]}>
+                        업데이트
+                    </Text>
                 </TouchableOpacity>
             </View>
 
@@ -44,8 +102,8 @@ export default function SettingsTab() {
                 <Text style={styles.sectionTitle}>앱정보</Text>
                 <MenuItems
                     items={[
-                        { title: "공지사항", onPress: () => {} },
-                        { title: "FAQ", onPress: () => {} },
+                        { title: "공지사항", onPress: handleNoticePress },
+                        { title: "FAQ", onPress: handleFAQ },
                         { title: "개인정보 취급 방침", onPress: handlePrivacyPress },
                         { title: "서비스 이용약관", onPress: handlePrivacyPress },
                         { title: "마케팅 정보 수집 방침", onPress: handlePrivacyPress }
@@ -56,7 +114,7 @@ export default function SettingsTab() {
             {/* 기타 섹션 */}
             <View style={styles.section}>
                 <Text style={styles.sectionTitle}>기타</Text>
-                <MenuItems items={[ { title: "로그아웃", onPress: () => {} }]} />
+                <MenuItems items={[ { title: "로그아웃", onPress: handleLogout}]} />
             </View>
         </View>
     );
@@ -154,5 +212,11 @@ const styles = StyleSheet.create({
     menuArrow: {
         fontSize: 18,
         color: '#CCCCCC',
+    },
+    updateButtonActive: {
+        backgroundColor: '#007AFF',
+    },
+    updateButtonTextActive: {
+        color: '#FFFFFF',
     },
 });

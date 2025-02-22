@@ -20,6 +20,7 @@ interface DalantProps {
 
 export default function Dalant({point,user}: DalantProps) {
     const navigation = useNavigation();
+    // console.log(point);
     const onclick=  ()=>{
         navigation.navigate('PointHistoryScreen', {
             point: point,
@@ -29,12 +30,12 @@ export default function Dalant({point,user}: DalantProps) {
     return (
         <TouchableOpacity style={styles.dalantCard} onPress={onclick}>
             <View style={styles.titleContainer}>
-                <Text style={styles.title}>홍길동님 총 누적 달란트</Text>
+                <Text style={styles.title}>{point?.name}님 총 누적 달란트</Text>
             </View>
             <View style={styles.mainContent}>
                 <View style={styles.pointContainer}>
                     <Image source={require("../../../assets/img/D34.png")} style={styles.mainIcon}/>
-                    <Text style={styles.mainPoints}>{point?.points}</Text>
+                    <Text style={styles.mainPoints}>{point?.get_points}</Text>
                     <Text style={{fontSize:14,marginTop:100}}>원</Text>
                 </View>
                 <Image source={require("../../../assets/img/daller.png")} style={styles.moneyBagImage}/>
@@ -44,26 +45,26 @@ export default function Dalant({point,user}: DalantProps) {
                 <Text style={styles.subTitle}>안 쓴 달란트</Text>
                 <View style={styles.subPointContainer}>
                     <Image source={require("../../../assets/img/D34.png")} style={styles.subIcon}/>
-                    <Text style={styles.subPoints}>0원</Text>
+                    <Text style={styles.subPoints}>{point?.points}원</Text>
                 </View>
             </View>
-            <View style={styles.divider}/>
-            <View style={styles.bottomContainer}>
-                <View style={styles.bottomItem}>
-                    <Text style={styles.bottomTitle}>번 달란트(누적)</Text>
-                    <View style={styles.bottomPointContainer}>
-                        <Image source={require("../../../assets/img/D34.png")} style={styles.bottomIcon}/>
-                        <Text style={styles.bottomPoints}>0원</Text>
-                    </View>
-                </View>
-                <View style={styles.bottomItem}>
-                    <Text style={styles.bottomTitle}>얻은 달란트(누적)</Text>
-                    <View style={styles.bottomPointContainer}>
-                        <Image source={require("../../../assets/img/D34.png")} style={styles.bottomIcon}/>
-                        <Text style={styles.bottomPoints}>0원</Text>
-                    </View>
-                </View>
-            </View>
+            {/*<View style={styles.divider}/>*/}
+            {/*<View style={styles.bottomContainer}>*/}
+            {/*    <View style={styles.bottomItem}>*/}
+            {/*        <Text style={styles.bottomTitle}>번 달란트(누적)</Text>*/}
+            {/*        <View style={styles.bottomPointContainer}>*/}
+            {/*            <Image source={require("../../../assets/img/D34.png")} style={styles.bottomIcon}/>*/}
+            {/*            <Text style={styles.bottomPoints}>0원</Text>*/}
+            {/*        </View>*/}
+            {/*    </View>*/}
+            {/*    <View style={styles.bottomItem}>*/}
+            {/*        <Text style={styles.bottomTitle}>얻은 달란트(누적)</Text>*/}
+            {/*        <View style={styles.bottomPointContainer}>*/}
+            {/*            <Image source={require("../../../assets/img/D34.png")} style={styles.bottomIcon}/>*/}
+            {/*            <Text style={styles.bottomPoints}>0원</Text>*/}
+            {/*        </View>*/}
+            {/*    </View>*/}
+            {/*</View>*/}
         </TouchableOpacity>
     );
 }

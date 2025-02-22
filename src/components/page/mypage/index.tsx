@@ -10,54 +10,66 @@ import axios from "axios";
 
 export default function MyPageScreen() {
     const [tab, setTab] = useState(0);
-    const [point, setPoint] = useState<{
-        account_email: string;
-        adid: string;
-        delete_points: number;
-        get_points: number;
-        lose_points: number;
-        name: string;
-        points: number;
-        profile_nickname: string;
-        userId: string;
-    }>();
-    const [user,setUser]=useState([]);
+    const [point, setPoint] = useState(null);
+    const [user, setUser] = useState([]);
 
     useEffect(() => {
-        (async () => {
+        const fetchData = async () => {
             try {
-                let adid: { id: string | null; isAdTrackingLimited: boolean } = {
-                    id: "",
-                    isAdTrackingLimited: false,
-                };
+                let adid = { id: "", isAdTrackingLimited: false };
+
                 if (Platform.OS === "android") {
                     adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+                } else if (Platform.OS === "ios") {
+                    const { IDFAModule } = NativeModules;
+                    try {
+                        const idfa = await IDFAModule.getIDFA();
+                        adid.id = idfa;
+                    } catch (error) {
+                        adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+                    }
                 }
+
+
 
                 const response = await axios.get(
                     `https://bible25backend.givemeprice.co.kr/login/finduser`,
-                    {
-                        params: { adid: adid.id },
-                    }
-                );
-                const response1 = await axios.get(
-                    `https://bible25backend.givemeprice.co.kr/point`,
-                    {
-                        params: { account_email: response.data.account_email,type:'all',period:'all' },
-                    }
+                    { params: { adid: adid.id } }
                 );
 
-                setPoint(response.data)
-                setUser(response1.data.list)
+                console.log(response.data);
+
+                if (response.data && response.data.userId) {
+                    const response1 = await axios.get(
+                        `https://bible25backend.givemeprice.co.kr/point`,
+                        { params: {
+                                userId: response.data.userId,
+                                type: 'all',
+                                period: 'all'
+                            }
+                        }
+                    );
+
+
+                    setPoint(response.data);
+                    setUser(response1.data.list || []);
+
+
+                }
             } catch (error) {
-                console.log(error);
+                console.error("Error fetching data:", error);
+                if (axios.isAxiosError(error)) {
+                    console.error("Request details:", error.config);
+                    console.error("Response details:", error.response?.data);
+                }
             }
-        })();
+        };
+
+        fetchData();
     }, []);
 
-    // console.log("user",user);
-    // console.log("point",point);console.log("user",user);
-    // console.log("point",point);
+
+
     const content = useMemo(() => {
         switch (tab) {
             case 0:
@@ -67,7 +79,8 @@ export default function MyPageScreen() {
             default:
                 return null;
         }
-    }, [tab, point,user]);
+    }, [tab, point, user]);
+
     return (
         <View style={styles.container}>
             <BackMypageHeaderLayout title="바이블25" />
@@ -88,6 +101,4 @@ const styles = StyleSheet.create({
         flex: 1,
         backgroundColor: '#f5f5f5',
     },
-
-
 });
