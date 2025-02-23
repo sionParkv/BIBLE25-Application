@@ -179,11 +179,11 @@ export const navigationData: navigationDataType = [
   //   svg: m_14,
   //   route: 'https://bible25frontend.givemeprice.co.kr/terms'
   // },
-  {
-    name: '로그아웃',
-    svg: m_14,
-    route: 'KakaoScreen'
-  }
+  // {
+  //   name: '로그아웃',
+  //   svg: m_14,
+  //   route: 'KakaoScreen'
+  // }
 ];
 
 export const sectionNavigationData = [

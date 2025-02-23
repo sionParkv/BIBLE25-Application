@@ -56,6 +56,12 @@ export default function FooterLayout() {
       open_img: require(`../../../assets/img/navbar_m05_on.png`),
       off_img: require(`../../../assets/img/navbar_m05_off.png`),
       url: 'https://wishgift.co.kr//'
+    },
+    {
+      name: '내정보',
+      open_img: require(`../../../assets/img/user.png`),
+      off_img: require(`../../../assets/img/user.png`),
+      route: 'MyPageScreen'
     }
   ];
   /* linkState[1].link ?? '' */
@@ -104,8 +110,9 @@ export default function FooterLayout() {
           >
             <Center>
               <Image
-                width={'24px'}
-                height={'24px'}
+                width={name === '내정보' ? '20px' : '24px'}
+                height={name === '내정보' ? '20px' : '24px'}
+                marginTop={name === '내정보' ? '4px' : '0'}
                 source={route === routeName ? open_img : off_img}
                 alt={name}
               />
