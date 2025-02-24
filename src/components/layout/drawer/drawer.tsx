@@ -37,37 +37,37 @@ export default function DrawerLayout({ props }: Props) {
   };
 
   return (
-    <>
-      <StatusBar barStyle="light-content" />
-      <Box safeAreaTop bg={color.status} />
+      <>
+        <StatusBar barStyle="light-content" />
+        <Box safeAreaTop bg={color.status} />
 
-      <Box bgColor={color.bible} px="1" py="0" flexDirection={'row'}>
-        <IconButton
-          bg={color.bible}
-          marginTop={'14px'}
-          marginBottom={'10px'}
-          icon={<Icon name="close" color={color.white} size={20} />}
-          onPress={onClose}
-        />
-        <TouchableOpacity onPress={() => onMenuPress('DrawerScreens')}>
-          <Text
-            fontSize="24"
-            marginTop={'18px'}
-            marginBottom={'12px'}
-            fontFamily={gFontTitle}
-            style={{ color: color.white, textAlignVertical: 'top' }}
-          >
-            바이블 25
-          </Text>
-        </TouchableOpacity>
-      </Box>
-      <DrawerContentScrollView
-        {...props}
-        contentContainerStyle={{ paddingTop: 0 }}
-      >
-        <ListComponent navigationData={navigationData} navigate={navigate} />
-      </DrawerContentScrollView>
-    </>
+        <Box bgColor={color.bible} px="1" py="0" flexDirection={'row'}>
+          <IconButton
+              bg={color.bible}
+              marginTop={'14px'}
+              marginBottom={'10px'}
+              icon={<Icon name="close" color={color.white} size={20} />}
+              onPress={onClose}
+          />
+          <TouchableOpacity onPress={() => onMenuPress('DrawerScreens')}>
+            <Text
+                fontSize="24"
+                marginTop={'18px'}
+                marginBottom={'12px'}
+                fontFamily={gFontTitle}
+                style={{ color: color.white, textAlignVertical: 'top' }}
+            >
+              바이블 25
+            </Text>
+          </TouchableOpacity>
+        </Box>
+        <DrawerContentScrollView
+            {...props}
+            contentContainerStyle={{ paddingTop: 0 }}
+        >
+          <ListComponent navigationData={navigationData} navigate={navigate} />
+        </DrawerContentScrollView>
+      </>
   );
 }
 
@@ -105,18 +105,18 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
               adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
               if (!adid) {
                 adid =
-                  await ReactNativeIdfaAaid.getAdvertisingInfoAndCheckAuthorization(
-                    true
-                  );
+                    await ReactNativeIdfaAaid.getAdvertisingInfoAndCheckAuthorization(
+                        true
+                    );
               }
             }
           }
           adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
           await axios.delete(
-            `https://bible25backend.givemeprice.co.kr/login/deleteid`,
-            {
-              params: { adid: adid.id }
-            }
+              `https://bible25backend.givemeprice.co.kr/login/deleteid`,
+              {
+                params: { adid: adid.id }
+              }
           );
         } catch (error) {
           console.log(error);
@@ -127,19 +127,19 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
       return;
     }
     if (
-      name === '개선사항' ||
-      name === '개인정보처리방침' ||
-      name === '이용약관'
+        name === '개선사항' ||
+        name === '개인정보처리방침' ||
+        name === '이용약관'
     ) {
       Linking.openURL(route);
       return;
     }
 
     if (
-      name === '북마크' ||
-      name === '형광펜' ||
-      name === '즐겨찾기' ||
-      name === '말씀노트'
+        name === '북마크' ||
+        name === '형광펜' ||
+        name === '즐겨찾기' ||
+        name === '말씀노트'
     ) {
       navigate(route, { name });
     } else if (name === '문의요청') {
@@ -153,66 +153,66 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
   };
 
   return (
-    <Box pt={['3', '3']}>
-      {navigationData.map(
-        ({ name, svg, sub, route, type }: typeof navigationData) => (
-          <Box key={name} paddingTop={1}>
-            <Pressable
-              onPress={() => {
-                sub ? setActive((pre) => !pre) : onMenuPress(route, name, type);
-              }}
-            >
-              <Box
-                pl={['0', '4']}
-                pr={['3', '5']}
-                py="2"
-                marginLeft={6}
-                flexDirection={'row'}
-                justifyContent={'space-between'}
-              >
-                <HStack
-                  space={[2, 3]}
-                  color={'#000000'}
-                  justifyContent={'flex-start'}
-                  alignItems={'center'}
-                >
-                  <Svg Svg={svg} />
-                  <Text fontWeight={'medium'} fontSize={18}>
-                    {name}
-                  </Text>
-                </HStack>
-                {sub && <Svg Svg={upDownIcon} />}
-              </Box>
-            </Pressable>
-            {sub?.map(({ name: subName, route: subRoute, svg, sub }: any) => (
-              <Box
-                key={subName}
-                pl={['6', '4']}
-                pr={['3', '5']}
-                py="2"
-                marginLeft={6}
-                flexDirection={'row'}
-                justifyContent={'space-between'}
-                display={active ? 'flex' : 'none'}
-              >
-                <Pressable onPress={() => onMenuPress(subRoute, subName, sub)}>
-                  <HStack
-                    space={[2, 3]}
-                    color={'#000000'}
-                    justifyContent={'flex-start'}
-                    alignItems={'center'}
+      <Box pt={['3', '3']}>
+        {navigationData.map(
+            ({ name, svg, sub, route, type }: typeof navigationData) => (
+                <Box key={name} paddingTop={1}>
+                  <Pressable
+                      onPress={() => {
+                        sub ? setActive((pre) => !pre) : onMenuPress(route, name, type);
+                      }}
                   >
-                    <Svg Svg={svg} />
-                    <Text fontWeight={'medium'} fontSize={16}>
-                      {subName}
-                    </Text>
-                  </HStack>
-                </Pressable>
-              </Box>
-            ))}
-          </Box>
-        )
-      )}
-    </Box>
+                    <Box
+                        pl={['0', '4']}
+                        pr={['3', '5']}
+                        py="2"
+                        marginLeft={6}
+                        flexDirection={'row'}
+                        justifyContent={'space-between'}
+                    >
+                      <HStack
+                          space={[2, 3]}
+                          color={'#000000'}
+                          justifyContent={'flex-start'}
+                          alignItems={'center'}
+                      >
+                        <Svg Svg={svg} />
+                        <Text fontWeight={'medium'} fontSize={18}>
+                          {name}
+                        </Text>
+                      </HStack>
+                      {sub && <Svg Svg={upDownIcon} />}
+                    </Box>
+                  </Pressable>
+                  {sub?.map(({ name: subName, route: subRoute, svg, sub }: any) => (
+                      <Box
+                          key={subName}
+                          pl={['6', '4']}
+                          pr={['3', '5']}
+                          py="2"
+                          marginLeft={6}
+                          flexDirection={'row'}
+                          justifyContent={'space-between'}
+                          display={active ? 'flex' : 'none'}
+                      >
+                        <Pressable onPress={() => onMenuPress(subRoute, subName, sub)}>
+                          <HStack
+                              space={[2, 3]}
+                              color={'#000000'}
+                              justifyContent={'flex-start'}
+                              alignItems={'center'}
+                          >
+                            <Svg Svg={svg} />
+                            <Text fontWeight={'medium'} fontSize={16}>
+                              {subName}
+                            </Text>
+                          </HStack>
+                        </Pressable>
+                      </Box>
+                  ))}
+                </Box>
+            )
+        )}
+      </Box>
   );
 };
