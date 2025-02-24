@@ -37,8 +37,8 @@ export default function SettingsTab() {
     const handleFAQ = () => {
         navigation.navigate('WordScreen', {
             data: {
-                uri: 'https://cafe.naver.com/loveandsalvation',
-                back: true
+                uri: 'https://bible25frontend.givemeprice.co.kr/inquiry',
+                back: false
             }
         });
     };
@@ -61,8 +61,43 @@ export default function SettingsTab() {
         });
     };
     const handleLogout = async () => {
-        navigation.replace("KakaoScreen");
-    };
+        try {
+            let adid: { id: string | null; isAdTrackingLimited: boolean } = {
+                id: '',
+                isAdTrackingLimited: false
+            };
+            if (Platform.OS === 'android') {
+                adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+            } else if (Platform.OS === 'ios') {
+                const { IDFAModule } = NativeModules;
+                try {
+                    const idfa = await IDFAModule.getIDFA();
+                    adid.id = idfa;
+                } catch (error) {
+                    adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+                    if (!adid) {
+                        adid =
+                            await ReactNativeIdfaAaid.getAdvertisingInfoAndCheckAuthorization(
+                                true
+                            );
+                    }
+                }
+            }
+            adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+            await axios.delete(
+                `https://bible25backend.givemeprice.co.kr/login/deleteid`,
+                {
+                    params: { adid: adid.id }
+                }
+            );
+            unlink();
+            navigation.replace('KakaoScreen');
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
+
     const handleUpdate = async () => {
         if (needsUpdate) {
             try {
@@ -182,7 +217,7 @@ const styles = StyleSheet.create({
     },
     updateButtonText: {
         fontSize: 13,
-        color: '#666666',
+        color: '#ffffff',
     },
     section: {
         marginBottom: 16,
@@ -217,6 +252,6 @@ const styles = StyleSheet.create({
         backgroundColor: '#007AFF',
     },
     updateButtonTextActive: {
-        color: '#FFFFFF',
+        color: '#666666',
     },
 });

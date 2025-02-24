@@ -59,8 +59,8 @@ export default function FooterLayout() {
     },
     {
       name: '내정보',
-      open_img: require(`../../../assets/img/user.png`),
-      off_img: require(`../../../assets/img/user.png`),
+      open_img: require(`../../../assets/img/user_on.png`),
+      off_img: require(`../../../assets/img/user_off.png`),
       route: 'MyPageScreen'
     }
   ];
@@ -110,9 +110,8 @@ export default function FooterLayout() {
           >
             <Center>
               <Image
-                width={name === '내정보' ? '20px' : '24px'}
-                height={name === '내정보' ? '20px' : '24px'}
-                marginTop={name === '내정보' ? '4px' : '0'}
+                width={'24px'}
+                height={'24px'}
                 source={route === routeName ? open_img : off_img}
                 alt={name}
               />

@@ -142,7 +142,7 @@ export default function PointHistoryScreen() {
                                 source={require("../../../assets/img/D34.png")}
                                 style={styles.detailPointIcon}
                             />
-                            <Text style={styles.detailPointValue}>{point?.delete_points}</Text>
+                            <Text style={styles.detailPointValue}>{point?.lose_points}</Text>
                             <Text style={styles.detailWonText}>원</Text>
                         </View>
                     </View>
@@ -154,7 +154,7 @@ export default function PointHistoryScreen() {
                                 source={require("../../../assets/img/D34.png")}
                                 style={styles.detailPointIcon}
                             />
-                            <Text style={styles.detailPointValue}>0</Text>
+                            <Text style={styles.detailPointValue}>{point?.delete_points}</Text>
                             <Text style={styles.detailWonText}>원</Text>
                         </View>
                     </View>
