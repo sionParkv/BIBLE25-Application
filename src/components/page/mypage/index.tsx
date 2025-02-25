@@ -12,7 +12,6 @@ export default function MyPageScreen() {
     const [tab, setTab] = useState(0);
     const [point, setPoint] = useState(null);
     const [user, setUser] = useState([]);
-
     useEffect(() => {
         const fetchData = async () => {
             try {

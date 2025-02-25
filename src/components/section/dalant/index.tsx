@@ -1,6 +1,7 @@
-import {Image, StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {Image, NativeModules, Platform, StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {navigate} from "../../../../RootNavigation";
 import {useNavigation} from "@react-navigation/native";
+import {useEffect} from "react";
 
 
 interface DalantProps {
@@ -27,45 +28,79 @@ export default function Dalant({point,user}: DalantProps) {
             user: user
         });
     }
+    useEffect(() => {
+        // SDK 초기화
+        if(Platform.OS === 'android') {
+            NativeModules.GreenpModule.initialized('E2AUb4tZJ6', point?.userId || '', (result: boolean, message: string) => {
+                if(result) {
+                    console.log('Greenp 초기화 성공');
+                } else {
+                    console.log('Greenp 초기화 실패:', message);
+                }
+            });
+        }
+    }, []);
+    const greenpClick=()=>{
+        NativeModules.GreenpModule.show();
+    }
     return (
-        <TouchableOpacity style={styles.dalantCard} onPress={onclick}>
-            <View style={styles.titleContainer}>
-                <Text style={styles.title}>{point?.name}님 총 누적 달란트</Text>
-            </View>
-            <View style={styles.mainContent}>
-                <View style={styles.pointContainer}>
-                    <Image source={require("../../../assets/img/D34.png")} style={styles.mainIcon}/>
-                    <Text style={styles.mainPoints}>{point?.get_points}</Text>
-                    <Text style={{fontSize:14,marginTop:100}}>원</Text>
+        <View>
+            <TouchableOpacity style={styles.dalantCard} onPress={onclick}>
+                <View style={styles.titleContainer}>
+                    <Text style={styles.title}>{point?.name}님 총 누적 달란트</Text>
                 </View>
-                <Image source={require("../../../assets/img/daller.png")} style={styles.moneyBagImage}/>
-            </View>
-            <View style={styles.divider}/>
-            <View style={styles.subContainer}>
-                <Text style={styles.subTitle}>안 쓴 달란트</Text>
-                <View style={styles.subPointContainer}>
-                    <Image source={require("../../../assets/img/D34.png")} style={styles.subIcon}/>
-                    <Text style={styles.subPoints}>{point?.points}원</Text>
+                <View style={styles.mainContent}>
+                    <View style={styles.pointContainer}>
+                        <Image source={require("../../../assets/img/D34.png")} style={styles.mainIcon}/>
+                        <Text style={styles.mainPoints}>{point?.get_points}</Text>
+                        <Text style={{fontSize:14,marginTop:100}}>원</Text>
+                    </View>
+                    <Image source={require("../../../assets/img/daller.png")} style={styles.moneyBagImage}/>
                 </View>
+                <View style={styles.divider}/>
+                <View style={styles.subContainer}>
+                    <Text style={styles.subTitle}>안 쓴 달란트</Text>
+                    <View style={styles.subPointContainer}>
+                        <Image source={require("../../../assets/img/D34.png")} style={styles.subIcon}/>
+                        <Text style={styles.subPoints}>{point?.points}원</Text>
+                    </View>
+                </View>
+
+                {/*<View style={styles.divider}/>*/}
+                {/*<View style={styles.bottomContainer}>*/}
+                {/*    <View style={styles.bottomItem}>*/}
+                {/*        <Text style={styles.bottomTitle}>번 달란트(누적)</Text>*/}
+                {/*        <View style={styles.bottomPointContainer}>*/}
+                {/*            <Image source={require("../../../assets/img/D34.png")} style={styles.bottomIcon}/>*/}
+                {/*            <Text style={styles.bottomPoints}>0원</Text>*/}
+                {/*        </View>*/}
+                {/*    </View>*/}
+                {/*    <View style={styles.bottomItem}>*/}
+                {/*        <Text style={styles.bottomTitle}>얻은 달란트(누적)</Text>*/}
+                {/*        <View style={styles.bottomPointContainer}>*/}
+                {/*            <Image source={require("../../../assets/img/D34.png")} style={styles.bottomIcon}/>*/}
+                {/*            <Text style={styles.bottomPoints}>0원</Text>*/}
+                {/*        </View>*/}
+                {/*    </View>*/}
+                {/*</View>*/}
+            </TouchableOpacity>
+            <View style={styles.participationSection}>
+                <Text style={styles.participationTitle}>참여달란트도 놓치지 마세요</Text>
+                <TouchableOpacity style={styles.coupangBanner} onPress={greenpClick}>
+                    {/*<View>*/}
+                    {/*    <Text>방문만 해도 소득 주는 참여달란트!</Text>*/}
+                    {/*    <Text>소득벌기 너무 쉬워요</Text>*/}
+                    {/*</View>*/}
+
+                    {/*<Image*/}
+                    {/*    source={require("../../../assets/img/dalant.png")}*/}
+                    {/*    style={styles.coupangImage}*/}
+
+                    {/*/>*/}
+                    <Image source={require("../../../assets/img/ad.png")} style={{width:'100%'}}/>
+                </TouchableOpacity>
             </View>
-            {/*<View style={styles.divider}/>*/}
-            {/*<View style={styles.bottomContainer}>*/}
-            {/*    <View style={styles.bottomItem}>*/}
-            {/*        <Text style={styles.bottomTitle}>번 달란트(누적)</Text>*/}
-            {/*        <View style={styles.bottomPointContainer}>*/}
-            {/*            <Image source={require("../../../assets/img/D34.png")} style={styles.bottomIcon}/>*/}
-            {/*            <Text style={styles.bottomPoints}>0원</Text>*/}
-            {/*        </View>*/}
-            {/*    </View>*/}
-            {/*    <View style={styles.bottomItem}>*/}
-            {/*        <Text style={styles.bottomTitle}>얻은 달란트(누적)</Text>*/}
-            {/*        <View style={styles.bottomPointContainer}>*/}
-            {/*            <Image source={require("../../../assets/img/D34.png")} style={styles.bottomIcon}/>*/}
-            {/*            <Text style={styles.bottomPoints}>0원</Text>*/}
-            {/*        </View>*/}
-            {/*    </View>*/}
-            {/*</View>*/}
-        </TouchableOpacity>
+        </View>
     );
 }
 
@@ -175,5 +210,24 @@ const styles = StyleSheet.create({
         fontSize: 18,
         fontWeight: '600',
         color: '#333333',
+    },
+    participationSection: {
+        marginHorizontal: 16,
+        marginBottom: 16,
+        flexDirection: 'column',
+    },
+    participationTitle: {
+        fontSize: 16,
+        fontWeight: '600',
+        color: '#333333',
+        marginBottom: 12,
+    },
+    coupangBanner: {
+        borderRadius: 12,
+        overflow: 'hidden',
+    },
+    coupangImage: {
+        width: 30,
+        height: 30,
     },
 });
