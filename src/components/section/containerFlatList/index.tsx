@@ -12,7 +12,7 @@ import {
 import { defaultStorage } from "../../../utils/mmkv";
 import Advertisting from "../../section/advertising";
 import PageBar from "../pagebar";
-import AdView from "../../../ads/adpopcornssp/AdView";
+import BannerAdMain from "../../../adforus/BannerAdMain";
 
 interface Props extends FlatListProps<any> {
   style?: StyleProp<ViewStyle>;
@@ -25,16 +25,6 @@ interface Props extends FlatListProps<any> {
   autoPlay: any;
   setAutoPlay: any;
 }
-
-const AdViewWrapper = ({ adKey }: { adKey: number }) => {
-  if (Platform.OS !== "android") return null;
-
-  return (
-    <View>
-      <AdView key={adKey} />
-    </View>
-  );
-};
 
 const ContainerFlatList = ({
   style,
@@ -51,8 +41,6 @@ const ContainerFlatList = ({
   const scrollRef = useRef<FlatList>(null);
   const latlon = defaultStorage.getString("latlon")?.split("|");
   const [adKey, setAdKey] = useState(0);
-  const latData = latlon?.[0] ?? 0;
-  const lonData = latlon?.[1] ?? 0;
 
   const BOOK = defaultStorage.getNumber("bible_book") ?? 1;
   const JANG = defaultStorage.getNumber("bible_jang") ?? 1;
@@ -92,8 +80,8 @@ const ContainerFlatList = ({
       {/*  }}*/}
       {/*/>*/}
       {Platform.OS === "android" && (
-        <View style={{ marginTop: 5 }}>
-          <AdViewWrapper adKey={adKey} />
+        <View>
+          <BannerAdMain />
         </View>
       )}
       <FlatList
