@@ -28,24 +28,11 @@ export default function Dalant({point,user}: DalantProps) {
             user: user
         });
     }
-    useEffect(() => {
-        // SDK 초기화
-        if(point?.userId) {
-            if (Platform.OS === 'android') {
-                NativeModules.GreenpModule.initialized('E2AUb4tZJ6', point?.userId || '', (result: boolean, message: string) => {
-                    if (result) {
-                        console.log('Greenp 초기화 성공');
-                    } else {
-                        console.log('Greenp 초기화 실패:', message);
-                    }
-                });
-            }
-        }
-    }, [point?.userId]);
+
     const greenpClick=()=>{
 
         NativeModules.GreenpModule.show();
-        console.log("asdfasdf")
+
     }
     return (
         <View>

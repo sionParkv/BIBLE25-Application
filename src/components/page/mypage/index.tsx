@@ -1,7 +1,7 @@
 import {NativeModules, Platform, StyleSheet, Text, View} from "react-native";
 import BackMypageHeaderLayout from "../../layout/header/backMypageHeaer";
 import Tabs from "../../layout/tab/tabs";
-import {useEffect, useMemo, useState} from "react";
+import {useCallback, useEffect, useMemo, useState} from "react";
 import Dalant from "../../section/dalant";
 import SettingsTab from "../../section/setting";
 import ReactNativeIdfaAaid from "@sparkfabrik/react-native-idfa-aaid";
@@ -66,6 +66,7 @@ export default function MyPageScreen() {
 
         fetchData();
     }, []);
+
 
 
 
