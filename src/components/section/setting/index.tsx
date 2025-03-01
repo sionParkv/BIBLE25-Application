@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
         color: '#666666',
     },
     updateButton: {
-        backgroundColor: '#EEEEEE',
+        backgroundColor: '#2AC1BC',
         paddingHorizontal: 12,
         paddingVertical: 6,
         borderRadius: 6,
@@ -252,6 +252,6 @@ const styles = StyleSheet.create({
         backgroundColor: '#007AFF',
     },
     updateButtonTextActive: {
-        color: '#666666',
+        color: '#2AC1BC',
     },
 });
