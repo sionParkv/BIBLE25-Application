@@ -10,8 +10,6 @@ import HomeHeaderLayout from '../layout/header/homeHeader';
 import HeaderBackButton from '../section/headerBackButton';
 import MyPageScreen from "../page/mypage";
 
-// 직접 MyPageScreen 컴포넌트 import
-
 
 const DrawerNavigator = () => {
   const Drawer = createDrawerNavigator();
