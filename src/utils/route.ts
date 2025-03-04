@@ -42,11 +42,6 @@ export const route = [
     component: HomeScreen
   },
   {
-    name: 'MyPageScreen',
-    component: MyPageScreen
-  },
-
-  {
     name: 'BibleScreen',
     component: BibleScreen
   },

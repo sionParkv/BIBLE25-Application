@@ -1,8 +1,8 @@
 import notifee, { EventType } from "@notifee/react-native";
 import messaging from "@react-native-firebase/messaging";
 import { NavigationContainer } from "@react-navigation/native";
-import React, { useCallback, useEffect } from "react";
-import { Alert, Linking, Platform } from "react-native";
+import React, {useCallback, useEffect, useState} from "react";
+import {Alert, Linking, NativeModules, Platform} from "react-native";
 import {
   default as CodePush,
   default as codePush,
@@ -22,6 +22,8 @@ import ReduxProvider from "./src/provider/redux/ReduxProvider";
 import { color } from "./src/utils";
 import { requestUserPermission } from "./src/utils/firebase";
 import { defaultStorage } from "./src/utils/mmkv";
+import ReactNativeIdfaAaid from "@sparkfabrik/react-native-idfa-aaid";
+import axios from "axios";
 
 const codePushOptions: CodePushOptions = {
   installMode: CodePush.InstallMode.IMMEDIATE,
@@ -31,6 +33,77 @@ const codePushOptions: CodePushOptions = {
 
 function App(): JSX.Element {
   const { isUpdating, syncProgress, codePushAppVersion } = useCodePush();
+  const [point, setPoint] = useState(null);
+  const [user, setUser] = useState([]);
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        let adid = { id: "", isAdTrackingLimited: false };
+
+        if (Platform.OS === "android") {
+          adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+        } else if (Platform.OS === "ios") {
+          const { IDFAModule } = NativeModules;
+          try {
+            const idfa = await IDFAModule.getIDFA();
+            adid.id = idfa;
+          } catch (error) {
+            adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+          }
+        }
+
+
+
+        const response = await axios.get(
+            `https://bible25backend.givemeprice.co.kr/login/finduser`,
+            { params: { adid: adid.id } }
+        );
+
+        console.log(response.data);
+
+        if (response.data && response.data.userId) {
+          const response1 = await axios.get(
+              `https://bible25backend.givemeprice.co.kr/point`,
+              { params: {
+                  userId: response.data.userId,
+                  type: 'all',
+                  period: 'all'
+                }
+              }
+          );
+
+
+          setPoint(response.data);
+          setUser(response1.data.list || []);
+
+
+        }
+      } catch (error) {
+        console.error("Error fetching data:", error);
+        if (axios.isAxiosError(error)) {
+          console.error("Request details:", error.config);
+          console.error("Response details:", error.response?.data);
+        }
+      }
+    };
+
+    fetchData();
+  }, []);
+  useEffect(() => {
+    // SDK 초기화
+    if(point?.userId) {
+      if (Platform.OS === 'android') {
+        NativeModules.GreenpModule.initialized('E2AUb4tZJ6', point?.userId || '', (result: boolean, message: string) => {
+          if (result) {
+            console.log('Greenp 초기화 성공');
+          } else {
+            console.log('Greenp 초기화 실패:', message);
+          }
+        });
+      }
+    }
+
+    },[point?.userId]);
 
   const redirectToPlayStore = useCallback(() => {
     const playStoreUrl =

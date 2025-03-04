@@ -1,4 +1,4 @@
-import {StyleSheet, Text, View, Image, TouchableOpacity, Platform, NativeModules, Linking} from "react-native";
+import {StyleSheet, Text, View, Image, TouchableOpacity, Platform, NativeModules, Linking, Alert} from "react-native";
 import {useNavigation} from "@react-navigation/native";
 import ReactNativeIdfaAaid from "@sparkfabrik/react-native-idfa-aaid";
 import axios from "axios";
@@ -8,12 +8,15 @@ import VersionCheck from "react-native-version-check";
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 
 export default function SettingsTab() {
-    const { navigation, route } = useNativeNavigation();
+    const nativeNav = useNativeNavigation();
+    const reactNav = useNavigation();
+
     const [currentVersion, setCurrentVersion] = useState('');
     const [latestVersion, setLatestVersion] = useState('');
     const [needsUpdate, setNeedsUpdate] = useState(false);
+
     useEffect(() => {
-        // 버전 정보 가져오기
+
         const getVersionInfo = async () => {
             try {
                 const currentV = VersionCheck.getCurrentVersion();
@@ -35,68 +38,120 @@ export default function SettingsTab() {
 
 
     const handleFAQ = () => {
-        navigation.navigate('WordScreen', {
-            data: {
-                uri: 'https://bible25frontend.givemeprice.co.kr/inquiry',
-                back: false
-            }
-        });
+        if (nativeNav.navigation) {
+            nativeNav.navigation.navigate('WordScreen', {
+                data: {
+                    uri: 'https://bible25frontend.givemeprice.co.kr/inquiry',
+                    back: false
+                }
+            });
+        }
     };
 
     const handleNoticePress = () => {
-        navigation.navigate('WordScreen', {
-            data: {
-                uri: 'https://givemeprice.notion.site/25-0fcac5bd872048818deaed5db6994f78?pvs=4',
-                back: true
-            }
-        });
-    }
-
-    const handlePrivacyPress = () => {
-        navigation.navigate('WordScreen', {
-            data: {
-                uri: 'https://bible25frontend.givemeprice.co.kr/terms',
-                back: true
-            }
-        });
-    };
-    const handleLogout = async () => {
-        try {
-            let adid: { id: string | null; isAdTrackingLimited: boolean } = {
-                id: '',
-                isAdTrackingLimited: false
-            };
-            if (Platform.OS === 'android') {
-                adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
-            } else if (Platform.OS === 'ios') {
-                const { IDFAModule } = NativeModules;
-                try {
-                    const idfa = await IDFAModule.getIDFA();
-                    adid.id = idfa;
-                } catch (error) {
-                    adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
-                    if (!adid) {
-                        adid =
-                            await ReactNativeIdfaAaid.getAdvertisingInfoAndCheckAuthorization(
-                                true
-                            );
-                    }
+        if (nativeNav.navigation) {
+            nativeNav.navigation.navigate('WordScreen', {
+                data: {
+                    uri: 'https://givemeprice.notion.site/25-0fcac5bd872048818deaed5db6994f78?pvs=4',
+                    back: true
                 }
-            }
-            adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
-            await axios.delete(
-                `https://bible25backend.givemeprice.co.kr/login/deleteid`,
-                {
-                    params: { adid: adid.id }
-                }
-            );
-            unlink();
-            navigation.replace('KakaoScreen');
-        } catch (error) {
-            console.log(error);
+            });
         }
     }
 
+    const handlePrivacyPress = () => {
+        if (nativeNav.navigation) {
+            nativeNav.navigation.navigate('WordScreen', {
+                data: {
+                    uri: 'https://bible25frontend.givemeprice.co.kr/terms',
+                    back: true
+                }
+            });
+        }
+    };
+
+    const handleLogout = async () => {
+        try {
+
+            let adid = { id: '', isAdTrackingLimited: false };
+
+            try {
+                if (Platform.OS === 'android') {
+                    adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+                } else if (Platform.OS === 'ios') {
+                    const { IDFAModule } = NativeModules;
+                    try {
+                        const idfa = await IDFAModule.getIDFA();
+                        adid.id = idfa;
+                    } catch (error) {
+                        adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+                        if (!adid) {
+                            adid = await ReactNativeIdfaAaid.getAdvertisingInfoAndCheckAuthorization(true);
+                        }
+                    }
+                }
+            } catch (error) {
+                console.log('ADID 가져오기 오류:', error);
+
+            }
+
+
+            try {
+                await axios.delete(
+                    `https://bible25backend.givemeprice.co.kr/login/deleteid`,
+                    {
+                        params: { adid: adid.id }
+                    }
+                );
+            } catch (error) {
+                console.log('서버 ID 삭제 오류:', error);
+
+            }
+
+
+            try {
+                await unlink();
+            } catch (error) {
+                console.log('카카오 연결 해제 오류:', error);
+
+            }
+
+
+            if (nativeNav.navigation && nativeNav.navigation.reset) {
+
+                nativeNav.navigation.reset({
+                    index: 0,
+                    routes: [{ name: 'KakaoScreen' }]
+                });
+            } else if (nativeNav.navigation && nativeNav.navigation.replace) {
+
+                nativeNav.navigation.replace('KakaoScreen');
+            } else if (reactNav.reset) {
+
+                reactNav.reset({
+                    index: 0,
+                    routes: [{ name: 'KakaoScreen' }]
+                });
+            } else if (reactNav.navigate) {
+
+                reactNav.navigate('KakaoScreen');
+            } else {
+
+                Alert.alert(
+                    '로그아웃 안내',
+                    '로그아웃되었습니다. 앱을 다시 시작해주세요.',
+                    [{ text: '확인' }]
+                );
+            }
+        } catch (error) {
+            console.log('로그아웃 처리 중 오류 발생:', error);
+            Alert.alert(
+                '오류',
+                '로그아웃 처리 중 오류가 발생했습니다. 앱을 다시 시작해주세요.',
+                [{ text: '확인' }]
+            );
+        }
+    };
 
     const handleUpdate = async () => {
         if (needsUpdate) {
@@ -108,6 +163,7 @@ export default function SettingsTab() {
             }
         }
     };
+
     return (
         <View style={styles.container}>
             {/* 앱 정보 섹션 */}
@@ -210,7 +266,7 @@ const styles = StyleSheet.create({
         color: '#666666',
     },
     updateButton: {
-        backgroundColor: '#EEEEEE',
+        backgroundColor: '#2AC1BC',
         paddingHorizontal: 12,
         paddingVertical: 6,
         borderRadius: 6,
@@ -252,6 +308,6 @@ const styles = StyleSheet.create({
         backgroundColor: '#007AFF',
     },
     updateButtonTextActive: {
-        color: '#666666',
+        color: '#2AC1BC',
     },
 });
