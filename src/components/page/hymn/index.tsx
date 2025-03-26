@@ -1,12 +1,10 @@
-import WebView from "react-native-webview";
 import FooterLayout from "../../layout/footer/footer";
 import useWebview from "../../../hooks/webview/useWebview";
 import { useBaseStyle, useNativeNavigation } from "../../../hooks";
 import { Box, StatusBar } from "native-base";
 import { useIsFocused } from "@react-navigation/native";
-import { useEffect, useState } from "react";
 import BannerAdComponent from "../../../adforus";
-import { Dimensions, Platform, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useWindowDimensions } from "react-native";
 import React from "react";
 
@@ -45,9 +43,11 @@ export default function HymnScreen() {
         <Box safeAreaTop bg={color.status} />
         <View style={styles.webviewContainer}>{WebView}</View>
 
-        <View style={[styles.adContainer, isLandscape && { marginTop: 0 }]}>
-          <BannerAdComponent />
-        </View>
+        {!isLandscape && (
+          <View style={styles.adContainer}>
+            <BannerAdComponent />
+          </View>
+        )}
 
         {isNaN(Number(currentUrl.split("/")?.[4])) && <FooterLayout />}
       </View>
