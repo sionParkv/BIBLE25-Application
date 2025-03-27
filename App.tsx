@@ -22,6 +22,7 @@ import ReduxProvider from "./src/provider/redux/ReduxProvider";
 import { color } from "./src/utils";
 import { requestUserPermission } from "./src/utils/firebase";
 import { defaultStorage } from "./src/utils/mmkv";
+import VersionCheck from "react-native-version-check";
 
 const codePushOptions: CodePushOptions = {
   installMode: CodePush.InstallMode.IMMEDIATE,
@@ -32,34 +33,38 @@ const codePushOptions: CodePushOptions = {
 function App(): JSX.Element {
   const { isUpdating, syncProgress, codePushAppVersion } = useCodePush();
 
-  const redirectToPlayStore = useCallback(() => {
-    const playStoreUrl =
-      "https://play.google.com/store/apps/details?id=com.clsk.media";
-    Linking.openURL(playStoreUrl).catch(() =>
-      Alert.alert("오류", "Play 스토어를 열 수 없습니다.")
-    );
-  }, []);
-
   const checkForUpdate = useCallback(async () => {
     if (Platform.OS !== "android") {
-      return; // iOS에서는 업데이트 확인 로직을 실행하지 않음
+      return; // iOS에서는 실행하지 않음
     }
 
     try {
-      const currentVersion = DeviceInfo.getVersion(); // 기기 앱 버전
-      const latestVersion = "5.1.8"; // 플레이 스토어 앱 버전
+      const currentVersion = DeviceInfo.getVersion(); // 현재 앱 버전
+      const latestVersion = await VersionCheck.getLatestVersion(); // 스토어 최신 버전
 
       if (currentVersion !== latestVersion) {
         Alert.alert(
           "업데이트 필요",
           "새로운 업데이트가 있습니다. 최신 버전으로 업데이트해주세요.",
-          [{ text: "업데이트", onPress: redirectToPlayStore }]
+          [
+            {
+              text: "업데이트",
+              onPress: async () => {
+                try {
+                  const playStoreUrl = await VersionCheck.getStoreUrl();
+                  await Linking.openURL(playStoreUrl);
+                } catch (error) {
+                  Alert.alert("오류", "Play 스토어를 열 수 없습니다.");
+                }
+              },
+            },
+          ]
         );
       }
     } catch (error) {
       console.error("업데이트 확인 중 오류 발생:", error);
     }
-  }, [redirectToPlayStore]);
+  }, []);
 
   const moveUrl = useCallback((url: string) => {
     setTimeout(() => {
@@ -70,7 +75,6 @@ function App(): JSX.Element {
   const localMoveUrl = useCallback((localUrl: any) => {
     const parseLocalUrl = JSON.parse(localUrl);
     const screen = parseLocalUrl.screen;
-    const { book, jang } = parseLocalUrl.data;
     setTimeout(() => {
       RootNavigation.navigate(`${screen}`);
     }, 2500);
