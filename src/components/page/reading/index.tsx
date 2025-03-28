@@ -46,7 +46,7 @@ export default function ReadingBibleScreen() {
         }}
       />
       {Platform.OS === "android" && (
-        <View>
+        <View style={{ marginTop: 15 }}>
           <BannerAdMain />
         </View>
       )}

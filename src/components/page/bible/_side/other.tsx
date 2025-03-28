@@ -52,6 +52,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     zIndex: 10,
+    marginTop: 20,
     justifyContent: "center",
     alignItems: "center",
   },

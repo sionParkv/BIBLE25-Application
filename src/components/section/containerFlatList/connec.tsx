@@ -81,7 +81,7 @@ const ConectionContainerFlatList = ({
       {/*  }}*/}
       {/*/>*/}
       {Platform.OS === "android" && (
-        <View>
+        <View style={{ marginTop: 20 }}>
           <BannerAdMain />
         </View>
       )}
@@ -96,7 +96,6 @@ const ConectionContainerFlatList = ({
         scrollEventThrottle={200}
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
-        // ListHeaderComponent={<View style={{ height: 20 }} />} // 광고 아래 공간 확보
         {...rest}
       />
       <ConectionPageBar

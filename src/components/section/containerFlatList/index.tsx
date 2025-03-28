@@ -80,18 +80,14 @@ const ContainerFlatList = ({
       {/*  }}*/}
       {/*/>*/}
       {Platform.OS === "android" && (
-        <View>
+        <View style={{ marginTop: 20 }}>
           <BannerAdMain />
         </View>
       )}
       <FlatList
         contentInsetAdjustmentBehavior="always"
         ref={scrollRef}
-        contentContainerStyle={[
-          styles.flexGrow,
-          contentContainerStyle,
-          // { paddingTop: 120 } // 광고 위치 확보를 위해 paddingTop 추가
-        ]}
+        contentContainerStyle={[styles.flexGrow, contentContainerStyle]}
         scrollEventThrottle={200}
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
