@@ -43,11 +43,11 @@ export default function HymnScreen() {
         <Box safeAreaTop bg={color.status} />
         <View style={styles.webviewContainer}>{WebView}</View>
 
-        {!isLandscape && (
+        {/* {!isLandscape && (
           <View style={styles.adContainer}>
             <BannerAdComponent />
           </View>
-        )}
+        )} */}
 
         {isNaN(Number(currentUrl.split("/")?.[4])) && <FooterLayout />}
       </View>
