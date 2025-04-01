@@ -45,11 +45,11 @@ export default function ReadingBibleScreen() {
           onMenuChange,
         }}
       />
-      {/* {Platform.OS === "android" && (
+      {Platform.OS === "android" && (
         <View style={{ marginTop: 15 }}>
           <BannerAdMain />
         </View>
-      )} */}
+      )}
       {menuIndex === 0 ? (
         <>
           {isFocused && mark && <Old readState={mark} menuIndex={menuIndex} />}

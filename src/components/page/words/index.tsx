@@ -55,9 +55,9 @@ export default function WordScreen() {
           />
         )}
         <View style={styles.webviewContainer}>{WebView}</View>
-        {/* <View style={styles.adContainer}>
+        <View style={styles.adContainer}>
           <BannerAdToday />
-        </View> */}
+        </View>
         {!back && <FooterLayout />}
       </View>
     </>

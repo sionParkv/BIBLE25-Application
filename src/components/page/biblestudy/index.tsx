@@ -36,9 +36,9 @@ export default function BibleStudyScreen() {
         <Box safeAreaTop bg={color.status} />
         <View style={styles.webviewContainer}>{WebView}</View>
 
-        {/* <View style={styles.adContainer}>
+        <View style={styles.adContainer}>
           <BannerAdMain />
-        </View> */}
+        </View>
 
         <FooterLayout />
       </View>
