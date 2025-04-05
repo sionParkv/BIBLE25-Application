@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import BannerAdComponent from "../../../adforus";
 import { Dimensions, Platform, StyleSheet, Text, View } from "react-native";
 import React from "react";
+import ImprovedBannerAd from "../../../adforus";
 
 export default function HymnScreen() {
   const uri = process.env.WEB_WIEW_BASE_URL!;
@@ -48,7 +49,7 @@ export default function HymnScreen() {
         <View style={styles.webviewContainer}>{WebView}</View>
 
         <View style={styles.adContainer}>
-          <BannerAdComponent key={adKey} />
+          <ImprovedBannerAd  />
         </View>
 
         {isNaN(Number(currentUrl.split("/")?.[4])) && <FooterLayout />}
@@ -69,7 +70,8 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
-    marginTop: 65,
+    marginTop: 60,
+    marginBottom:15,
     zIndex: 10,
     justifyContent: "center",
     alignItems: "center",
