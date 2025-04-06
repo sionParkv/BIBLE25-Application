@@ -2,7 +2,7 @@ import notifee, { EventType } from "@notifee/react-native";
 import messaging from "@react-native-firebase/messaging";
 import { NavigationContainer } from "@react-navigation/native";
 import React, {useCallback, useEffect, useState} from "react";
-import {Alert, Linking, NativeModules, Platform} from "react-native";
+import {Alert, InteractionManager, Linking, NativeModules, Platform} from "react-native";
 import {
   default as CodePush,
   default as codePush,
@@ -24,6 +24,10 @@ import { requestUserPermission } from "./src/utils/firebase";
 import { defaultStorage } from "./src/utils/mmkv";
 import ReactNativeIdfaAaid from "@sparkfabrik/react-native-idfa-aaid";
 import axios from "axios";
+import {InterstitialAd, AdEventType, MobileAds} from 'react-native-google-mobile-ads';
+
+const adUnitId = 'ca-app-pub-1162719494234001/2683008272';
+const interstitial = InterstitialAd.createForAdRequest(adUnitId);
 
 const codePushOptions: CodePushOptions = {
   installMode: CodePush.InstallMode.IMMEDIATE,
@@ -88,6 +92,35 @@ function App(): JSX.Element {
     };
 
     fetchData();
+  }, []);
+  useEffect(() => {
+    const unsubscribe = interstitial.addAdEventListener(AdEventType.LOADED, () => {
+      console.log('Ad preloaded and ready to show');
+    });
+
+    // 미리 로드 시작
+    interstitial.load();
+
+    return unsubscribe;
+  }, []);
+  useEffect(() => {
+    const task = InteractionManager.runAfterInteractions(() => {
+      MobileAds()
+          .initialize()
+          .then(() => {
+            console.log('Mobile Ads initialized successfully');
+
+          })
+          .catch(error => {
+            console.error('Mobile Ads initialization failed:', error);
+
+          });
+    });
+
+    return () => {
+      task.cancel();
+
+    };
   }, []);
   useEffect(() => {
     // SDK 초기화
