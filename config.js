@@ -15,11 +15,11 @@ export const NAVER_CONFIG = {
 
 // 다우기술 API 관련 설정
 export const DAWU_API_CONFIG = {
-    BASE_URL: process.env.DAWU_BASE_URL ,
-    PARTNER_CODE: process.env.DAWU_PARTNER_CODE ,
-    API_KEY: process.env.DAWU_API_KEY ,
-    ENCRYPTION_KEY: process.env.DAWU_ENCRYPTION_KEY,
-    ENCRYPTION_IV: process.env.DAWU_ENCRYPTION_IV,
+    BASE_URL: "https://box-api.addcon.co.kr" ,
+    PARTNER_CODE: "PADBJZ" ,
+    API_KEY: "V0SMlvCxHogSgFUwqhz8yv8JhrS72k59" ,
+    ENCRYPTION_KEY: "KP9NjUi1RpNobLP539OlOxNIRXfFhwE7",
+    ENCRYPTION_IV: "KP9NjUi1RpNobLP5",
 };
 
 // 앱 관련 설정

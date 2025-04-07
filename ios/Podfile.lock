@@ -510,7 +510,7 @@ PODS:
     - GoogleUserMessagingPlatform (= 2.7.0)
     - RCT-Folly (= 2021.07.22.00)
     - React-Core
-  - RNNaverLogin (4.0.4):
+  - RNNaverLogin (4.0.5):
     - naveridlogin-sdk-ios (= 4.2.3)
     - RCT-Folly (= 2021.07.22.00)
     - React-Core
@@ -873,7 +873,7 @@ SPEC CHECKSUMS:
   RNFlashList: 4db5c473c4d51f698d01561b4e784b8d31c81e8a
   RNGestureHandler: 42ec7c28dd02d540ed6c9159c57a98ff016492dc
   RNGoogleMobileAds: 506a454659e3870d259ed4ed98ff4485faf4bfcd
-  RNNaverLogin: a3be990c9c4eb1be2861c9e9022fb892bc54205a
+  RNNaverLogin: cbae63b9453c0705c7facfa51b9ea0e90afadc8b
   RNNotifee: 05692d7bb42b6c718a3906aeb8431c48ff2e8097
   RNPermissions: 2ce7079fc416466419dccb045fa5fdfc9e590d16
   RNReanimated: b1220a0e5168745283ff5d53bfc7d2144b2cee1b

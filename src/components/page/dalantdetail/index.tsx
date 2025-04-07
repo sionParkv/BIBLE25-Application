@@ -304,7 +304,7 @@ export default function PointHistoryScreen() {
                     }
                 }
             );
-
+            console.log("환전데이터",response)
             return response.data;
         } catch (error) {
             console.error('네이버페이 회원 정보 조회 오류:', error.response?.data || error.message);
