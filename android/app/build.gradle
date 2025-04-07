@@ -101,7 +101,7 @@ android {
         minSdk 24
         targetSdk 34
         versionCode 140
-        versionName "5.1.8"
+        versionName "3.2.43"
 //        signingConfig signingConfigs.release
     }
     dexOptions {

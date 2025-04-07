@@ -70,3 +70,5 @@ yarn-error.log
 app-release.*
 .yarn
 .yarn/*
+
+.env
