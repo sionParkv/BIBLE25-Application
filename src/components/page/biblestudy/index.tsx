@@ -6,15 +6,13 @@ import useWebview from "../../../hooks/webview/useWebview";
 import { useIsFocused } from "@react-navigation/native";
 import FooterLayout from "../../layout/footer/footer";
 import { StyleSheet, View } from "react-native";
-import BannerAdLab from "../../../adforus/BannerAdLab";
+import BannerAdMain from "../../../adforus/BannerAdMain";
 import React from "react";
 
 export default function BibleStudyScreen() {
   const { color } = useBaseStyle();
 
   const [uri, setUri] = useState<string>("");
-
-  const [adKey, setAdKey] = useState(0);
 
   const isFocused = useIsFocused();
 
@@ -31,10 +29,6 @@ export default function BibleStudyScreen() {
 
   const { WebView } = useWebview({ uri, onMessage });
 
-  useEffect(() => {
-    setAdKey((prev) => prev + 1);
-  }, [uri]);
-
   return (
     <>
       <View style={styles.container}>
@@ -43,7 +37,7 @@ export default function BibleStudyScreen() {
         <View style={styles.webviewContainer}>{WebView}</View>
 
         <View style={styles.adContainer}>
-          <BannerAdLab key={adKey} />
+          <BannerAdMain />
         </View>
 
         <FooterLayout />

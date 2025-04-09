@@ -8,7 +8,6 @@ import {
   default as codePush,
   CodePushOptions,
 } from "react-native-code-push";
-import DeviceInfo from "react-native-device-info";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Toast from "react-native-toast-message";
 import TrackPlayer from "react-native-track-player";
@@ -138,35 +137,6 @@ function App(): JSX.Element {
 
     },[point?.userId]);
 
-  const redirectToPlayStore = useCallback(() => {
-    const playStoreUrl =
-      "https://play.google.com/store/apps/details?id=com.clsk.media";
-    Linking.openURL(playStoreUrl).catch(() =>
-      Alert.alert("오류", "Play 스토어를 열 수 없습니다.")
-    );
-  }, []);
-
-  const checkForUpdate = useCallback(async () => {
-    if (Platform.OS !== "android") {
-      return; // iOS에서는 업데이트 확인 로직을 실행하지 않음
-    }
-
-    try {
-      const currentVersion = DeviceInfo.getVersion(); // 기기 앱 버전
-      const latestVersion = "5.1.8"; // 플레이 스토어 앱 버전
-
-      if (currentVersion !== latestVersion) {
-        Alert.alert(
-          "업데이트 필요",
-          "새로운 업데이트가 있습니다. 최신 버전으로 업데이트해주세요.",
-          [{ text: "업데이트", onPress: redirectToPlayStore }]
-        );
-      }
-    } catch (error) {
-      console.error("업데이트 확인 중 오류 발생:", error);
-    }
-  }, [redirectToPlayStore]);
-
   const moveUrl = useCallback((url: string) => {
     setTimeout(() => {
       Linking.openURL(`${url}`);
@@ -176,7 +146,6 @@ function App(): JSX.Element {
   const localMoveUrl = useCallback((localUrl: any) => {
     const parseLocalUrl = JSON.parse(localUrl);
     const screen = parseLocalUrl.screen;
-    const { book, jang } = parseLocalUrl.data;
     setTimeout(() => {
       RootNavigation.navigate(`${screen}`);
     }, 2500);
@@ -277,7 +246,6 @@ function App(): JSX.Element {
 
     if (Platform.OS === "android") {
       androidRemoteMessage();
-      checkForUpdate();
     }
 
     return firebaseUnsubscribe;

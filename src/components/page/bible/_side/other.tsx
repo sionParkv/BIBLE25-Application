@@ -1,8 +1,7 @@
 import { Linking, StyleSheet, View } from "react-native";
 import useWebview from "../../../../hooks/webview/useWebview";
-import { defaultStorage } from "../../../../utils/mmkv";
 import { useNativeNavigation } from "../../../../hooks";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import BannerAdBible from "../../../../adforus/BannerAdBible";
 
 interface Props {
@@ -11,7 +10,6 @@ interface Props {
 
 export default function OtherPage({ uri }: Props) {
   const { navigation } = useNativeNavigation();
-  const [adKey, setAdKey] = useState(0);
 
   const onPress = ({ name, img }: { name: string; img: string }) => {
     navigation.navigate("PhotoDetailScreen", { name, img });
@@ -22,18 +20,11 @@ export default function OtherPage({ uri }: Props) {
 
     if (!!name && name === "billboard") {
       Linking.openURL(link);
-      // navigation.navigate('WordScreen', {
-      //   data: { uri: link, back: true }
-      // });
     } else {
       onPress({ name: name, img: url });
     }
   };
   const { WebView } = useWebview({ uri, onMessage });
-
-  useEffect(() => {
-    setAdKey((prev) => prev + 1);
-  }, [uri]);
 
   return (
     <>
@@ -41,7 +32,7 @@ export default function OtherPage({ uri }: Props) {
         <View style={styles.webviewContainer}>{WebView}</View>
 
         <View style={styles.adContainer}>
-          <BannerAdBible key={adKey} />
+          <BannerAdBible />
         </View>
       </View>
     </>
@@ -61,6 +52,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     zIndex: 10,
+    marginTop: 20,
     justifyContent: "center",
     alignItems: "center",
   },

@@ -1,24 +1,23 @@
-import WebView from "react-native-webview";
 import FooterLayout from "../../layout/footer/footer";
 import useWebview from "../../../hooks/webview/useWebview";
 import { useBaseStyle, useNativeNavigation } from "../../../hooks";
 import { Box, StatusBar } from "native-base";
 import { useIsFocused } from "@react-navigation/native";
-import { useEffect, useState } from "react";
 import BannerAdComponent from "../../../adforus";
-import { Dimensions, Platform, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { useWindowDimensions } from "react-native";
 import React from "react";
-import ImprovedBannerAd from "../../../adforus";
 
 export default function HymnScreen() {
   const uri = process.env.WEB_WIEW_BASE_URL!;
   // const uri = "https://dev25frontend.givemeprice.co.kr";
   const { color } = useBaseStyle();
+  const { width, height } = useWindowDimensions();
+  const isLandscape = width > height;
 
   const { navigation } = useNativeNavigation();
 
   const isFocused = useIsFocused();
-  const [adKey, setAdKey] = useState(0);
 
   const onMessage = (event: any) => {
     const { name, link } = event;
@@ -37,10 +36,6 @@ export default function HymnScreen() {
     onMessage,
   });
 
-  useEffect(() => {
-    setAdKey((prev) => prev + 1);
-  }, [currentUrl]);
-
   return (
     <>
       <View style={styles.container}>
@@ -48,9 +43,11 @@ export default function HymnScreen() {
         <Box safeAreaTop bg={color.status} />
         <View style={styles.webviewContainer}>{WebView}</View>
 
-        <View style={styles.adContainer}>
-          <ImprovedBannerAd  />
-        </View>
+        {!isLandscape && (
+          <View style={styles.adContainer}>
+            <BannerAdComponent />
+          </View>
+        )}
 
         {isNaN(Number(currentUrl.split("/")?.[4])) && <FooterLayout />}
       </View>
@@ -70,8 +67,7 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
-    marginTop: 60,
-    marginBottom:15,
+    marginTop: 65,
     zIndex: 10,
     justifyContent: "center",
     alignItems: "center",

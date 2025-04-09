@@ -12,7 +12,7 @@ import { defaultStorage } from "../../../utils/mmkv";
 import Advertisting from "../../section/advertising";
 
 import ConectionPageBar from "../pagebar/connec";
-import AdViewIldok from "../../../ads/adpopcornssp/AdViewIldok";
+import BannerAdMain from "../../../adforus/BannerAdMain";
 
 interface Props extends FlatListProps<any> {
   style?: StyleProp<ViewStyle>;
@@ -25,15 +25,6 @@ interface Props extends FlatListProps<any> {
   autoPlay: any;
   setAutoPlay: any;
 }
-const AdViewWrapper = ({ adKey }: { adKey: number }) => {
-  if (Platform.OS !== "android") return null;
-
-  return (
-    <View>
-      <AdViewIldok key={adKey} />
-    </View>
-  );
-};
 
 const ConectionContainerFlatList = ({
   style,
@@ -90,8 +81,8 @@ const ConectionContainerFlatList = ({
       {/*  }}*/}
       {/*/>*/}
       {Platform.OS === "android" && (
-        <View style={{ marginTop: 5 }}>
-          <AdViewWrapper adKey={adKey} />
+        <View style={{ marginTop: 20 }}>
+          <BannerAdMain />
         </View>
       )}
       <FlatList
@@ -105,7 +96,6 @@ const ConectionContainerFlatList = ({
         scrollEventThrottle={200}
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
-        // ListHeaderComponent={<View style={{ height: 20 }} />} // 광고 아래 공간 확보
         {...rest}
       />
       <ConectionPageBar
