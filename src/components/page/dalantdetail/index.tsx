@@ -418,9 +418,9 @@ export default function PointHistoryScreen() {
     const [value, setValue] = useState('전체');
     const [items, setItems] = useState([
         { label: '전체', value: '전체' },
-        { label: '쓴', value: '쓴 달란트' },
-        { label: '번', value: '번 달란트' },
-        { label: '만기', value: '만기 달란트' },
+        { label: '쓴', value: '쓴 포인트' },
+        { label: '번', value: '번 포인트' },
+        { label: '만기', value: '만기 포인트' },
     ]);
 
     // 두 번째 드롭다운 상태
@@ -523,7 +523,7 @@ export default function PointHistoryScreen() {
             // 보유한 달란트를 확인
             const pointsToAdd = currentPoints;
             if (pointsToAdd < APP_CONFIG.MINIMUM_POINTS_REQUIRED) {
-                Alert.alert('포인트 전환 실패', `최소 ${APP_CONFIG.MINIMUM_POINTS_REQUIRED}원 이상의 달란트가 필요합니다.`);
+                Alert.alert('포인트 전환 실패', `최소 ${APP_CONFIG.MINIMUM_POINTS_REQUIRED}원 이상의 포인트가 필요합니다.`);
                 setLoading(false);
                 return;
             }
@@ -605,7 +605,7 @@ export default function PointHistoryScreen() {
     const handleUsePointPress = async () => {
         // 최소 금액 확인
         if (currentPoints < APP_CONFIG.MINIMUM_POINTS_REQUIRED) {
-            Alert.alert('알림', `달란트 사용을 위해서는 최소 ${APP_CONFIG.MINIMUM_POINTS_REQUIRED}원 이상이 필요합니다.`);
+            Alert.alert('알림', `포인트 사용을 위해서는 최소 ${APP_CONFIG.MINIMUM_POINTS_REQUIRED}원 이상이 필요합니다.`);
             return;
         }
 
@@ -699,7 +699,7 @@ export default function PointHistoryScreen() {
 
     return (
         <View style={styles.container}>
-            <BackMypageHeaderLayout title="달란트 내역" />
+            <BackMypageHeaderLayout title="포인트 내역" />
 
             {/* 로딩 인디케이터 */}
             {renderLoading()}
@@ -708,7 +708,7 @@ export default function PointHistoryScreen() {
             <View style={styles.pointCard}>
                 <View style={styles.headerSection}>
                     <View style={styles.currentPointSection}>
-                        <Text style={styles.mainLabel}>현재 달란트</Text>
+                        <Text style={styles.mainLabel}>현재 포인트</Text>
                         <View style={styles.pointValueContainer}>
                             <Image
                                 source={require("../../../assets/img/D34.png")}
@@ -726,13 +726,13 @@ export default function PointHistoryScreen() {
                         onPress={handleUsePointPress}
                         disabled={!isPointButtonEnabled}
                     >
-                        <Text style={styles.usePointButtonText}>달란트사용</Text>
+                        <Text style={styles.usePointButtonText}>포인트 사용</Text>
                     </TouchableOpacity>
                 </View>
 
                 <View style={styles.pointDetailsSection}>
                     <View style={styles.pointDetailItem}>
-                        <Text style={styles.detailLabel}>번 달란트</Text>
+                        <Text style={styles.detailLabel}>번 포인트</Text>
                         <View style={styles.detailValueContainer}>
                             <Image
                                 source={require("../../../assets/img/D34.png")}
@@ -744,7 +744,7 @@ export default function PointHistoryScreen() {
                     </View>
 
                     <View style={styles.pointDetailItem}>
-                        <Text style={styles.detailLabel}>쓴 달란트</Text>
+                        <Text style={styles.detailLabel}>쓴 포인트</Text>
                         <View style={styles.detailValueContainer}>
                             <Image
                                 source={require("../../../assets/img/D34.png")}
@@ -756,7 +756,7 @@ export default function PointHistoryScreen() {
                     </View>
 
                     <View style={styles.pointDetailItem}>
-                        <Text style={styles.detailLabel}>만기 달란트</Text>
+                        <Text style={styles.detailLabel}>만기 포인트</Text>
                         <View style={styles.detailValueContainer}>
                             <Image
                                 source={require("../../../assets/img/D34.png")}
@@ -772,7 +772,7 @@ export default function PointHistoryScreen() {
                 {currentPoints < APP_CONFIG.MINIMUM_POINTS_REQUIRED && (
                     <View style={styles.minimumPointsNotice}>
                         <Text style={styles.minimumPointsText}>
-                            달란트는 {APP_CONFIG.MINIMUM_POINTS_REQUIRED}원 이상부터 사용 가능합니다.
+                            포인트는 {APP_CONFIG.MINIMUM_POINTS_REQUIRED}원 이상부터 사용 가능합니다.
                         </Text>
                     </View>
                 )}

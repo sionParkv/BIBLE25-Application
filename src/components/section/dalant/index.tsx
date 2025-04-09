@@ -38,7 +38,7 @@ export default function Dalant({point,user}: DalantProps) {
         <View>
             <TouchableOpacity style={styles.dalantCard} onPress={onclick}>
                 <View style={styles.titleContainer}>
-                    <Text style={styles.title}>{point?.name}님 총 누적 달란트</Text>
+                    <Text style={styles.title}>{point?.name}님 총 누적 포인트</Text>
                 </View>
                 <View style={styles.mainContent}>
                     <View style={styles.pointContainer}>
@@ -50,7 +50,7 @@ export default function Dalant({point,user}: DalantProps) {
                 </View>
                 <View style={styles.divider}/>
                 <View style={styles.subContainer}>
-                    <Text style={styles.subTitle}>안 쓴 달란트</Text>
+                    <Text style={styles.subTitle}>안 쓴 포인트</Text>
                     <View style={styles.subPointContainer}>
                         <Image source={require("../../../assets/img/D34.png")} style={styles.subIcon}/>
                         <Text style={styles.subPoints}>{point?.points}원</Text>
@@ -76,7 +76,7 @@ export default function Dalant({point,user}: DalantProps) {
                 {/*</View>*/}
             </TouchableOpacity>
             <View style={styles.participationSection}>
-                <Text style={styles.participationTitle}>참여달란트도 놓치지 마세요</Text>
+                <Text style={styles.participationTitle}>참여 포인트도 놓치지 마세요</Text>
                 <TouchableOpacity style={styles.coupangBanner} onPress={greenpClick}>
                     {/*<View>*/}
                     {/*    <Text>방문만 해도 소득 주는 참여달란트!</Text>*/}
