@@ -7,7 +7,6 @@ import {
     TouchableOpacity,
     Platform,
     Alert,
-    ActivityIndicator,
     NativeModules
 } from 'react-native';
 import BackMypageHeaderLayout from "../../layout/header/backMypageHeaer";
@@ -24,28 +23,6 @@ import ReactNativeIdfaAaid from "@sparkfabrik/react-native-idfa-aaid";
 
 // 설정 가져오기
 import { API_CONFIG, NAVER_CONFIG, DAWU_API_CONFIG, APP_CONFIG, AUTH_CACHE } from '../../../../config';
-
-interface RouteParams {
-    point?: {
-        account_email: string;
-        adid: string;
-        delete_points: number;
-        get_points: number;
-        lose_points: number;
-        name: string;
-        points: number;
-        profile_nickname: string;
-        userId: string;
-    };
-    user: {
-        company: string;
-        id: number;
-        point_type: string;
-        points: number;
-        time: string;
-        today: string;
-    }[];
-}
 
 interface NaverPayMemberInfo {
     maskingId: string;
@@ -64,7 +41,6 @@ const naverLoginConfig = {
 
 export default function PointHistoryScreen() {
     const route = useRoute();
-    const navigation = useNavigation();
     const [pointData, setPointData] = useState(route.params?.point);
     const [userData, setUserData] = useState(route.params?.user || []);
     const [naverId, setNaverId] = useState(null);
@@ -135,7 +111,7 @@ export default function PointHistoryScreen() {
         const koreanNow = toZonedTime(now, 'Asia/Seoul');
         const newTransaction = {
             id: Date.now(), // 임시 ID
-            point_type: '쓴 달란트',
+            point_type: '쓴 포인트',
             points: spentPoints,
             today: format(koreanNow, 'yyyy-MM-dd'),
             time: format(koreanNow, 'HH:mm:ss'),
@@ -390,17 +366,6 @@ export default function PointHistoryScreen() {
         }
     };
 
-    // 로딩 인디케이터 표시
-    const renderLoading = () => {
-        if (!loading) return null;
-
-        return (
-            <View style={styles.loadingContainer}>
-                <ActivityIndicator size="large" color="#75C2B8" />
-                <Text style={styles.loadingText}>처리 중입니다...</Text>
-            </View>
-        );
-    };
 
     useEffect(() => {
         // 컴포넌트 마운트 시 네이버 로그인 초기화
@@ -418,9 +383,9 @@ export default function PointHistoryScreen() {
     const [value, setValue] = useState('전체');
     const [items, setItems] = useState([
         { label: '전체', value: '전체' },
-        { label: '쓴', value: '쓴 포인트' },
-        { label: '번', value: '번 포인트' },
-        { label: '만기', value: '만기 포인트' },
+        { label: '쓴 달란트', value: '쓴 달란트' },
+        { label: '번 달란트', value: '번 달란트' },
+        { label: '만기 달란트', value: '만기 달란트' },
     ]);
 
     // 두 번째 드롭다운 상태
@@ -656,18 +621,22 @@ export default function PointHistoryScreen() {
         }
     };
 
+
     const getFilteredData = useCallback(() => {
         const koreanToday = getKoreanDate();
 
         // 포인트 타입 필터링
         let filtered = userData.filter(item => {
             if (value === '전체') return true;
-            return item.point_type === value;
+            return item.point_type === value; // 정확히 일치하는지 확인
         });
 
         // 날짜 필터링
         filtered = filtered.filter(item => {
+            if (!item.today) return false; // 날짜가 없는 항목은 필터링
+
             const itemDate = parseISO(item.today);
+            if (isNaN(itemDate.getTime())) return false; // 유효하지 않은 날짜는 필터링
 
             switch (value2) {
                 case '일주일': {
@@ -689,8 +658,30 @@ export default function PointHistoryScreen() {
 
         // 날짜순으로 정렬 (최신순)
         return filtered.sort((a, b) => {
+            if (!a.today || !b.today) return 0;
+
             const dateA = parseISO(a.today);
             const dateB = parseISO(b.today);
+
+            if (isNaN(dateA.getTime()) || isNaN(dateB.getTime())) return 0;
+
+            // 날짜가 같으면 시간으로 비교
+            if (isSameDay(dateA, dateB)) {
+                // time 형식이 "HH:mm" 또는 "HH:mm:ss"라고 가정
+                const timeA = a.time.split(':');
+                const timeB = b.time.split(':');
+
+                // 시간 비교
+                const hourA = parseInt(timeA[0]);
+                const hourB = parseInt(timeB[0]);
+                if (hourA !== hourB) return hourB - hourA;
+
+                // 분 비교
+                const minuteA = parseInt(timeA[1]);
+                const minuteB = parseInt(timeB[1]);
+                return minuteB - minuteA;
+            }
+
             return dateB.getTime() - dateA.getTime();
         });
     }, [userData, value, value2]);
@@ -700,9 +691,6 @@ export default function PointHistoryScreen() {
     return (
         <View style={styles.container}>
             <BackMypageHeaderLayout title="포인트 내역" />
-
-            {/* 로딩 인디케이터 */}
-            {renderLoading()}
 
             {/* 상단 포인트 카드 섹션 */}
             <View style={styles.pointCard}>
@@ -828,13 +816,22 @@ export default function PointHistoryScreen() {
                             {item.today} | {item.time}
                         </Text>
                         <View style={styles.historyContent}>
-                            <Text style={styles.historyTitle}>{item.point_type}</Text>
+                            <View style={styles.historyTitleContainer}>
+                                <Text style={styles.historyTitle}>{item.point_type}</Text>
+                                {item.company && <Text style={styles.historyCompany}>{item.company}</Text>}
+                            </View>
                             <View style={styles.historyPoints}>
                                 <Image
                                     source={require("../../../assets/img/D34.png")}
                                     style={styles.historyPointIcon}
                                 />
-                                <Text style={styles.historyPointValue}>{item.points}원</Text>
+                                <Text style={[
+                                    styles.historyPointValue,
+                                    item.point_type.includes('쓴') ? styles.usedPoints :
+                                        item.point_type.includes('만기') ? styles.expiredPoints : styles.earnedPoints
+                                ]}>
+                                    {item.point_type.includes('쓴') ? '-' : ''}{item.points}원
+                                </Text>
                             </View>
                         </View>
                     </View>
@@ -993,7 +990,7 @@ const styles = StyleSheet.create({
         zIndex: 2000,
     },
     dropdownContainer: {
-        width: 100,
+        width: 140,
         marginHorizontal: 4,
         borderWidth: 1,
         borderColor: '#E5E5E5',
@@ -1066,22 +1063,21 @@ const styles = StyleSheet.create({
         color: '#333',
         fontWeight: '600',
     },
-    // 로딩 인디케이터 스타일
-    loadingContainer: {
-        position: 'absolute',
-        zIndex: 9999,
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.5)',
-        justifyContent: 'center',
-        alignItems: 'center',
+    historyTitleContainer: {
+        flexDirection: 'column',
     },
-    loadingText: {
-        color: 'white',
-        marginTop: 10,
-        fontSize: 16,
-        fontWeight: '600',
+    historyCompany: {
+        fontSize: 12,
+        color: '#888',
+        marginTop: 2,
+    },
+    usedPoints: {
+        color: '#FF5252',
+    },
+    earnedPoints: {
+        color: '#4CAF50',
+    },
+    expiredPoints: {
+        color: '#9E9E9E',
     },
 });
