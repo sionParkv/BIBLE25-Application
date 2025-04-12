@@ -703,7 +703,7 @@ export default function PointHistoryScreen() {
                                 style={styles.mainPointIcon}
                             />
                             <Text style={styles.mainPointValue}>{currentPoints}</Text>
-                            <Text style={styles.wonText}>원</Text>
+                            <Text style={styles.wonText}>포인트</Text>
                         </View>
                     </View>
                     <TouchableOpacity
@@ -727,7 +727,7 @@ export default function PointHistoryScreen() {
                                 style={styles.detailPointIcon}
                             />
                             <Text style={styles.detailPointValue}>{pointData?.get_points}</Text>
-                            <Text style={styles.detailWonText}>원</Text>
+                            <Text style={styles.detailWonText}>포인트</Text>
                         </View>
                     </View>
 
@@ -739,7 +739,7 @@ export default function PointHistoryScreen() {
                                 style={styles.detailPointIcon}
                             />
                             <Text style={styles.detailPointValue}>{pointData?.lose_points}</Text>
-                            <Text style={styles.detailWonText}>원</Text>
+                            <Text style={styles.detailWonText}>포인트</Text>
                         </View>
                     </View>
 
@@ -751,7 +751,7 @@ export default function PointHistoryScreen() {
                                 style={styles.detailPointIcon}
                             />
                             <Text style={styles.detailPointValue}>{pointData?.delete_points}</Text>
-                            <Text style={styles.detailWonText}>원</Text>
+                            <Text style={styles.detailWonText}>포인트</Text>
                         </View>
                     </View>
                 </View>
@@ -830,7 +830,7 @@ export default function PointHistoryScreen() {
                                     item.point_type.includes('쓴') ? styles.usedPoints :
                                         item.point_type.includes('만기') ? styles.expiredPoints : styles.earnedPoints
                                 ]}>
-                                    {item.point_type.includes('쓴') ? '-' : ''}{item.points}원
+                                    {item.point_type.includes('쓴') ? '-' : ''}{item.points}포인트
                                 </Text>
                             </View>
                         </View>
