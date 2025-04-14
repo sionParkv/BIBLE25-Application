@@ -88,7 +88,7 @@ export default function Dalant({point,user}: DalantProps) {
                     {/*    style={styles.coupangImage}*/}
 
                     {/*/>*/}
-                    <Image source={require("../../../assets/img/ad.png")} style={{width:'100%'}}/>
+                    <Image source={require("../../../assets/img/point.png")} style={{width:'100%',height:100}} resizeMode="cover" />
                 </TouchableOpacity>
             </View>
         </View>
