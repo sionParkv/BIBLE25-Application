@@ -1,3 +1,4 @@
+import React from 'react';
 import { SvgProps } from 'react-native-svg';
 
 interface Props {
@@ -6,6 +7,10 @@ interface Props {
   height?: number;
 }
 
-export default function Svg({ Svg, width = 18, height = 18 }: Props) {
+export default function SvgComponent({ Svg, width = 18, height = 18 }: Props) {
+  if (!Svg) {
+    return null;
+  }
+
   return <Svg width={width} height={height} />;
 }
