@@ -42,7 +42,7 @@ export default function Dalant({point,user}: DalantProps) {
                 </View>
                 <View style={styles.mainContent}>
                     <View style={styles.pointContainer}>
-                        <Image source={require("../../../assets/img/D34.png")} style={styles.mainIcon}/>
+                        <Image source={require("../../../assets/img/pimage.png")} style={styles.mainIcon}/>
                         <Text style={styles.mainPoints}>{point?.get_points}</Text>
                         <Text style={{fontSize:14,marginTop:100}}>포인트</Text>
                     </View>
@@ -52,7 +52,7 @@ export default function Dalant({point,user}: DalantProps) {
                 <View style={styles.subContainer}>
                     <Text style={styles.subTitle}>안 쓴 포인트</Text>
                     <View style={styles.subPointContainer}>
-                        <Image source={require("../../../assets/img/D34.png")} style={styles.subIcon}/>
+                        <Image source={require("../../../assets/img/pimage.png")} style={styles.subIcon}/>
                         <Text style={styles.subPoints}>{point?.points}포인트</Text>
                     </View>
                 </View>

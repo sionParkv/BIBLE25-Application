@@ -646,7 +646,7 @@ export default function PointHistoryScreen() {
             if (isLoggedIn && naverPayInfo?.userKey) {
                 Alert.alert(
                     '네이버페이 포인트 전환',
-                    `${APP_CONFIG.MINIMUM_POINTS_REQUIRED}원을 네이버페이 포인트로 전환하시겠습니까?`,
+                    `${APP_CONFIG.MINIMUM_POINTS_REQUIRED}포인를을 네이버페이 포인트로 전환하시겠습니까?`,
                     [
                         {
                             text: '취소',
@@ -664,7 +664,7 @@ export default function PointHistoryScreen() {
 
                                     Alert.alert(
                                         '네이버페이 포인트 전환 완료',
-                                        `${APP_CONFIG.MINIMUM_POINTS_REQUIRED}원이 네이버페이 포인트로 전환되었습니다.\n거래번호: ${pointResult.txNo}`,
+                                        `${APP_CONFIG.MINIMUM_POINTS_REQUIRED}포인트가 네이버페이 포인트로 전환되었습니다.\n거래번호: ${pointResult.txNo}`,
                                         [{ text: '확인' }]
                                     );
                                 } catch (error) {
@@ -764,7 +764,7 @@ export default function PointHistoryScreen() {
                         <Text style={styles.mainLabel}>현재 포인트</Text>
                         <View style={styles.pointValueContainer}>
                             <Image
-                                source={require("../../../assets/img/D34.png")}
+                                source={require("../../../assets/img/pimage.png")}
                                 style={styles.mainPointIcon}
                             />
                             <Text style={styles.mainPointValue}>{currentPoints}</Text>
@@ -788,7 +788,7 @@ export default function PointHistoryScreen() {
                         <Text style={styles.detailLabel}>번 포인트</Text>
                         <View style={styles.detailValueContainer}>
                             <Image
-                                source={require("../../../assets/img/D34.png")}
+                                source={require("../../../assets/img/pimage.png")}
                                 style={styles.detailPointIcon}
                             />
                             <Text style={styles.detailPointValue}>{pointData?.get_points}</Text>
@@ -800,7 +800,7 @@ export default function PointHistoryScreen() {
                         <Text style={styles.detailLabel}>쓴 포인트</Text>
                         <View style={styles.detailValueContainer}>
                             <Image
-                                source={require("../../../assets/img/D34.png")}
+                                source={require("../../../assets/img/pimage.png")}
                                 style={styles.detailPointIcon}
                             />
                             <Text style={styles.detailPointValue}>{pointData?.lose_points}</Text>
@@ -812,7 +812,7 @@ export default function PointHistoryScreen() {
                         <Text style={styles.detailLabel}>만기 포인트</Text>
                         <View style={styles.detailValueContainer}>
                             <Image
-                                source={require("../../../assets/img/D34.png")}
+                                source={require("../../../assets/img/pimage.png")}
                                 style={styles.detailPointIcon}
                             />
                             <Text style={styles.detailPointValue}>{pointData?.delete_points}</Text>
@@ -887,7 +887,7 @@ export default function PointHistoryScreen() {
                             </View>
                             <View style={styles.historyPoints}>
                                 <Image
-                                    source={require("../../../assets/img/D34.png")}
+                                    source={require("../../../assets/img/pimage.png")}
                                     style={styles.historyPointIcon}
                                 />
                                 <Text style={[
