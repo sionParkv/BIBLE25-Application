@@ -4,7 +4,7 @@
 
 // API 엔드포인트
 export const API_CONFIG = {
-  BIBLE25_BACKEND_URL: process.env.BIBLE25_BACKEND_URL || 'https://bible25backend.givemeprice.co.kr/point/naverpay',
+  BIBLE25_BACKEND_URL: process.env.BIBLE25_BACKEND_URL || 'https://bible25backend.givemeprice.co.kr',
   BIBLE25_USER_API: process.env.BIBLE25_USER_API || 'https://bible25backend.givemeprice.co.kr/login/finduser',
   BIBLE25_POINT_API: process.env.BIBLE25_POINT_API || 'https://bible25backend.givemeprice.co.kr/point',
 };

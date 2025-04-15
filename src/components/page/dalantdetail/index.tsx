@@ -280,7 +280,7 @@ export default function PointHistoryScreen() {
                     }
                 }
             );
-            console.log("환전데이터",response)
+           
             return response.data;
         } catch (error) {
             console.error('네이버페이 회원 정보 조회 오류:', error.response?.data || error.message);
@@ -493,6 +493,28 @@ export default function PointHistoryScreen() {
                 return;
             }
 
+            // 앱 사용자 ID 가져오기
+            const appUidResponse = await axios.get(API_CONFIG.BIBLE25_USER_API, {
+                params: { adid: adidInfo.id }
+            });
+
+            if (!appUidResponse.data || !appUidResponse.data.userId) {
+                Alert.alert('오류', '사용자 정보를 가져오지 못했습니다.');
+                setLoading(false);
+                return;
+            }
+
+            const userId = appUidResponse.data.userId;
+
+            // 포인트 사용 가능 여부 확인
+            const isAvailable = await checkPointAvailability(userId);
+
+            if (!isAvailable) {
+                Alert.alert('알림', '일일 포인트 사용 한도(10,000원)를 초과하였습니다. 내일 다시 시도해주세요.');
+                setLoading(false);
+                return;
+            }
+
             // 1. 네이버 로그인 실행
             const {isSuccess, successResponse, failureResponse} = await NaverLogin.login();
 
@@ -514,13 +536,13 @@ export default function PointHistoryScreen() {
                 return;
             }
 
-            const userId = profileResult.response.id;
-            setNaverId(userId);
-            setUniqueId(userId);
+            const naverId = profileResult.response.id;
+            setNaverId(naverId);
+            setUniqueId(naverId);
             setIsLoggedIn(true);
 
             // 3. 네이버페이 회원 정보 조회
-            const naverPayMemberInfo = await getNaverPayMemberInfo(userId);
+            const naverPayMemberInfo = await getNaverPayMemberInfo(naverId);
             setNaverPayInfo(naverPayMemberInfo);
 
             // 4. 네이버페이 포인트 적립
@@ -565,6 +587,27 @@ export default function PointHistoryScreen() {
             setLoading(false);
         }
     };
+    const checkPointAvailability = async (userId) => {
+        try {
+            console.log("userId",userId)
+            if (!userId) {
+                throw new Error('사용자 ID가 누락되었습니다.');
+            }
+
+            // 포인트 사용 가능 여부 API 호출
+            const response = await axios.get(`https://bible25backend.givemeprice.co.kr/point/availabe`, {
+                params: {  userId }
+            });
+
+            console.log('포인트 사용 가능 여부 응답:', response.data);
+
+            // 응답이 'ok'인 경우에만 true 반환
+            return response.data === 'ok';
+        } catch (error) {
+            console.error('포인트 사용 가능 여부 확인 오류:', error.response?.data || error.message);
+            throw new Error('포인트 사용 가능 여부 확인 중 오류가 발생했습니다.');
+        }
+    };
 
     // 달란트 사용 버튼 처리 함수 - 한번에 로그인과 포인트 전환
     const handleUsePointPress = async () => {
@@ -574,11 +617,33 @@ export default function PointHistoryScreen() {
             return;
         }
 
-        // 이미 로그인 상태면 바로 포인트 적립으로 진행
-        if (isLoggedIn && naverPayInfo?.userKey) {
-            try {
-                setLoading(true);
+        try {
+            setLoading(true);
 
+            // 앱 사용자 ID 가져오기
+            const appUidResponse = await axios.get(API_CONFIG.BIBLE25_USER_API, {
+                params: { adid: adidInfo.id }
+            });
+
+            if (!appUidResponse.data || !appUidResponse.data.userId) {
+                Alert.alert('오류', '사용자 정보를 가져오지 못했습니다.');
+                setLoading(false);
+                return;
+            }
+
+            const userId = appUidResponse.data.userId;
+
+            // 포인트 사용 가능 여부 확인
+            const isAvailable = await checkPointAvailability(userId);
+
+            if (!isAvailable) {
+                Alert.alert('알림', '일일 포인트 사용 한도(10,000원)를 초과하였습니다. 내일 다시 시도해주세요.');
+                setLoading(false);
+                return;
+            }
+
+            // 이미 로그인 상태면 바로 포인트 적립으로 진행
+            if (isLoggedIn && naverPayInfo?.userKey) {
                 Alert.alert(
                     '네이버페이 포인트 전환',
                     `${APP_CONFIG.MINIMUM_POINTS_REQUIRED}원을 네이버페이 포인트로 전환하시겠습니까?`,
@@ -611,13 +676,13 @@ export default function PointHistoryScreen() {
                         }
                     ]
                 );
-            } catch (error) {
-                Alert.alert('오류 발생', '포인트 사용 중 오류가 발생했습니다.');
-                setLoading(false);
+            } else {
+                // 로그인되어 있지 않으면 로그인부터 시작해서 포인트 적립까지 한번에 진행
+                handleNaverLoginAndAddPoint();
             }
-        } else {
-            // 로그인되어 있지 않으면 로그인부터 시작해서 포인트 적립까지 한번에 진행
-            handleNaverLoginAndAddPoint();
+        } catch (error) {
+            Alert.alert('오류 발생', error.message || '포인트 사용 중 오류가 발생했습니다.');
+            setLoading(false);
         }
     };
 
