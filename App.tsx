@@ -2,12 +2,7 @@ import notifee, { EventType } from "@notifee/react-native";
 import messaging from "@react-native-firebase/messaging";
 import { NavigationContainer } from "@react-navigation/native";
 import React, { useCallback, useEffect } from "react";
-import { Alert, Linking, Platform } from "react-native";
-import {
-  default as CodePush,
-  default as codePush,
-  CodePushOptions,
-} from "react-native-code-push";
+import { Linking, Platform } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Toast from "react-native-toast-message";
 import TrackPlayer from "react-native-track-player";
@@ -21,12 +16,6 @@ import ReduxProvider from "./src/provider/redux/ReduxProvider";
 import { color } from "./src/utils";
 import { requestUserPermission } from "./src/utils/firebase";
 import { defaultStorage } from "./src/utils/mmkv";
-
-const codePushOptions: CodePushOptions = {
-  installMode: CodePush.InstallMode.IMMEDIATE,
-  checkFrequency: CodePush.CheckFrequency.MANUAL,
-  mandatoryInstallMode: CodePush.InstallMode.ON_NEXT_RESTART,
-};
 
 function App(): JSX.Element {
   const { isUpdating, syncProgress, codePushAppVersion } = useCodePush();
@@ -169,4 +158,4 @@ function App(): JSX.Element {
   );
 }
 
-export default codePush(codePushOptions)(App);
+export default App;

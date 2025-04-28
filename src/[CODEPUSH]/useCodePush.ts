@@ -1,29 +1,23 @@
 import { useEffect, useState } from 'react';
-import CodePush, { DownloadProgress } from 'react-native-code-push';
+import { HotUpdater, useHotUpdaterStore } from '@hot-updater/react-native';
 
 const useCodePush = () => {
   const [isUpdating, setIsUpdating] = useState(true);
-  const [syncProgress, setSyncProgress] = useState<DownloadProgress | null>(
-    null
-  );
   const [codePushAppVersion, setCodePushAppVersion] = useState<string>('');
+  const { progress } = useHotUpdaterStore();
 
   useEffect(() => {
     const checkAndGetCodePush = async () => {
       try {
-        const update = await CodePush.checkForUpdate();
+        const update = await HotUpdater.checkForUpdate({
+          source: 'https://d3kw5l5c15pip1.cloudfront.net/api/check-update',
+        });
 
-        console.log(update);
         // 필수(mandatory) 업데이트가 존재하는 경우 업데이트 프로세스 실행
-        if (update && update?.isMandatory) {
-          setCodePushAppVersion(update.appVersion);
-          const newPackage = await update.download((progress) => {
-            setSyncProgress(progress);
-          });
-          await newPackage.install(CodePush.InstallMode.IMMEDIATE);
-          setTimeout(() => {
-            CodePush.allowRestart();
-          }, 3000);
+        if (update && update.shouldForceUpdate) {
+          setCodePushAppVersion(update.id);
+          await HotUpdater.updateBundle(update.id, update.fileUrl);
+          HotUpdater.reload();
           return;
         }
         // 필수(mandatory) 업데이트가 존재하지 않는 경우 isUpdating 상태 false로 변경
@@ -37,7 +31,7 @@ const useCodePush = () => {
     checkAndGetCodePush();
   }, []);
 
-  return { isUpdating, syncProgress, codePushAppVersion };
+  return { isUpdating, syncProgress: progress, codePushAppVersion };
 };
 
 export default useCodePush;
