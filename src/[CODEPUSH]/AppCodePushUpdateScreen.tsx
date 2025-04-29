@@ -1,9 +1,8 @@
 import { ImageBackground, Text, useWindowDimensions } from 'react-native';
-import { DownloadProgress } from 'react-native-code-push';
 import { ProgressBar } from 'react-native-paper';
 
-export type AppCodePushUpdateScreenProps = {
-  syncProgress: null | DownloadProgress;
+type AppCodePushUpdateScreenProps = {
+  syncProgress: number;
   appVersion: string;
 };
 
@@ -13,11 +12,7 @@ export const AppCodePushUpdateScreen = ({
 AppCodePushUpdateScreenProps) => {
   const { width: deviceWidth } = useWindowDimensions();
 
-  const isCheckingUpdate = syncProgress === null;
-  const progress =
-    syncProgress === null
-      ? 0
-      : syncProgress.receivedBytes / syncProgress.receivedBytes;
+  const isCheckingUpdate = syncProgress === 0;
 
   return (
     <ImageBackground
@@ -36,7 +31,7 @@ AppCodePushUpdateScreenProps) => {
       </Text>
       <ProgressBar
         color="#2AC1BC"
-        progress={progress}
+        progress={syncProgress}
         style={{
           marginTop: 8,
           height: 8,

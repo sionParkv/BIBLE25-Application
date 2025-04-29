@@ -22,8 +22,6 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
-	<key>CodePushDeploymentKey</key>
-	<string>3ilDu8HRaAOOopZVCATulxa-VGb8SXXWh_5zL</string>
 	<key>KAKAO_APP_KEY</key>
 	<string>28a89768be0fbdb0e663bcfcab8b3ae8</string>
 	<key>LSApplicationCategoryType</key>

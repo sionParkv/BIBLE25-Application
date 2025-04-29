@@ -70,3 +70,6 @@ yarn-error.log
 app-release.*
 .yarn
 .yarn/*
+
+# Hot Updater
+dist/
