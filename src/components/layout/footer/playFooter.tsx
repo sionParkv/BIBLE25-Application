@@ -9,7 +9,7 @@ import TrackPlayer, {
   usePlaybackState,
   useProgress,
   State,
-  Event
+  Event, RepeatMode
 } from 'react-native-track-player';
 import { useDispatch } from 'react-redux';
 import { bibleSelectSlice } from '../../../provider/redux/slice';
@@ -98,6 +98,7 @@ function PlayFooterLayout({ onTrigger, openSound }: Props) {
 
   const [soundSpeed, setSoundSpeed] = useState(1);
   const [autoPlay, setAutoPlay] = useState<boolean>(false);
+  const [isTrackEndProcessed, setIsTrackEndProcessed] = useState<boolean>(false);
 
   const { navigation } = useNativeNavigation();
   const isFocused = useIsFocused();
@@ -116,11 +117,44 @@ function PlayFooterLayout({ onTrigger, openSound }: Props) {
     ).padStart(3, '0')}.mp3`;
   };
 
+  useEffect(() => {
+    // 이벤트 리스너 설정
+    const trackEndListener = TrackPlayer.addEventListener(Event.PlaybackQueueEnded,async () => {
+      if (isTrackEndProcessed) {
+        console.log('Event already processed, skipping');
+        return;
+      }
+      setIsTrackEndProcessed(true);
+      await TrackPlayer.stop();
+      setTimeout(() => {
+        console.log('Moving to next chapter');
+        onPressNext(JANG);
+      }, 100);
+    });
+
+    // 컴포넌트 언마운트 시 이벤트 리스너 제거
+    return () => {
+      trackEndListener.remove();
+    };
+  }, [JANG,BOOK,isTrackEndProcessed]);
+
   // 초기 설정 및 앱 상태 변경 처리
   useEffect(() => {
     const setupPlayer = async () => {
       try {
         await TrackPlayer.reset();
+        setIsTrackEndProcessed(false);
+        await TrackPlayer.updateOptions({
+          capabilities: [],
+          forwardJumpInterval: 30,
+          backwardJumpInterval: 30,
+          progressUpdateEventInterval: 1,
+          // 반복 재생 비활성화
+          repeatMode: RepeatMode ? RepeatMode.Off : 0,
+          android: {
+            appKilled: false
+          },
+        });
         await TrackPlayer.add({
           id: 'bible',
           url: soundUrl(BOOK, JANG),
@@ -165,6 +199,35 @@ function PlayFooterLayout({ onTrigger, openSound }: Props) {
       setAutoPlay(false);
     }
   }, [playbackState.state, autoPlay]);
+
+  useEffect(() => {
+    // 이전에 재생 중이었다가 완료된 경우 감지
+    if (
+        playbackState.state === State.Ready ||
+        playbackState.state === State.Stopped ||
+        playbackState.state === State.None
+    ) {
+      // 트랙이 끝까지 재생된 경우 (progress가 거의 끝에 도달)
+      if (
+          progress.position > 0 &&
+          progress.duration > 0 &&
+          progress.position >= progress.duration - 1 &&
+          !isTrackEndProcessed
+      ) {
+        console.log('Detected track end through progress monitoring');
+        setIsTrackEndProcessed(true);
+
+        // 짧은 지연 후 다음 장으로 이동
+        setTimeout(() => {
+          console.log('Moving to next chapter from progress monitor');
+          onPressNext(JANG);
+        }, 100);
+      }
+    } else if (playbackState.state === State.Playing) {
+      // 재생이 시작되면 플래그 초기화
+      setIsTrackEndProcessed(false);
+    }
+  }, [playbackState.state, progress.position, progress.duration]);
 
   // 장/책 변경 시 새 오디오 로드
   useEffect(() => {
@@ -217,9 +280,6 @@ function PlayFooterLayout({ onTrigger, openSound }: Props) {
         android: {
           appKilled: false
         },
-        ios: {
-          appKilled: false
-        }
       });
       await TrackPlayer.setRate(newSpeed);
       setSoundSpeed(newSpeed);

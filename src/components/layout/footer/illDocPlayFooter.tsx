@@ -849,7 +849,7 @@ function IllDocPlayFooterLayout({ onTrigger, openSound }: Props) {
                                 fontSize={12}
                                 fontWeight={700}
                             >
-                                {autoNextEnabled ? "자동넘김 ✓" : "자동넘김"}
+                                {autoNextEnabled ? "auto✓" : "auto"}
                             </Text>
                         </Button>
                     </Box>
