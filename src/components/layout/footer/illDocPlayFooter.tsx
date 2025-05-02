@@ -194,7 +194,65 @@ function IllDocPlayFooterLayout({ onTrigger, openSound }: Props) {
         return url;
     }
 
-    // 플레이어 이벤트 리스너 설정
+    // 자동 다음 장 이동 처리 함수 - 수정됨
+    const handleAutoNextChapter = () => {
+        console.log("Auto next chapter triggered");
+
+        // 이미 처리 중인 상황 방지
+        if (isRestoringTrack) {
+            console.log("Already restoring track, ignoring auto next chapter");
+            return;
+        }
+
+        isRestoringTrack = true;
+
+        try {
+            // 현재 장 값을 직접 사용하여 다음 장으로 이동
+            const curJang = JANG;
+            const totalJang = BibleStep[BOOK - 1].count;
+
+            if (curJang >= totalJang) {
+                if (BOOK === 66) {
+                    isRestoringTrack = false;
+                    return; // 마지막 책의 마지막 장이면 더 이상 진행하지 않음
+                } else {
+                    defaultStorage.set("bible_book_connec", BOOK + 1);
+                    defaultStorage.set("bible_jang_connec", 1);
+                    dispatch(
+                        illdocSelectSlice.actions.changePage({
+                            book: BOOK + 1,
+                            jang: 1,
+                        })
+                    );
+                }
+            } else {
+                defaultStorage.set("bible_jang_connec", curJang + 1);
+                dispatch(
+                    illdocSelectSlice.actions.changePage({
+                        book: BOOK,
+                        jang: curJang + 1,
+                    })
+                );
+            }
+
+            // 오디오 트랙 갱신을 위한 트리거
+            onTrigger();
+
+            // 이 부분에서 isRestoringTrack = false로 설정하지 않고
+            // 새 트랙이 로드된 후 재생이 시작될 때 설정되도록 함
+
+            // setAutoPlay를 setTimeout으로 감싸서 이벤트 루프의 다음 틱에서 실행
+            setTimeout(() => {
+                setAutoPlay(true);
+                setIsPlaying(false);
+            }, 500);
+        } catch (error) {
+            console.error("Error in handleAutoNextChapter:", error);
+            isRestoringTrack = false;
+        }
+    };
+
+    // 플레이어 이벤트 리스너 설정 - 수정됨
     useTrackPlayerEvents([
         Event.PlaybackState,
         Event.PlaybackError,
@@ -242,18 +300,18 @@ function IllDocPlayFooterLayout({ onTrigger, openSound }: Props) {
         } else if (event.type === Event.PlaybackQueueEnded) {
             // 재생이 완료되었을 때 다음 장으로 자동 이동
             console.log("Playback queue ended, moving to next chapter if enabled");
-            if (autoNextEnabled) {
-                // 다음 장으로 자동 이동 처리
-                handleAutoNextChapter();
+            if (autoNextEnabled && wasPlaying && !isRestoringTrack) {
+                // 중복 호출 방지를 위해 isRestoringTrack 플래그 사용
+                // 한 번만 실행되도록 보장
+                isRestoringTrack = true;
+
+                // 더 긴 딜레이 설정으로 이벤트 중복 실행 방지
+                setTimeout(() => {
+                    handleAutoNextChapter();
+                }, 1000);
             }
         }
     });
-
-    // 자동 다음 장 이동 처리 함수
-    const handleAutoNextChapter = () => {
-        console.log("Auto next chapter triggered");
-        onPressNext(JANG);
-    };
 
     // 컴포넌트 마운트 시 TrackPlayer 설정
     useEffect(() => {
@@ -530,6 +588,19 @@ function IllDocPlayFooterLayout({ onTrigger, openSound }: Props) {
     // 자동 재생 처리
     useEffect(() => {
         if (!isPlayerReady || !autoPlay) return;
+
+        const now = Date.now();
+        const lastPlayTime = defaultStorage.getNumber('last_auto_play_time') || 0;
+
+        // 너무 빠른 자동 재생 방지 (최소 2초 간격)
+        if (now - lastPlayTime < 2000) {
+            console.log("Auto play triggered too quickly, ignoring");
+            setAutoPlay(false);
+            return;
+        }
+
+        // 현재 시간 저장
+        defaultStorage.set('last_auto_play_time', now);
 
         const loadAndPlayTrack = async () => {
             try {
