@@ -1,108 +1,56 @@
-// src/services/PlaybackService.ts
-import TrackPlayer, { Event, State } from 'react-native-track-player';
+import TrackPlayer, { Event, State, RepeatMode } from 'react-native-track-player';
 import { Platform, AppState } from 'react-native';
 import {defaultStorage} from "../utils/mmkv";
 import {BibleStep} from "../utils/define";
-import {illdocSelectSlice} from "../provider/redux/slice";
+import {illdocSelectSlice, bibleSelectSlice} from "../provider/redux/slice";
 import {store} from "../provider/redux/store";
+import {bibleAudioList} from "../components/layout/footer/playFooter";
 
-// 앱의 현재 상태를 추적
-let wasPlayingBeforeBackground = false;
+// 전역 변수
+let processingChapter = false;
+let processingTimer = null;
+let lastProcessTimestamp = 0;
+let lastChapterInfo = { book: 0, jang: 0 };
 let appState = 'active';
-let resumeAttempts = 0;
-let backgroundResumeTimer: any = null;
-let appStateChangeCount = 0;
-let lastAppState = 'active';
-let isServiceDestroyed = false;
-let setupAttempts = 0;
-const MAX_SETUP_ATTEMPTS = 3;
+let backgroundEventCount = 0; // 백그라운드 이벤트 카운터 추가
 
-// 서비스 초기화 함수
-const resetServiceState = () => {
-  wasPlayingBeforeBackground = false;
-  appState = 'active';
-  resumeAttempts = 0;
-  appStateChangeCount = 0;
-  lastAppState = 'active';
-
-  if (backgroundResumeTimer) {
-    clearInterval(backgroundResumeTimer);
-    backgroundResumeTimer = null;
+// 플래그 초기화 함수
+const clearProcessingFlags = () => {
+  processingChapter = false;
+  if (processingTimer) {
+    clearTimeout(processingTimer);
+    processingTimer = null;
   }
 };
-const moveToNextChapter = async () => {
+
+// 음원 URL 생성 함수
+const createSoundUrl = (book, jang) => {
+  const baseUrl = process.env.AUDIO_BASE_URL || 'https://your-audio-url.com/';
+  return `${baseUrl}${bibleAudioList[book - 1]}${String(jang).padStart(3, "0")}.mp3`;
+};
+
+// 트랙 로드 함수
+const loadTrack = async (book, jang) => {
   try {
-    // 자동 다음 장 설정이 활성화되어 있는지 확인
-    const autoNextEnabled = defaultStorage.getBoolean("auto_next_chapter_enabled") ?? true;
-    console.log('Auto next chapter setting:', autoNextEnabled);
+    console.log(`Loading track for Book ${book}, Chapter ${jang}`);
 
-    if (!autoNextEnabled) {
-      console.log('Auto next chapter is disabled, not moving to next chapter');
-      return;
-    }
-
-    console.log('Auto next chapter triggered in PlaybackService');
-
-    // 현재 장 정보 가져오기
-    const BOOK = defaultStorage.getNumber("bible_book_connec") ?? 1;
-    const JANG = defaultStorage.getNumber("bible_jang_connec") ?? 1;
-
-    // 다음 장 계산
-    let nextBook = BOOK;
-    let nextJang = JANG + 1;
-
-    // 현재 책의 마지막 장인 경우 다음 책으로 이동
-    const totalJang = BibleStep[BOOK - 1]?.count || 1;
-    if (nextJang > totalJang) {
-      if (BOOK === 66) {
-        // 성경의 마지막 책, 마지막 장인 경우 종료
-        console.log('Reached the end of the Bible, not moving to next chapter');
-        return;
-      } else {
-        nextBook = BOOK + 1;
-        nextJang = 1;
-      }
-    }
-
-    console.log(`Moving to next chapter: Book ${nextBook}, Chapter ${nextJang}`);
-
-    // MMKV에 새 장 정보 저장
-    defaultStorage.set("bible_book_connec", nextBook);
-    defaultStorage.set("bible_jang_connec", nextJang);
-
-    // Redux 스토어 업데이트 - 직접 디스패치
-    store.dispatch(
-        illdocSelectSlice.actions.changePage({
-          book: nextBook,
-          jang: nextJang,
-        })
-    );
-
-    // 오디오 URL 생성
-    const bibleAudioList = [
-      "Gen", "Exo", "Lev", "Num", "Deu", "Jos", "Jdg", "Rut", "1Sa", "2Sa",
-      "1Ki", "2Ki", "1Ch", "2Ch", "Ezr", "Neh", "Est", "Job", "Psa", "Pro",
-      "Ecc", "Son", "Isa", "Jer", "Lam", "Eze", "Dan", "Hos", "Joe", "Amo",
-      "Oba", "Jon", "Mic", "Nah", "Hab", "Zep", "Hag", "Zec", "Mal", "Mat",
-      "Mar", "Luk", "Joh", "Act", "Rom", "1Co", "2Co", "Gal", "Eph", "Phi",
-      "Col", "1Th", "2Th", "1Ti", "2Ti", "Tit", "Phm", "Heb", "Jam", "1Pe",
-      "2Pe", "1Jo", "2Jo", "3Jo", "Jud", "Rev"
-    ];
-
-    const baseUrl = process.env.AUDIO_BASE_URL || 'https://your-audio-url.com/';
-    const soundUrl = `${baseUrl}${bibleAudioList[nextBook - 1]}${String(nextJang).padStart(3, "0")}.mp3`;
-
-    // 현재 트랙 리셋 후 새 트랙 추가
+    // 트랙 리셋 (이전 트랙 완전 제거)
     await TrackPlayer.reset();
 
-    // 새 트랙 추가 및 재생
-    await TrackPlayer.add([{
+    // 반복 모드 명시적 비활성화 (중요)
+    await TrackPlayer.setRepeatMode(RepeatMode.Off);
+
+    // URL 생성
+    const url = createSoundUrl(book, jang);
+
+    // 트랙 추가
+    await TrackPlayer.add({
       id: "bible",
-      url: soundUrl,
-      title: `${BibleStep[nextBook - 1]?.name || ''} ${nextJang}장`,
+      url: url,
+      title: `${bibleAudioList[book - 1]} ${jang}`,
       artist: "성경",
       artwork: require('../assets/img/bibile25.png'),
-    }]);
+    });
 
     // 재생 속도 설정
     const soundSpeed = defaultStorage.getNumber("last_audio_speed") ?? 1;
@@ -110,275 +58,283 @@ const moveToNextChapter = async () => {
       await TrackPlayer.setRate(soundSpeed);
     }
 
-    // 재생 시작
-    await TrackPlayer.play();
-    console.log('Started playback of next chapter');
+    return true;
   } catch (error) {
-    console.error('Error moving to next chapter:', error);
+    console.error("Error loading track:", error);
+    return false;
   }
 };
 
-// 강제 종료 감지 및 처리 함수
-const handleForceClose = async () => {
+// 안전한 타임아웃 설정
+const safeSetTimeout = (callback, delay) => {
+  if (processingTimer) {
+    clearTimeout(processingTimer);
+  }
+  processingTimer = setTimeout(() => {
+    callback();
+    processingTimer = null;
+  }, delay);
+};
+
+// 다음 장으로 이동하는 함수
+const moveToNextChapter = async () => {
+  const now = Date.now();
+
+  // 5초 이상 지났으면 플래그 강제 초기화
+  if (processingChapter && now - lastProcessTimestamp > 5000) {
+    console.log("Force clearing stuck processing flag");
+    clearProcessingFlags();
+  }
+
+  // 이미 처리 중이면 중복 실행 방지
+  if (processingChapter) {
+    console.log("Already processing chapter change, skipping");
+    return;
+  }
+
+  // 처리 시작
+  processingChapter = true;
+  lastProcessTimestamp = now;
+  console.log("Starting to process next chapter");
+
   try {
-    console.log('Force close detected, stopping playback completely');
-
-    try {
-      await TrackPlayer.pause();
-    } catch (pauseError) {
-      console.error('Error pausing during force close:', pauseError);
+    // 자동 다음 장 설정 확인
+    const autoNextEnabled = defaultStorage.getBoolean("auto_next_chapter_enabled") ?? true;
+    if (!autoNextEnabled) {
+      console.log("Auto next chapter disabled");
+      clearProcessingFlags();
+      return;
     }
 
-    try {
-      await TrackPlayer.reset();
-    } catch (resetError) {
-      console.error('Error resetting during force close:', resetError);
+    // 현재 장 정보 가져오기
+    const currentBook = defaultStorage.getNumber("bible_book") ?? 1;
+    const currentJang = defaultStorage.getNumber("bible_jang") ?? 1;
+
+    // 중복 처리 방지 - 이미 같은 장에서 다음 장으로 이동 중인지 확인
+    if (lastChapterInfo.book === currentBook && lastChapterInfo.jang === currentJang) {
+      // 최근에 처리했으면 (3초 이내) 스킵
+      if (now - lastProcessTimestamp < 3000) {
+        console.log(`Already processed Book ${currentBook}, Chapter ${currentJang} recently`);
+        clearProcessingFlags();
+        return;
+      }
     }
 
-    try {
-      // 서비스 완전 종료 시도
-      await TrackPlayer.destroy();
-    } catch (destroyError) {
-      console.error('Error destroying during force close:', destroyError);
+    // 다음 장 계산
+    let nextBook = currentBook;
+    let nextJang = currentJang + 1;
+
+    // 책의 마지막 장인 경우
+    const totalJang = BibleStep[currentBook - 1]?.count || 1;
+    if (nextJang > totalJang) {
+      if (currentBook === 66) {
+        console.log("End of Bible reached");
+        clearProcessingFlags();
+        return;
+      } else {
+        nextBook = currentBook + 1;
+        nextJang = 1;
+      }
     }
 
-    isServiceDestroyed = true;
-    resetServiceState();
+    console.log(`Moving to: Book ${nextBook}, Chapter ${nextJang} (from ${currentBook}:${currentJang})`);
+
+    // 마지막 처리 장 정보 업데이트
+    lastChapterInfo = { book: currentBook, jang: currentJang };
+
+    // 현재 재생 중인 트랙 정지
+    await TrackPlayer.pause();
+    await TrackPlayer.reset(); // 완전 초기화
+
+    // 반복 모드 명시적 비활성화 (중요)
+    await TrackPlayer.setRepeatMode(RepeatMode.Off);
+
+    // MMKV 저장소 업데이트
+    defaultStorage.set("bible_book", nextBook);
+    defaultStorage.set("bible_jang", nextJang);
+    defaultStorage.set("bible_book_connec", nextBook);
+    defaultStorage.set("bible_jang_connec", nextJang);
+
+    // Redux 상태 업데이트
+    try {
+      store.dispatch(bibleSelectSlice.actions.changePage({ book: nextBook, jang: nextJang }));
+      store.dispatch(illdocSelectSlice.actions.changePage({ book: nextBook, jang: nextJang }));
+    } catch (error) {
+      console.error("Redux dispatch error:", error);
+    }
+
+    // 트랙 로드
+    const success = await loadTrack(nextBook, nextJang);
+
+    // 재생 시작
+    if (success) {
+      await TrackPlayer.play();
+      console.log("Started playback of next chapter");
+    }
+
+    // 플래그 정리 - 일정 시간 후 처리
+    setTimeout(() => {
+      processingChapter = false;
+      console.log("Cleared processing flag");
+    }, 2000);
+
   } catch (error) {
-    console.error('Error handling force close:', error);
+    console.error("Error handling next chapter:", error);
+    clearProcessingFlags();
+
+    // 오류 시 재시도
+    setTimeout(() => {
+      console.log("Retrying after error");
+      moveToNextChapter();
+    }, 3000);
   }
 };
 
 // 노드 스타일로 export
 module.exports = async function() {
   try {
-    // 서비스가 너무 자주 재시작되는 경우 복구
-    setupAttempts++;
-    if (setupAttempts > MAX_SETUP_ATTEMPTS) {
-      console.log(`Too many service restarts (${setupAttempts}), forcing cleanup`);
-      try {
-        await TrackPlayer.destroy();
-      } catch (e) {
-        console.log('Error during forced cleanup:', e);
-      }
-      setupAttempts = 0;
-    }
+    console.log("PlaybackService started");
 
-    // 이전 실행에서 파괴된 경우 복구 시도
-    if (isServiceDestroyed) {
-      console.log('Service was previously destroyed, attempting recovery');
-      isServiceDestroyed = false;
-      resetServiceState();
-    }
+    // 초기화
+    clearProcessingFlags();
+    lastChapterInfo = { book: 0, jang: 0 };
+    backgroundEventCount = 0;
+    appState = 'active';
 
-    console.log('PlaybackService started - handling background playback');
-
-    // 서비스 시작 시 상태 확인
+    // 반복 모드 비활성화
     try {
-      const state = await TrackPlayer.getState();
-      console.log('Initial service state:', state);
+      await TrackPlayer.updateOptions({
+        repeatMode: RepeatMode.Off
+      });
+      console.log("RepeatMode disabled");
+      await TrackPlayer.setRepeatMode(RepeatMode.Off);
     } catch (error) {
-      console.log('Service not fully initialized yet:', error.message);
+      console.error("Error setting repeat mode:", error);
     }
 
-    // 앱 상태 변화 감지
+    // 앱 상태 관찰
     const appStateSubscription = AppState.addEventListener('change', async (nextAppState) => {
       console.log('App state changed from', appState, 'to', nextAppState);
 
-      if (Platform.OS === 'android') {
-        // 앱이 백그라운드로 이동할 때
-        if (appState === 'active' && (nextAppState === 'background' || nextAppState === 'inactive')) {
-          try {
-            // 현재 재생 중인지 확인
-            const state = await TrackPlayer.getState();
-            wasPlayingBeforeBackground = state === State.Playing;
-            console.log('App moved to background, playing state:', wasPlayingBeforeBackground);
+      // 백그라운드로 전환 시
+      if (appState === 'active' && nextAppState === 'background') {
+        console.log('App moved to background');
 
-            // 백그라운드에서 재생 중일 경우 주기적으로 상태 확인
-            if (wasPlayingBeforeBackground) {
-              resumeAttempts = 0;
+        // 백그라운드 진입 시 반복 모드 확인
+        try {
+          // 추가 안전장치: 반복 모드 다시 비활성화
+          await TrackPlayer.setRepeatMode(RepeatMode.Off);
+          console.log("Repeat mode disabled on background transition");
 
-              // 기존 타이머 정리
-              if (backgroundResumeTimer) {
-                clearInterval(backgroundResumeTimer);
-                backgroundResumeTimer = null;
-              }
-
-              // 백그라운드 상태 확인 타이머 시작
-              backgroundResumeTimer = setInterval(async () => {
-                try {
-                  const currentState = await TrackPlayer.getState();
-                  if (currentState === State.Paused && wasPlayingBeforeBackground) {
-                    console.log(`Attempt ${resumeAttempts + 1}: Forcing playback to continue in background`);
-                    await TrackPlayer.play();
-                    resumeAttempts++;
-                  }
-
-                  // 일정 시간 후 타이머 정리
-                  if (resumeAttempts > 10) {
-                    clearInterval(backgroundResumeTimer);
-                    backgroundResumeTimer = null;
-                    console.log('Stopped background resume attempts after 10 tries');
-                  }
-                } catch (error) {
-                  console.error('Error in background resume timer:', error);
-                  // 에러 발생 시 타이머 정리
-                  if (backgroundResumeTimer) {
-                    clearInterval(backgroundResumeTimer);
-                    backgroundResumeTimer = null;
-                  }
-                }
-              }, 500); // 500ms 간격으로 변경 - 시스템 부하 감소
-            }
-          } catch (error) {
-            console.error('Error handling app state change to background:', error);
-          }
+          // 이벤트 카운터 초기화
+          backgroundEventCount = 0;
+        } catch (error) {
+          console.error("Error setting repeat mode on background:", error);
         }
+      }
 
-        // 백그라운드 상태가 반복되는 경우 (강제 종료 감지)
-        if (lastAppState === 'background' && nextAppState === 'background') {
-          appStateChangeCount++;
+      // 다시 활성화될 때
+      if (appState === 'background' && nextAppState === 'active') {
+        console.log('App moved to foreground');
 
-          // 2회 연속 발생하면 강제 종료로 간주
-          if (appStateChangeCount >= 2) {
-            handleForceClose();
-          }
-        } else {
-          appStateChangeCount = 0;
-        }
-
-        lastAppState = nextAppState;
-
-        // 앱이 다시 활성화될 때
-        if ((appState === 'background' || appState === 'inactive') && nextAppState === 'active') {
-          console.log('App moved to foreground');
-          // 타이머 정리
-          if (backgroundResumeTimer) {
-            clearInterval(backgroundResumeTimer);
-            backgroundResumeTimer = null;
-          }
-          // 백그라운드에서 돌아왔을 때 자동 재생 안함
-          wasPlayingBeforeBackground = false;
-        }
-
-        // 앱이 완전히 비활성화될 때
-        if (nextAppState === 'inactive') {
-          console.log('App becoming inactive, preparing for possible termination');
-          if (backgroundResumeTimer) {
-            clearInterval(backgroundResumeTimer);
-            backgroundResumeTimer = null;
-          }
+        // 추가 안전장치: 포그라운드로 돌아올 때도 반복 모드 비활성화
+        try {
+          await TrackPlayer.setRepeatMode(RepeatMode.Off);
+          console.log("Repeat mode disabled on foreground transition");
+        } catch (error) {
+          console.error("Error setting repeat mode on foreground:", error);
         }
       }
 
       appState = nextAppState;
     });
+    // 재생 완료 이벤트 - 중복 이벤트 방지를 위해 하나의 이벤트만 사용
+    const queueEndListener = TrackPlayer.addEventListener(Event.PlaybackQueueEnded, () => {
+      console.log("PlaybackQueueEnded event");
 
-    // 원격 제어 이벤트 처리
-    TrackPlayer.addEventListener(Event.RemotePlay, () => {
-      console.log('Remote play event');
-      TrackPlayer.play().catch(e => console.error('Remote play error:', e));
-    });
-
-    TrackPlayer.addEventListener(Event.RemotePause, () => {
-      console.log('Remote pause event');
-      TrackPlayer.pause().catch(e => console.error('Remote pause error:', e));
-    });
-
-    TrackPlayer.addEventListener(Event.RemoteStop, () => {
-      console.log('Remote stop event');
-      TrackPlayer.pause()
-          .then(() => handleForceClose())
-          .catch(e => console.error('Remote stop error:', e));
-    });
-
-    TrackPlayer.addEventListener(Event.RemoteSeek, (event) => {
-      console.log('Remote seek event:', event);
-      TrackPlayer.seekTo(event.position).catch(e => console.error('Remote seek error:', e));
-    });
-
-    TrackPlayer.addEventListener(Event.RemoteNext, () => {
-      console.log('Remote next track event');
-      TrackPlayer.skipToNext().catch(e => console.error('Remote next error:', e));
-    });
-
-    TrackPlayer.addEventListener(Event.RemotePrevious, () => {
-      console.log('Remote previous track event');
-      TrackPlayer.skipToPrevious().catch(e => console.error('Remote previous error:', e));
-    });
-
-    // 안드로이드에서만 백그라운드 오디오 처리
-    if (Platform.OS === 'android') {
-      // 앱이 백그라운드로 이동했을 때 오디오 포커스 처리
-      TrackPlayer.addEventListener(Event.RemoteDuck, async ({ permanent, paused }) => {
-        console.log('Android audio focus changed, permanent:', permanent, 'paused:', paused);
-
-        // 영구적 중단 감지 시 강제 종료 처리
-        if (permanent) {
-          handleForceClose();
+      // 백그라운드에서는 이벤트가 중복 발생할 수 있으므로 제한
+      if (appState === 'background') {
+        backgroundEventCount++;
+        if (backgroundEventCount > 1) {
+          console.log(`Ignoring duplicate background event #${backgroundEventCount}`);
           return;
         }
+      }
 
-        // 일시적인 오디오 포커스 손실에서 백그라운드 재생 유지
-        if (!permanent && appState !== 'active' && wasPlayingBeforeBackground) {
-          try {
-            console.log('Audio focus changed - attempting to resume playback');
-            await TrackPlayer.play();
-          } catch (error) {
-            console.error('Error resuming playback after audio focus change:', error);
-          }
-        }
-      });
-
-      // 재생 상태 변경 이벤트 처리 (안드로이드 전용)
-      TrackPlayer.addEventListener(Event.PlaybackState, async (event) => {
-        console.log('Android playback state changed:', event.state);
-
-        try {
-          // 앱이 백그라운드에서 재생 중이었는데 일시정지된 경우
-          if (appState !== 'active' && wasPlayingBeforeBackground) {
-            const state = await TrackPlayer.getState();
-            if (state === State.Paused) {
-              console.log('Detected pause in background - attempting to resume');
-              await TrackPlayer.play();
-            }
-          }
-        } catch (error) {
-          console.error('Error in PlaybackState handler:', error);
-        }
-      });
-    }
-
-    // 기타 이벤트 핸들러
-    TrackPlayer.addEventListener(Event.PlaybackTrackChanged, (event) => {
-      console.log('Track changed:', event);
-    });
-
-    TrackPlayer.addEventListener(Event.PlaybackQueueEnded, (event) => {
-      console.log('Queue ended:', event);
-      // 재생 종료 시 리소스 정리
-      // TrackPlayer.pause().catch(e => console.error('Error pausing after queue end:', e));
       moveToNextChapter();
+
+      // 일정 시간 후 백그라운드 이벤트 카운터 초기화
+      if (appState === 'background') {
+        setTimeout(() => {
+          backgroundEventCount = 0;
+        }, 3000);
+      }
     });
 
-    TrackPlayer.addEventListener(Event.PlaybackError, (event) => {
-      console.error('Playback error:', event);
-      // 에러 발생 시 리소스 정리
-      handleForceClose();
+    // 큐 종료 이벤트
+    TrackPlayer.addEventListener(Event.PlaybackQueueEnded, () => {
+      console.log("PlaybackQueueEnded event");
+
+      // 타임스탬프 확인으로 데드락 방지
+      const now = Date.now();
+      if (processingChapter && now - lastProcessTimestamp > 5000) {
+        console.log("Queue ended: Forcing flag reset after timeout");
+        clearProcessingFlags();
+      }
+
+      // 다음 장 처리
+      if (!processingChapter) {
+        moveToNextChapter();
+      } else {
+        console.log("Queue ended but already processing chapter");
+      }
+    });
+
+    // 트랙 진행 상태 모니터링
+    const progressListener = TrackPlayer.addEventListener(Event.PlaybackProgressUpdated, async (info) => {
+      // 백그라운드 상태일 때만 처리
+      if (AppState.currentState !== 'active') {
+        // 트랙이 끝나기 직전인지 확인 (0.5초 남음)
+        if (
+            info.position > 0 &&
+            info.duration > 0 &&
+            info.position >= info.duration - 0.5 &&
+            !processingChapter
+        ) {
+          console.log(`Background mode - Progress near end: ${info.position}/${info.duration}`);
+          moveToNextChapter();
+        }
+      }
+    });
+
+    const stateListener = TrackPlayer.addEventListener(Event.PlaybackState, (event) => {
+      console.log(`Playback state changed: ${event.state}`);
+
+      // 재생 상태 변경 시마다 반복 모드 확인
+      if (event.state === State.Playing) {
+        TrackPlayer.setRepeatMode(RepeatMode.Off).catch(e => {
+          console.error("Error setting repeat mode on state change:", e);
+        });
+      }
+    });
+
+    // 에러 이벤트
+    const errorListener = TrackPlayer.addEventListener(Event.PlaybackError, (event) => {
+      console.error("Playback error:", event);
+      clearProcessingFlags();
     });
 
     return () => {
-      // 서비스 종료 시 리소스 정리
-      console.log('PlaybackService is being destroyed');
-      if (backgroundResumeTimer) {
-        clearInterval(backgroundResumeTimer);
-        backgroundResumeTimer = null;
-      }
-
-      // 구독 해제
+      // 리소스 정리
+      queueEndListener.remove();
+      stateListener.remove();
+      errorListener.remove();
       appStateSubscription.remove();
+      clearProcessingFlags();
     };
+
   } catch (error) {
-    console.error('Error in PlaybackService initialization:', error);
+    console.error("Error in PlaybackService:", error);
+    clearProcessingFlags();
   }
 };

@@ -155,7 +155,7 @@ const ListItem = ({
   changePage: any;
   components: any;
 }) => {
-  console.log('🚀 ~ file: bible.tsx:143 ~ fontStyle:', fontStyle);
+  // console.log('🚀 ~ file: bible.tsx:143 ~ fontStyle:', fontStyle);
   const dispatch = useDispatch();
   const { BOOK, JANG } = changePage;
 
