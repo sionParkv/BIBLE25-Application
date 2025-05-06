@@ -1,90 +1,32 @@
 import { Box, Button, Slider, Text, VStack } from "native-base"
 import { useBaseStyle, useNativeNavigation } from "../../../hooks"
 import FontAwesomeIcons from "react-native-vector-icons/FontAwesome"
-import {forwardRef, memo, useEffect, useImperativeHandle, useRef, useState} from "react"
+import {forwardRef, memo, useEffect, useImperativeHandle, useRef, useState, useCallback} from "react"
 
 import { BibleStep } from "../../../utils/define"
-import {AppState, BackHandler, Platform, TouchableOpacity} from "react-native"
+import {Alert, AppState, BackHandler, Platform, TouchableOpacity} from "react-native"
 import { defaultStorage } from "../../../utils/mmkv"
-import { useIsFocused } from "@react-navigation/native"
+import { useIsFocused, useFocusEffect } from "@react-navigation/native"
 import TrackPlayer, {
     Capability,
     Event,
     State,
+    RepeatMode,
     AppKilledPlaybackBehavior,
     useProgress,
     useTrackPlayerEvents,
 } from "react-native-track-player"
 import { useDispatch, useSelector } from "react-redux"
-import { illdocSelectSlice } from "../../../provider/redux/slice"
+import { illdocSelectSlice, bibleSelectSlice } from "../../../provider/redux/slice"
 
 export const bibleAudioList = [
-    "Gen",
-    "Exo",
-    "Lev",
-    "Num",
-    "Deu",
-    "Jos",
-    "Jdg",
-    "Rut",
-    "1Sa",
-    "2Sa",
-    "1Ki",
-    "2Ki",
-    "1Ch",
-    "2Ch",
-    "Ezr",
-    "Neh",
-    "Est",
-    "Job",
-    "Psa",
-    "Pro",
-    "Ecc",
-    "Son",
-    "Isa",
-    "Jer",
-    "Lam",
-    "Eze",
-    "Dan",
-    "Hos",
-    "Joe",
-    "Amo",
-    "Oba",
-    "Jon",
-    "Mic",
-    "Nah",
-    "Hab",
-    "Zep",
-    "Hag",
-    "Zec",
-    "Mal",
-    "Mat",
-    "Mar",
-    "Luk",
-    "Joh",
-    "Act",
-    "Rom",
-    "1Co",
-    "2Co",
-    "Gal",
-    "Eph",
-    "Phi",
-    "Col",
-    "1Th",
-    "2Th",
-    "1Ti",
-    "2Ti",
-    "Tit",
-    "Phm",
-    "Heb",
-    "Jam",
-    "1Pe",
-    "2Pe",
-    "1Jo",
-    "2Jo",
-    "3Jo",
-    "Jud",
-    "Rev",
+    "Gen", "Exo", "Lev", "Num", "Deu", "Jos", "Jdg", "Rut", "1Sa", "2Sa",
+    "1Ki", "2Ki", "1Ch", "2Ch", "Ezr", "Neh", "Est", "Job", "Psa", "Pro",
+    "Ecc", "Son", "Isa", "Jer", "Lam", "Eze", "Dan", "Hos", "Joe", "Amo",
+    "Oba", "Jon", "Mic", "Nah", "Hab", "Zep", "Hag", "Zec", "Mal", "Mat",
+    "Mar", "Luk", "Joh", "Act", "Rom", "1Co", "2Co", "Gal", "Eph", "Phi",
+    "Col", "1Th", "2Th", "1Ti", "2Ti", "Tit", "Phm", "Heb", "Jam", "1Pe",
+    "2Pe", "1Jo", "2Jo", "3Jo", "Jud", "Rev"
 ]
 
 interface IllDocPlayFooterHandlers {
@@ -92,78 +34,74 @@ interface IllDocPlayFooterHandlers {
 }
 
 interface Props {
-    onTrigger: () => void
-    openSound: boolean
+    onTrigger: () => void;
+    openSound: boolean;
 }
-let savedTrackInfo = null;
-let trackPosition = 0;
-let isRestoringTrack = false;
-const ScreenLockDetector = {
-    startListening: () => {
-        console.log('Screen lock detection started (mock)');
-    },
-    stopListening: () => {
-        console.log('Screen lock detection stopped (mock)');
-    },
-    addScreenLockListener: (callback) => {
-        console.log('Screen lock listener added (mock)');
-        // 실제 리스너 대신 AppState 이벤트를 사용해 화면 잠금을 추정할 수 있음
-        return {
-            remove: () => {
-                console.log('Screen lock listener removed (mock)');
-            }
-        };
-    }
-};
+let isPlayerGloballyInitialized = false;
+
+// 클래스 수준 상태 제거 - 컴포넌트 내부로 이동
 // 플레이어 설정 초기화 함수 - 컴포넌트 외부에서 정의
 const setupPlayer = async () => {
     try {
-        // 플레이어가 이미 존재하는지 확인
-        try {
-            await TrackPlayer.getActiveTrackIndex();
-            console.log("Player already initialized");
-        } catch (error) {
-            // 플레이어가 아직 초기화되지 않았을 때 초기화
-            console.log("Setting up player for the first time");
-            await TrackPlayer.setupPlayer({
-                autoHandleInterruptions: false, // 시스템 인터럽트에 의한 자동 일시정지 방지
-                waitForBuffer: true, // 버퍼링을 위한 대기 활성화
-            });
+        // 이미 전역으로 초기화되었다면 다시 초기화하지 않음
+        if (isPlayerGloballyInitialized) {
+            console.log("Player already globally initialized, skipping setup");
+            return true;
         }
 
-        // 플레이어 옵션 업데이트 - 백그라운드 재생 최적화
-        await TrackPlayer.updateOptions({
-            // 알림창 관련 기능
-            capabilities: [
-                Capability.Play,
-                Capability.Pause,
-                Capability.Stop,
-                Capability.SeekTo,
-            ],
-            compactCapabilities: [
-                Capability.Play,
-                Capability.Pause,
-            ],
-            // 안드로이드 특화 설정
-            android: {
-                // 백그라운드 재생 유지를 위한 핵심 설정
-                appKilledPlaybackBehavior: AppKilledPlaybackBehavior.ContinuePlayback,
-                alwaysPauseOnInterruption: false, // 전화나 다른 앱의 오디오에 의해 일시정지되지 않도록 설정
-                stoppingAppPausesPlayback: false, // 앱이 종료되어도 재생 유지
-            },
-            // 알림 설정
-            notification: {
-                channel: {
-                    id: 'bible-audio',
-                    name: '성경 오디오',
-                    importance: 'high', // 높은 중요도로 설정하여 시스템이 쉽게 종료하지 않도록 함
-                },
-                // 알림창 지속 표시
-                stopWithApp: false, // 앱이 종료되어도 알림 유지
-            }
-        });
+        // TrackPlayer가 이미 설정되어 있는지 확인
+        let isSetup = false;
+        try {
+            isSetup = await TrackPlayer.isServiceRunning();
+        } catch (error) {
+            isSetup = false;
+        }
 
-        console.log("TrackPlayer initialized successfully with background playback optimizations");
+        // 플레이어가 초기화되지 않았다면 초기화
+        if (!isSetup) {
+            await TrackPlayer.setupPlayer({
+                autoHandleInterruptions: false,
+                waitForBuffer: true,
+            });
+
+            // 플레이어 옵션 업데이트
+            await TrackPlayer.updateOptions({
+                // 설정 유지
+                capabilities: [
+                    Capability.Play,
+                    Capability.Pause,
+                    Capability.Stop,
+                    Capability.SeekTo,
+                ],
+                compactCapabilities: [
+                    Capability.Play,
+                    Capability.Pause,
+                ],
+                // 명시적으로 반복 모드 비활성화
+                repeatMode: RepeatMode.Off,
+                // 안드로이드 특화 설정
+                android: {
+                    appKilledPlaybackBehavior: AppKilledPlaybackBehavior.StopPlaybackAndRemoveNotification,
+                    alwaysPauseOnInterruption: true,
+                    stoppingAppPausesPlayback: true,
+                },
+                notification: {
+                    channel: {
+                        id: 'bible-audio',
+                        name: '성경 오디오',
+                        importance: 'high',
+                    },
+                    stopWithApp: true,
+                }
+            });
+
+            // 명시적으로 반복 모드 비활성화
+            await TrackPlayer.setRepeatMode(RepeatMode.Off);
+        }
+
+        // 전역 초기화 상태 업데이트
+        isPlayerGloballyInitialized = true;
+        console.log("TrackPlayer initialized successfully and set globally");
         return true;
     } catch (error) {
         console.error("Failed to setup player:", error);
@@ -171,22 +109,99 @@ const setupPlayer = async () => {
     }
 };
 
+// 플레이어 종료 함수 추가 (안정성 강화)
+const stopAndResetPlayer = async () => {
+    try {
+        const state = await TrackPlayer.getState();
+        if (state === State.Playing) {
+            await TrackPlayer.pause();
+        }
+        await TrackPlayer.reset();
+        console.log("TrackPlayer stopped and reset successfully");
+    } catch (error) {
+        console.error('Failed to stop and reset player:', error);
+    }
+};
+
 const IllDocPlayFooterLayout = forwardRef<IllDocPlayFooterHandlers, Props>(
     ({ onTrigger, openSound }, ref) => {
         const { color } = useBaseStyle();
         const dispatch = useDispatch();
-        const BOOK = defaultStorage.getNumber("bible_book_connec") ?? 1;
-        const JANG = defaultStorage.getNumber("bible_jang_connec") ?? 1;
 
+        // 통합된 저장소 키 사용 - 중요: 두 키 모두 확인
+        const BOOK = defaultStorage.getNumber("bible_book_connec") ??
+            defaultStorage.getNumber("bible_book") ?? 1;
+        const JANG = defaultStorage.getNumber("bible_jang_connec") ??
+            defaultStorage.getNumber("bible_jang") ?? 1;
+
+        // 로컬 상태 관리
         const [isPlaying, setIsPlaying] = useState(false);
         const [isPlayerReady, setIsPlayerReady] = useState(false);
         const [soundSpeed, setSoundSpeed] = useState(1);
-        const { navigation } = useNativeNavigation();
         const [autoPlay, setAutoPlay] = useState<boolean>(false);
+        const [autoNextEnabled, setAutoNextEnabled] = useState(true);
+        const [isProcessingAction, setIsProcessingAction] = useState(false);
+
+        // 이전 값을 기억하기 위한 ref - 중요: 초기값 설정
+        const prevBookRef = useRef(BOOK);
+        const prevJangRef = useRef(JANG);
+        const savedTrackInfoRef = useRef(null);
+        const trackPositionRef = useRef(0);
+
+        const { navigation } = useNativeNavigation();
         const isFocused = useIsFocused();
         const progress = useProgress();
-        const appState = useRef(AppState.currentState);
-        const [autoNextEnabled, setAutoNextEnabled] = useState(true);
+        const appStateRef = useRef(AppState.currentState);
+
+        // ====================== 새로 추가: 통합 상태 동기화 함수 ======================
+        // MMKV 저장소와 Redux 상태를 모두 동기화하는 핵심 함수
+        const syncBibleState = useCallback((book, jang) => {
+            console.log(`syncBibleState: ${book}권 ${jang}장으로 상태 동기화`);
+
+            // 모든 MMKV 키를 동기화 - 두 버전의 키를 모두 업데이트
+            defaultStorage.set("bible_book", book);
+            defaultStorage.set("bible_jang", jang);
+            defaultStorage.set("bible_book_connec", book);
+            defaultStorage.set("bible_jang_connec", jang);
+
+            // 마지막 오디오 상태도 함께 업데이트
+            defaultStorage.set("last_audio_book", book);
+            defaultStorage.set("last_audio_jang", jang);
+
+            // 모든 Redux 슬라이스 동기화 - 두 컴포넌트에서 모두 사용하는 슬라이스
+            try {
+                dispatch(
+                    bibleSelectSlice.actions.changePage({
+                        book: book,
+                        jang: jang,
+                    })
+                );
+
+                dispatch(
+                    illdocSelectSlice.actions.changePage({
+                        book: book,
+                        jang: jang,
+                    })
+                );
+            } catch (error) {
+                console.error("Redux 상태 업데이트 오류:", error);
+            }
+
+            // 참조값 업데이트
+            prevBookRef.current = book;
+            prevJangRef.current = jang;
+        }, [dispatch]);
+
+        // 음원 URL 생성 함수
+        const soundUrl = useCallback((book: number, jang: number) => {
+            // env 변수가 정의되지 않은 경우를 대비한 예비 URL
+            const baseUrl = process.env.AUDIO_BASE_URL || 'https://your-audio-url.com/';
+            const url = `${baseUrl}${
+                bibleAudioList[book - 1]
+            }${String(jang).padStart(3, "0")}.mp3`;
+            console.log("Audio URL:", url);
+            return url;
+        }, []);
 
         // 외부에서 접근 가능한 함수들 정의
         useImperativeHandle(ref, () => ({
@@ -197,17 +212,29 @@ const IllDocPlayFooterLayout = forwardRef<IllDocPlayFooterHandlers, Props>(
                     return;
                 }
 
+                // 현재 처리 중인 작업이 있는지 확인
+                if (isProcessingAction) {
+                    console.log("이미 다른 오디오 작업 처리 중입니다");
+                    return;
+                }
+
                 try {
-                    console.log(`현재 페이지 오디오 재생: ${BOOK}권 ${JANG}장`);
+                    setIsProcessingAction(true);
+
+                    // 최신 MMKV 값 확인 (화면 간 이동 시 값이 변경됐을 수 있음)
+                    const currentBook = defaultStorage.getNumber("bible_book_connec") ??
+                        defaultStorage.getNumber("bible_book") ?? BOOK;
+                    const currentJang = defaultStorage.getNumber("bible_jang_connec") ??
+                        defaultStorage.getNumber("bible_jang") ?? JANG;
+
+                    console.log(`현재 페이지 오디오 재생: ${currentBook}권 ${currentJang}장`);
 
                     // 현재 진행 상태 저장
                     defaultStorage.set("last_playing_audio", true);
-                    defaultStorage.set("last_audio_book", BOOK);
-                    defaultStorage.set("last_audio_jang", JANG);
+                    defaultStorage.set("last_audio_book", currentBook);
+                    defaultStorage.set("last_audio_jang", currentJang);
                     defaultStorage.set("last_audio_speed", soundSpeed);
                     defaultStorage.set("auto_next_chapter_enabled", autoNextEnabled);
-
-                    isRestoringTrack = true;
 
                     // 큐 초기화
                     await TrackPlayer.reset();
@@ -215,8 +242,8 @@ const IllDocPlayFooterLayout = forwardRef<IllDocPlayFooterHandlers, Props>(
                     // 새 트랙 추가
                     const newTrack = {
                         id: "bible",
-                        url: soundUrl(BOOK, JANG),
-                        title: `${BibleStep[BOOK - 1]?.name || ''} ${JANG}장`,
+                        url: soundUrl(currentBook, currentJang),
+                        title: `${BibleStep[currentBook - 1]?.name || ''} ${currentJang}장`,
                         artist: "성경",
                         artwork: require('../../../assets/img/bibile25.png'),
                     };
@@ -224,766 +251,764 @@ const IllDocPlayFooterLayout = forwardRef<IllDocPlayFooterHandlers, Props>(
                     await TrackPlayer.add([newTrack]);
 
                     // 트랙 정보 갱신
-                    savedTrackInfo = newTrack;
-                    trackPosition = 0;
+                    savedTrackInfoRef.current = newTrack;
+                    trackPositionRef.current = 0;
 
                     // 재생 속도 설정
                     if (soundSpeed !== 1) {
                         await TrackPlayer.setRate(soundSpeed);
                     }
 
+                    // 명시적으로 반복 모드 비활성화
+                    await TrackPlayer.setRepeatMode(RepeatMode.Off);
+
                     // 재생 시작
                     await TrackPlayer.play();
 
                     setIsPlaying(true);
-                    isRestoringTrack = false;
+
+                    // Redux와 MMKV 상태가 현재 재생 중인 트랙과 일치하도록 동기화
+                    syncBibleState(currentBook, currentJang);
 
                     return true;
                 } catch (error) {
                     console.error("재생 실패:", error);
-                    isRestoringTrack = false;
                     return false;
+                } finally {
+                    // 플래그 초기화 지연 - 중복 처리 방지
+                    setTimeout(() => {
+                        setIsProcessingAction(false);
+                    }, 1000);
                 }
             }
         }));
 
-    const soundUrl = (book: number, jang: number) => {
-        // env 변수가 정의되지 않은 경우를 대비한 예비 URL
-        const baseUrl = process.env.AUDIO_BASE_URL || 'https://your-audio-url.com/';
-        const url = `${baseUrl}${
-            bibleAudioList[book - 1]
-        }${String(jang).padStart(3, "0")}.mp3`;
-        console.log("Audio URL:", url);
-        return url;
-    }
+        // 자동 다음 장 이동 처리 함수 - 개선됨
+        const handleAutoNextChapter = useCallback(async () => {
+            console.log("Auto next chapter triggered");
 
-    // 자동 다음 장 이동 처리 함수 - 수정됨
-    const handleAutoNextChapter = () => {
-        console.log("Auto next chapter triggered");
-
-        // 이미 처리 중인 상황 방지
-        if (isRestoringTrack) {
-            console.log("Already restoring track, ignoring auto next chapter");
-            return;
-        }
-
-        isRestoringTrack = true;
-
-        try {
-            // 현재 장 값을 직접 사용하여 다음 장으로 이동
-            const curJang = JANG;
-            const totalJang = BibleStep[BOOK - 1].count;
-
-            if (curJang >= totalJang) {
-                if (BOOK === 66) {
-                    isRestoringTrack = false;
-                    return; // 마지막 책의 마지막 장이면 더 이상 진행하지 않음
-                } else {
-                    defaultStorage.set("bible_book_connec", BOOK + 1);
-                    defaultStorage.set("bible_jang_connec", 1);
-                    dispatch(
-                        illdocSelectSlice.actions.changePage({
-                            book: BOOK + 1,
-                            jang: 1,
-                        })
-                    );
-                }
-            } else {
-                defaultStorage.set("bible_jang_connec", curJang + 1);
-                dispatch(
-                    illdocSelectSlice.actions.changePage({
-                        book: BOOK,
-                        jang: curJang + 1,
-                    })
-                );
+            // 이미 처리 중이거나 자동 다음 장 기능이 비활성화된 경우
+            if (isProcessingAction || !autoNextEnabled) {
+                console.log("이미 처리 중이거나 자동 다음 장 기능이 비활성화되어 있습니다");
+                return;
             }
 
-            // 오디오 트랙 갱신을 위한 트리거
-            onTrigger();
-
-            // 이 부분에서 isRestoringTrack = false로 설정하지 않고
-            // 새 트랙이 로드된 후 재생이 시작될 때 설정되도록 함
-
-            // setAutoPlay를 setTimeout으로 감싸서 이벤트 루프의 다음 틱에서 실행
-            setTimeout(() => {
-                setAutoPlay(true);
-                setIsPlaying(false);
-            }, 500);
-        } catch (error) {
-            console.error("Error in handleAutoNextChapter:", error);
-            isRestoringTrack = false;
-        }
-    };
-
-    // 플레이어 이벤트 리스너 설정 - 수정됨
-    useTrackPlayerEvents([
-        Event.PlaybackState,
-        Event.PlaybackError,
-        Event.PlaybackTrackChanged,
-        Event.PlaybackQueueEnded // 재생 큐 종료 이벤트 추가
-    ], async (event) => {
-        if (event.type === Event.PlaybackState) {
-            // 재생 상태 변경 이벤트 처리
-            const state = event.state;
-            console.log("Playback state changed:", state);
-
-            if (state === State.Playing) {
-                setIsPlaying(true);
-
-                // 재생 중인 상태일 때 트랙 정보 저장
-                try {
-                    const queue = await TrackPlayer.getQueue();
-                    if (queue.length > 0) {
-                        savedTrackInfo = queue[0];
-                        trackPosition = await TrackPlayer.getPosition();
-                        console.log('Saved current track info at position:', trackPosition);
-                    }
-                } catch (error) {
-                    console.error('Error saving track info:', error);
-                }
-            } else if (state === State.Paused || state === State.Stopped) {
-                setIsPlaying(false);
-
-                // 재생이 중지되면 위치 저장
-                if (state === State.Stopped && !isRestoringTrack && savedTrackInfo) {
-                    console.log('Detected stopped state - preparing for resume without reset');
-                }
-            }
-        } else if (event.type === Event.PlaybackError) {
-            // 재생 오류 이벤트 처리
-            console.error("Playback error:", event.message);
-            setIsPlaying(false);
-        } else if (event.type === Event.PlaybackTrackChanged) {
-            console.log("Track changed:", event);
-
-            // 트랙이 변경되었으나 이미 복구 중이 아니면 리셋이 발생한 것일 수 있음
-            if (!isRestoringTrack && event.nextTrack === 0) {
-                console.log("Track reset detected - position saved:", trackPosition);
-            }
-        } else if (event.type === Event.PlaybackQueueEnded) {
-            // 재생이 완료되었을 때 다음 장으로 자동 이동
-            console.log("Playback queue ended, moving to next chapter if enabled");
-            if (autoNextEnabled && wasPlaying && !isRestoringTrack) {
-                // 중복 호출 방지를 위해 isRestoringTrack 플래그 사용
-                // 한 번만 실행되도록 보장
-                isRestoringTrack = true;
-
-                // 더 긴 딜레이 설정으로 이벤트 중복 실행 방지
-                setTimeout(() => {
-                    handleAutoNextChapter();
-                }, 1000);
-            }
-        }
-    });
-
-    // 컴포넌트 마운트 시 TrackPlayer 설정
-    useEffect(() => {
-        let isMounted = true;
-
-        const initializePlayer = async () => {
             try {
-                // 플레이어 초기 설정
-                const isSetup = await setupPlayer();
-                if (isMounted && isSetup) {
-                    // 백그라운드 재생을 위한 추가 설정
-                    await TrackPlayer.updateOptions({
-                        android: {
-                            // 앱이 강제 종료되어도 재생이 계속 되도록 설정
-                            appKilledPlaybackBehavior: AppKilledPlaybackBehavior.ContinuePlayback,
-                            // 시스템 시작 시 자동 재개
-                            stoppingAppPausesPlayback: false
-                        },
-                        // 알림 설정
-                        notification: {
-                            channel: {
-                                id: 'bible-audio',
-                                name: '성경 오디오',
-                            },
-                            color: color.bible,
-                            // 잠금 화면에서도 알림 표시
-                            showWhenLocked: true,
-                        },
-                        // 더 많은 제어 기능 제공
-                        capabilities: [
-                            Capability.Play,
-                            Capability.Pause,
-                            Capability.SeekTo,
-                            Capability.Skip,
-                            Capability.Stop,
-                        ],
-                    });
+                setIsProcessingAction(true);
 
-                    setIsPlayerReady(true);
-                    console.log("Player is ready with background playback enabled");
+                // 최신 MMKV 값 확인 (화면 간 이동 시 값이 변경됐을 수 있음)
+                const currentBook = defaultStorage.getNumber("bible_book_connec") ??
+                    defaultStorage.getNumber("bible_book") ?? BOOK;
+                const currentJang = defaultStorage.getNumber("bible_jang_connec") ??
+                    defaultStorage.getNumber("bible_jang") ?? JANG;
 
-                    // 화면 잠금 감지 시작
-                    if (Platform.OS === 'android') {
-                        ScreenLockDetector.startListening();
-                    }
+                console.log(`현재 상태: ${currentBook}권 ${currentJang}장`);
 
-                    // 자동 다음 장 설정 불러오기 (만약 저장된 값이 있다면)
-                    const savedAutoNext = defaultStorage.getBoolean("auto_next_chapter_enabled");
-                    if (savedAutoNext !== undefined) {
-                        setAutoNextEnabled(savedAutoNext);
-                    }
-                }
-            } catch (error) {
-                console.error("Error initializing player:", error);
-            }
-        };
+                // 현재 장 값을 사용하여 다음 장으로 이동
+                const totalJang = BibleStep[currentBook - 1]?.count ?? 1;
 
-        initializePlayer();
+                let nextBook = currentBook;
+                let nextJang = currentJang + 1;
 
-        // 화면 잠금 이벤트 리스너 설정
-        const screenLockUnsubscribe = ScreenLockDetector.addScreenLockListener(async (event) => {
-            console.log('Screen lock state changed:', event);
-
-            // 화면이 잠겼을 때
-            if (event.screenLocked) {
-                try {
-                    const state = await TrackPlayer.getState();
-                    if (state === State.Playing) {
-                        // 현재 재생 중임을 저장
-                        console.log('Screen locked while playing - ensuring continued playback');
-                        // 화면 잠금시 재생 유지
-                        await TrackPlayer.play();
-
-                        // 재생 정보 저장
-                        const queue = await TrackPlayer.getQueue();
-                        if (queue.length > 0) {
-                            savedTrackInfo = queue[0];
-                            trackPosition = await TrackPlayer.getPosition();
-                            console.log('Saved track before screen lock:', savedTrackInfo?.title, 'at', trackPosition);
-                        }
-                    }
-                } catch (error) {
-                    console.error('Error handling screen lock:', error);
-                }
-            }
-            // 화면 잠금이 해제되었을 때
-            else if (event.userPresent) {
-                try {
-                    // 화면 잠금 전에 재생 중이었으면 재생 상태 확인
-                    if (isPlaying && !isRestoringTrack) {
-                        console.log('Screen unlocked - checking playback');
-                        isRestoringTrack = true;
-
-                        const state = await TrackPlayer.getState();
-                        if (state !== State.Playing) {
-                            console.log('Track not playing after unlock, resuming without reset');
-
-                            // 큐 확인 후 필요시 복원
-                            const queue = await TrackPlayer.getQueue();
-                            if (queue.length === 0 && savedTrackInfo) {
-                                console.log('Queue empty after unlock, restoring track');
-                                await TrackPlayer.add([savedTrackInfo]);
-
-                                if (trackPosition > 0) {
-                                    await TrackPlayer.seekTo(trackPosition);
-                                }
-                            }
-
-                            await TrackPlayer.play();
-                        }
-
-                        isRestoringTrack = false;
-                    }
-                } catch (error) {
-                    console.error('Error handling screen unlock:', error);
-                    isRestoringTrack = false;
-                }
-            }
-        });
-
-        // Android 백버튼 처리 수정 - 백그라운드 재생 유지
-        if (Platform.OS === 'android') {
-            const backHandler = BackHandler.addEventListener('hardwareBackPress', async () => {
-                // 오디오가 재생 중일 때
-                if (isPlaying) {
-                    console.log("Back button pressed - stopping audio playback");
-
-                    try {
-                        // 재생 중지
-                        await TrackPlayer.stop();
-                        // 트랙 큐 초기화
-                        await TrackPlayer.reset();
-
-                        // 재생 상태 업데이트
-                        setIsPlaying(false);
-
-                        // 저장된 재생 정보 초기화
-                        defaultStorage.set("last_playing_audio", false);
-
-                        // 사용자에게 재생이 종료되었음을 알리는 피드백을 추가할 수 있음
-
-                        if (navigation?.canGoBack?.()) {
-                            navigation.goBack();
-                            return true;
-                        }
-                    } catch (error) {
-                        console.error("Error stopping playback on back button:", error);
+                if (nextJang > totalJang) {
+                    if (currentBook === 66) {
+                        console.log("마지막 책의 마지막 장입니다");
+                        setTimeout(() => {
+                            setIsProcessingAction(false);
+                        }, 1000);
+                        return; // 마지막 책의 마지막 장이면 더 이상 진행하지 않음
+                    } else {
+                        nextBook = currentBook + 1;
+                        nextJang = 1;
                     }
                 }
 
-                // 기본 뒤로가기 동작 수행
-                return false;
-            });
+                console.log(`다음 장으로 이동: ${nextBook}권 ${nextJang}장`);
 
-            return () => {
-                backHandler.remove();
-            };
-        }
-
-        // 언마운트 시 정리 - 재생은 유지
-        return () => {
-            isMounted = false;
-            //screenLockUnsubscribe();
-
-            // 화면 잠금 감지 중지
-            if (Platform.OS === 'android') {
-                ScreenLockDetector.stopListening();
-            }
-            // 컴포넌트가 언마운트 되어도 오디오 재생은 중단하지 않음
-        };
-    }, [navigation, color.bible, isPlaying]);
-
-    // 앱 상태 변경 감지
-    useEffect(() => {
-        const subscription = AppState.addEventListener("change", async (nextAppState) => {
-            console.log("App state changed from", appState.current, "to", nextAppState);
-
-            // 앱이 백그라운드로 이동할 때
-            if (appState.current === 'active' && (nextAppState === 'background' || nextAppState === 'inactive')) {
-                try {
-                    // 재생 중인 경우 정보 저장
-                    const state = await TrackPlayer.getState();
-                    if (state === State.Playing) {
-                        const queue = await TrackPlayer.getQueue();
-                        if (queue.length > 0) {
-                            savedTrackInfo = queue[0];
-                            trackPosition = await TrackPlayer.getPosition();
-                            console.log('Saved track before going to background:', savedTrackInfo?.title, 'at', trackPosition);
-
-                            // MMKV에도 저장해 완전 종료 시 복구 가능하게 함
-                            defaultStorage.set("last_playing_audio", true);
-                            defaultStorage.set("last_audio_position", trackPosition);
-                            defaultStorage.set("last_audio_book", BOOK);
-                            defaultStorage.set("last_audio_jang", JANG);
-                            defaultStorage.set("last_audio_speed", soundSpeed);
-                            // 자동 다음 장 설정 저장
-                            defaultStorage.set("auto_next_chapter_enabled", autoNextEnabled);
-                        }
-                    }
-                } catch (error) {
-                    console.error('Error saving state before background:', error);
-                }
-            }
-
-            // 앱이 다시 포그라운드로 돌아올 때 (잠금 해제 후 앱으로 돌아올 때 포함)
-            if (
-                (appState.current.match(/inactive|background/) && nextAppState === 'active') ||
-                (appState.current === 'unknown' && nextAppState === 'active')
-            ) {
-                console.log("App came to foreground - checking playback status");
-
-                try {
-                    // 이전에 재생 중이었다면
-                    if (isPlaying && !isRestoringTrack) {
-                        isRestoringTrack = true;
-                        console.log("Was playing before, checking current state");
-
-                        // 현재 상태 확인
-                        const playerState = await TrackPlayer.getState();
-
-                        // 재생이 멈춰있으면 재생 재개
-                        if (playerState !== State.Playing) {
-                            console.log("Track not playing after returning to app, attempting resume without reset");
-
-                            // 리셋 없이 재생 시도
-                            try {
-                                // 먼저 그냥 재생 시도
-                                await TrackPlayer.play().catch(async () => {
-                                    console.log("Direct play failed, checking queue");
-
-                                    // 재생 실패시 큐 확인
-                                    const queue = await TrackPlayer.getQueue();
-
-                                    if (queue.length === 0) {
-                                        // 큐가 비어있고 저장된 트랙 정보가 있으면 복원
-                                        if (savedTrackInfo) {
-                                            console.log("Queue empty, restoring saved track");
-                                            await TrackPlayer.add([savedTrackInfo]);
-
-                                            if (trackPosition > 0) {
-                                                await TrackPlayer.seekTo(trackPosition);
-                                            }
-                                        } else {
-                                            // 저장된 정보가 없으면 현재 BOOK/JANG으로 새 트랙 추가
-                                            console.log("No saved track, adding current book/chapter");
-                                            await TrackPlayer.add([{
-                                                id: "bible",
-                                                url: soundUrl(BOOK, JANG),
-                                                title: `${BibleStep[BOOK - 1]?.name || ''} ${JANG}장`,
-                                                artist: "성경",
-                                                artwork: require('../../../assets/img/bibile25.png'),
-                                            }]);
-                                        }
-
-                                        // 재생 속도 설정
-                                        if (soundSpeed !== 1) {
-                                            await TrackPlayer.setRate(soundSpeed);
-                                        }
-
-                                        // 재생 시작
-                                        await TrackPlayer.play();
-                                    } else {
-                                        // 큐에 트랙이 있으면 그냥 재생
-                                        console.log("Queue has tracks, just playing");
-                                        await TrackPlayer.play();
-                                    }
-                                });
-                            } catch (error) {
-                                console.error("Failed to resume playback:", error);
-                            }
-                        } else {
-                            console.log("Track already playing after returning to app");
-                        }
-
-                        isRestoringTrack = false;
-                    }
-                } catch (error) {
-                    console.error("Error resuming playback on app return:", error);
-                    isRestoringTrack = false;
-                }
-            }
-
-            appState.current = nextAppState;
-        });
-
-        return () => {
-            subscription.remove();
-        };
-    }, [BOOK, JANG, isPlaying, soundSpeed, autoNextEnabled]);
-
-    // 자동 재생 처리
-    useEffect(() => {
-        if (!isPlayerReady || !autoPlay || !openSound) return;
-
-        const loadAndPlayTrack = async () => {
-            try {
-                console.log(`새 트랙 시작: ${BOOK}권 ${JANG}장, 속도: ${soundSpeed}x`);
-
-                // 트랙 리셋 플래그 설정
-                isRestoringTrack = true;
-
-                // 현재 진행 상태 저장
-                defaultStorage.set("last_playing_audio", true);
-                defaultStorage.set("last_audio_book", BOOK);
-                defaultStorage.set("last_audio_jang", JANG);
-                defaultStorage.set("last_audio_speed", soundSpeed);
-                defaultStorage.set("auto_next_chapter_enabled", autoNextEnabled);
-
-                // 기존 큐 초기화
+                // 먼저 일시정지 및 리셋
+                await TrackPlayer.pause();
                 await TrackPlayer.reset();
 
-                // 트랙 추가
+                // 상태 동기화 함수 호출
+                syncBibleState(nextBook, nextJang);
+
+                // UI 업데이트 트리거
+                onTrigger();
+
+                // 새 트랙 로드
                 const newTrack = {
                     id: "bible",
-                    url: soundUrl(BOOK, JANG),
-                    title: `${BibleStep[BOOK - 1]?.name || ''} ${JANG}장`,
+                    url: soundUrl(nextBook, nextJang),
+                    title: `${BibleStep[nextBook - 1]?.name || ''} ${nextJang}장`,
                     artist: "성경",
                     artwork: require('../../../assets/img/bibile25.png'),
                 };
 
                 await TrackPlayer.add([newTrack]);
 
-                // 현재 트랙 정보 갱신
-                savedTrackInfo = newTrack;
-                trackPosition = 0;
+                // 트랙 정보 갱신
+                savedTrackInfoRef.current = newTrack;
+                trackPositionRef.current = 0;
 
                 // 재생 속도 설정
                 if (soundSpeed !== 1) {
                     await TrackPlayer.setRate(soundSpeed);
                 }
 
-                // 재생 시작 및 상태 업데이트
+                // 명시적으로 반복 모드 비활성화
+                await TrackPlayer.setRepeatMode(RepeatMode.Off);
+
+                // 재생 시작
                 await TrackPlayer.play();
-
                 setIsPlaying(true);
-                setAutoPlay(false);
-                isRestoringTrack = false;
+
             } catch (error) {
-                console.error("자동 재생 실패:", error);
-                setAutoPlay(false);
-                isRestoringTrack = false;
+                console.error("Error in handleAutoNextChapter:", error);
+            } finally {
+                // 1초 후 플래그 초기화 (중복 실행 방지)
+                setTimeout(() => {
+                    setIsProcessingAction(false);
+                }, 1000);
             }
-        };
+        }, [BOOK, JANG, autoNextEnabled, soundSpeed, onTrigger, syncBibleState, soundUrl]);
 
-        loadAndPlayTrack();
-    }, [BOOK, JANG, autoPlay, isPlayerReady, soundSpeed, openSound]);
+        // 플레이어 이벤트 리스너 설정 - 개선됨
+        useTrackPlayerEvents([
+            Event.PlaybackState,
+            Event.PlaybackError,
+            Event.PlaybackQueueEnded
+        ], async (event) => {
+            if (event.type === Event.PlaybackState) {
+                // 재생 상태 변경 이벤트 처리
+                const state = event.state;
+                console.log("Playback state changed:", state);
 
-    // 자동 다음 장 전환 설정 토글
-    const toggleAutoNext = () => {
-        const newValue = !autoNextEnabled;
-        setAutoNextEnabled(newValue);
-        defaultStorage.set("auto_next_chapter_enabled", newValue);
-        console.log(`Auto next chapter ${newValue ? 'enabled' : 'disabled'}`);
-    };
+                if (state === State.Playing) {
+                    setIsPlaying(true);
 
-    // 재생 속도 변경
-    const changeBasuk = async (baesok: number) => {
-        let newSpeed = 1;
-        if (baesok === 1) {
-            newSpeed = 1.2;
-        } else if (baesok === 1.2) {
-            newSpeed = 1.5;
-        } else if (baesok === 1.5) {
-            newSpeed = 1;
-        }
+                    // 재생 중인 상태일 때 트랙 정보 저장
+                    try {
+                        const queue = await TrackPlayer.getQueue();
+                        if (queue.length > 0) {
+                            savedTrackInfoRef.current = queue[0];
+                            trackPositionRef.current = await TrackPlayer.getPosition();
+                            console.log('Saved current track info at position:', trackPositionRef.current);
+                        }
 
-        try {
-            await TrackPlayer.setRate(newSpeed);
-            setSoundSpeed(newSpeed);
+                        // 명시적으로 반복 모드 비활성화
+                        await TrackPlayer.setRepeatMode(RepeatMode.Off);
+                    } catch (error) {
+                        console.error('Error saving track info:', error);
+                    }
+                } else if (state === State.Paused || state === State.Stopped) {
+                    setIsPlaying(false);
 
-            // 재생 속도 저장
-            defaultStorage.set("last_audio_speed", newSpeed);
-        } catch (error) {
-            console.error("Failed to set playback rate:", error);
-        }
-    }
+                    // 재생이 중지되면 위치 저장
+                    if (state === State.Stopped && !isProcessingAction && savedTrackInfoRef.current) {
+                        console.log('Detected stopped state - saving position:', trackPositionRef.current);
+                    }
+                }
+            } else if (event.type === Event.PlaybackError) {
+                // 재생 오류 이벤트 처리
+                console.error("Playback error:", event.message);
+                setIsPlaying(false);
+                setIsProcessingAction(false);
+            } else if (event.type === Event.PlaybackQueueEnded) {
+                // 재생이 완료되었을 때 다음 장으로 자동 이동
+                console.log("Playback queue ended, moving to next chapter if enabled");
 
-    const getBaeSokName = (): string => {
-        let name = "1";
-        if (soundSpeed === 1) {
-            name = "1";
-        } else if (soundSpeed === 1.2) {
-            name = "2";
-        } else if (soundSpeed === 1.5) {
-            name = "4";
-        } else {
-            name = "1";
-        }
-        return name;
-    }
-
-    // 이전 장으로 이동
-    const onPressforward = async (jang: number) => {
-        const curJang = jang - 1;
-
-        if (curJang === 0) {
-            if (BOOK > 1) {
-                defaultStorage.set("bible_book_connec", BOOK - 1);
-                defaultStorage.set(
-                    "bible_jang_connec",
-                    BibleStep[BOOK - 2].count
-                );
-                dispatch(
-                    illdocSelectSlice.actions.changePage({
-                        book: BOOK - 1,
-                        jang: BibleStep[BOOK - 2].count,
-                    })
-                );
+                // 중복 실행 방지 확인
+                if (!isProcessingAction && autoNextEnabled) {
+                    // 다음 장으로 이동
+                    setTimeout(() => {
+                        handleAutoNextChapter();
+                    }, 500);
+                }
             }
-        } else {
-            defaultStorage.set("bible_jang_connec", curJang);
-            dispatch(
-                illdocSelectSlice.actions.changePage({
-                    book: BOOK,
-                    jang: curJang,
-                })
-            );
-        }
-        onTrigger();
-        setAutoPlay(true);
-        setIsPlaying(false);
-    }
+        });
 
-    // 다음 장으로 이동
-    const onPressNext = (jang: number) => {
-        const curJang = jang + 1;
-        const totalJang = BibleStep[BOOK - 1].count;
-        if (curJang > totalJang) {
-            if (BOOK === 66) {
-                return;
-            } else {
-                defaultStorage.set("bible_book_connec", BOOK + 1);
-                defaultStorage.set("bible_jang_connec", 1);
-                dispatch(
-                    illdocSelectSlice.actions.changePage({
-                        book: BOOK + 1,
-                        jang: 1,
-                    })
-                );
-            }
-        } else {
-            defaultStorage.set("bible_jang_connec", curJang);
-            dispatch(
-                illdocSelectSlice.actions.changePage({
-                    book: BOOK,
-                    jang: jang + 1,
-                })
-            );
-        }
-        onTrigger();
-        setAutoPlay(true);
-        setIsPlaying(false);
-    }
+        // 화면 포커스 변경 감지 및 상태 동기화
+        useFocusEffect(
+            useCallback(() => {
+                console.log("Screen focused:", isFocused);
 
-    // 슬라이더 값 변경 처리
-    const onSliderValueChanged = async (value: any) => {
-        try {
-            await TrackPlayer.seekTo(value);
-        } catch (error) {
-            console.error("Failed to seek:", error);
-        }
-    }
+                // 화면에 포커스가 있을 때 상태 동기화 확인
+                if (isPlayerReady) {
+                    // 최신 저장된 값 확인
+                    const storedBook = defaultStorage.getNumber("bible_book_connec") ??
+                        defaultStorage.getNumber("bible_book") ?? BOOK;
+                    const storedJang = defaultStorage.getNumber("bible_jang_connec") ??
+                        defaultStorage.getNumber("bible_jang") ?? JANG;
 
-    // 재생/일시정지 전환
-    const onPlaySwitch = async () => {
-        if (!isPlayerReady) {
-            console.log("Player is not ready yet");
-            return;
-        }
+                    // 현재 redux/local 상태와 저장된 값이 다른지 확인
+                    if (storedBook !== BOOK || storedJang !== JANG) {
+                        console.log(`화면 포커스 시 상태 불일치 감지: ${BOOK}:${JANG} → ${storedBook}:${storedJang}`);
 
-        try {
-            console.log("Play button pressed, isPlaying:", isPlaying);
-
-            if (isPlaying) {
-                await TrackPlayer.pause();
-                console.log("Paused playback");
-            } else {
-                // 재생 전 큐 확인
-                const queue = await TrackPlayer.getQueue();
-                console.log("Current queue before play:", queue.length);
-
-                if (queue.length === 0) {
-                    await TrackPlayer.add([{
-                        id: "bible",
-                        url: soundUrl(BOOK, JANG),
-                        title: `${BibleStep[BOOK - 1]?.name || ''} ${JANG}장`,
-                        artist: "성경",
-                        artwork: require('../../../assets/img/bibile25.png'),
-                    }]);
-
-                    if (soundSpeed !== 1) {
-                        await TrackPlayer.setRate(soundSpeed);
+                        // 값 동기화 (중요: 이미 재생 중인 경우 상태만 업데이트)
+                        syncBibleState(storedBook, storedJang);
                     }
                 }
 
-                await TrackPlayer.play();
-                console.log("Started playback");
+                // 화면에서 나갈 때 실행될 clean-up 함수 (리셋하지 않고 일시 정지만)
+                return () => {
+                    console.log("Screen unfocused, pausing player");
+
+                    // 화면을 떠날 때 오디오 정지 (리셋 아님!)
+                    TrackPlayer.pause().catch(error => {
+                        console.error("Error pausing on unfocus:", error);
+                    });
+
+                    // 현재 상태 저장
+                    const currentBook = defaultStorage.getNumber("bible_book_connec") ??
+                        defaultStorage.getNumber("bible_book") ?? BOOK;
+                    const currentJang = defaultStorage.getNumber("bible_jang_connec") ??
+                        defaultStorage.getNumber("bible_jang") ?? JANG;
+
+                    // 모든 키 동기화
+                    defaultStorage.set("bible_book", currentBook);
+                    defaultStorage.set("bible_jang", currentJang);
+                    defaultStorage.set("bible_book_connec", currentBook);
+                    defaultStorage.set("bible_jang_connec", currentJang);
+                };
+            }, [BOOK, JANG, isPlayerReady, syncBibleState])
+        );
+
+        // 컴포넌트 마운트 시 TrackPlayer 설정
+        useEffect(() => {
+            let isMounted = true;
+
+            const initializePlayer = async () => {
+                try {
+                    // 플레이어 초기 설정 (한 번만 실행됨)
+                    const isSetup = await setupPlayer();
+
+                    if (isMounted && isSetup) {
+                        setIsPlayerReady(true);
+
+                        // 초기 설정 후 추가 설정이 필요한 경우만 수행
+                        if (!isPlayerGloballyInitialized) {
+                            // 명시적으로 반복 모드 비활성화
+                            await TrackPlayer.setRepeatMode(RepeatMode.Off);
+                        }
+
+                        // 저장된 재생 속도 불러오기
+                        const savedSpeed = defaultStorage.getNumber("last_audio_speed") ?? 1;
+                        if (savedSpeed !== 1) {
+                            setSoundSpeed(savedSpeed);
+                            await TrackPlayer.setRate(savedSpeed);
+                        }
+
+                        // 자동 다음 장 설정 불러오기
+                        const savedAutoNext = defaultStorage.getBoolean("auto_next_chapter_enabled");
+                        if (savedAutoNext !== undefined) {
+                            setAutoNextEnabled(savedAutoNext);
+                        }
+
+                        console.log("Player is ready with optimized settings");
+
+                        // 참조값 초기화 (최신 값 사용)
+                        const currentBook = defaultStorage.getNumber("bible_book_connec") ??
+                            defaultStorage.getNumber("bible_book") ?? BOOK;
+                        const currentJang = defaultStorage.getNumber("bible_jang_connec") ??
+                            defaultStorage.getNumber("bible_jang") ?? JANG;
+
+                        prevBookRef.current = currentBook;
+                        prevJangRef.current = currentJang;
+                    }
+                } catch (error) {
+                    console.error("Error initializing player:", error);
+                }
+            };
+
+            initializePlayer();
+
+            // 언마운트 시 정리 - 중요: reset 대신 일시 정지만 수행
+            return () => {
+                isMounted = false;
+
+                // 화면 전환 시 플레이어를 리셋하지 않고 일시 정지만 수행
+                TrackPlayer.pause().catch(error => {
+                    console.error("Error pausing on unmount:", error);
+                });
+            };
+        }, [navigation, BOOK, JANG]);
+
+        // 앱 상태 변경 감지
+        useEffect(() => {
+            const subscription = AppState.addEventListener("change", async (nextAppState) => {
+                console.log("App state changed from", appStateRef.current, "to", nextAppState);
+
+                // 앱이 백그라운드로 이동할 때
+                if (appStateRef.current === 'active' &&
+                    (nextAppState === 'background' || nextAppState === 'inactive')) {
+                    console.log('App moved to background');
+
+                    // 백그라운드 진입 시 반복 모드 및 종료 설정 확인
+                    try {
+                        // 추가 안전장치: 반복 모드 다시 비활성화 및 앱 종료 시 오디오 종료 설정
+                        await TrackPlayer.setRepeatMode(RepeatMode.Off);
+                        await TrackPlayer.updateOptions({
+                            android: {
+                                appKilledPlaybackBehavior: AppKilledPlaybackBehavior.StopPlaybackAndRemoveNotification,
+                            },
+                            notification: {
+                                stopWithApp: true,
+                            }
+                        });
+                        console.log("Kill behavior set on background transition");
+                    } catch (error) {
+                        console.error("Error setting options on background:", error);
+                    }
+                }
+
+                // 앱이 다시 활성화될 때
+                if (appStateRef.current.match(/inactive|background/) && nextAppState === 'active') {
+                    console.log("App returned to foreground");
+                }
+
+                appStateRef.current = nextAppState;
+            });
+
+            return () => {
+                subscription.remove();
+            };
+        }, []);
+
+        // 책/장 변경 감지 및 자동 재생 처리
+        useEffect(() => {
+            if (!isPlayerReady) return;
+
+            // 책이나 장이 변경되었는지 확인
+            if (BOOK !== prevBookRef.current || JANG !== prevJangRef.current) {
+                console.log(`Book or chapter changed: ${prevBookRef.current}:${prevJangRef.current} → ${BOOK}:${JANG}`);
+
+                // 참조값 업데이트
+                prevBookRef.current = BOOK;
+                prevJangRef.current = JANG;
+
+                // 자동 재생 설정
+                setAutoPlay(true);
             }
-        } catch (error) {
-            console.error("Play switch error:", error);
-        }
+        }, [BOOK, JANG, isPlayerReady]);
+
+        // 자동 재생 처리
+        useEffect(() => {
+            if (!isPlayerReady || !autoPlay || !openSound) return;
+
+            const loadAndPlayTrack = async () => {
+                // 이미 처리 중인 작업이 있는지 확인
+                if (isProcessingAction) {
+                    console.log("이미 처리 중인 작업이 있어 자동 재생을 스킵합니다");
+                    setAutoPlay(false);
+                    return;
+                }
+
+                try {
+                    setIsProcessingAction(true);
+
+                    // 최신 MMKV 값 확인 (화면 간 이동 시 값이 변경됐을 수 있음)
+                    const currentBook = defaultStorage.getNumber("bible_book_connec") ??
+                        defaultStorage.getNumber("bible_book") ?? BOOK;
+                    const currentJang = defaultStorage.getNumber("bible_jang_connec") ??
+                        defaultStorage.getNumber("bible_jang") ?? JANG;
+
+                    console.log(`자동 재생 시작: ${currentBook}권 ${currentJang}장`);
+
+                    // 현재 진행 상태 저장
+                    defaultStorage.set("last_playing_audio", true);
+                    defaultStorage.set("last_audio_book", currentBook);
+                    defaultStorage.set("last_audio_jang", currentJang);
+                    defaultStorage.set("last_audio_speed", soundSpeed);
+                    defaultStorage.set("auto_next_chapter_enabled", autoNextEnabled);
+
+                    // 기존 큐 초기화
+                    await TrackPlayer.reset();
+
+                    // 트랙 추가
+                    const newTrack = {
+                        id: "bible",
+                        url: soundUrl(currentBook, currentJang),
+                        title: `${BibleStep[currentBook - 1]?.name || ''} ${currentJang}장`,
+                        artist: "성경",
+                        artwork: require('../../../assets/img/bibile25.png'),
+                    };
+
+                    await TrackPlayer.add([newTrack]);
+
+                    // 트랙 정보 갱신
+                    savedTrackInfoRef.current = newTrack;
+                    trackPositionRef.current = 0;
+
+                    // 재생 속도 설정
+                    if (soundSpeed !== 1) {
+                        await TrackPlayer.setRate(soundSpeed);
+                    }
+
+                    // 명시적으로 반복 모드 비활성화
+                    await TrackPlayer.setRepeatMode(RepeatMode.Off);
+
+                    // 재생 시작 및 상태 업데이트
+                    await TrackPlayer.play();
+
+                    setIsPlaying(true);
+
+                    // 동기화 - 현재 재생 중인 트랙으로 Redux 및 MMKV 상태 업데이트
+                    syncBibleState(currentBook, currentJang);
+                } catch (error) {
+                    console.error("자동 재생 실패:", error);
+                } finally {
+                    setAutoPlay(false);
+                    // 일정 시간 후 플래그 초기화 (중복 처리 방지)
+                    setTimeout(() => {
+                        setIsProcessingAction(false);
+                    }, 1000);
+                }
+            };
+
+            loadAndPlayTrack();
+        }, [BOOK, JANG, autoPlay, isPlayerReady, soundSpeed, openSound, soundUrl, syncBibleState, autoNextEnabled, isProcessingAction]);
+
+        // 자동 다음 장 전환 설정 토글
+        const toggleAutoNext = useCallback(() => {
+            const newValue = !autoNextEnabled;
+            setAutoNextEnabled(newValue);
+            defaultStorage.set("auto_next_chapter_enabled", newValue);
+            console.log(`Auto next chapter ${newValue ? 'enabled' : 'disabled'}`);
+        }, [autoNextEnabled]);
+
+        // 재생 속도 변경
+        const changeBasuk = useCallback(async (baesok: number) => {
+            let newSpeed = 1;
+            if (baesok === 1) {
+                newSpeed = 1.2;
+            } else if (baesok === 1.2) {
+                newSpeed = 1.5;
+            } else if (baesok === 1.5) {
+                newSpeed = 1;
+            }
+
+            try {
+                await TrackPlayer.setRate(newSpeed);
+                setSoundSpeed(newSpeed);
+
+                // 재생 속도 저장
+                defaultStorage.set("last_audio_speed", newSpeed);
+            } catch (error) {
+                console.error("Failed to set playback rate:", error);
+            }
+        }, []);
+
+        // 속도 표시 이름 가져오기
+        const getBaeSokName = useCallback((): string => {
+            switch (soundSpeed) {
+                case 1: return "1";
+                case 1.2: return "2";
+                case 1.5: return "4";
+                default: return "1";
+            }
+        }, [soundSpeed]);
+
+        // 이전 장으로 이동
+        const onPressforward = useCallback(async (jang: number) => {
+            if (isProcessingAction) {
+                console.log("이미 처리 중인 작업이 있습니다");
+                return;
+            }
+
+            try {
+                setIsProcessingAction(true);
+
+                // 최신 MMKV 값 확인 (화면 간 이동 시 값이 변경됐을 수 있음)
+                const currentBook = defaultStorage.getNumber("bible_book_connec") ??
+                    defaultStorage.getNumber("bible_book") ?? BOOK;
+                const currentJang = defaultStorage.getNumber("bible_jang_connec") ??
+                    defaultStorage.getNumber("bible_jang") ?? JANG;
+
+                const curJang = jang - 1;
+
+                let nextBook = currentBook;
+                let nextJang = curJang;
+
+                if (curJang === 0) {
+                    if (currentBook > 1) {
+                        nextBook = currentBook - 1;
+                        nextJang = BibleStep[nextBook - 1]?.count || 1;
+                    } else {
+                        // 첫 번째 책의 첫 장이면 여기서 종료
+                        setTimeout(() => {
+                            setIsProcessingAction(false);
+                        }, 500);
+                        return;
+                    }
+                }
+
+                console.log(`이전 장으로 이동: ${nextBook}권 ${nextJang}장`);
+
+                // 상태 동기화
+                syncBibleState(nextBook, nextJang);
+
+                onTrigger();
+                setAutoPlay(true);
+                setIsPlaying(false);
+            } catch (error) {
+                console.error("이전 장 이동 오류:", error);
+            } finally {
+                setTimeout(() => {
+                    setIsProcessingAction(false);
+                }, 1000);
+            }
+        }, [BOOK, JANG, syncBibleState, onTrigger]);
+
+        // 다음 장으로 이동
+        const onPressNext = useCallback((jang: number) => {
+            if (isProcessingAction) {
+                console.log("이미 처리 중인 작업이 있습니다");
+                return;
+            }
+
+            try {
+                setIsProcessingAction(true);
+
+                // 최신 MMKV 값 확인 (화면 간 이동 시 값이 변경됐을 수 있음)
+                const currentBook = defaultStorage.getNumber("bible_book_connec") ??
+                    defaultStorage.getNumber("bible_book") ?? BOOK;
+                const currentJang = defaultStorage.getNumber("bible_jang_connec") ??
+                    defaultStorage.getNumber("bible_jang") ?? JANG;
+
+                const curJang = jang + 1;
+                const totalJang = BibleStep[currentBook - 1]?.count || 1;
+
+                let nextBook = currentBook;
+                let nextJang = curJang;
+
+                if (curJang > totalJang) {
+                    if (currentBook === 66) {
+                        // 마지막 책의 마지막 장이면 종료
+                        setTimeout(() => {
+                            setIsProcessingAction(false);
+                        }, 500);
+                        return;
+                    } else {
+                        nextBook = currentBook + 1;
+                        nextJang = 1;
+                    }
+                }
+
+                console.log(`다음 장으로 이동: ${nextBook}권 ${nextJang}장`);
+
+                // 상태 동기화
+                syncBibleState(nextBook, nextJang);
+
+                onTrigger();
+                setAutoPlay(true);
+                setIsPlaying(false);
+            } catch (error) {
+                console.error("다음 장 이동 오류:", error);
+            } finally {
+                setTimeout(() => {
+                    setIsProcessingAction(false);
+                }, 1000);
+            }
+        }, [BOOK, JANG, syncBibleState, onTrigger]);
+
+        // 슬라이더 값 변경 처리
+        const onSliderValueChanged = useCallback(async (value: any) => {
+            try {
+                await TrackPlayer.seekTo(value);
+            } catch (error) {
+                console.error("Failed to seek:", error);
+            }
+        }, []);
+
+        // 재생/일시정지 전환
+        const onPlaySwitch = useCallback(async () => {
+            if (!isPlayerReady) {
+                console.log("Player is not ready yet");
+                return;
+            }
+
+            if (isProcessingAction) {
+                console.log("이미 처리 중인 작업이 있습니다");
+                return;
+            }
+
+            try {
+                setIsProcessingAction(true);
+                console.log("Play button pressed, isPlaying:", isPlaying);
+
+                // 현재 재생 상태 확인 (더 안정적인 확인)
+                const playerState = await TrackPlayer.getState();
+                const isCurrentlyPlaying = playerState === State.Playing;
+
+                if (isCurrentlyPlaying) {
+                    await TrackPlayer.pause();
+                    console.log("Paused playback");
+                } else {
+                    // 최신 MMKV 값 확인
+                    const currentBook = defaultStorage.getNumber("bible_book_connec") ??
+                        defaultStorage.getNumber("bible_book") ?? BOOK;
+                    const currentJang = defaultStorage.getNumber("bible_jang_connec") ??
+                        defaultStorage.getNumber("bible_jang") ?? JANG;
+
+                    // 재생 전 큐 확인 - 중요: 이미 큐에 트랙이 있는지 확인
+                    const queue = await TrackPlayer.getQueue();
+                    console.log("Current queue before play:", queue.length);
+
+                    // 큐가 비어있거나 다른 장을 재생해야 하는 경우 (중요)
+                    const needNewTrack = queue.length === 0 ||
+                        (queue.length > 0 &&
+                            queue[0].url !== soundUrl(currentBook, currentJang));
+
+                    if (needNewTrack) {
+                        // 명시적 리셋 (큐 비우기)
+                        await TrackPlayer.reset();
+
+                        // 새 트랙 추가
+                        await TrackPlayer.add({
+                            id: "bible",
+                            url: soundUrl(currentBook, currentJang),
+                            title: `${BibleStep[currentBook - 1]?.name || ''} ${currentJang}장`,
+                            artist: "성경",
+                            artwork: require('../../../assets/img/bibile25.png'),
+                        });
+
+                        // 재생 속도 설정
+                        if (soundSpeed !== 1) {
+                            await TrackPlayer.setRate(soundSpeed);
+                        }
+
+                        // 명시적으로 반복 모드 비활성화
+                        await TrackPlayer.setRepeatMode(RepeatMode.Off);
+                    }
+
+                    // 재생 시작
+                    await TrackPlayer.play();
+                    console.log("Started playback");
+
+                    // 상태 동기화 (중요: 재생 시작 후 상태 업데이트)
+                    syncBibleState(currentBook, currentJang);
+                    setIsPlaying(true);
+                }
+            } catch (error) {
+                console.error("Play switch error:", error);
+                Alert.alert(
+                    '재생 오류',
+                    '오디오를 재생하는 동안 문제가 발생했습니다. 다시 시도해주세요.'
+                );
+            } finally {
+                setTimeout(() => {
+                    setIsProcessingAction(false);
+                }, 500);
+            }
+        }, [isPlayerReady, isPlaying, soundSpeed, syncBibleState, BOOK, JANG, soundUrl, isProcessingAction]);
+
+        return (
+            <>
+                <Box
+                    bg={"white"}
+                    width="100%"
+                    height={85}
+                    alignSelf="center"
+                    display={openSound ? "flex" : "none"}
+                >
+                    <VStack>
+                        <Slider
+                            w="100%"
+                            value={progress?.position}
+                            minValue={0}
+                            maxValue={progress?.buffered || progress?.duration || 0}
+                            accessibilityLabel="sound"
+                            onChange={onSliderValueChanged}
+                            step={1}
+                        >
+                            <Slider.Track>
+                                <Slider.FilledTrack bg={color.bible} />
+                            </Slider.Track>
+                        </Slider>
+                        <Box
+                            flexDirection={"row"}
+                            justifyContent={"space-around"}
+                            w={"100%"}
+                        >
+                            {/* 배속 버튼 */}
+                            <Button
+                                variant={"bibleoutlined"}
+                                padding={1.4}
+                                marginTop={2}
+                                width={"50"}
+                                textAlign={"center"}
+                                height={7}
+                                onPress={() => changeBasuk(soundSpeed)}
+                            >
+                                <Text
+                                    color={color.bible}
+                                    fontSize={12}
+                                    fontWeight={700}
+                                >
+                                    {getBaeSokName()} 배속
+                                </Text>
+                            </Button>
+
+                            {/* 이전 장 버튼 */}
+                            <TouchableOpacity
+                                style={{ marginTop: 10 }}
+                                onPress={() => onPressforward(JANG)}
+                            >
+                                <FontAwesomeIcons
+                                    name="step-backward"
+                                    size={30}
+                                    color={color.bible}
+                                />
+                            </TouchableOpacity>
+
+                            {/* 재생/일시정지 버튼 */}
+                            <TouchableOpacity onPress={onPlaySwitch}>
+                                <FontAwesomeIcons
+                                    name={
+                                        isPlaying ? "pause-circle" : "play-circle"
+                                    }
+                                    style={{ marginTop: 5 }}
+                                    size={40}
+                                    color={color.bible}
+                                />
+                            </TouchableOpacity>
+
+                            {/* 다음 장 버튼 */}
+                            <TouchableOpacity
+                                style={{ marginTop: 10 }}
+                                onPress={() => onPressNext(JANG)}
+                            >
+                                <FontAwesomeIcons
+                                    name="step-forward"
+                                    size={30}
+                                    color={color.bible}
+                                />
+                            </TouchableOpacity>
+
+                            {/* 자동 넘김 버튼 */}
+                            <Button
+                                variant={"bibleoutlined"}
+                                marginTop={2}
+                                padding={1.4}
+                                width={"50"}
+                                textAlign={"center"}
+                                height={8}
+                                onPress={toggleAutoNext}
+                            >
+                                <Text
+                                    color={color.bible}
+                                    fontSize={12}
+                                    fontWeight={700}
+                                >
+                                    {autoNextEnabled ? "auto✓" : "auto"}
+                                </Text>
+                            </Button>
+                        </Box>
+                    </VStack>
+                </Box>
+            </>
+        )
     }
-
-    return (
-        <>
-            <Box
-                bg={"white"}
-                width="100%"
-                height={85}
-                alignSelf="center"
-                display={openSound ? "flex" : "none"}
-            >
-                <VStack>
-                    <Slider
-                        w="100%"
-                        value={progress?.position}
-                        minValue={0}
-                        maxValue={progress?.buffered || 0}
-                        accessibilityLabel="sound"
-                        onChange={onSliderValueChanged}
-                        step={1}
-                    >
-                        <Slider.Track>
-                            <Slider.FilledTrack bg={color.bible} />
-                        </Slider.Track>
-                    </Slider>
-                    <Box
-                        flexDirection={"row"}
-                        justifyContent={"space-around"}
-                        w={"100%"}
-                    >
-                        {/* 배속 버튼 */}
-                        <Button
-                            variant={"bibleoutlined"}
-                            padding={1.4}
-                            marginTop={2}
-                            width={"50"}
-                            textAlign={"center"}
-                            height={7}
-                            onPress={() => changeBasuk(soundSpeed)}
-                        >
-                            <Text
-                                color={color.bible}
-                                fontSize={12}
-                                fontWeight={700}
-                            >
-                                {getBaeSokName()} 배속
-                            </Text>
-                        </Button>
-
-                        {/* 이전 장 버튼 */}
-                        <TouchableOpacity
-                            style={{ marginTop: 10 }}
-                            onPress={() => onPressforward(JANG)}
-                        >
-                            <FontAwesomeIcons
-                                name="step-backward"
-                                size={30}
-                                color={color.bible}
-                            />
-                        </TouchableOpacity>
-
-                        {/* 재생/일시정지 버튼 */}
-                        <TouchableOpacity onPress={onPlaySwitch}>
-                            <FontAwesomeIcons
-                                name={
-                                    isPlaying ? "pause-circle" : "play-circle"
-                                }
-                                style={{ marginTop: 5 }}
-                                size={40}
-                                color={color.bible}
-                            />
-                        </TouchableOpacity>
-
-                        {/* 다음 장 버튼 */}
-                        <TouchableOpacity
-                            style={{ marginTop: 10 }}
-                            onPress={() => onPressNext(JANG)}
-                        >
-                            <FontAwesomeIcons
-                                name="step-forward"
-                                size={30}
-                                color={color.bible}
-                            />
-                        </TouchableOpacity>
-
-                        {/* 자동 넘김 버튼 - 찬송가 버튼 위치에 추가 */}
-                        <Button
-                            variant={"bibleoutlined"}
-                            marginTop={2}
-                            padding={1.4}
-                            width={"50"}
-                            textAlign={"center"}
-                            height={8}
-                            onPress={toggleAutoNext}
-                        >
-                            <Text
-                                color={color.bible}
-                                fontSize={12}
-                                fontWeight={700}
-                            >
-                                {autoNextEnabled ? "auto✓" : "auto"}
-                            </Text>
-                        </Button>
-                    </Box>
-                </VStack>
-            </Box>
-        </>
-    )
-});
+);
 
 export default memo(IllDocPlayFooterLayout);
