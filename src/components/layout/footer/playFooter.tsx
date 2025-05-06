@@ -11,7 +11,7 @@ import TrackPlayer, {
   State,
   Event,
   Capability,
-  RepeatMode
+  RepeatMode, AppKilledPlaybackBehavior
 } from 'react-native-track-player';
 import { useDispatch } from 'react-redux';
 import { bibleSelectSlice } from '../../../provider/redux/slice';
@@ -46,7 +46,7 @@ const setupPlayer = async (): Promise<boolean> => {
 
     if (!isSetup) {
       await TrackPlayer.setupPlayer({
-        autoHandleInterruptions: false,
+        autoHandleInterruptions: true,
         waitForBuffer: true,
       });
     }
@@ -66,9 +66,9 @@ const setupPlayer = async (): Promise<boolean> => {
       ],
       progressUpdateEventInterval: 1,
       android: {
-        appKilledPlaybackBehavior: 0, // ContinuePlayback
-        alwaysPauseOnInterruption: false,
-        stoppingAppPausesPlayback: false,
+        appKilledPlaybackBehavior:AppKilledPlaybackBehavior.StopPlaybackAndRemoveNotification,
+        alwaysPauseOnInterruption: true,
+        stoppingAppPausesPlayback: true,
       },
       notification: {
         channel: {
@@ -76,7 +76,7 @@ const setupPlayer = async (): Promise<boolean> => {
           name: '성경 오디오',
           importance: 'high',
         },
-        stopWithApp: false,
+        stopWithApp: true,
       },
       repeatMode: RepeatMode.Off, // 중요: 반복 모드 비활성화
     });

@@ -1,4 +1,4 @@
-import TrackPlayer, { Event, State, RepeatMode } from 'react-native-track-player';
+import TrackPlayer, {Event, State, RepeatMode, AppKilledPlaybackBehavior} from 'react-native-track-player';
 import { Platform, AppState } from 'react-native';
 import {defaultStorage} from "../utils/mmkv";
 import {BibleStep} from "../utils/define";
@@ -204,7 +204,13 @@ module.exports = async function() {
     // 반복 모드 비활성화
     try {
       await TrackPlayer.updateOptions({
-        repeatMode: RepeatMode.Off
+        repeatMode: RepeatMode.Off,
+        android: {
+          appKilledPlaybackBehavior: AppKilledPlaybackBehavior.StopPlaybackAndRemoveNotification,
+        },
+        notification: {
+          stopWithApp: true,
+        }
       });
       console.log("RepeatMode disabled");
       await TrackPlayer.setRepeatMode(RepeatMode.Off);
@@ -220,34 +226,47 @@ module.exports = async function() {
       if (appState === 'active' && nextAppState === 'background') {
         console.log('App moved to background');
 
-        // 백그라운드 진입 시 반복 모드 확인
+        // 백그라운드 진입 시 반복 모드 및 종료 설정 확인
         try {
-          // 추가 안전장치: 반복 모드 다시 비활성화
+          // 추가 안전장치: 반복 모드 다시 비활성화 및 앱 종료 시 오디오 종료 설정
           await TrackPlayer.setRepeatMode(RepeatMode.Off);
-          console.log("Repeat mode disabled on background transition");
+          await TrackPlayer.updateOptions({
+            android: {
+              appKilledPlaybackBehavior: AppKilledPlaybackBehavior.StopPlaybackAndRemoveNotification,
+            },
+            notification: {
+              stopWithApp: true,
+            }
+          });
+          console.log("Kill behavior set on background transition");
+
+          // 백그라운드 진입 시 종료 리스너 등록 (추가 안전장치)
+          if (Platform.OS === 'android') {
+            try {
+              // 앱이 종료될 가능성이 있는 경우를 대비한 추가 정리 코드
+              setTimeout(() => {
+                // 일정 시간 후 백그라운드 상태 확인
+                if (AppState.currentState === 'background') {
+                  console.log("Still in background - preparing for possible kill");
+                  // 안드로이드에서 앱이 강제 종료될 때 정리할 작업
+                  TrackPlayer.pause().catch(() => {});
+                }
+              }, 1000);
+            } catch (error) {
+              console.error("Error in background kill handler:", error);
+            }
+          }
 
           // 이벤트 카운터 초기화
           backgroundEventCount = 0;
         } catch (error) {
-          console.error("Error setting repeat mode on background:", error);
-        }
-      }
-
-      // 다시 활성화될 때
-      if (appState === 'background' && nextAppState === 'active') {
-        console.log('App moved to foreground');
-
-        // 추가 안전장치: 포그라운드로 돌아올 때도 반복 모드 비활성화
-        try {
-          await TrackPlayer.setRepeatMode(RepeatMode.Off);
-          console.log("Repeat mode disabled on foreground transition");
-        } catch (error) {
-          console.error("Error setting repeat mode on foreground:", error);
+          console.error("Error setting options on background:", error);
         }
       }
 
       appState = nextAppState;
     });
+
     // 재생 완료 이벤트 - 중복 이벤트 방지를 위해 하나의 이벤트만 사용
     const queueEndListener = TrackPlayer.addEventListener(Event.PlaybackQueueEnded, () => {
       console.log("PlaybackQueueEnded event");
