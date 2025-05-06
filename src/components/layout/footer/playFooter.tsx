@@ -3,7 +3,7 @@ import { memo, useEffect, useCallback, useRef, useState } from 'react';
 import FontAwesomeIcons from 'react-native-vector-icons/FontAwesome';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused, useFocusEffect } from '@react-navigation/native'; // useFocusEffect 추가
 import { AppState, TouchableOpacity, Alert, Platform, BackHandler } from 'react-native';
 import TrackPlayer, {
   usePlaybackState,
@@ -66,7 +66,7 @@ const setupPlayer = async (): Promise<boolean> => {
       ],
       progressUpdateEventInterval: 1,
       android: {
-        appKilledPlaybackBehavior:AppKilledPlaybackBehavior.StopPlaybackAndRemoveNotification,
+        appKilledPlaybackBehavior: AppKilledPlaybackBehavior.StopPlaybackAndRemoveNotification,
         alwaysPauseOnInterruption: true,
         stoppingAppPausesPlayback: true,
       },
@@ -86,6 +86,20 @@ const setupPlayer = async (): Promise<boolean> => {
   } catch (error) {
     console.error('TrackPlayer 초기화 실패:', error);
     return false;
+  }
+};
+
+// 플레이어 종료 함수 추가 (중요!)
+const stopAndResetPlayer = async () => {
+  try {
+    const isPlaying = await TrackPlayer.getState() === State.Playing;
+    if (isPlaying) {
+      await TrackPlayer.pause();
+    }
+    await TrackPlayer.reset();
+    console.log("TrackPlayer stopped and reset successfully");
+  } catch (error) {
+    console.error('TrackPlayer 종료 실패:', error);
   }
 };
 
@@ -367,8 +381,6 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
       // MMKV 저장소 업데이트
       defaultStorage.set('bible_book', nextBook);
       defaultStorage.set('bible_jang', nextJang);
-      defaultStorage.set('bible_book_connec', nextBook);
-      defaultStorage.set('bible_jang_connec', nextJang);
 
       // Redux 상태 업데이트
       dispatch(
@@ -491,6 +503,49 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
     };
   }, [autoPlay, isPlayerInitialized, BOOK, JANG, loadTrack]);
 
+  // 화면 포커스 변경 감지 (화면 이탈 시 오디오 정지를 위한 핵심 코드)
+  useFocusEffect(
+      useCallback(() => {
+        console.log("Screen focused:", isFocused);
+
+        // 화면에 포커스가 있을 때는 아무 작업 안함
+
+        // 화면에서 나갈 때 실행될 clean-up 함수
+        return () => {
+          console.log("Screen unfocused, stopping player");
+          // 화면을 떠날 때 오디오 정지 및 리셋
+          stopAndResetPlayer();
+        };
+      }, [isFocused])
+  );
+
+  // 뒤로가기 버튼 처리 - 안드로이드 전용
+  useEffect(() => {
+    let backHandler: { remove: () => void } | null = null;
+
+    if (Platform.OS === 'android') {
+      backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
+        console.log("Hardware back button pressed");
+
+        // 상태와 관계없이 항상 오디오 종료 및 리셋
+        stopAndResetPlayer().then(() => {
+          console.log("Audio stopped and reset by back button");
+        }).catch((error) => {
+          console.error("Error stopping audio on back button:", error);
+        });
+
+        // 기본 뒤로가기 동작 허용 (false 반환)
+        return false;
+      });
+    }
+
+    return () => {
+      if (Platform.OS === 'android' && backHandler) {
+        backHandler.remove();
+      }
+    };
+  }, []);
+
   // 컴포넌트 초기화
   useEffect(() => {
     let isMounted = true;
@@ -532,19 +587,10 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
 
     initialize();
 
-    // Android 백버튼 처리
-    let backHandler: { remove: () => void } | null = null;
-    if (Platform.OS === 'android') {
-      backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
-        return false; // 기본 뒤로가기 동작 허용
-      });
-    }
-
+    // 컴포넌트 언마운트 시 플레이어 정지
     return () => {
       isMounted = false;
-      if (Platform.OS === 'android' && backHandler) {
-        backHandler.remove();
-      }
+      stopAndResetPlayer();
     };
   }, [BOOK, JANG, loadTrack]);
 
