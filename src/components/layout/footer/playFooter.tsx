@@ -76,13 +76,19 @@ const setupPlayer = async (): Promise<boolean> => {
         },
         stopWithApp: true,
       },
-      repeatMode: RepeatMode.Off, // 중요: 반복 모드 비활성화
+      repeatMode: RepeatMode.Off, // 기본 반복 모드 비활성화, 자동 재생은 별도 로직으로 처리
     });
+
+    // 성경 플레이어임을 표시 (성경일독과 구분)
+    defaultStorage.set("is_illdoc_player", false);
+
+    // 자동 재생 기능 활성화
+    defaultStorage.set("auto_next_chapter_enabled", true);
 
     // 명시적으로 반복 모드 비활성화
     await TrackPlayer.setRepeatMode(RepeatMode.Off);
 
-    console.log("TrackPlayer initialized successfully");
+    console.log("TrackPlayer initialized successfully - PlayFooterLayout with auto next enabled");
     return true;
   } catch (error) {
     console.error('TrackPlayer 초기화 실패:', error);
@@ -123,7 +129,7 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
   const [soundSpeed, setSoundSpeed] = useState<number>(1);
   const [autoPlay, setAutoPlay] = useState<boolean>(false);
   const [isPlayerInitialized, setIsPlayerInitialized] = useState<boolean>(false);
-  const [enableAutoNext, setEnableAutoNext] = useState<boolean>(true);
+  const [enableAutoNext, setEnableAutoNext] = useState<boolean>(true); // 자동 재생 기본 활성화
   const [isProcessingAction, setIsProcessingAction] = useState<boolean>(false);
 
   // 이전 값을 기억하기 위한 ref
@@ -145,7 +151,7 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
   // ====================== 새로 추가: 통합 상태 동기화 함수 ======================
   // MMKV 저장소와 Redux 상태를 모두 동기화하는 핵심 함수
   const syncBibleState = useCallback((book, jang) => {
-    console.log(`syncBibleState: ${book}권 ${jang}장으로 상태 동기화`);
+    console.log(`syncBibleState: ${book}권 ${jang}장으로 상태 동기화 (PlayFooterLayout)`);
 
     // 모든 MMKV 키를 동기화 - 두 버전의 키를 모두 업데이트
     defaultStorage.set("bible_book", book);
@@ -156,6 +162,12 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
     // 마지막 오디오 상태도 함께 업데이트
     defaultStorage.set("last_audio_book", book);
     defaultStorage.set("last_audio_jang", jang);
+
+    // 성경 플레이어임을 표시 (성경일독과 구분)
+    defaultStorage.set("is_illdoc_player", false);
+
+    // 자동 재생 기능 활성화 (성경에서는 자동 재생 활성화)
+    defaultStorage.set("auto_next_chapter_enabled", enableAutoNext);
 
     // 모든 Redux 슬라이스 동기화 - 두 컴포넌트에서 모두 사용하는 슬라이스
     try {
@@ -179,7 +191,7 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
     // 참조값 업데이트
     prevBookRef.current = book;
     prevJangRef.current = jang;
-  }, [dispatch]);
+  }, [dispatch, enableAutoNext]);
 
   // 음원 URL 생성 함수
   const soundUrl = useCallback((book: number, jang: number): string => {
@@ -221,12 +233,18 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
       // 명시적으로 반복 모드 비활성화
       await TrackPlayer.setRepeatMode(RepeatMode.Off);
 
+      // 성경 플레이어임을 표시 (성경일독과 구분)
+      defaultStorage.set("is_illdoc_player", false);
+
+      // 자동 재생 기능 활성화 (성경에서는 자동 재생 활성화)
+      defaultStorage.set("auto_next_chapter_enabled", enableAutoNext);
+
       return true;
     } catch (error) {
       console.error('트랙 로딩 실패:', error);
       return false;
     }
-  }, [isPlayerInitialized, soundSpeed, soundUrl]);
+  }, [isPlayerInitialized, soundSpeed, soundUrl, enableAutoNext]);
 
   // 다음 장으로 이동하는 함수 - 개선됨
   const onPressNext = useCallback(async (jang: number) => {
@@ -273,6 +291,12 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
       // 트랙 리셋
       await TrackPlayer.reset();
 
+      // 성경 플레이어임을 표시 (성경일독과 구분)
+      defaultStorage.set("is_illdoc_player", false);
+
+      // 자동 재생 기능 활성화 (성경에서는 자동 재생 활성화)
+      defaultStorage.set("auto_next_chapter_enabled", enableAutoNext);
+
       // 상태 동기화
       syncBibleState(nextBook, nextJang);
 
@@ -288,7 +312,7 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
         setIsProcessingAction(false);
       }, 1000);
     }
-  }, [BOOK, JANG, syncBibleState, onTrigger]);
+  }, [BOOK, JANG, syncBibleState, onTrigger, enableAutoNext]);
 
   // 이전 장으로 이동하는 함수 - 개선됨
   const onPressforward = useCallback(async (jang: number) => {
@@ -334,6 +358,12 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
       // 트랙 리셋
       await TrackPlayer.reset();
 
+      // 성경 플레이어임을 표시 (성경일독과 구분)
+      defaultStorage.set("is_illdoc_player", false);
+
+      // 자동 재생 기능 활성화 (성경에서는 자동 재생 활성화)
+      defaultStorage.set("auto_next_chapter_enabled", enableAutoNext);
+
       // 상태 동기화
       syncBibleState(nextBook, nextJang);
 
@@ -349,7 +379,7 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
         setIsProcessingAction(false);
       }, 1000);
     }
-  }, [BOOK, JANG, syncBibleState, onTrigger]);
+  }, [BOOK, JANG, syncBibleState, onTrigger, enableAutoNext]);
 
   // 슬라이더 값 변경 핸들러
   const onSliderValueChanged = useCallback(async (value: number) => {
@@ -405,8 +435,14 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
 
   // 재생/일시정지 토글 함수
   const onPlaySwitch = useCallback(async () => {
+    // 이미 처리 중일 경우, 타이머를 확인하고 너무 오래 지났으면 강제로 초기화
     if (isProcessingAction) {
       console.log("이미 처리 중인 작업이 있습니다");
+      // 5초 이상 처리 중인 상태라면 강제로 초기화 (일시 정지 버튼은 빨리 반응해야 함)
+      const forceResetTimer = setTimeout(() => {
+        console.log("강제로 처리 상태 초기화");
+        setIsProcessingAction(false);
+      }, 500);
       return;
     }
 
@@ -439,9 +475,19 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
       const currentJang = defaultStorage.getNumber("bible_jang") ??
           defaultStorage.getNumber("bible_jang_connec") ?? JANG;
 
+      // 성경 플레이어임을 표시 (성경일독과 구분)
+      defaultStorage.set("is_illdoc_player", false);
+
+      // 자동 재생 기능 활성화 (성경에서는 자동 재생 활성화)
+      defaultStorage.set("auto_next_chapter_enabled", enableAutoNext);
+
       if (isPlaying) {
         await TrackPlayer.pause();
         console.log("Paused playback");
+
+        // 일시 정지 완료 후 즉시 처리 상태 초기화 (중요)
+        setIsProcessingAction(false);
+        return;
       } else {
         // 재생 전 큐 확인
         const queue = await TrackPlayer.getQueue();
@@ -477,11 +523,12 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
           '오디오를 재생하는 동안 문제가 발생했습니다. 다시 시도해주세요.'
       );
     } finally {
+      // 즉시 처리 상태 초기화 (일시 정지/재생 버튼은 즉시 반응해야 함)
       setTimeout(() => {
         setIsProcessingAction(false);
-      }, 500);
+      }, 300); // 타이머 시간 단축
     }
-  }, [isPlaying, isPlayerInitialized, loadTrack, BOOK, JANG, syncBibleState]);
+  }, [isPlaying, isPlayerInitialized, loadTrack, BOOK, JANG, syncBibleState, enableAutoNext, isProcessingAction]);
 
   // 자동 다음 장 처리 함수 - 완전히 개선됨
   const handleNextChapter = useCallback(async () => {
@@ -527,6 +574,12 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
       // 트랙 리셋
       await TrackPlayer.reset();
 
+      // 성경 플레이어임을 표시 (성경일독과 구분)
+      defaultStorage.set("is_illdoc_player", false);
+
+      // 자동 재생 기능 활성화 (성경에서는 자동 재생 활성화)
+      defaultStorage.set("auto_next_chapter_enabled", enableAutoNext);
+
       // 상태 동기화
       syncBibleState(nextBook, nextJang);
 
@@ -547,7 +600,7 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
         setIsProcessingAction(false);
       }, 1000);
     }
-  }, [BOOK, JANG, dispatch, enableAutoNext, loadTrack, onTrigger, syncBibleState]);
+  }, [BOOK, JANG, enableAutoNext, loadTrack, onTrigger, syncBibleState, isProcessingAction]);
 
   // 트랙 종료 이벤트 처리
   useEffect(() => {
@@ -588,6 +641,10 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
       useCallback(() => {
         console.log("Screen focused:", isFocused);
 
+        // 화면에 포커스가 있을 때 성경 플레이어임을 표시
+        defaultStorage.set("is_illdoc_player", false);
+        defaultStorage.set("auto_next_chapter_enabled", enableAutoNext);
+
         // 화면에 포커스가 있을 때 상태 동기화 확인
         if (isPlayerInitialized) {
           // 최신 저장된 값 확인
@@ -613,7 +670,7 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
             console.log("Player stopped and reset on screen unfocus");
           });
         };
-      }, [BOOK, JANG, isPlayerInitialized, syncBibleState])
+      }, [BOOK, JANG, isPlayerInitialized, syncBibleState, enableAutoNext])
   );
 
   // 뒤로가기 버튼 처리 - 안드로이드 전용
@@ -685,6 +742,12 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
 
         console.log(`Auto-playing Book ${currentBook}, Chapter ${currentJang}`);
 
+        // 성경 플레이어임을 표시 (성경일독과 구분)
+        defaultStorage.set("is_illdoc_player", false);
+
+        // 자동 재생 기능 활성화 (성경에서는 자동 재생 활성화)
+        defaultStorage.set("auto_next_chapter_enabled", enableAutoNext);
+
         // 트랙 로드 및 재생
         await TrackPlayer.pause();
         await TrackPlayer.reset();
@@ -717,7 +780,7 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
     return () => {
       isCancelled = true;
     };
-  }, [autoPlay, isPlayerInitialized, BOOK, JANG, loadTrack, syncBibleState, openSound, isProcessingAction]);
+  }, [autoPlay, isPlayerInitialized, BOOK, JANG, loadTrack, syncBibleState, openSound, isProcessingAction, enableAutoNext]);
 
   // 컴포넌트 초기화
   useEffect(() => {
@@ -740,11 +803,18 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
             await TrackPlayer.setRate(savedSpeed);
           }
 
-          // 자동 다음 장 설정 불러오기
+          // 자동 다음 장 설정 불러오기 - 기본값 true로 설정
           const savedAutoNext = defaultStorage.getBoolean("auto_next_chapter_enabled");
           if (savedAutoNext !== undefined) {
             setEnableAutoNext(savedAutoNext);
+          } else {
+            // 기본값을 true로 설정
+            setEnableAutoNext(true);
+            defaultStorage.set("auto_next_chapter_enabled", true);
           }
+
+          // 성경 플레이어임을 표시 (성경일독과 구분)
+          defaultStorage.set("is_illdoc_player", false);
 
           // 초기값 설정
           prevBookRef.current = BOOK;
@@ -787,6 +857,10 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
       // 앱이 다시 활성화될 때
       if (appStateRef.current.match(/inactive|background/) && nextAppState === 'active') {
         console.log("App returned to foreground");
+
+        // 성경 플레이어임을 표시 (성경일독과 구분)
+        defaultStorage.set("is_illdoc_player", false);
+        defaultStorage.set("auto_next_chapter_enabled", enableAutoNext);
       }
 
       appStateRef.current = nextAppState;
@@ -798,7 +872,7 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
       subscription.remove();
       stopAndResetPlayer();
     };
-  }, [BOOK, JANG]);
+  }, [BOOK, JANG, enableAutoNext]);
 
   // UI 렌더링
   return (
@@ -868,15 +942,21 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
                 />
               </TouchableOpacity>
               <Button
-                  variant={'bibleoutlined'}
+                  variant={"bibleoutlined"}
                   marginTop={2}
                   padding={1.4}
-                  width={'50'}
-                  textAlign={'center'}
+                  width={"50"}
+                  textAlign={"center"}
                   height={8}
-                  onPress={() => navigation.navigate('HymnScreen', {})}
+                  onPress={() =>
+                      navigation.navigate("HymnScreen", {})
+                  }
               >
-                <Text color={color.bible} fontSize={13} fontWeight={700}>
+                <Text
+                    color={color.bible}
+                    fontSize={13}
+                    fontWeight={700}
+                >
                   찬송가
                 </Text>
               </Button>

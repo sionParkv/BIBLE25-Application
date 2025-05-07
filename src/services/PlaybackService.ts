@@ -99,9 +99,14 @@ const moveToNextChapter = async () => {
 
   try {
     // 자동 다음 장 설정 확인
-    const autoNextEnabled = defaultStorage.getBoolean("auto_next_chapter_enabled") ?? true;
-    if (!autoNextEnabled) {
-      console.log("Auto next chapter disabled");
+    const autoNextEnabled = defaultStorage.getBoolean("auto_next_chapter_enabled") ?? false;
+
+    // 현재 플레이어가 성경일독인지 확인 (중요!)
+    const isIlldocPlayer = defaultStorage.getBoolean("is_illdoc_player") ?? false;
+
+    // 성경일독 플레이어 또는 자동 재생이 비활성화된 경우 작업 중단
+    if (isIlldocPlayer || !autoNextEnabled) {
+      console.log(`Auto next chapter skipped: isIlldocPlayer=${isIlldocPlayer}, autoNextEnabled=${autoNextEnabled}`);
       clearProcessingFlags();
       return;
     }
@@ -154,6 +159,10 @@ const moveToNextChapter = async () => {
     defaultStorage.set("bible_jang", nextJang);
     defaultStorage.set("bible_book_connec", nextBook);
     defaultStorage.set("bible_jang_connec", nextJang);
+
+    // 성경 플레이어 플래그 유지 (자동 재생이 가능한 상태)
+    defaultStorage.set("is_illdoc_player", false);
+    defaultStorage.set("auto_next_chapter_enabled", true);
 
     // Redux 상태 업데이트
     try {
@@ -267,9 +276,36 @@ module.exports = async function() {
       appState = nextAppState;
     });
 
-    // 재생 완료 이벤트 - 중복 이벤트 방지를 위해 하나의 이벤트만 사용
-    const queueEndListener = TrackPlayer.addEventListener(Event.PlaybackQueueEnded, () => {
+    // 재생 완료 이벤트 - 성경일독 플레이어 트랙 리셋 추가
+    const queueEndListener = TrackPlayer.addEventListener(Event.PlaybackQueueEnded, async () => {
       console.log("PlaybackQueueEnded event");
+
+      // 성경일독 플레이어 확인
+      const isIlldocPlayer = defaultStorage.getBoolean("is_illdoc_player") ?? false;
+
+      if (isIlldocPlayer) {
+        console.log("IllDoc player detected - resetting track");
+
+        try {
+          // 성경일독의 경우 트랙 즉시 리셋
+          await TrackPlayer.reset();
+          console.log("Track reset successfully for IllDoc player");
+
+          // 자동 재생 비활성화 유지
+          defaultStorage.set("auto_next_chapter_enabled", false);
+          return;
+        } catch (error) {
+          console.error("Error resetting track for IllDoc player:", error);
+          return;
+        }
+      }
+
+      // 자동 재생 설정 확인 (성경 플레이어용)
+      const autoNextEnabled = defaultStorage.getBoolean("auto_next_chapter_enabled") ?? false;
+      if (!autoNextEnabled) {
+        console.log("Auto next chapter disabled");
+        return;
+      }
 
       // 백그라운드에서는 이벤트가 중복 발생할 수 있으므로 제한
       if (appState === 'background') {
@@ -280,6 +316,7 @@ module.exports = async function() {
         }
       }
 
+      // 성경 플레이어인 경우에만 다음 장 이동
       moveToNextChapter();
 
       // 일정 시간 후 백그라운드 이벤트 카운터 초기화
@@ -290,27 +327,18 @@ module.exports = async function() {
       }
     });
 
-    // 큐 종료 이벤트
-    TrackPlayer.addEventListener(Event.PlaybackQueueEnded, () => {
-      console.log("PlaybackQueueEnded event");
-
-      // 타임스탬프 확인으로 데드락 방지
-      const now = Date.now();
-      if (processingChapter && now - lastProcessTimestamp > 5000) {
-        console.log("Queue ended: Forcing flag reset after timeout");
-        clearProcessingFlags();
-      }
-
-      // 다음 장 처리
-      if (!processingChapter) {
-        moveToNextChapter();
-      } else {
-        console.log("Queue ended but already processing chapter");
-      }
-    });
-
     // 트랙 진행 상태 모니터링
     const progressListener = TrackPlayer.addEventListener(Event.PlaybackProgressUpdated, async (info) => {
+      // 성경일독 플레이어 확인 - 자동 재생 여부 결정
+      const isIlldocPlayer = defaultStorage.getBoolean("is_illdoc_player") ?? false;
+      // 자동 재생 설정 확인
+      const autoNextEnabled = defaultStorage.getBoolean("auto_next_chapter_enabled") ?? false;
+
+      // 성경일독이거나 자동 재생이 비활성화된 경우 작업 중단
+      if (isIlldocPlayer || !autoNextEnabled) {
+        return;
+      }
+
       // 백그라운드 상태일 때만 처리
       if (AppState.currentState !== 'active') {
         // 트랙이 끝나기 직전인지 확인 (0.5초 남음)
@@ -331,6 +359,11 @@ module.exports = async function() {
 
       // 재생 상태 변경 시마다 반복 모드 확인
       if (event.state === State.Playing) {
+        // 성경일독 플레이어 여부 확인
+        const isIlldocPlayer = defaultStorage.getBoolean("is_illdoc_player") ?? false;
+        console.log(`Current player is ${isIlldocPlayer ? 'IllDoc' : 'Bible'}`);
+
+        // 모든 경우에 항상 반복 모드는 비활성화하고, 대신 자동 재생 설정을 통해 제어
         TrackPlayer.setRepeatMode(RepeatMode.Off).catch(e => {
           console.error("Error setting repeat mode on state change:", e);
         });
