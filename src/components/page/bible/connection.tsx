@@ -1,6 +1,6 @@
 import Clipboard from "@react-native-clipboard/clipboard";
 import { useIsFocused } from "@react-navigation/native";
-import { useCallback, useLayoutEffect, useState } from "react";
+import {useCallback, useLayoutEffect, useRef, useState} from "react";
 import { Platform, Share, View } from "react-native";
 import { FloatingAction } from "react-native-floating-action";
 import { Toast } from "react-native-toast-message/lib/src/Toast";
@@ -37,77 +37,90 @@ export default function BibleConectionScreen() {
   const { navigation } = useNativeNavigation();
   const book = defaultStorage.getNumber("bible_book_connec") ?? 1;
   const jang = defaultStorage.getNumber("bible_jang_connec") ?? 1;
+    const audioPlayerRef = useRef(null);
 
   const onPressforward = useCallback(
-    async (jang: number) => {
-      const curJang = jang - 1;
+      async (jang: number) => {
+        const curJang = jang - 1;
 
-      if (curJang === 0) {
-        if (BOOK > 1) {
-          defaultStorage.set("bible_book_connec", BOOK - 1);
-          defaultStorage.set("bible_jang_connec", BibleStep[BOOK - 2].count);
-          dispatch(
-            illdocSelectSlice.actions.changePage({
-              book: BOOK - 1,
-              jang: BibleStep[BOOK - 2].count,
-            })
-          );
-        }
-      } else {
-        defaultStorage.set("bible_jang_connec", curJang);
-        dispatch(
-          illdocSelectSlice.actions.changePage({
-            book: BOOK,
-            jang: curJang,
-          })
-        );
-      }
-      if (sound) {
-        handleUpdateData();
-        setAutoPlay(true);
-        setIsPlaying(false);
-      }
-      dispatch(bibleTextSlice.actions.reset());
-    },
-    [sound, jang]
-  );
-
-  const onPressNext = useCallback(
-    (jang: number) => {
-      const curJang = jang + 1;
-      const totalJang = BibleStep[BOOK - 1].count;
-      if (curJang > totalJang) {
-        if (BOOK === 66) {
-          navigation.navigate("IllDocSettingScreen", {});
+        // 이전 장 이동 로직
+        if (curJang === 0) {
+          if (BOOK > 1) {
+            defaultStorage.set("bible_book_connec", BOOK - 1);
+            defaultStorage.set("bible_jang_connec", BibleStep[BOOK - 2].count);
+            dispatch(
+                illdocSelectSlice.actions.changePage({
+                  book: BOOK - 1,
+                  jang: BibleStep[BOOK - 2].count,
+                })
+            );
+          }
         } else {
-          defaultStorage.set("bible_book_connec", BOOK + 1);
-          defaultStorage.set("bible_jang_connec", 1);
+          defaultStorage.set("bible_jang_connec", curJang);
           dispatch(
-            illdocSelectSlice.actions.changePage({
-              book: BOOK + 1,
-              jang: 1,
-            })
+              illdocSelectSlice.actions.changePage({
+                book: BOOK,
+                jang: curJang,
+              })
           );
         }
-      } else {
-        defaultStorage.set("bible_jang_connec", jang + 1);
-        dispatch(
-          illdocSelectSlice.actions.changePage({
-            book: BOOK,
-            jang: jang + 1,
-          })
-        );
-      }
 
-      if (sound) {
-        handleUpdateData();
-        setAutoPlay(true);
-        setIsPlaying(false);
-      }
-      dispatch(bibleTextSlice.actions.reset());
-    },
-    [sound, jang]
+        // 오디오 관련 처리
+        if (sound) {
+          handleUpdateData();
+          setAutoPlay(true);  // 자동 재생 활성화
+          setIsPlaying(false);  // 재생 상태 리셋
+        }
+
+        dispatch(bibleTextSlice.actions.reset());
+      },
+      [sound, BOOK, JANG]
   );
+
+    const onPressNext = useCallback(
+        (jang: number) => {
+            const curJang = jang + 1;
+            const totalJang = BibleStep[BOOK - 1].count;
+
+            // 페이지 이동 로직 (기존과 동일)
+            if (curJang > totalJang) {
+                if (BOOK === 66) {
+                    navigation.navigate("IllDocSettingScreen", {});
+                    return;
+                } else {
+                    defaultStorage.set("bible_book_connec", BOOK + 1);
+                    defaultStorage.set("bible_jang_connec", 1);
+                    dispatch(
+                        illdocSelectSlice.actions.changePage({
+                            book: BOOK + 1,
+                            jang: 1,
+                        })
+                    );
+                }
+            } else {
+                defaultStorage.set("bible_jang_connec", curJang);
+                dispatch(
+                    illdocSelectSlice.actions.changePage({
+                        book: BOOK,
+                        jang: curJang,
+                    })
+                );
+            }
+
+            // 데이터 업데이트 및 상태 초기화
+            handleUpdateData();
+            dispatch(bibleTextSlice.actions.reset());
+
+            // 중요: 오디오 플레이어가 있고 소리가 켜져 있으면 직접 함수 호출
+            if (sound && audioPlayerRef.current) {
+                // 0.5초 지연 후 오디오 재생 (페이지 변경이 완료되도록)
+                setTimeout(() => {
+                    audioPlayerRef.current.playCurrentPageAudio();
+                }, 500);
+            }
+        },
+        [sound, BOOK, JANG, handleUpdateData]
+    );
 
   dispatch(illdocSelectSlice.actions.changePage({ book, jang }));
   const BOOK = useSelector(
@@ -203,6 +216,7 @@ WHERE book = ${BOOK} and jang = ${JANG}`;
           />
           {!sound && <FooterLayout />}
           <IllDocPlayFooterLayout
+              ref={audioPlayerRef}
             onTrigger={handleUpdateData}
             openSound={sound}
           />
