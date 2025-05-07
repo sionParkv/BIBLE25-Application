@@ -100,8 +100,8 @@ android {
         applicationId "com.clsk.media"
         minSdk 24
         targetSdk 34
-        versionCode 147
-        versionName "5.2.5"
+        versionCode 148
+        versionName "5.2.6"
 //        signingConfig signingConfigs.release
     }
     dexOptions {
@@ -209,4 +209,3 @@ dependencies {
 }
 
 apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesAppBuildGradle(project)
-apply from: "../../node_modules/react-native-code-push/android/codepush.gradle"

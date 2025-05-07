@@ -1,13 +1,14 @@
 import notifee, { EventType } from "@notifee/react-native";
 import messaging from "@react-native-firebase/messaging";
 import { NavigationContainer } from "@react-navigation/native";
-import React, {useCallback, useEffect, useState} from "react";
-import {Alert, InteractionManager, Linking, NativeModules, Platform} from "react-native";
+import React, { useCallback, useEffect, useState } from "react";
 import {
-  default as CodePush,
-  default as codePush,
-  CodePushOptions,
-} from "react-native-code-push";
+  Alert,
+  InteractionManager,
+  Linking,
+  NativeModules,
+  Platform,
+} from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Toast from "react-native-toast-message";
 import TrackPlayer from "react-native-track-player";
@@ -23,16 +24,14 @@ import { requestUserPermission } from "./src/utils/firebase";
 import { defaultStorage } from "./src/utils/mmkv";
 import ReactNativeIdfaAaid from "@sparkfabrik/react-native-idfa-aaid";
 import axios from "axios";
-import {InterstitialAd, AdEventType, MobileAds} from 'react-native-google-mobile-ads';
+import {
+  InterstitialAd,
+  AdEventType,
+  MobileAds,
+} from "react-native-google-mobile-ads";
 
-const adUnitId = 'ca-app-pub-1162719494234001/2683008272';
+const adUnitId = "ca-app-pub-1162719494234001/2683008272";
 const interstitial = InterstitialAd.createForAdRequest(adUnitId);
-
-const codePushOptions: CodePushOptions = {
-  installMode: CodePush.InstallMode.IMMEDIATE,
-  checkFrequency: CodePush.CheckFrequency.MANUAL,
-  mandatoryInstallMode: CodePush.InstallMode.ON_NEXT_RESTART,
-};
 
 function App(): JSX.Element {
   const { isUpdating, syncProgress, codePushAppVersion } = useCodePush();
@@ -55,31 +54,27 @@ function App(): JSX.Element {
           }
         }
 
-
-
         const response = await axios.get(
-            `https://bible25backend.givemeprice.co.kr/login/finduser`,
-            { params: { adid: adid.id } }
+          `https://bible25backend.givemeprice.co.kr/login/finduser`,
+          { params: { adid: adid.id } }
         );
 
         console.log(response.data);
 
         if (response.data && response.data.userId) {
           const response1 = await axios.get(
-              `https://bible25backend.givemeprice.co.kr/point`,
-              { params: {
-                  userId: response.data.userId,
-                  type: 'all',
-                  period: 'all'
-                }
-              }
+            `https://bible25backend.givemeprice.co.kr/point`,
+            {
+              params: {
+                userId: response.data.userId,
+                type: "all",
+                period: "all",
+              },
+            }
           );
-
 
           setPoint(response.data);
           setUser(response1.data.list || []);
-
-
         }
       } catch (error) {
         console.error("Error fetching data:", error);
@@ -93,9 +88,12 @@ function App(): JSX.Element {
     fetchData();
   }, []);
   useEffect(() => {
-    const unsubscribe = interstitial.addAdEventListener(AdEventType.LOADED, () => {
-      console.log('Ad preloaded and ready to show');
-    });
+    const unsubscribe = interstitial.addAdEventListener(
+      AdEventType.LOADED,
+      () => {
+        console.log("Ad preloaded and ready to show");
+      }
+    );
 
     // 미리 로드 시작
     interstitial.load();
@@ -105,37 +103,37 @@ function App(): JSX.Element {
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       MobileAds()
-          .initialize()
-          .then(() => {
-            console.log('Mobile Ads initialized successfully');
-
-          })
-          .catch(error => {
-            console.error('Mobile Ads initialization failed:', error);
-
-          });
+        .initialize()
+        .then(() => {
+          console.log("Mobile Ads initialized successfully");
+        })
+        .catch((error) => {
+          console.error("Mobile Ads initialization failed:", error);
+        });
     });
 
     return () => {
       task.cancel();
-
     };
   }, []);
   useEffect(() => {
     // SDK 초기화
-    if(point?.userId) {
-      if (Platform.OS === 'android') {
-        NativeModules.GreenpModule.initialized('E2AUb4tZJ6', point?.userId || '', (result: boolean, message: string) => {
-          if (result) {
-            console.log('Greenp 초기화 성공');
-          } else {
-            console.log('Greenp 초기화 실패:', message);
+    if (point?.userId) {
+      if (Platform.OS === "android") {
+        NativeModules.GreenpModule.initialized(
+          "E2AUb4tZJ6",
+          point?.userId || "",
+          (result: boolean, message: string) => {
+            if (result) {
+              console.log("Greenp 초기화 성공");
+            } else {
+              console.log("Greenp 초기화 실패:", message);
+            }
           }
-        });
+        );
       }
     }
-
-    },[point?.userId]);
+  }, [point?.userId]);
 
   const moveUrl = useCallback((url: string) => {
     setTimeout(() => {
@@ -275,4 +273,4 @@ function App(): JSX.Element {
   );
 }
 
-export default codePush(codePushOptions)(App);
+export default App;

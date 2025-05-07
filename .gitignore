@@ -71,4 +71,5 @@ app-release.*
 .yarn
 .yarn/*
 
-.env
+# Hot Updater
+dist/
