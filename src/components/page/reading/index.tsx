@@ -10,7 +10,7 @@ import { Platform, View } from "react-native";
 import BannerAdMain from "../../../adforus/BannerAdMain";
 
 export default function ReadingBibleScreen() {
-  const [menuIndex, setMenuIndex] = useState<number>(0);
+  const [menuIndex, setMenuIndex] = useState<number>(2);
   const [mark, setmark] = useState<any>(null);
   const isFocused = useIsFocused();
   const onMenuChange = useCallback(
@@ -22,6 +22,7 @@ export default function ReadingBibleScreen() {
   const settingSelectSql = `${defineSQL(["*"], "SELECT", "reading_table", {
     WHERE: { read: "?" },
   })}`;
+
   useEffect(() => {
     if (isFocused) {
       console.log(isFocused);
@@ -30,6 +31,7 @@ export default function ReadingBibleScreen() {
       });
     }
   }, [isFocused]);
+
   const handleChangeUpdateData = async () => {
     const data = await fetchSql(bibleSetting, settingSelectSql, ["true"]);
     console.log(data);

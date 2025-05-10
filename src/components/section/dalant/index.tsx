@@ -37,8 +37,6 @@ export default function Dalant({point,user}: DalantProps) {
     }
 
     const tnkClick = ()=>{
-
-        console.log(ReactWrapperModule);
         ReactWrapperModule.setUserName(point?.name); // 유저 이름 설정
         ReactWrapperModule.setCoppa(0);            // coppa 설정
         ReactWrapperModule.showOfferwallWithAtt(); // 오퍼월 실행(iOS의 경우 att 팝업 호출 후 오퍼월로 이동)

@@ -1,4 +1,4 @@
-import { Box, Button, HStack, Progress, Text, VStack } from 'native-base';
+import { Box, Button, HStack, Text, VStack, Actionsheet, useDisclose } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
 import Calender from '../../../section/calendar';
 
@@ -16,12 +16,12 @@ interface Props {
 
 export default function SettingSidePage({ readState, onTrigger }: Props) {
   const { color } = useBaseStyle();
-
   const [open, setOpen] = useState<number>(0);
-
   const { navigation } = useNativeNavigation();
-
   const mmkv = defaultStorage.getString('calender');
+
+  // 바텀시트 상태 관리
+  const { isOpen, onOpen, onClose } = useDisclose();
 
   // ! 시작, 끝 날짜 분리
   const [calendarState, setCalenderState] = useState<{
@@ -36,7 +36,7 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
     const result: { [key: string]: string } = calendarState;
 
     return dayjs(
-      result[type].replace('년', '-').replace('월', '-').replace('일', '')
+        result[type].replace('년', '-').replace('월', '-').replace('일', '')
     );
   };
 
@@ -77,7 +77,7 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
   const onDateChange = (date: string) => {
     if (open === 1) {
       const afterChecked = dayjs(date).isAfter(
-        convertDate('end').format('YYYY-MM-DD')
+          convertDate('end').format('YYYY-MM-DD')
       );
 
       if (afterChecked) {
@@ -108,7 +108,7 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
       }
     } else {
       const beforeChecked = dayjs(date).isBefore(
-        dayjs(new Date()).format('YYYY-MM-DD')
+          dayjs(new Date()).format('YYYY-MM-DD')
       );
 
       if (beforeChecked) {
@@ -172,187 +172,243 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
     });
   };
 
+  const handleSelectBibleCategory = (category: string) => {
+    // 여기서 선택된 카테고리를 처리
+    console.log("선택된 카테고리:", category);
+    onClose();
+    // 추가적인 처리 로직 구현
+  };
+
   return (
-    <ScrollView style={{ backgroundColor: color.white }}>
-      <Calender isOpen={open} onClose={setOpen} onChange={onDateChange} />
-      <Box bg={color.white}>
-        <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
-          <HStack>
-            <Box w={'70%'} bg={color.white}>
-              <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                시작일
-              </Text>
-              <Text fontSize={14} marginLeft={3} style={{ color: color.gray8 }}>
-                {calendarState.start}
+      <>
+        <ScrollView style={{ backgroundColor: color.white }}>
+          <Calender isOpen={open} onClose={setOpen} onChange={onDateChange} />
+          <Box bg={color.white}>
+            {/* 읽기 현황 섹션 */}
+            <Box w="100%" h={38} bg="#F0F0F0" justifyContent="center">
+              {/*<Text fontSize={16} marginLeft={4} fontWeight={600}>*/}
+              {/*  읽기 현황*/}
+              {/*</Text>*/}
+            </Box>
+            {/* 진도 보기 버튼이 있는 행 */}
+            <HStack
+                h={70}
+                alignItems="center"
+                justifyContent="space-between"
+                px={4}
+                borderBottomColor="#F0F0F0"
+                borderBottomWidth={1}
+            >
+              <Text fontSize={16} fontWeight={600}>읽기 현황</Text>
+              <Button
+                  w={120}
+                  h={45}
+                  bg="#37C4B9"
+                  borderRadius="md"
+                  _pressed={{
+                    bg: "#2BA89E"
+                  }}
+                  onPress={onNavigate}
+              >
+                <Text color={color.white} fontWeight={500}>진도 보기</Text>
+              </Button>
+            </HStack>
+            <Box w="100%" h={38} bg="#F0F0F0" justifyContent="center">
+            </Box>
+
+            {/* 시작일 섹션 */}
+            <HStack
+                h={70}
+                alignItems="center"
+                justifyContent="space-between"
+                px={4}
+                borderBottomColor="#F0F0F0"
+                borderBottomWidth={1}
+            >
+              <VStack>
+                <Text fontSize={16} fontWeight={600}>시작일</Text>
+                <Text fontSize={14} color="#777777" mt={1}>
+                  {calendarState.start}
+                </Text>
+              </VStack>
+              <Button
+                  w={120}
+                  h={45}
+                  bg="#37C4B9"
+                  borderRadius="md"
+                  _pressed={{
+                    bg: "#2BA89E"
+                  }}
+                  onPress={() => setOpen(1)}
+              >
+                <Text color={color.white} fontWeight={500}>시작일 선택</Text>
+              </Button>
+            </HStack>
+
+            {/* 목표일 섹션 */}
+            <HStack
+                h={70}
+                alignItems="center"
+                justifyContent="space-between"
+                px={4}
+                borderBottomColor="#F0F0F0"
+                borderBottomWidth={1}
+            >
+              <VStack>
+                <Text fontSize={16} fontWeight={600}>목표일</Text>
+                <Text fontSize={14} color="#777777" mt={1}>
+                  {calendarState.end}
+                </Text>
+              </VStack>
+              <Button
+                  w={120}
+                  h={45}
+                  bg="#37C4B9"
+                  borderRadius="md"
+                  _pressed={{
+                    bg: "#2BA89E"
+                  }}
+                  onPress={() => setOpen(2)}
+              >
+                <Text color={color.white} fontWeight={500}>목표일 선택</Text>
+              </Button>
+            </HStack>
+            {/*<Box w="100%" h={38} bg="#F0F0F0" justifyContent="center">*/}
+            {/*  <Text fontSize={16} marginLeft={4} fontWeight={400}>*/}
+            {/*    읽기 현황*/}
+            {/*  </Text>*/}
+            {/*</Box>*/}
+
+            {/* 하단 버튼들 */}
+            <View
+                style={{
+                  padding: 16,
+                  marginTop: 40,
+                  marginBottom: 20
+                }}
+            >
+              <Button
+                  w="100%"
+                  h={55}
+                  bg="#37C4B9"
+                  borderRadius="md"
+                  mb={3}
+                  _pressed={{
+                    bg: "#2BA89E"
+                  }}
+                  onPress={onOpen}
+              >
+                <Text color={color.white} fontSize={16} fontWeight={500}>일독 설정하기</Text>
+              </Button>
+
+              <Button
+                  w="100%"
+                  h={55}
+                  bg="white"
+                  borderWidth={1}
+                  borderColor="#37C4B9"
+                  borderRadius="md"
+                  _pressed={{
+                    bg: "#F5F5F5"
+                  }}
+                  onPress={onReset}
+              >
+                <Text color="#37C4B9" fontSize={16} fontWeight={500}>설정초기화</Text>
+              </Button>
+            </View>
+          </Box>
+        </ScrollView>
+
+        {/* 바텀시트 컴포넌트 */}
+        <Actionsheet isOpen={isOpen} onClose={onClose}>
+          <Actionsheet.Content borderTopRadius="15" bg="white">
+            <Box w="100%" h={60} px={4} justifyContent="center" alignItems="center">
+              <Text fontSize={18} fontWeight="600">
+                성경 일독 선택 <Text color="#37C4B9">(탭 1)</Text>
               </Text>
             </Box>
 
-            <Box alignSelf={'center'}>
+            <View style={{ width: '100%', padding: 16, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
+              {/* 카테고리 버튼들 */}
               <Button
-                padding={0}
-                w={24}
-                h={10}
-                bg={color.bible}
-                onPress={() => setOpen(1)}
-                _pressed={{
-                  bg: color.white
-                }}
+                  w="30%"
+                  h={55}
+                  m={1}
+                  bg="#37C4B9"
+                  borderRadius="md"
+                  _pressed={{ bg: "#2BA89E" }}
+                  onPress={() => handleSelectBibleCategory("성경")}
               >
-                시작일 선택
+                <Text color="white" fontWeight="500">성경</Text>
+              </Button>
+
+              <Button
+                  w="30%"
+                  h={55}
+                  m={1}
+                  bg="#E8F8F7"
+                  borderRadius="md"
+                  _pressed={{ bg: "#D5F0EE" }}
+                  onPress={() => handleSelectBibleCategory("구약")}
+              >
+                <Text color="#37C4B9" fontWeight="500">구약</Text>
+              </Button>
+
+              <Button
+                  w="30%"
+                  h={55}
+                  m={1}
+                  bg="#E8F8F7"
+                  borderRadius="md"
+                  _pressed={{ bg: "#D5F0EE" }}
+                  onPress={() => handleSelectBibleCategory("신약")}
+              >
+                <Text color="#37C4B9" fontWeight="500">신약</Text>
+              </Button>
+
+              <Button
+                  w="30%"
+                  h={55}
+                  m={1}
+                  bg="#E8F8F7"
+                  borderRadius="md"
+                  _pressed={{ bg: "#D5F0EE" }}
+                  onPress={() => handleSelectBibleCategory("모세오경")}
+              >
+                <Text color="#37C4B9" fontWeight="500">모세오경</Text>
+              </Button>
+
+              <Button
+                  w="30%"
+                  h={55}
+                  m={1}
+                  bg="#E8F8F7"
+                  borderRadius="md"
+                  _pressed={{ bg: "#D5F0EE" }}
+                  onPress={() => handleSelectBibleCategory("시편")}
+              >
+                <Text color="#37C4B9" fontWeight="500">시편</Text>
+              </Button>
+            </View>
+
+            <Box w="100%" p={4}>
+              <Button
+                  w="100%"
+                  h={55}
+                  mb={2}
+                  bg="#37C4B9"
+                  borderRadius="md"
+                  _pressed={{ bg: "#2BA89E" }}
+                  onPress={() => {
+                    // 여기에 일독 설정 완료 로직
+                    onClose();
+                  }}
+              >
+                <Text color="white" fontSize={16} fontWeight="500">일독 설정 완료</Text>
               </Button>
             </Box>
-          </HStack>
-        </VStack>
-
-        <VStack h={70} borderBottomColor={color.status} borderBottomWidth={1}>
-          <HStack>
-            <Box w={'70%'} bg={color.white}>
-              <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                목표일
-              </Text>
-              <Text fontSize={14} marginLeft={3} style={{ color: color.gray8 }}>
-                {calendarState.end}
-              </Text>
-            </Box>
-
-            <Box alignSelf={'center'}>
-              <Button
-                padding={0}
-                w={24}
-                h={10}
-                bg={color.bible}
-                onPress={() => setOpen(2)}
-                _pressed={{
-                  bg: color.white
-                }}
-              >
-                목표일 선택
-              </Button>
-            </Box>
-          </HStack>
-        </VStack>
-
-        <Box w={'100%'} h={38} bg={color.status}>
-          <Text marginTop={2} marginLeft={3} color={color.gray1}>
-            읽기 현황
-          </Text>
-        </Box>
-
-        <VStack
-          h={'90px'}
-          borderBottomColor={color.status}
-          borderBottomWidth={1}
-        >
-          <HStack>
-            <Box w={'70%'} bg={color.white}>
-              <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                {`경과일수 ${s2Day()}/${s1Day()}`}
-              </Text>
-              <Progress
-                _filledTrack={{
-                  bg: color.bible
-                }}
-                w={'60%'}
-                value={Number(lapseDif())}
-                marginTop={3}
-                marginLeft={3}
-              />
-
-              <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
-                {s2Day()}
-              </Text>
-            </Box>
-
-            <Box alignSelf={'center'}>
-              <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
-                {`${lapseDif()}%`}
-              </Text>
-            </Box>
-          </HStack>
-        </VStack>
-
-        <VStack
-          h={'90px'}
-          borderBottomColor={color.status}
-          borderBottomWidth={1}
-        >
-          <HStack>
-            <Box w={'70%'} bg={color.white}>
-              <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                {`학습장수 ${readState?.length ?? 0} / 1189`}
-              </Text>
-              <Progress
-                value={Number(sturdyDif())}
-                w={'60%'}
-                _filledTrack={{
-                  bg: color.bible
-                }}
-                marginTop={3}
-                marginLeft={3}
-              />
-
-              <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
-                {readState?.length ?? 0}
-              </Text>
-            </Box>
-
-            <Box
-              // w={'15%'}
-              // height={'100%'}
-              // flex={1}
-              // justifyContent={'center'}
-              alignSelf={'center'}
-            >
-              <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
-                {`${sturdyDif()}%`}
-              </Text>
-            </Box>
-          </HStack>
-        </VStack>
-
-        <View
-          style={{
-            flex: 1,
-            justifyContent: 'center',
-            alignItems: 'center',
-            marginTop: 40
-          }}
-        >
-          <Animated.View
-            style={{
-              width: '80%'
-            }}
-          >
-            <Button
-              w={'100%'}
-              h={10}
-              bg={color.bible}
-              marginBottom={2}
-              onPress={onNavigate}
-            >
-              <Text color={color.white}>진도현황</Text>
-            </Button>
-          </Animated.View>
-          <Animated.View
-            style={{
-              width: '80%'
-            }}
-          >
-            <Button
-              w={'100%'}
-              h={10}
-              bg={color.white}
-              marginBottom={6}
-              borderColor={color.bible}
-              borderWidth={'1'}
-              padding={2}
-              onPress={onReset}
-            >
-              <Text color={color.bible}>설정초기화</Text>
-            </Button>
-          </Animated.View>
-        </View>
-      </Box>
-    </ScrollView>
+          </Actionsheet.Content>
+        </Actionsheet>
+      </>
   );
 }
