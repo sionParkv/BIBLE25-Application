@@ -14,3 +14,4 @@
 -keep class com.adforus.sdk.adsu.** {*;}
 -dontwarn com.adforus.sdk.adsu.**
 -keep public class com.navercorp.nid.** { *; }
+-keep class com.tnkfactory.** { *;}

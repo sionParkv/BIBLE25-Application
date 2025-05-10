@@ -21,6 +21,7 @@ import com.github.wumke.RNExitApp.RNExitAppPackage;
 import com.clsk.media.adpopcorn.RNAdPopcornSSPPackage;
 import com.clsk.media.greenp.GreenpPackage;
 import com.clsk.media.adpopcorn.RNAdPopcornRewardPackage;
+import com.clsk.media.ReactWrapperPackage;
 
 public class MainApplication extends Application implements ReactApplication {
 
@@ -39,6 +40,7 @@ public class MainApplication extends Application implements ReactApplication {
           packages.add(new RNAdPopcornSSPPackage());
           packages.add(new GreenpPackage());
           packages.add(new RNAdPopcornRewardPackage());
+          packages.add(new ReactWrapperPackage());
           // Packages that cannot be autolinked yet can be added manually here, for example:
           // packages.add(new MyReactNativePackage());
           return packages;

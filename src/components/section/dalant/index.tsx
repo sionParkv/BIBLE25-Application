@@ -20,6 +20,7 @@ interface DalantProps {
 }
 
 const RNAdPopcornRewardModule= NativeModules.RNAdPopcornRewardModule;
+const {ReactWrapperModule} = NativeModules;
 
 export default function Dalant({point,user}: DalantProps) {
     const navigation = useNavigation();
@@ -33,6 +34,14 @@ export default function Dalant({point,user}: DalantProps) {
 
     const adpopcornClick = ()=>{
         RNAdPopcornRewardModule.openOfferwall();
+    }
+
+    const tnkClick = ()=>{
+
+        console.log(ReactWrapperModule);
+        ReactWrapperModule.setUserName(point?.name); // 유저 이름 설정
+        ReactWrapperModule.setCoppa(0);            // coppa 설정
+        ReactWrapperModule.showOfferwallWithAtt(); // 오퍼월 실행(iOS의 경우 att 팝업 호출 후 오퍼월로 이동)
     }
 
     const greenpClick=()=>{
@@ -73,7 +82,7 @@ export default function Dalant({point,user}: DalantProps) {
                 <TouchableOpacity style={styles.coupangBanner} onPress={adpopcornClick}>
                     <Image source={require("../../../assets/img/adpopcorn.png")} style={{width:'100%',height:100}} resizeMode="cover" />
                 </TouchableOpacity>
-                <TouchableOpacity style={styles.coupangBanner} onPress={()=>{}}>
+                <TouchableOpacity style={styles.coupangBanner} onPress={tnkClick}>
                     <Image source={require("../../../assets/img/tnk.png")} style={{width:'100%',height:100}} resizeMode="cover" />
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.coupangBanner} onPress={greenpClick}>
