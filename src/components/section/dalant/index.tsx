@@ -1,4 +1,4 @@
-import {Image, NativeModules, Platform, StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {Image, NativeModules, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View} from "react-native";
 import {navigate} from "../../../../RootNavigation";
 import {useNavigation} from "@react-navigation/native";
 import {useEffect} from "react";
@@ -19,9 +19,11 @@ interface DalantProps {
     user?:{company: string, id: number, point_type: string, points: number, time: string, today: string} | null;
 }
 
+const RNAdPopcornRewardModule= NativeModules.RNAdPopcornRewardModule;
+
 export default function Dalant({point,user}: DalantProps) {
     const navigation = useNavigation();
-    // console.log(point);
+    console.log(point);
     const onclick=  ()=>{
         navigation.navigate('PointHistoryScreen', {
             point: point,
@@ -29,13 +31,16 @@ export default function Dalant({point,user}: DalantProps) {
         });
     }
 
-    const greenpClick=()=>{
-
-        NativeModules.GreenpModule.show();
-
+    const adpopcornClick = ()=>{
+        RNAdPopcornRewardModule.openOfferwall();
     }
+
+    const greenpClick=()=>{
+        NativeModules.GreenpModule.show();
+    }
+
     return (
-        <View>
+        <ScrollView>
             <TouchableOpacity style={styles.dalantCard} onPress={onclick}>
                 <View style={styles.titleContainer}>
                     <Text style={styles.title}>{point?.name}님 총 누적 포인트</Text>
@@ -50,48 +55,32 @@ export default function Dalant({point,user}: DalantProps) {
                 </View>
                 <View style={styles.divider}/>
                 <View style={styles.subContainer}>
-                    <Text style={styles.subTitle}>안 쓴 포인트</Text>
-                    <View style={styles.subPointContainer}>
-                        <Image source={require("../../../assets/img/pimage.png")} style={styles.subIcon}/>
-                        <Text style={styles.subPoints}>{point?.points}포인트</Text>
+                    <View style={styles.subTitleContainer}>
+                        <Text style={styles.subTitle}>안 쓴 포인트</Text>
+                        <View style={styles.subPointContainer}>
+                            <Image source={require("../../../assets/img/pimage.png")} style={styles.subIcon}/>
+                            <Text style={styles.subPoints}>{point?.points}포인트</Text>
+                        </View>
                     </View>
+                    <Text style={styles.noteText}>당일 적립한 포인트는 다음 날 적용됩니다</Text>
                 </View>
-
-                {/*<View style={styles.divider}/>*/}
-                {/*<View style={styles.bottomContainer}>*/}
-                {/*    <View style={styles.bottomItem}>*/}
-                {/*        <Text style={styles.bottomTitle}>번 달란트(누적)</Text>*/}
-                {/*        <View style={styles.bottomPointContainer}>*/}
-                {/*            <Image source={require("../../../assets/img/D34.png")} style={styles.bottomIcon}/>*/}
-                {/*            <Text style={styles.bottomPoints}>0원</Text>*/}
-                {/*        </View>*/}
-                {/*    </View>*/}
-                {/*    <View style={styles.bottomItem}>*/}
-                {/*        <Text style={styles.bottomTitle}>얻은 달란트(누적)</Text>*/}
-                {/*        <View style={styles.bottomPointContainer}>*/}
-                {/*            <Image source={require("../../../assets/img/D34.png")} style={styles.bottomIcon}/>*/}
-                {/*            <Text style={styles.bottomPoints}>0원</Text>*/}
-                {/*        </View>*/}
-                {/*    </View>*/}
-                {/*</View>*/}
             </TouchableOpacity>
             <View style={styles.participationSection}>
                 <Text style={styles.participationTitle}>참여 포인트도 놓치지 마세요</Text>
+                {/*<TouchableOpacity style={styles.coupangBanner} onPress={()=>{}}>*/}
+                {/*    <Image source={require("../../../assets/img/mangolab.png")} style={{width:'100%',height:100}} resizeMode="cover" />*/}
+                {/*</TouchableOpacity>*/}
+                <TouchableOpacity style={styles.coupangBanner} onPress={adpopcornClick}>
+                    <Image source={require("../../../assets/img/adpopcorn.png")} style={{width:'100%',height:100}} resizeMode="cover" />
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.coupangBanner} onPress={()=>{}}>
+                    <Image source={require("../../../assets/img/tnk.png")} style={{width:'100%',height:100}} resizeMode="cover" />
+                </TouchableOpacity>
                 <TouchableOpacity style={styles.coupangBanner} onPress={greenpClick}>
-                    {/*<View>*/}
-                    {/*    <Text>방문만 해도 소득 주는 참여달란트!</Text>*/}
-                    {/*    <Text>소득벌기 너무 쉬워요</Text>*/}
-                    {/*</View>*/}
-
-                    {/*<Image*/}
-                    {/*    source={require("../../../assets/img/dalant.png")}*/}
-                    {/*    style={styles.coupangImage}*/}
-
-                    {/*/>*/}
                     <Image source={require("../../../assets/img/point.png")} style={{width:'100%',height:100}} resizeMode="cover" />
                 </TouchableOpacity>
             </View>
-        </View>
+        </ScrollView>
     );
 }
 
@@ -109,7 +98,6 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.08,
         shadowRadius: 8,
         elevation: 3,
-
     },
     titleContainer: {
         marginBottom: 16,
@@ -146,10 +134,13 @@ const styles = StyleSheet.create({
         height: 124,
     },
     subContainer: {
+        marginBottom: 0,
+    },
+    subTitleContainer: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        marginBottom: 20,
+        marginBottom: 8,
     },
     subTitle: {
         fontSize: 16,
@@ -167,6 +158,11 @@ const styles = StyleSheet.create({
     subPoints: {
         fontSize: 16,
         color: '#333333',
+    },
+    noteText: {
+        fontSize: 12,
+        color: '#888888',
+        marginTop: 4,
     },
     divider: {
         height: 1,
@@ -216,6 +212,7 @@ const styles = StyleSheet.create({
     coupangBanner: {
         borderRadius: 12,
         overflow: 'hidden',
+        marginBottom:10,
     },
     coupangImage: {
         width: 30,

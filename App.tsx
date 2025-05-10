@@ -34,111 +34,14 @@ import {
 
 const adUnitId = "ca-app-pub-1162719494234001/2683008272";
 const interstitial = InterstitialAd.createForAdRequest(adUnitId);
+const RNAdPopcornRewardModule= NativeModules.RNAdPopcornRewardModule;
 
 function App(): JSX.Element {
   const { isUpdating, syncProgress, codePushAppVersion } = useCodePush();
   const [point, setPoint] = useState(null);
   const [user, setUser] = useState([]);
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        let adid = { id: "", isAdTrackingLimited: false };
-
-        if (Platform.OS === "android") {
-          adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
-        } else if (Platform.OS === "ios") {
-          const { IDFAModule } = NativeModules;
-          try {
-            const idfa = await IDFAModule.getIDFA();
-            adid.id = idfa;
-          } catch (error) {
-            adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
-          }
-        }
-
-        const response = await axios.get(
-          `https://bible25backend.givemeprice.co.kr/login/finduser`,
-          { params: { adid: adid.id } }
-        );
-
-        console.log(response.data);
-
-        if (response.data && response.data.userId) {
-          const response1 = await axios.get(
-            `https://bible25backend.givemeprice.co.kr/point`,
-            {
-              params: {
-                userId: response.data.userId,
-                type: "all",
-                period: "all",
-              },
-            }
-          );
-
-          setPoint(response.data);
-          setUser(response1.data.list || []);
-        }
-      } catch (error) {
-        console.error("Error fetching data:", error);
-        if (axios.isAxiosError(error)) {
-          console.error("Request details:", error.config);
-          console.error("Response details:", error.response?.data);
-        }
-      }
-    };
-
-    fetchData();
-  }, []);
-  useEffect(() => {
-    const unsubscribe = interstitial.addAdEventListener(
-      AdEventType.LOADED,
-      () => {
-        console.log("Ad preloaded and ready to show");
-      }
-    );
-
-    // 미리 로드 시작
-    interstitial.load();
-
-    return unsubscribe;
-  }, []);
-  useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      MobileAds()
-        .initialize()
-        .then(() => {
-          console.log("Mobile Ads initialized successfully");
-        })
-        .catch((error) => {
-          console.error("Mobile Ads initialization failed:", error);
-        });
-    });
-
-    return () => {
-      task.cancel();
-    };
-  }, []);
-  useEffect(() => {
-    // SDK 초기화
-    if (point?.userId) {
-      if (Platform.OS === "android") {
-        NativeModules.GreenpModule.initialized(
-          "E2AUb4tZJ6",
-          point?.userId || "",
-          (result: boolean, message: string) => {
-            if (result) {
-              console.log("Greenp 초기화 성공");
-            } else {
-              console.log("Greenp 초기화 실패:", message);
-            }
-          }
-        );
-      }
-    }
-  }, [point?.userId]);
-  const [point, setPoint] = useState(null);
-  const [user, setUser] = useState([]);
   const [playerInitialized, setPlayerInitialized] = useState(false);
+
   useEffect(() => {
     if (Platform.OS === 'android') {
       const backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
@@ -183,11 +86,12 @@ function App(): JSX.Element {
         if (response.data && response.data.userId) {
           const response1 = await axios.get(
               `https://bible25backend.givemeprice.co.kr/point`,
-              { params: {
+              {
+                params: {
                   userId: response.data.userId,
-                  type: 'all',
-                  period: 'all'
-                }
+                  type: "all",
+                  period: "all",
+                },
               }
           );
 
@@ -205,6 +109,53 @@ function App(): JSX.Element {
 
     fetchData();
   }, []);
+  useEffect(() => {
+    const unsubscribe = interstitial.addAdEventListener(
+        AdEventType.LOADED,
+        () => {
+          console.log("Ad preloaded and ready to show");
+        }
+    );
+
+    // 미리 로드 시작
+    interstitial.load();
+
+    return unsubscribe;
+  }, []);
+  useEffect(() => {
+    const task = InteractionManager.runAfterInteractions(() => {
+      MobileAds()
+          .initialize()
+          .then(() => {
+            console.log("Mobile Ads initialized successfully");
+          })
+          .catch((error) => {
+            console.error("Mobile Ads initialization failed:", error);
+          });
+    });
+
+    return () => {
+      task.cancel();
+    };
+  }, []);
+  useEffect(() => {
+    // SDK 초기화
+    if (point?.userId) {
+      if (Platform.OS === "android") {
+        NativeModules.GreenpModule.initialized(
+            "E2AUb4tZJ6",
+            point?.userId || "",
+            (result: boolean, message: string) => {
+              if (result) {
+                console.log("Greenp 초기화 성공");
+              } else {
+                console.log("Greenp 초기화 실패:", message);
+              }
+            }
+        );
+      }
+    }
+  }, [point?.userId]);
 
   // TrackPlayer 초기화 - 안정적인 설정을 위한 로직 개선
   useEffect(() => {
@@ -260,7 +211,7 @@ function App(): JSX.Element {
         }
       }
     });
-
+    RNAdPopcornRewardModule.setUserId(point?.userId);
     const setupTrackPlayer = async () => {
       try {
         // 1초 지연 후 설정 시도 (안정성 향상)
