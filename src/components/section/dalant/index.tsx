@@ -1,7 +1,18 @@
-import {Image, NativeModules, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View} from "react-native";
+import {
+    Image,
+    Linking,
+    NativeModules,
+    Platform,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View
+} from "react-native";
 import {navigate} from "../../../../RootNavigation";
 import {useNavigation} from "@react-navigation/native";
 import {useEffect} from "react";
+import axios from "axios";
 
 
 interface DalantProps {
@@ -17,12 +28,13 @@ interface DalantProps {
         userId: string;
     };
     user?:{company: string, id: number, point_type: string, points: number, time: string, today: string} | null;
+    hmacData?: number;
 }
 
 const RNAdPopcornRewardModule= NativeModules.RNAdPopcornRewardModule;
 const {ReactWrapperModule} = NativeModules;
 
-export default function Dalant({point,user}: DalantProps) {
+export default function Dalant({point,user,hmacData}: DalantProps) {
     const navigation = useNavigation();
     console.log(point);
     const onclick=  ()=>{
@@ -33,15 +45,21 @@ export default function Dalant({point,user}: DalantProps) {
     }
 
     const adpopcornClick = ()=>{
+        //console.log("RNAdPopcornRewardModule",point?.userId)
+        RNAdPopcornRewardModule.setUserId(point?.userId);
         RNAdPopcornRewardModule.openOfferwall();
     }
+
+    const mangoLabClick = () => {
+    };
+
 
     const tnkClick = ()=>{
 
         console.log(ReactWrapperModule);
         ReactWrapperModule.setUserName(point?.name); // 유저 이름 설정
         ReactWrapperModule.setCoppa(0);            // coppa 설정
-        ReactWrapperModule.showOfferwallWithAtt(); // 오퍼월 실행(iOS의 경우 att 팝업 호출 후 오퍼월로 이동)
+        ReactWrapperModule.showOfferwallWithAtt();
     }
 
     const greenpClick=()=>{
@@ -76,9 +94,9 @@ export default function Dalant({point,user}: DalantProps) {
             </TouchableOpacity>
             <View style={styles.participationSection}>
                 <Text style={styles.participationTitle}>참여 포인트도 놓치지 마세요</Text>
-                {/*<TouchableOpacity style={styles.coupangBanner} onPress={()=>{}}>*/}
-                {/*    <Image source={require("../../../assets/img/mangolab.png")} style={{width:'100%',height:100}} resizeMode="cover" />*/}
-                {/*</TouchableOpacity>*/}
+                <TouchableOpacity style={styles.coupangBanner} onPress={mangoLabClick}>
+                    <Image source={require("../../../assets/img/mangolab.png")} style={{width:'100%',height:100}} resizeMode="cover" />
+                </TouchableOpacity>
                 <TouchableOpacity style={styles.coupangBanner} onPress={adpopcornClick}>
                     <Image source={require("../../../assets/img/adpopcorn.png")} style={{width:'100%',height:100}} resizeMode="cover" />
                 </TouchableOpacity>
