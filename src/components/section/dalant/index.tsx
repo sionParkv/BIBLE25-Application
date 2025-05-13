@@ -50,7 +50,21 @@ export default function Dalant({point,user,hmacData}: DalantProps) {
         RNAdPopcornRewardModule.openOfferwall();
     }
 
-    const mangoLabClick = () => {
+    const mangoLabClick = async () => {
+        try {
+            // 동적 파라미터 설정
+            const url = `https://dev-api.quizclick.io/web/k-virus/ads/4cEOheJa?os=2&apikey=F4135wapDN4UgBbx18cay9H5B2DI8oHn&uid=${point?.userId.toString()}&hmac=${hmacData?.toString()}&customStr=${point?.userId.toString()}&advId=${point?.adid.toString()}`;
+            console.log(url);
+            // URL을 열기
+            const supported = await Linking.canOpenURL(url);
+            if (supported) {
+                await Linking.openURL(url);
+            } else {
+                console.error("Can't open URL:", url);
+            }
+        } catch (error) {
+            console.error('Error opening MangoLab URL:', error);
+        }
     };
 
 

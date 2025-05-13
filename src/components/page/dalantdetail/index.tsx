@@ -383,9 +383,9 @@ export default function PointHistoryScreen() {
     const [value, setValue] = useState('전체');
     const [items, setItems] = useState([
         { label: '전체', value: '전체' },
-        { label: '쓴 달란트', value: '쓴 달란트' },
-        { label: '번 달란트', value: '번 달란트' },
-        { label: '만기 달란트', value: '만기 달란트' },
+        { label: '쓴 포인트', value: '쓴 포인트' },
+        { label: '번 포인트', value: '번 포인트' },
+        { label: '만기 포인트', value: '만기 포인트' },
     ]);
 
     // 두 번째 드롭다운 상태
