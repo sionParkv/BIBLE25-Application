@@ -1,7 +1,7 @@
 import notifee, { EventType } from "@notifee/react-native";
 import messaging from "@react-native-firebase/messaging";
 import { NavigationContainer } from "@react-navigation/native";
-import React, {useCallback, useEffect, useState} from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
   AppState,
   BackHandler,
@@ -9,11 +9,14 @@ import {
   InteractionManager,
   Linking,
   NativeModules,
-  Platform
+  Platform,
 } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Toast from "react-native-toast-message";
-import TrackPlayer, {AppKilledPlaybackBehavior, Capability} from "react-native-track-player";
+import TrackPlayer, {
+  AppKilledPlaybackBehavior,
+  Capability,
+} from "react-native-track-player";
 import * as RootNavigation from "./RootNavigation";
 import { AppCodePushUpdateScreen } from "./src/[CODEPUSH]/AppCodePushUpdateScreen";
 import CustomStatusBar from "./src/[CODEPUSH]/CustomStatusBar";
@@ -26,9 +29,13 @@ import { requestUserPermission } from "./src/utils/firebase";
 import { defaultStorage } from "./src/utils/mmkv";
 import ReactNativeIdfaAaid from "@sparkfabrik/react-native-idfa-aaid";
 import axios from "axios";
-import {AdEventType, InterstitialAd, MobileAds} from "react-native-google-mobile-ads";
+import {
+  AdEventType,
+  InterstitialAd,
+  MobileAds,
+} from "react-native-google-mobile-ads";
 
-const adUnitId = 'ca-app-pub-1162719494234001/2683008272';
+const adUnitId = "ca-app-pub-1162719494234001/2683008272";
 const interstitial = InterstitialAd.createForAdRequest(adUnitId);
 
 function App(): JSX.Element {
@@ -37,17 +44,22 @@ function App(): JSX.Element {
   const [user, setUser] = useState([]);
   const [playerInitialized, setPlayerInitialized] = useState(false);
   useEffect(() => {
-    if (Platform.OS === 'android') {
-      const backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
-        // 메인 화면에서 뒤로가기 (앱 종료) 시 오디오 정리
-        if (!RootNavigation.navigationRef.current?.canGoBack()) {
-          TrackPlayer.pause()
+    if (Platform.OS === "android") {
+      const backHandler = BackHandler.addEventListener(
+        "hardwareBackPress",
+        () => {
+          // 메인 화면에서 뒤로가기 (앱 종료) 시 오디오 정리
+          if (!RootNavigation.navigationRef.current?.canGoBack()) {
+            TrackPlayer.pause()
               .then(() => TrackPlayer.reset())
-              .catch(e => console.log('앱 종료 시 TrackPlayer 정리 오류:', e));
+              .catch((e) =>
+                console.log("앱 종료 시 TrackPlayer 정리 오류:", e)
+              );
+          }
+          // 기본 뒤로가기 동작은 계속 진행
+          return false;
         }
-        // 기본 뒤로가기 동작은 계속 진행
-        return false;
-      });
+      );
 
       return () => backHandler.remove();
     }
@@ -71,21 +83,22 @@ function App(): JSX.Element {
         }
 
         const response = await axios.get(
-            `https://bible25backend.givemeprice.co.kr/login/finduser`,
-            { params: { adid: adid.id } }
+          `https://bible25backend.givemeprice.co.kr/login/finduser`,
+          { params: { adid: adid.id } }
         );
 
         console.log(response.data);
 
         if (response.data && response.data.userId) {
           const response1 = await axios.get(
-              `https://bible25backend.givemeprice.co.kr/point`,
-              { params: {
-                  userId: response.data.userId,
-                  type: 'all',
-                  period: 'all'
-                }
-              }
+            `https://bible25backend.givemeprice.co.kr/point`,
+            {
+              params: {
+                userId: response.data.userId,
+                type: "all",
+                period: "all",
+              },
+            }
           );
 
           setPoint(response.data);
@@ -110,53 +123,61 @@ function App(): JSX.Element {
     // 앱 시작 시 강제 종료 여부 확인
     const checkForcedClose = async () => {
       try {
-        const wasForcedClosed = await defaultStorage.getBoolean('app_was_force_closed');
+        const wasForcedClosed = await defaultStorage.getBoolean(
+          "app_was_force_closed"
+        );
 
         if (wasForcedClosed) {
-          console.log('앱이 강제 종료된 후 재시작됨, 복구 진행 중');
+          console.log("앱이 강제 종료된 후 재시작됨, 복구 진행 중");
           try {
             await TrackPlayer.reset();
-            console.log('강제 종료 후 TrackPlayer 트랙 리셋 완료');
+            console.log("강제 종료 후 TrackPlayer 트랙 리셋 완료");
           } catch (e) {
-            console.log('TrackPlayer 트랙 리셋 실패:', e.message);
+            console.log("TrackPlayer 트랙 리셋 실패:", e.message);
           }
         }
 
         // 상태 초기화
-        defaultStorage.set('app_was_force_closed', false);
+        defaultStorage.set("app_was_force_closed", false);
       } catch (error) {
-        console.log('강제 종료 체크 오류:', error);
+        console.log("강제 종료 체크 오류:", error);
       }
     };
 
     checkForcedClose();
 
     // 네이티브 이벤트 리스너 설정
-    const resetSubscription = DeviceEventEmitter.addListener('TrackPlayerReset', async () => {
-      console.log('네이티브에서 TrackPlayer 리셋 요청 받음');
-      if (isMounted) {
-        try {
-          await TrackPlayer.reset();
-          console.log('네이티브 요청으로 트랙 리셋 완료');
-        } catch (error) {
-          console.log('네이티브 요청으로 트랙 리셋 중 오류:', error);
+    const resetSubscription = DeviceEventEmitter.addListener(
+      "TrackPlayerReset",
+      async () => {
+        console.log("네이티브에서 TrackPlayer 리셋 요청 받음");
+        if (isMounted) {
+          try {
+            await TrackPlayer.reset();
+            console.log("네이티브 요청으로 트랙 리셋 완료");
+          } catch (error) {
+            console.log("네이티브 요청으로 트랙 리셋 중 오류:", error);
+          }
         }
       }
-    });
+    );
 
     // 앱 종료 이벤트 리스너
-    const destroySubscription = DeviceEventEmitter.addListener('AppDestroyed', async () => {
-      console.log('네이티브에서 앱 종료 이벤트 받음');
-      if (isMounted) {
-        try {
-          await TrackPlayer.pause();
-          await TrackPlayer.reset();
-          console.log('앱 종료 전 오디오 정리 완료');
-        } catch (error) {
-          console.log('앱 종료 이벤트 처리 중 오류:', error);
+    const destroySubscription = DeviceEventEmitter.addListener(
+      "AppDestroyed",
+      async () => {
+        console.log("네이티브에서 앱 종료 이벤트 받음");
+        if (isMounted) {
+          try {
+            await TrackPlayer.pause();
+            await TrackPlayer.reset();
+            console.log("앱 종료 전 오디오 정리 완료");
+          } catch (error) {
+            console.log("앱 종료 이벤트 처리 중 오류:", error);
+          }
         }
       }
-    });
+    );
 
     const setupTrackPlayer = async () => {
       try {
@@ -169,12 +190,12 @@ function App(): JSX.Element {
             let needsSetup = true;
             try {
               const state = await TrackPlayer.getState();
-              console.log('기존 TrackPlayer 상태 확인:', state);
+              console.log("기존 TrackPlayer 상태 확인:", state);
               // await TrackPlayer.reset();
               // console.log('기존 트랙 리셋 완료');
               needsSetup = false;
             } catch (e) {
-              console.log('TrackPlayer 서비스 초기화 필요:', e.message);
+              console.log("TrackPlayer 서비스 초기화 필요:", e.message);
               needsSetup = true;
             }
 
@@ -185,12 +206,17 @@ function App(): JSX.Element {
                   androidPlaybackOptions: {
                     maxCacheSize: 5 * 1024 * 1024, // 5MB 캐시
                     maxBuffer: 20000, // 20초 버퍼
-                  }
+                  },
                 });
-                console.log('새 TrackPlayer 서비스 설정 완료');
+                console.log("새 TrackPlayer 서비스 설정 완료");
               } catch (setupError) {
-                if (setupError.code === 'android_cannot_setup_player_in_background') {
-                  console.log('백그라운드에서 설정 불가, 앱이 포그라운드로 돌아오면 재시도 예정');
+                if (
+                  setupError.code ===
+                  "android_cannot_setup_player_in_background"
+                ) {
+                  console.log(
+                    "백그라운드에서 설정 불가, 앱이 포그라운드로 돌아오면 재시도 예정"
+                  );
                   return;
                 }
                 throw setupError;
@@ -205,40 +231,38 @@ function App(): JSX.Element {
                 Capability.Stop,
                 Capability.SeekTo,
               ],
-              compactCapabilities: [
-                Capability.Play,
-                Capability.Pause,
-              ],
+              compactCapabilities: [Capability.Play, Capability.Pause],
               notificationCapabilities: [
                 Capability.Play,
                 Capability.Pause,
                 Capability.Stop,
               ],
               android: {
-                appKilledPlaybackBehavior: AppKilledPlaybackBehavior.StopPlaybackAndRemoveNotification,
+                appKilledPlaybackBehavior:
+                  AppKilledPlaybackBehavior.StopPlaybackAndRemoveNotification,
                 alwaysPauseOnInterruption: true,
                 stoppingAppPausesPlayback: true,
               },
               notification: {
                 channel: {
-                  id: 'bible-audio',
-                  name: '성경 오디오'
+                  id: "bible-audio",
+                  name: "성경 오디오",
                 },
                 color: color.bible,
-              }
+              },
             });
 
             if (isMounted) {
               setPlayerInitialized(true);
             }
 
-            console.log('TrackPlayer 초기화 완료');
+            console.log("TrackPlayer 초기화 완료");
           } catch (error) {
-            console.error('TrackPlayer 설정 오류:', error);
+            console.error("TrackPlayer 설정 오류:", error);
           }
         }, 1000);
       } catch (error) {
-        console.error('TrackPlayer 초기화 과정 오류:', error);
+        console.error("TrackPlayer 초기화 과정 오류:", error);
       }
     };
 
@@ -246,18 +270,21 @@ function App(): JSX.Element {
     setupTrackPlayer();
 
     // 앱 상태 변화 감지 - 백그라운드에서 돌아왔을 때 재확인
-    const appStateSubscription = AppState.addEventListener('change', (nextAppState) => {
-      if (nextAppState === 'active' && !playerInitialized) {
-        console.log('앱이 활성화되었고 플레이어가 초기화되지 않음, 재시도');
-        setupTrackPlayer();
-      } else if (nextAppState === 'background') {
-        // 앱이 백그라운드로 갈 때 플래그 설정
-        defaultStorage.set('app_was_force_closed', true);
-      } else if (nextAppState === 'active') {
-        // 정상적으로 포그라운드로 돌아왔을 때 플래그 해제
-        defaultStorage.set('app_was_force_closed', false);
+    const appStateSubscription = AppState.addEventListener(
+      "change",
+      (nextAppState) => {
+        if (nextAppState === "active" && !playerInitialized) {
+          console.log("앱이 활성화되었고 플레이어가 초기화되지 않음, 재시도");
+          setupTrackPlayer();
+        } else if (nextAppState === "background") {
+          // 앱이 백그라운드로 갈 때 플래그 설정
+          defaultStorage.set("app_was_force_closed", true);
+        } else if (nextAppState === "active") {
+          // 정상적으로 포그라운드로 돌아왔을 때 플래그 해제
+          defaultStorage.set("app_was_force_closed", false);
+        }
       }
-    });
+    );
 
     // 클린업
     return () => {
@@ -269,16 +296,19 @@ function App(): JSX.Element {
       // 앱 종료 시 TrackPlayer 리소스 정리
       if (playerInitialized) {
         TrackPlayer.pause()
-            .then(() => TrackPlayer.reset())
-            .catch(e => console.log('TrackPlayer 정리 중 오류:', e));
+          .then(() => TrackPlayer.reset())
+          .catch((e) => console.log("TrackPlayer 정리 중 오류:", e));
       }
     };
   }, []);
 
   useEffect(() => {
-    const unsubscribe = interstitial.addAdEventListener(AdEventType.LOADED, () => {
-      console.log('Ad preloaded and ready to show');
-    });
+    const unsubscribe = interstitial.addAdEventListener(
+      AdEventType.LOADED,
+      () => {
+        console.log("Ad preloaded and ready to show");
+      }
+    );
 
     // 미리 로드 시작
     interstitial.load();
@@ -289,13 +319,13 @@ function App(): JSX.Element {
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       MobileAds()
-          .initialize()
-          .then(() => {
-            console.log('Mobile Ads initialized successfully');
-          })
-          .catch(error => {
-            console.error('Mobile Ads initialization failed:', error);
-          });
+        .initialize()
+        .then(() => {
+          console.log("Mobile Ads initialized successfully");
+        })
+        .catch((error) => {
+          console.error("Mobile Ads initialization failed:", error);
+        });
     });
 
     return () => {
@@ -303,49 +333,42 @@ function App(): JSX.Element {
     };
   }, []);
 
-  const moveUrl = useCallback((url: string) => {
-    setTimeout(() => {
-      Linking.openURL(`${url}`);
-    }, 1000);
-  }, []);
+  // URL 이동 공통 처리 함수
+  const handleNotificationNavigation = useCallback(
+    (data: { url?: string; localUrl?: string }) => {
+      if (data?.url && !data?.localUrl) {
+        setTimeout(() => {
+          Linking.openURL(data.url!);
+        }, 1000);
+      } else if (!data?.url && data?.localUrl) {
+        try {
+          const { screen } = JSON.parse(data.localUrl!);
+          setTimeout(() => {
+            RootNavigation.navigate(screen);
+          }, 2500);
+        } catch (error) {
+          console.error("localUrl 파싱 오류:", error);
+        }
+      }
+    },
+    []
+  );
 
-  const localMoveUrl = useCallback((localUrl: any) => {
-    const parseLocalUrl = JSON.parse(localUrl);
-    const screen = parseLocalUrl.screen;
-    setTimeout(() => {
-      RootNavigation.navigate(`${screen}`);
-    }, 2500);
-  }, []);
-
+  // 알림 클릭 시 처리 (iOS)
   const iosRemoteMessage = useCallback(async () => {
     const message = (await notifee.getInitialNotification()) as any;
-
-    if (
-      message?.notification?.data?.url &&
-      !message?.notification?.data?.localUrl
-    ) {
-      moveUrl(message?.notification?.data?.url);
+    if (message?.notification?.data) {
+      handleNotificationNavigation(message.notification.data);
     }
+  }, [handleNotificationNavigation]);
 
-    if (
-      !message?.notification?.data?.url &&
-      message?.notification?.data?.localUrl
-    ) {
-      localMoveUrl(message?.notification?.data?.localUrl);
-    }
-  }, []);
-
+  // 알림 클릭 시 처리 (Android)
   const androidRemoteMessage = useCallback(async () => {
     const message = await messaging().getInitialNotification();
-
-    if (message?.data?.url && !message?.data?.localUrl) {
-      moveUrl(message?.data?.url);
+    if (message?.data) {
+      handleNotificationNavigation(message.data);
     }
-
-    if (!message?.data?.url && message?.data?.localUrl) {
-      localMoveUrl(message?.data?.localUrl);
-    }
-  }, []);
+  }, [handleNotificationNavigation]);
 
   useEffect(() => {
     const bibleNames = ["nkrv"];
@@ -391,19 +414,11 @@ function App(): JSX.Element {
     TrackPlayer.setupPlayer();
 
     const firebaseUnsubscribe = messaging().onMessage(async (remoteMessage) => {
-      notifee.onForegroundEvent(
-        ({ type, detail }: { type: EventType; detail: any }) => {
-          if (type === EventType.PRESS) {
-            if (remoteMessage?.data?.url && !remoteMessage?.data?.localUrl) {
-              moveUrl(remoteMessage?.data?.url);
-            }
-
-            if (!remoteMessage?.data?.url && remoteMessage?.data?.localUrl) {
-              localMoveUrl(remoteMessage?.data?.localUrl);
-            }
-          }
+      notifee.onForegroundEvent(({ type }) => {
+        if (type === EventType.PRESS && remoteMessage?.data) {
+          handleNotificationNavigation(remoteMessage.data);
         }
-      );
+      });
     });
 
     if (Platform.OS === "ios") {
