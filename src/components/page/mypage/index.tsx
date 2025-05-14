@@ -6,6 +6,7 @@ import Dalant from "../../section/dalant";
 import SettingsTab from "../../section/setting";
 import ReactNativeIdfaAaid from "@sparkfabrik/react-native-idfa-aaid";
 import axios from "axios";
+import Benefit from "../../section/benefit";
 
 
 export default function MyPageScreen() {
@@ -83,6 +84,8 @@ export default function MyPageScreen() {
             case 0:
                 return <Dalant point={point} user={user} hmacData={hmacData}/>;
             case 1:
+                return <Benefit point={point} user={user} hmacData={hmacData}/>;
+            case 2:
                 return <SettingsTab />;
             default:
                 return null;
@@ -93,7 +96,7 @@ export default function MyPageScreen() {
         <View style={styles.container}>
             <BackMypageHeaderLayout title="바이블25" />
             <Tabs
-                menus={['홈', '설정']}
+                menus={['홈','혜택', '설정']}
                 onSelectHandler={(index) => {
                     setTab(index);
                 }}
