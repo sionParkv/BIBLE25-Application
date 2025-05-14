@@ -211,7 +211,6 @@ function App(): JSX.Element {
         }
       }
     });
-    RNAdPopcornRewardModule.setUserId(point?.userId);
     const setupTrackPlayer = async () => {
       try {
         // 1초 지연 후 설정 시도 (안정성 향상)

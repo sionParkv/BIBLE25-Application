@@ -12,6 +12,7 @@ export default function MyPageScreen() {
     const [tab, setTab] = useState(0);
     const [point, setPoint] = useState(null);
     const [user, setUser] = useState([]);
+    const [hmacData, setHmacData] = useState(null);
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -31,12 +32,19 @@ export default function MyPageScreen() {
 
 
 
+
                 const response = await axios.get(
                     `https://bible25backend.givemeprice.co.kr/login/finduser`,
                     { params: { adid: adid.id } }
                 );
+                // HMAC 엔드포인트 호출 추가
+                const hmacResponse = await axios.get(
+                    `https://dev25backend.givemeprice.co.kr/login/hmac`,
+                    { params: { adid: adid.id } }
+                );
+                setHmacData(hmacResponse.data);
 
-                console.log(response.data);
+                //console.log(response.data);
 
                 if (response.data && response.data.userId) {
                     const response1 = await axios.get(
@@ -73,7 +81,7 @@ export default function MyPageScreen() {
     const content = useMemo(() => {
         switch (tab) {
             case 0:
-                return <Dalant point={point} user={user} />;
+                return <Dalant point={point} user={user} hmacData={hmacData}/>;
             case 1:
                 return <SettingsTab />;
             default:
