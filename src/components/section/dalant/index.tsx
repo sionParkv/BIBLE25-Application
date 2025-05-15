@@ -59,7 +59,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
   const mangoLabClick = async () => {
     try {
       // 동적 파라미터 설정
-      const url = `https://dev-api.quizclick.io/web/k-virus/ads/4cEOheJa?os=2&apikey=F4135wapDN4UgBbx18cay9H5B2DI8oHn&uid=${point?.userId.toString()}&hmac=${hmacData?.toString()}&customStr=${point?.userId.toString()}&advId=${point?.adid.toString()}`;
+      const url = `https://api.quizclick.io/web/k-virus/ads/2KPsLKZy?os=2&apikey=d03D2XDJGucBYmNCYNKw9VeEuCORegNH&uid=${point?.userId.toString()}&hmac=${hmacData?.toString()}&customStr=${point?.userId.toString()}&advId=${point?.adid.toString()}`;
       console.log(url);
       // URL을 열기
       const supported = await Linking.canOpenURL(url);
