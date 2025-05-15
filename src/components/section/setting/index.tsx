@@ -78,6 +78,17 @@ export default function SettingsTab() {
     }
   };
 
+  const handleMarketPress = () => {
+    if (nativeNav.navigation) {
+      nativeNav.navigation.navigate("WordScreen", {
+        data: {
+          uri: "https://bible25-data.s3.ap-northeast-2.amazonaws.com/board/friendship.png",
+          back: true,
+        },
+      });
+    }
+  };
+
   const handleLogout = async () => {
     try {
       let adid = { id: "", isAdTrackingLimited: false };
@@ -201,6 +212,7 @@ export default function SettingsTab() {
             { title: "개인정보 취급 방침", onPress: handlePrivacyPress },
             { title: "서비스 이용약관", onPress: handlePrivacyPress },
             { title: "마케팅 정보 수집 방침", onPress: handlePrivacyPress },
+            { title: "제휴", onPress: handleMarketPress },
           ]}
         />
       </View>

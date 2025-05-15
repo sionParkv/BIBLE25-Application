@@ -45,24 +45,19 @@ export default function FooterLayout() {
     //   off_img: require(`../../../assets/img/navbar_m06_off.png`),
     //   url: link
     // },
+
     {
-      name: "후원쇼핑",
-      open_img: require(`../../../assets/img/navbar_m04_on.png`),
-      off_img: require(`../../../assets/img/navbar_m04_off.png`),
-      url: "https://m.1000y.co.kr/" /* linkState[0].link ?? */,
-    },
-    {
-      name: "후원판촉",
+      name: "위시톡",
       open_img: require(`../../../assets/img/navbar_m05_on.png`),
       off_img: require(`../../../assets/img/navbar_m05_off.png`),
-      url: 'https://wishgift.co.kr/'
+      url: "https://wishtem.co.kr/",
     },
     {
-      name: '내정보',
+      name: "나의정보",
       open_img: require(`../../../assets/img/user_on.png`),
       off_img: require(`../../../assets/img/user_off.png`),
-      route: 'MyPageScreen'
-    }
+      route: "MyPageScreen",
+    },
   ];
   /* linkState[1].link ?? '' */
   const onNavigate = (route: string | undefined, url: string | undefined) => {
