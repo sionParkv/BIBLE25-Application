@@ -39,17 +39,16 @@ export default function FooterLayout() {
       off_img: require(`../../../assets/img/navbar_m03_off.png`),
       route: "HymnScreen",
     },
-    // {
-    //   name: '뉴스',
-    //   open_img: require(`../../../assets/img/navbar_m06_on.png`),
-    //   off_img: require(`../../../assets/img/navbar_m06_off.png`),
-    //   url: link
-    // },
-
     {
-      name: "위시톡",
-      open_img: require(`../../../assets/img/navbar_m05_on.png`),
-      off_img: require(`../../../assets/img/navbar_m05_off.png`),
+      name: "혜택",
+      open_img: require(`../../../assets/img/navbar_point.png`),
+      off_img: require(`../../../assets/img/navbar_point.png`),
+      route: "MyPageScreen",
+    },
+    {
+      name: "후원몰",
+      open_img: require(`../../../assets/img/navbar_wishtalk.png`),
+      off_img: require(`../../../assets/img/navbar_wishtalk.png`),
       url: "https://wishtem.co.kr/",
     },
     {
