@@ -7,9 +7,13 @@ import SettingsTab from "../../section/setting";
 import ReactNativeIdfaAaid from "@sparkfabrik/react-native-idfa-aaid";
 import axios from "axios";
 import Benefit from "../../section/benefit";
+import {useRoute} from "@react-navigation/native";
 
 export default function MyPageScreen() {
-  const [tab, setTab] = useState(0);
+  const route = useRoute();
+  const initialTabIndex = route.params?.selectedTabIndex || 0;
+
+  const [tab, setTab] = useState(initialTabIndex);
   const [point, setPoint] = useState(null);
   const [user, setUser] = useState([]);
   const [hmacData, setHmacData] = useState(null);

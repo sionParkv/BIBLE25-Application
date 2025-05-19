@@ -154,13 +154,13 @@ export default function HomeScreen() {
       {/* <HomeHeaderLayout /> */}
       {!isNetWork && <Navigation />}
       {WebView}
-      {!firstPopup.isFirst && (
-        <FirstModal
-          data={firstData}
-          isOpen={isOpen}
-          onClose={handleFirstModalClose}
-        />
-      )}
+      {/*{!firstPopup.isFirst && (*/}
+      {/*  <FirstModal*/}
+      {/*    data={firstData}*/}
+      {/*    isOpen={isOpen}*/}
+      {/*    onClose={handleFirstModalClose}*/}
+      {/*  />*/}
+      {/*)}*/}
       <FooterLayout />
     </>
   );

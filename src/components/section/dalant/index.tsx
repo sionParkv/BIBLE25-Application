@@ -11,7 +11,7 @@ import {
 } from "react-native";
 import { navigate } from "../../../../RootNavigation";
 import { useNavigation } from "@react-navigation/native";
-import { useEffect } from "react";
+import { useEffect, useState } from "react"; // useState 추가
 import axios from "axios";
 
 interface DalantProps {
@@ -42,11 +42,39 @@ const { ReactWrapperModule } = NativeModules;
 
 export default function Dalant({ point, user, hmacData }: DalantProps) {
   const navigation = useNavigation();
+
+  // 오늘 획득한 포인트를 저장할 state 추가
+  const [todayPoints, setTodayPoints] = useState<number>(0);
+
+  // 컴포넌트 마운트 시 오늘 획득한 포인트 조회
+  useEffect(() => {
+    const fetchTodayPoints = async () => {
+      if (point?.userId) {
+        try {
+          const response = await axios.get(
+              `https://bible25backend.givemeprice.co.kr/point/sum?userId=${point.userId}&type=today`
+          );
+
+          // API 응답에서 포인트 데이터 추출 및 저장
+          if (response.data && response.data.data) {
+            setTodayPoints(response.data);
+          }
+        } catch (error) {
+          console.error("오늘 획득 포인트 조회 오류:", error);
+        }
+      }
+    };
+
+    fetchTodayPoints();
+  }, [point?.userId]);
+
   console.log(point);
+
   const onclick = () => {
     navigation.navigate("PointHistoryScreen", {
       point: point,
       user: user,
+      todayPoints:todayPoints,
     });
   };
 
@@ -85,80 +113,82 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
   };
 
   return (
-    <ScrollView>
-      <TouchableOpacity style={styles.dalantCard} onPress={onclick}>
-        <View style={styles.titleContainer}>
-          <Text style={styles.title}>{point?.name}님 총 누적 포인트</Text>
-        </View>
-        <View style={styles.mainContent}>
-          <View style={styles.pointContainer}>
-            <Image
-              source={require("../../../assets/img/pimage.png")}
-              style={styles.mainIcon}
-            />
-            <Text style={styles.mainPoints}>{point?.get_points}</Text>
-            <Text style={{ fontSize: 14, marginTop: 100 }}>포인트</Text>
+      <ScrollView>
+        <TouchableOpacity style={styles.dalantCard} onPress={onclick}>
+          <View style={styles.titleContainer}>
+            <Text style={styles.title}>{point?.name}님 총 출금 가능 포인트</Text>
           </View>
-          <Image
-            source={require("../../../assets/img/daller.png")}
-            style={styles.moneyBagImage}
-          />
-        </View>
-        <View style={styles.divider} />
-        <View style={styles.subContainer}>
-          <View style={styles.subTitleContainer}>
-            <Text style={styles.subTitle}>안 쓴 포인트</Text>
-            <View style={styles.subPointContainer}>
+          <View style={styles.mainContent}>
+            <View style={styles.pointContainer}>
               <Image
-                source={require("../../../assets/img/pimage.png")}
-                style={styles.subIcon}
+                  source={require("../../../assets/img/pimage.png")}
+                  style={styles.mainIcon}
               />
-              <Text style={styles.subPoints}>{point?.points}포인트</Text>
+              <Text style={styles.mainPoints}>{point?.points}</Text>
+              <Text style={{ fontSize: 14, marginTop: 100 }}>포인트</Text>
             </View>
+            <Image
+                source={require("../../../assets/img/daller.png")}
+                style={styles.moneyBagImage}
+            />
           </View>
-          <Text style={styles.noteText}>
-            당일 적립한 포인트는 다음 날 적용됩니다
+          <View style={styles.divider} />
+          <View style={styles.subContainer}>
+            <View style={styles.subTitleContainer}>
+              <Text style={styles.subTitle}>오늘 번 포인트</Text>
+              <View style={styles.subPointContainer}>
+                <Image
+                    source={require("../../../assets/img/pimage.png")}
+                    style={styles.subIcon}
+                />
+                {/* 오늘 획득한 포인트 표시 - API에서 가져온 데이터 사용 */}
+                <Text style={styles.subPoints}>{todayPoints}포인트</Text>
+              </View>
+            </View>
+            <Text style={styles.noteText}>
+              당일 적립한 포인트는 다음 날 적용됩니다
+            </Text>
+          </View>
+        </TouchableOpacity>
+        <View style={styles.participationSection}>
+          <Text style={styles.participationTitle}>
+            참여 포인트도 놓치지 마세요
           </Text>
+          <TouchableOpacity style={styles.coupangBanner} onPress={mangoLabClick}>
+            <Image
+                source={require("../../../assets/img/mangolab.png")}
+                style={{ width: "100%", height: 100 }}
+                resizeMode="cover"
+            />
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.coupangBanner} onPress={adpopcornClick}>
+            <Image
+                source={require("../../../assets/img/adpopcorn.png")}
+                style={{ width: "100%", height: 100 }}
+                resizeMode="cover"
+            />
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.coupangBanner} onPress={tnkClick}>
+            <Image
+                source={require("../../../assets/img/tnk.png")}
+                style={{ width: "100%", height: 100 }}
+                resizeMode="cover"
+            />
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.coupangBanner} onPress={greenpClick}>
+            <Image
+                source={require("../../../assets/img/point.png")}
+                style={{ width: "100%", height: 100 }}
+                resizeMode="cover"
+            />
+          </TouchableOpacity>
         </View>
-      </TouchableOpacity>
-      <View style={styles.participationSection}>
-        <Text style={styles.participationTitle}>
-          참여 포인트도 놓치지 마세요
-        </Text>
-        <TouchableOpacity style={styles.coupangBanner} onPress={mangoLabClick}>
-          <Image
-            source={require("../../../assets/img/mangolab.png")}
-            style={{ width: "100%", height: 100 }}
-            resizeMode="cover"
-          />
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.coupangBanner} onPress={adpopcornClick}>
-          <Image
-            source={require("../../../assets/img/adpopcorn.png")}
-            style={{ width: "100%", height: 100 }}
-            resizeMode="cover"
-          />
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.coupangBanner} onPress={tnkClick}>
-          <Image
-            source={require("../../../assets/img/tnk.png")}
-            style={{ width: "100%", height: 100 }}
-            resizeMode="cover"
-          />
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.coupangBanner} onPress={greenpClick}>
-          <Image
-            source={require("../../../assets/img/point.png")}
-            style={{ width: "100%", height: 100 }}
-            resizeMode="cover"
-          />
-        </TouchableOpacity>
-      </View>
-    </ScrollView>
+      </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
+  // 스타일 코드는 변경 없음
   dalantCard: {
     backgroundColor: "#ffffff",
     borderRadius: 20,
