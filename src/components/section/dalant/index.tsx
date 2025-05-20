@@ -8,10 +8,11 @@ import {
   Text,
   TouchableOpacity,
   View,
+  AppState,
 } from "react-native";
 import { navigate } from "../../../../RootNavigation";
-import { useNavigation } from "@react-navigation/native";
-import { useEffect, useState } from "react"; // useState 추가
+import { useNavigation, useFocusEffect } from "@react-navigation/native";
+import { useCallback, useState, useRef, useEffect } from "react"; // useRef와 useEffect 추가
 import axios from "axios";
 
 interface DalantProps {
@@ -42,31 +43,62 @@ const { ReactWrapperModule } = NativeModules;
 
 export default function Dalant({ point, user, hmacData }: DalantProps) {
   const navigation = useNavigation();
+  const appState = useRef(AppState.currentState);
 
   // 오늘 획득한 포인트를 저장할 state 추가
   const [todayPoints, setTodayPoints] = useState<number>(0);
 
-  // 컴포넌트 마운트 시 오늘 획득한 포인트 조회
-  useEffect(() => {
-    const fetchTodayPoints = async () => {
-      if (point?.userId) {
-        try {
-          const response = await axios.get(
-              `https://bible25backend.givemeprice.co.kr/point/sum?userId=${point.userId}&type=today`
-          );
+  // 포인트 조회 함수
+  const fetchTodayPoints = async () => {
+    if (point?.userId) {
+      try {
+        const response = await axios.get(
+            `https://bible25backend.givemeprice.co.kr/point/sum?userId=${point.userId}&type=today`
+        );
 
-          // API 응답에서 포인트 데이터 추출 및 저장
-          if (response.data && response.data.data) {
-            setTodayPoints(response.data);
-          }
-        } catch (error) {
-          console.error("오늘 획득 포인트 조회 오류:", error);
+        // API 응답에서 포인트 데이터 추출 및 저장
+        if (response.data && response.data.data) {
+          setTodayPoints(response.data.data);
+        } else {
+          // response.data.data가 없는 경우 response.data 사용
+          setTodayPoints(response.data);
         }
+      } catch (error) {
+        console.error("오늘 획득 포인트 조회 오류:", error);
       }
-    };
+    }
+  };
 
-    fetchTodayPoints();
+  // 앱 상태 변화 감지 (백그라운드 -> 포그라운드)
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', nextAppState => {
+      if (
+          appState.current.match(/inactive|background/) &&
+          nextAppState === 'active'
+      ) {
+        // 앱이 백그라운드에서 포그라운드로 돌아올 때 포인트 조회
+        fetchTodayPoints();
+      }
+
+      appState.current = nextAppState;
+    });
+
+    return () => {
+      subscription.remove();
+    };
   }, [point?.userId]);
+
+  // 화면에 포커스될 때마다 포인트 조회
+  useFocusEffect(
+      useCallback(() => {
+        fetchTodayPoints();
+
+        // 클린업 함수
+        return () => {
+          // 필요한 경우 여기에 클린업 로직 추가
+        };
+      }, [point?.userId])
+  );
 
   console.log(point);
 
@@ -74,7 +106,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
     navigation.navigate("PointHistoryScreen", {
       point: point,
       user: user,
-      todayPoints:todayPoints,
+      todayPoints: todayPoints,
     });
   };
 

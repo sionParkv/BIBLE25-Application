@@ -43,7 +43,7 @@ const naverLoginConfig = {
 export default function PointHistoryScreen() {
     const route = useRoute();
     const [pointData, setPointData] = useState(route.params?.point);
-    const [userData, setUserData] = useState(route.params?.user || []);
+    const [userData, setUserData] = useState( []);
     const [naverId, setNaverId] = useState(null);
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [naverPayInfo, setNaverPayInfo] = useState<NaverPayMemberInfo | null>(null);
@@ -78,13 +78,54 @@ export default function PointHistoryScreen() {
 
     // route.params 변경 감지
     useEffect(() => {
-        if (route.params?.point) {
-            setPointData(route.params.point);
-        }
-        if (route.params?.user) {
-            setUserData(route.params.user);
-        }
-    }, [route.params]);
+        const fetchData = async () => {
+            try {
+                let adid = { id: "", isAdTrackingLimited: false };
+
+                if (Platform.OS === "android") {
+                    adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+                } else if (Platform.OS === "ios") {
+                    const { IDFAModule } = NativeModules;
+                    try {
+                        const idfa = await IDFAModule.getIDFA();
+                        adid.id = idfa;
+                    } catch (error) {
+                        adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+                    }
+                }
+
+                const response = await axios.get(
+                    `https://bible25backend.givemeprice.co.kr/login/finduser`,
+                    { params: { adid: adid.id } }
+                );
+
+
+                if (response.data && response.data.userId) {
+                    const response1 = await axios.get(
+                        `https://bible25backend.givemeprice.co.kr/point`,
+                        {
+                            params: {
+                                userId: response.data.userId,
+                                type: "all",
+                                period: "all",
+                            },
+                        }
+                    );
+
+
+                    setUserData(response1.data.list || []);
+                }
+            } catch (error) {
+                console.error("Error fetching data:", error);
+                if (axios.isAxiosError(error)) {
+                    console.error("Request details:", error.config);
+                    console.error("Response details:", error.response?.data);
+                }
+            }
+        };
+
+        fetchData();
+    }, []);
 
     const currentPoints = pointData?.points || 0;
     const isPointButtonEnabled = currentPoints >= APP_CONFIG.MINIMUM_POINTS_REQUIRED && !loading;
