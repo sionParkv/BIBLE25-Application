@@ -9,10 +9,12 @@ import {
   TouchableOpacity,
   View,
   AppState,
+  Animated,
+  Dimensions,
 } from "react-native";
 import { navigate } from "../../../../RootNavigation";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
-import { useCallback, useState, useRef, useEffect } from "react"; // useRef와 useEffect 추가
+import { useCallback, useState, useRef, useEffect } from "react";
 import axios from "axios";
 
 interface DalantProps {
@@ -40,44 +42,148 @@ interface DalantProps {
 
 const RNAdPopcornRewardModule = NativeModules.RNAdPopcornRewardModule;
 const { ReactWrapperModule } = NativeModules;
+const { width } = Dimensions.get('window');
 
 export default function Dalant({ point, user, hmacData }: DalantProps) {
   const navigation = useNavigation();
   const appState = useRef(AppState.currentState);
-
-  // 오늘 획득한 포인트를 저장할 state 추가
+  const toastAnimation = useRef(new Animated.Value(-100)).current;
   const [todayPoints, setTodayPoints] = useState<number>(0);
+  const [showToast, setShowToast] = useState<boolean>(false);
+  const [earnedPoints, setEarnedPoints] = useState<number>(0);
+  const [lastCompany, setLastCompany] = useState<string>('');
+  const isFirstRun = useRef(true); // 첫 실행 여부를 확인하는 ref 추가
+  const isToastActive = useRef(false); // 토스트가 현재 표시중인지 추적
+  const pendingToastCheck = useRef(false); // 토스트 체크가 진행 중인지 추적
+  const lastPointCheck = useRef(Date.now()); // 마지막 포인트 체크 시간 기록
 
-  // 포인트 조회 함수
-  const fetchTodayPoints = async () => {
-    if (point?.userId) {
-      try {
-        const response = await axios.get(
-            `https://bible25backend.givemeprice.co.kr/point/sum?userId=${point.userId}&type=today`
-        );
-
-        // API 응답에서 포인트 데이터 추출 및 저장
-        if (response.data && response.data.data) {
-          setTodayPoints(response.data.data);
-        } else {
-          // response.data.data가 없는 경우 response.data 사용
-          setTodayPoints(response.data);
-        }
-      } catch (error) {
-        console.error("오늘 획득 포인트 조회 오류:", error);
-      }
+  // 토스트 메시지 표시 함수 개선
+  const showCustomToast = useCallback((company: string, points: number) => {
+    // 이미 토스트가 활성화되어 있으면 중복 실행 방지
+    if (isToastActive.current) {
+      console.log('토스트가 이미 활성화되어 있어 무시합니다');
+      return;
     }
-  };
 
-  // 앱 상태 변화 감지 (백그라운드 -> 포그라운드)
+    isToastActive.current = true;
+
+    // 값 설정 후 애니메이션 시작
+    setEarnedPoints(points);
+    setLastCompany(company);
+    setShowToast(true);
+
+    // 애니메이션 시퀀스 시작
+    toastAnimation.setValue(-100); // 애니메이션 시작 전 초기화
+
+    Animated.sequence([
+      Animated.timing(toastAnimation, {
+        toValue: 20, // 상단에서 40px 위치로 이동
+        duration: 500,
+        useNativeDriver: true,
+      }),
+      Animated.delay(3000), // 3초 동안 표시
+      Animated.timing(toastAnimation, {
+        toValue: -100, // 화면 밖으로 이동
+        duration: 500,
+        useNativeDriver: true,
+      }),
+    ]).start(() => {
+      setShowToast(false);
+      isToastActive.current = false; // 토스트 비활성화 표시
+    });
+  }, [toastAnimation]);
+
+  // 포인트 조회 함수 - 중복 호출 방지 기능 추가
+  const fetchTodayPoints = useCallback(async (source: string = 'unknown') => {
+    // 이미 진행 중인 포인트 체크가 있으면 중복 실행 방지
+    if (pendingToastCheck.current) {
+      console.log(`[${source}] 이미 포인트 체크가 진행 중입니다. 요청 무시`);
+      return;
+    }
+
+    // 마지막 체크 후 최소 간격(1초) 확인
+    const now = Date.now();
+    if (now - lastPointCheck.current < 1000) {
+      console.log(`[${source}] 포인트 체크 간격이 너무 짧습니다. 요청 무시`);
+      return;
+    }
+
+    lastPointCheck.current = now;
+
+    if (!point?.userId) {
+      console.log(`[${source}] userId가 없습니다`);
+      return;
+    }
+
+    pendingToastCheck.current = true;
+
+    try {
+      console.log(`[${source}] 포인트 조회 시작`);
+      const oldPoints = todayPoints;
+
+      const response = await axios.get(
+          `https://bible25backend.givemeprice.co.kr/point/sum?userId=${point.userId}&type=today`
+      );
+
+      // API 응답에서 포인트 데이터 추출 및 저장
+      let newPoints = 0;
+      if (response.data && response.data.data !== undefined) {
+        newPoints = response.data.data;
+      } else {
+        newPoints = response.data;
+      }
+
+      console.log(`[${source}] 포인트 조회 결과:`, { oldPoints, newPoints });
+
+      // 포인트 값이 변경되었을 때만 상태 업데이트
+      if (todayPoints !== newPoints) {
+        setTodayPoints(newPoints);
+      }
+
+      // 첫 실행 시에는 토스트를 표시하지 않음
+      if (isFirstRun.current) {
+        console.log(`[${source}] 첫 실행이므로 토스트 표시하지 않음`);
+        isFirstRun.current = false;
+        pendingToastCheck.current = false;
+        return;
+      }
+
+      // 포인트가 증가했는지 확인하고 토스트 메시지 표시
+      const pointsDiff = newPoints - oldPoints;
+      if (pointsDiff > 0 && appState.current === 'active' && lastCompany && !isToastActive.current) {
+        console.log(`[${source}] 토스트 표시:`, { pointsDiff, lastCompany });
+        showCustomToast(lastCompany, pointsDiff);
+      } else if (pointsDiff > 0) {
+        console.log(`[${source}] 포인트가 증가했지만 토스트를 표시할 수 없습니다:`, {
+          pointsDiff,
+          appState: appState.current,
+          lastCompany,
+          isToastActive: isToastActive.current
+        });
+      }
+    } catch (error) {
+      console.error(`[${source}] 오늘 획득 포인트 조회 오류:`, error);
+    } finally {
+      pendingToastCheck.current = false;
+    }
+  }, [point?.userId, todayPoints, lastCompany, showCustomToast]);
+
+  // 앱 상태 변화 감지 수정 - 디바운스 추가
   useEffect(() => {
+    // 초기 포인트 조회
+    fetchTodayPoints('initial-load');
+
     const subscription = AppState.addEventListener('change', nextAppState => {
       if (
           appState.current.match(/inactive|background/) &&
           nextAppState === 'active'
       ) {
         // 앱이 백그라운드에서 포그라운드로 돌아올 때 포인트 조회
-        fetchTodayPoints();
+        // 충분한 지연을 주어 광고 종료 후 포인트가 반영될 시간을 확보
+        console.log('앱이 활성화됨 - 포인트 조회 예약');
+        setTimeout(() => {
+          fetchTodayPoints('app-state-change');
+        }, 1500); // 더 긴 지연 시간 (1.5초)
       }
 
       appState.current = nextAppState;
@@ -86,21 +192,22 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
     return () => {
       subscription.remove();
     };
-  }, [point?.userId]);
+  }, [fetchTodayPoints]);
 
-  // 화면에 포커스될 때마다 포인트 조회
+  // 화면 포커스 효과 - 앱 상태와 중복 방지
   useFocusEffect(
       useCallback(() => {
-        fetchTodayPoints();
+        // 약간의 지연을 주어 포인트가 반영될 시간을 확보하고
+        // 앱 상태 이벤트와 충돌 방지
+        const timer = setTimeout(() => {
+          fetchTodayPoints('screen-focus');
+        }, 1000);
 
-        // 클린업 함수
         return () => {
-          // 필요한 경우 여기에 클린업 로직 추가
+          clearTimeout(timer);
         };
-      }, [point?.userId])
+      }, [fetchTodayPoints])
   );
-
-  console.log(point);
 
   const onclick = () => {
     navigation.navigate("PointHistoryScreen", {
@@ -111,17 +218,19 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
   };
 
   const adpopcornClick = () => {
-    //console.log("RNAdPopcornRewardModule",point?.userId)
+    console.log('애드팝콘 클릭됨');
+    setLastCompany('애드팝콘');
     RNAdPopcornRewardModule.setUserId(point?.userId);
     RNAdPopcornRewardModule.openOfferwall();
   };
 
   const mangoLabClick = async () => {
     try {
-      // 동적 파라미터 설정
-      const url = `https://api.quizclick.io/web/k-virus/ads/2KPsLKZy?os=2&apikey=d03D2XDJGucBYmNCYNKw9VeEuCORegNH&uid=${point?.userId.toString()}&hmac=${hmacData?.toString()}&customStr=${point?.userId.toString()}&advId=${point?.adid.toString()}`;
+      console.log('망고랩 클릭됨');
+      setLastCompany('자몽랩');
+      const url = `https://api.quizclick.io/web/k-virus/ads/2KPsLKZy?os=2&apikey=d03D2XDJGucBYmNCYNKw9VeEuCORegNH&uid=${point?.userId?.toString()}&hmac=${hmacData?.toString()}&customStr=${point?.userId?.toString()}&advId=${point?.adid?.toString()}`;
       console.log(url);
-      // URL을 열기
+
       const supported = await Linking.canOpenURL(url);
       if (supported) {
         await Linking.openURL(url);
@@ -134,93 +243,122 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
   };
 
   const tnkClick = () => {
-    console.log(ReactWrapperModule);
-    ReactWrapperModule.setUserName(point?.userId); // 유저 이름 설정
-    ReactWrapperModule.setCoppa(0); // coppa 설정
+    console.log('TNK팩토리 클릭됨');
+    setLastCompany('TNK팩토리');
+    ReactWrapperModule.setUserName(point?.userId);
+    ReactWrapperModule.setCoppa(0);
     ReactWrapperModule.showOfferwallWithAtt();
   };
 
   const greenpClick = () => {
+    console.log('그린피 클릭됨');
+    setLastCompany('그린피');
     NativeModules.GreenpModule.show();
   };
 
   return (
-      <ScrollView>
-        <TouchableOpacity style={styles.dalantCard} onPress={onclick}>
-          <View style={styles.titleContainer}>
-            <Text style={styles.title}>{point?.name}님 총 출금 가능 포인트</Text>
-          </View>
-          <View style={styles.mainContent}>
-            <View style={styles.pointContainer}>
+      <>
+        {/* 토스트 메시지 */}
+        {showToast && (
+            <Animated.View
+                style={[
+                  styles.toastContainer,
+                  {
+                    transform: [{ translateY: toastAnimation }],
+                  },
+                ]}
+            >
               <Image
-                  source={require("../../../assets/img/pimage.png")}
-                  style={styles.mainIcon}
+                  source={require("../../../assets/img/bibile25.png")}
+                  style={styles.toastLogo}
+                  resizeMode="contain"
               />
-              <Text style={styles.mainPoints}>{point?.points}</Text>
-              <Text style={{ fontSize: 14, marginTop: 100 }}>포인트</Text>
+              <View style={styles.toastTextContainer}>
+                <Text style={styles.toastTitle}>{lastCompany} 포인트 적립 성공!</Text>
+                <Text style={styles.toastMessage}>
+                  {earnedPoints}P가 적립되었습니다.
+                </Text>
+              </View>
+            </Animated.View>
+        )}
+
+        <ScrollView>
+          <TouchableOpacity style={styles.dalantCard} onPress={onclick}>
+            <View style={styles.titleContainer}>
+              <Text style={styles.title}>{point?.name}님 총 출금 가능 포인트</Text>
             </View>
-            <Image
-                source={require("../../../assets/img/daller.png")}
-                style={styles.moneyBagImage}
-            />
-          </View>
-          <View style={styles.divider} />
-          <View style={styles.subContainer}>
-            <View style={styles.subTitleContainer}>
-              <Text style={styles.subTitle}>오늘 번 포인트</Text>
-              <View style={styles.subPointContainer}>
+            <View style={styles.mainContent}>
+              <View style={styles.pointContainer}>
                 <Image
                     source={require("../../../assets/img/pimage.png")}
-                    style={styles.subIcon}
+                    style={styles.mainIcon}
                 />
-                {/* 오늘 획득한 포인트 표시 - API에서 가져온 데이터 사용 */}
-                <Text style={styles.subPoints}>{todayPoints}포인트</Text>
+                <Text style={styles.mainPoints}>{point?.points}</Text>
+                <Text style={{ fontSize: 14, marginTop: 100 }}>포인트</Text>
               </View>
+              <Image
+                  source={require("../../../assets/img/daller.png")}
+                  style={styles.moneyBagImage}
+              />
             </View>
-            <Text style={styles.noteText}>
-              당일 적립한 포인트는 다음 날 적용됩니다
+            <View style={styles.divider} />
+            <View style={styles.subContainer}>
+              <View style={styles.subTitleContainer}>
+                <Text style={styles.subTitle}>오늘 번 포인트</Text>
+                <View style={styles.subPointContainer}>
+                  <Image
+                      source={require("../../../assets/img/pimage.png")}
+                      style={styles.subIcon}
+                  />
+                  <Text style={styles.subPoints}>{todayPoints}포인트</Text>
+                </View>
+              </View>
+              <Text style={styles.noteText}>
+                당일 적립한 포인트는 다음 날 적용됩니다
+              </Text>
+            </View>
+          </TouchableOpacity>
+          <View style={styles.participationSection}>
+            <Text style={styles.participationTitle}>
+              참여 포인트도 놓치지 마세요
             </Text>
+            <TouchableOpacity style={styles.coupangBanner} onPress={mangoLabClick}>
+              <Image
+                  source={require("../../../assets/img/mangolab.png")}
+                  style={{ width: "100%", height: 100 }}
+                  resizeMode="cover"
+              />
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.coupangBanner} onPress={adpopcornClick}>
+              <Image
+                  source={require("../../../assets/img/adpopcorn.png")}
+                  style={{ width: "100%", height: 100 }}
+                  resizeMode="cover"
+              />
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.coupangBanner} onPress={tnkClick}>
+              <Image
+                  source={require("../../../assets/img/tnk.png")}
+                  style={{ width: "100%", height: 100 }}
+                  resizeMode="cover"
+              />
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.coupangBanner} onPress={greenpClick}>
+              <Image
+                  source={require("../../../assets/img/point.png")}
+                  style={{ width: "100%", height: 100 }}
+                  resizeMode="cover"
+              />
+            </TouchableOpacity>
           </View>
-        </TouchableOpacity>
-        <View style={styles.participationSection}>
-          <Text style={styles.participationTitle}>
-            참여 포인트도 놓치지 마세요
-          </Text>
-          <TouchableOpacity style={styles.coupangBanner} onPress={mangoLabClick}>
-            <Image
-                source={require("../../../assets/img/mangolab.png")}
-                style={{ width: "100%", height: 100 }}
-                resizeMode="cover"
-            />
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.coupangBanner} onPress={adpopcornClick}>
-            <Image
-                source={require("../../../assets/img/adpopcorn.png")}
-                style={{ width: "100%", height: 100 }}
-                resizeMode="cover"
-            />
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.coupangBanner} onPress={tnkClick}>
-            <Image
-                source={require("../../../assets/img/tnk.png")}
-                style={{ width: "100%", height: 100 }}
-                resizeMode="cover"
-            />
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.coupangBanner} onPress={greenpClick}>
-            <Image
-                source={require("../../../assets/img/point.png")}
-                style={{ width: "100%", height: 100 }}
-                resizeMode="cover"
-            />
-          </TouchableOpacity>
-        </View>
-      </ScrollView>
+        </ScrollView>
+      </>
   );
 }
 
+// 스타일은 변경 없이 그대로 사용
 const styles = StyleSheet.create({
-  // 스타일 코드는 변경 없음
+  // 기존 스타일 그대로 유지
   dalantCard: {
     backgroundColor: "#ffffff",
     borderRadius: 20,
@@ -353,5 +491,46 @@ const styles = StyleSheet.create({
   coupangImage: {
     width: 30,
     height: 30,
+  },
+
+  // 토스트 메시지 스타일 개선
+  toastContainer: {
+    position: 'absolute',
+    top: 0,
+    left: 16,
+    right: 16,
+    backgroundColor: 'white',
+    borderRadius: 10,
+    padding: 15,
+    flexDirection: 'row',
+    alignItems: 'center',
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
+    zIndex: 9999, // 높은 zIndex 값으로 설정
+  },
+  toastLogo: {
+    width: 40,
+    height: 40,
+    marginRight: 10,
+    borderRadius: 8,
+  },
+  toastTextContainer: {
+    flex: 1,
+  },
+  toastTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#25BBA3',
+    marginBottom: 2,
+  },
+  toastMessage: {
+    fontSize: 14,
+    color: '#333333',
   },
 });
