@@ -181,6 +181,8 @@ dependencies {
     implementation project(':react-native-exit-app')
 
     implementation project(':react-native-sqlite-storage')
+    implementation  'com.google.android.gms:play-services-ads:22.5.0'
+    implementation  'com.google.ads.mediation:pangle:5.5.0.9.0'
 
     debugImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}")
     debugImplementation("com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}") {

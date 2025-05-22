@@ -7,6 +7,7 @@ import BannerAdComponent from "../../../adforus";
 import { StyleSheet, View } from "react-native";
 import { useWindowDimensions } from "react-native";
 import React from "react";
+import NativeBannerAdMain from "../../../adforus/BannerAdMain";
 
 export default function HymnScreen() {
   const uri = process.env.WEB_WIEW_BASE_URL!;
@@ -35,6 +36,18 @@ export default function HymnScreen() {
     uri: uri + "/hymn/list",
     onMessage,
   });
+  const handleAdLoaded = () => {
+    console.log('ContainerFlatList: 광고 로드 완료');
+  };
+
+  const handleAdFailedToLoad = (error: any) => {
+    console.log('ContainerFlatList: 광고 로드 실패', error);
+  };
+
+  const handleAdClicked = () => {
+    console.log('ContainerFlatList: 광고 클릭됨');
+    // 광고 클릭 시 추가 로직이 필요한 경우 여기에 구현
+  };
 
   return (
     <>
@@ -44,9 +57,15 @@ export default function HymnScreen() {
         <View style={styles.webviewContainer}>{WebView}</View>
 
         {!isLandscape && (
-          <View style={styles.adContainer}>
-            <BannerAdComponent />
-          </View>
+            <NativeBannerAdMain
+                adUnitId="ca-app-pub-1162719494234001/2683008272"
+                adSize="FULL_BANNER"
+                topMargin={220}
+                onAdLoaded={handleAdLoaded}
+                onAdFailedToLoad={handleAdFailedToLoad}
+                onAdClicked={handleAdClicked}
+                style={{ backgroundColor: 'transparent'}}
+            />
         )}
 
         {isNaN(Number(currentUrl.split("/")?.[4])) && <FooterLayout />}

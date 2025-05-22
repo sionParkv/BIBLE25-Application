@@ -94,6 +94,18 @@ export default function ExitModal({ data, isOpen, onCancel, onClose }: Props) {
     },
     []
   );
+  const handleAdLoaded = () => {
+    console.log('ContainerFlatList: 광고 로드 완료');
+  };
+
+  const handleAdFailedToLoad = (error: any) => {
+    console.log('ContainerFlatList: 광고 로드 실패', error);
+  };
+
+  const handleAdClicked = () => {
+    console.log('ContainerFlatList: 광고 클릭됨');
+    // 광고 클릭 시 추가 로직이 필요한 경우 여기에 구현
+  };
 
   return (
     <>
