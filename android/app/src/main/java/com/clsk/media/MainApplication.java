@@ -19,7 +19,6 @@ import java.util.List;
 import org.pgsqlite.SQLitePluginPackage;
 import com.github.wumke.RNExitApp.RNExitAppPackage;
 import com.clsk.media.adpopcorn.RNAdPopcornSSPPackage;
-import com.clsk.media.AdMobBannerPackage;
 
 public class MainApplication extends Application implements ReactApplication {
 
@@ -36,7 +35,6 @@ public class MainApplication extends Application implements ReactApplication {
           List<ReactPackage> packages = new PackageList(this).getPackages();
           new RNExitAppPackage();
           packages.add(new RNAdPopcornSSPPackage());
-           packages.add(new AdMobBannerPackage());
           // Packages that cannot be autolinked yet can be added manually here, for example:
           // packages.add(new MyReactNativePackage());
           return packages;

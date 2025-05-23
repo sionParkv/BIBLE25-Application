@@ -8,7 +8,6 @@ import FooterLayout from "../../layout/footer/footer";
 import { StyleSheet, View } from "react-native";
 import BannerAdMain from "../../../adforus/BannerAdMain";
 import React from "react";
-import NativeBannerAdMain from "../../../adforus/BannerAdMain";
 
 export default function BibleStudyScreen() {
   const { color } = useBaseStyle();
@@ -29,18 +28,6 @@ export default function BibleStudyScreen() {
   };
 
   const { WebView } = useWebview({ uri, onMessage });
-  const handleAdLoaded = () => {
-    console.log('ContainerFlatList: 광고 로드 완료');
-  };
-
-  const handleAdFailedToLoad = (error: any) => {
-    console.log('ContainerFlatList: 광고 로드 실패', error);
-  };
-
-  const handleAdClicked = () => {
-    console.log('ContainerFlatList: 광고 클릭됨');
-    // 광고 클릭 시 추가 로직이 필요한 경우 여기에 구현
-  };
 
   return (
     <>
@@ -50,15 +37,7 @@ export default function BibleStudyScreen() {
         <View style={styles.webviewContainer}>{WebView}</View>
 
         <View style={styles.adContainer}>
-          <NativeBannerAdMain
-              adUnitId="ca-app-pub-1162719494234001/7170596353"
-              adSize="FULL_BANNER"
-              topMargin={290}
-              onAdLoaded={handleAdLoaded}
-              onAdFailedToLoad={handleAdFailedToLoad}
-              onAdClicked={handleAdClicked}
-              style={{backgroundColor: 'transparent'}}
-          />
+          <BannerAdMain />
         </View>
 
         <FooterLayout />

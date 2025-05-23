@@ -26,20 +26,10 @@ buildscript {
 //adfit 관련 코드
 allprojects {
     repositories {
-        google()
-        jcenter()
         mavenCentral()
-        maven{
-                    url 'https://nexus.adforus.com/repository/greenp/'
-        }
-        maven {
-                url 'https://artifact.bytedance.com/repository/pangle/'
-        }
         maven{
                     url "https://maven.google.com"
         }
         maven { url 'https://devrepo.kakao.com/nexus/content/groups/public/' }
-        maven { url "https://naver.jfrog.io/artifactory/maven/" }
-        maven { url 'https://repository.tnkad.net:8443/repository/public/' }
     }
 }
