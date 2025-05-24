@@ -35,6 +35,7 @@ import IllDocSettingScreen from '../components/page/setting/illDoc';
 import IllDocTranslateScreen from '../components/page/translate/illDoc';
 import MyPageScreen from "../components/page/mypage";
 import PointHistoryScreen from "../components/page/dalantdetail";
+import MottoScreen from "../components/page/motto";
 
 export const route = [
   {

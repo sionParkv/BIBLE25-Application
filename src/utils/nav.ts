@@ -36,11 +36,11 @@ export type navigationDataType = {
 }[];
 export const upDownIcon = up_down;
 export const navigationData: navigationDataType = [
-  {
-    name: '마이페이지',
-    svg: user,
-    route: 'MyPageScreen'
-  },
+  // {
+  //   name: '마이페이지',
+  //   svg: user,
+  //   route: 'MyPageScreen'
+  // },
   {
     name: '오늘',
     svg: m_01,

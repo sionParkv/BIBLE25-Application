@@ -7,11 +7,12 @@ import {
     TouchableOpacity,
     Platform,
     Alert,
-    NativeModules
+    NativeModules,
+    ActivityIndicator
 } from 'react-native';
 import BackMypageHeaderLayout from "../../layout/header/backMypageHeaer";
 import {useNavigation, useRoute} from "@react-navigation/native";
-import {useCallback, useEffect, useState} from 'react';
+import {useCallback, useEffect, useState, useMemo} from 'react';
 import DropDownPicker from 'react-native-dropdown-picker';
 import { format, subDays, subMonths, parseISO, isAfter, isSameDay } from 'date-fns';
 import {toZonedTime } from 'date-fns-tz';
@@ -42,23 +43,89 @@ const naverLoginConfig = {
 export default function PointHistoryScreen() {
     const route = useRoute();
     const [pointData, setPointData] = useState(route.params?.point);
-    const [userData, setUserData] = useState(route.params?.user || []);
+    const [userData, setUserData] = useState( []);
     const [naverId, setNaverId] = useState(null);
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [naverPayInfo, setNaverPayInfo] = useState<NaverPayMemberInfo | null>(null);
     const [uniqueId, setUniqueId] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
+    const [loadingHistory, setLoadingHistory] = useState(false);
     const [adidInfo, setAdidInfo] = useState({ id: "", isAdTrackingLimited: false });
+
+    // 새로 추가된 상태
+    const [todayPoints, setTodayPoints] = useState<number>(0);
+    const [totalPoints, setTotalPoints] = useState<number>(0);
+
+    // 첫 번째 드롭다운 상태
+    const [open, setOpen] = useState(false);
+    const [value, setValue] = useState('전체');
+    const [items, setItems] = useState([
+        { label: '전체', value: '전체' },
+        { label: '쓴 포인트', value: '쓴 포인트' },
+        { label: '번 포인트', value: '번 포인트' },
+        { label: '만기 포인트', value: '만기 포인트' },
+    ]);
+
+    // 두 번째 드롭다운 상태
+    const [open2, setOpen2] = useState(false);
+    const [value2, setValue2] = useState('전체');
+    const [items2, setItems2] = useState([
+        { label: '전체', value: '전체' },
+        { label: '일주일', value: '일주일' },
+        { label: '한달', value: '한달' },
+        { label: '세달', value: '세달' },
+    ]);
 
     // route.params 변경 감지
     useEffect(() => {
-        if (route.params?.point) {
-            setPointData(route.params.point);
-        }
-        if (route.params?.user) {
-            setUserData(route.params.user);
-        }
-    }, [route.params]);
+        const fetchData = async () => {
+            try {
+                let adid = { id: "", isAdTrackingLimited: false };
+
+                if (Platform.OS === "android") {
+                    adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+                } else if (Platform.OS === "ios") {
+                    const { IDFAModule } = NativeModules;
+                    try {
+                        const idfa = await IDFAModule.getIDFA();
+                        adid.id = idfa;
+                    } catch (error) {
+                        adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
+                    }
+                }
+
+                const response = await axios.get(
+                    `https://bible25backend.givemeprice.co.kr/login/finduser`,
+                    { params: { adid: adid.id } }
+                );
+
+
+                if (response.data && response.data.userId) {
+                    const response1 = await axios.get(
+                        `https://bible25backend.givemeprice.co.kr/point`,
+                        {
+                            params: {
+                                userId: response.data.userId,
+                                type: "all",
+                                period: "all",
+                            },
+                        }
+                    );
+
+
+                    setUserData(response1.data.list || []);
+                }
+            } catch (error) {
+                console.error("Error fetching data:", error);
+                if (axios.isAxiosError(error)) {
+                    console.error("Request details:", error.config);
+                    console.error("Response details:", error.response?.data);
+                }
+            }
+        };
+
+        fetchData();
+    }, []);
 
     const currentPoints = pointData?.points || 0;
     const isPointButtonEnabled = currentPoints >= APP_CONFIG.MINIMUM_POINTS_REQUIRED && !loading;
@@ -90,8 +157,88 @@ export default function PointHistoryScreen() {
         getAdvertisingId();
     }, []);
 
+    // 오늘 포인트와 총 적립 포인트를 가져오는 새로운 useEffect
+    useEffect(() => {
+        const fetchPointData = async () => {
+            try {
+                if (!adidInfo.id) {
+                    console.log('광고 ID가 아직 로드되지 않았습니다.');
+                    return;
+                }
+
+                // 1. 유저 정보 조회
+                const userResponse = await axios.get(API_CONFIG.BIBLE25_USER_API, {
+                    params: { adid: adidInfo.id }
+                });
+
+                if (!userResponse.data || !userResponse.data.userId) {
+                    console.error('유저 정보를 가져오지 못했습니다.');
+                    return;
+                }
+
+                const userId = userResponse.data.userId;
+
+                // 2. 오늘 번 포인트 조회
+                const todayPointResponse = await axios.get(
+                    `https://bible25backend.givemeprice.co.kr/point/sum?userId=${userId}&type=today`
+                );
+
+                // 3. 총 적립 포인트 조회
+                const totalPointResponse = await axios.get(
+                    `https://bible25backend.givemeprice.co.kr/point/sum?userId=${userId}&type=sum`
+                );
+
+                console.log("todayPointResponse", todayPointResponse.data);
+                console.log("totalPointResponse", totalPointResponse.data);
+
+                // 응답에서 포인트 데이터 추출 및 저장
+                if (todayPointResponse.data !== undefined) {
+                    setTodayPoints(todayPointResponse.data);
+                }
+
+                if (totalPointResponse.data !== undefined) {
+                    setTotalPoints(totalPointResponse.data);
+                }
+
+                // 4. 포인트 이력 조회 및 업데이트 (수정된 함수 호출)
+                await fetchPointHistory(userId);
+
+            } catch (error) {
+                console.error('포인트 정보 조회 오류:', error.response?.data || error);
+            }
+        };
+
+        fetchPointData();
+    }, [adidInfo.id]);
+
+    // 포인트 이력 조회 함수
+    const fetchPointHistory = async (userId) => {
+        if (!userId) return;
+
+        setLoadingHistory(true);
+
+        try {
+            // 포인트 이력 API 호출
+            if (adidInfo.id) {
+                // API_CONFIG.BIBLE25_USER_API를 통해 사용자 데이터 조회
+                const userDataResponse = await axios.get(API_CONFIG.BIBLE25_USER_API, {
+                    params: { adid: adidInfo.id }
+                });
+
+                if (userDataResponse.data && userDataResponse.data.history) {
+                    // 응답에 이력 데이터가 포함되어 있다면 사용
+                    setUserData(userDataResponse.data.history);
+                }
+            }
+        } catch (error) {
+            console.error('포인트 이력 조회 오류:', error.response?.data || error);
+        } finally {
+            setLoadingHistory(false);
+        }
+    };
+
     // 즉시 화면에 포인트 업데이트 적용하기
-    const updatePointsImmediately = (spentPoints) => {
+    const updatePointsImmediately = async (spentPoints) => {
         setPointData(prevPoint => {
             if (!prevPoint) return prevPoint;
 
@@ -118,7 +265,26 @@ export default function PointHistoryScreen() {
             company: '네이버페이 전환'
         };
 
+        // 1. 새 항목 추가
         setUserData(prev => [newTransaction, ...prev]);
+
+        // 2. 유저 ID 조회 후 이력 갱신
+        if (adidInfo.id) {
+            try {
+                const userResponse = await axios.get(API_CONFIG.BIBLE25_USER_API, {
+                    params: { adid: adidInfo.id }
+                });
+
+                if (userResponse.data && userResponse.data.userId) {
+                    // 잠시 대기 후 이력 갱신 (백엔드 처리 시간 고려)
+                    setTimeout(() => {
+                        fetchPointHistory(userResponse.data.userId);
+                    }, 500);
+                }
+            } catch (error) {
+                console.error('이력 갱신 중 오류:', error);
+            }
+        }
     };
 
     // 포인트 정보 새로고침
@@ -159,6 +325,30 @@ export default function PointHistoryScreen() {
                 // 히스토리 데이터가 포함되어 있다면 업데이트
                 if (pointResponse.data.history) {
                     setUserData(pointResponse.data.history);
+                } else {
+                    // 포인트 이력 별도 조회
+                    await fetchPointHistory(userId);
+                }
+
+                // 5. 오늘 포인트와 총 적립 포인트 조회 업데이트
+                const todayPointResponse = await axios.get(
+                    `https://bible25backend.givemeprice.co.kr/point/sum`, {
+                        params: { userId, type: 'today' }
+                    }
+                );
+
+                const totalPointResponse = await axios.get(
+                    `https://bible25backend.givemeprice.co.kr/point/sum`, {
+                        params: { userId, type: 'sum' }
+                    }
+                );
+
+                if (todayPointResponse.data && todayPointResponse.data.data !== undefined) {
+                    setTodayPoints(todayPointResponse.data.data);
+                }
+
+                if (totalPointResponse.data && totalPointResponse.data.data !== undefined) {
+                    setTotalPoints(totalPointResponse.data.data);
                 }
             }
         } catch (error) {
@@ -280,7 +470,7 @@ export default function PointHistoryScreen() {
                     }
                 }
             );
-           
+
             return response.data;
         } catch (error) {
             console.error('네이버페이 회원 정보 조회 오류:', error.response?.data || error.message);
@@ -327,10 +517,11 @@ export default function PointHistoryScreen() {
             }
 
             console.log('조회된 사용자 정보:', appUidResponse.data);
+            const userId = appUidResponse.data.userId;
 
             // 백엔드 서버 요청 데이터
             const requestData = {
-                app_uid: appUidResponse.data.userId,
+                app_uid: userId,
                 ptn_cost: APP_CONFIG.MINIMUM_POINTS_REQUIRED
             };
 
@@ -346,11 +537,14 @@ export default function PointHistoryScreen() {
             console.log('백엔드 서버 응답 결과:', response.data);
 
             // 즉시 포인트 갱신 (UI 반영)
-            updatePointsImmediately(APP_CONFIG.MINIMUM_POINTS_REQUIRED);
+            await updatePointsImmediately(APP_CONFIG.MINIMUM_POINTS_REQUIRED);
 
             // 백엔드에서 포인트 정보 새로고침 시도 (실패해도 괜찮음)
             try {
                 await refreshPointData();
+
+                // 포인트 이력 새로고침
+                await fetchPointHistory(userId);
             } catch (refreshError) {
                 console.log('백엔드 포인트 정보 새로고침 실패 (UI는 업데이트됨):', refreshError);
             }
@@ -360,7 +554,7 @@ export default function PointHistoryScreen() {
             console.error('백엔드 서버 통신 오류:', error.response?.data || error.message);
 
             // 백엔드 통신 실패해도 UI는 업데이트
-            updatePointsImmediately(APP_CONFIG.MINIMUM_POINTS_REQUIRED);
+            await updatePointsImmediately(APP_CONFIG.MINIMUM_POINTS_REQUIRED);
 
             return null;
         }
@@ -377,26 +571,6 @@ export default function PointHistoryScreen() {
     const getKoreanDate = () => {
         return toZonedTime(new Date(), 'Asia/Seoul');
     };
-
-    // 첫 번째 드롭다운 상태
-    const [open, setOpen] = useState(false);
-    const [value, setValue] = useState('전체');
-    const [items, setItems] = useState([
-        { label: '전체', value: '전체' },
-        { label: '쓴 포인트', value: '쓴 포인트' },
-        { label: '번 포인트', value: '번 포인트' },
-        { label: '만기 포인트', value: '만기 포인트' },
-    ]);
-
-    // 두 번째 드롭다운 상태
-    const [open2, setOpen2] = useState(false);
-    const [value2, setValue2] = useState('전체');
-    const [items2, setItems2] = useState([
-        { label: '전체', value: '전체' },
-        { label: '일주일', value: '일주일' },
-        { label: '한달', value: '한달' },
-        { label: '세달', value: '세달' },
-    ]);
 
     // 네이버페이 포인트 적립 함수
     const addNaverPayPoint = async (userKey, points) => {
@@ -587,16 +761,17 @@ export default function PointHistoryScreen() {
             setLoading(false);
         }
     };
+
     const checkPointAvailability = async (userId) => {
         try {
-            console.log("userId",userId)
+            console.log("userId", userId)
             if (!userId) {
                 throw new Error('사용자 ID가 누락되었습니다.');
             }
 
             // 포인트 사용 가능 여부 API 호출
             const response = await axios.get(`https://bible25backend.givemeprice.co.kr/point/availabe`, {
-                params: {  userId }
+                params: { userId }
             });
 
             console.log('포인트 사용 가능 여부 응답:', response.data);
@@ -646,7 +821,7 @@ export default function PointHistoryScreen() {
             if (isLoggedIn && naverPayInfo?.userKey) {
                 Alert.alert(
                     '네이버페이 포인트 전환',
-                    `${APP_CONFIG.MINIMUM_POINTS_REQUIRED}포인를을 네이버페이 포인트로 전환하시겠습니까?`,
+                    `${APP_CONFIG.MINIMUM_POINTS_REQUIRED}포인트를 네이버페이 포인트로 전환하시겠습니까?`,
                     [
                         {
                             text: '취소',
@@ -686,17 +861,16 @@ export default function PointHistoryScreen() {
         }
     };
 
-
     const getFilteredData = useCallback(() => {
         const koreanToday = getKoreanDate();
 
-        // 포인트 타입 필터링
+        // 포인트 타입 필터링 (첫 번째 드롭다운)
         let filtered = userData.filter(item => {
             if (value === '전체') return true;
             return item.point_type === value; // 정확히 일치하는지 확인
         });
 
-        // 날짜 필터링
+        // 날짜 필터링 (두 번째 드롭다운)
         filtered = filtered.filter(item => {
             if (!item.today) return false; // 날짜가 없는 항목은 필터링
 
@@ -753,6 +927,19 @@ export default function PointHistoryScreen() {
 
     const filteredData = getFilteredData();
 
+    // 필터링된 데이터의 총 포인트 계산
+    const filteredTotalPoints = useMemo(() => {
+        return filteredData.reduce((total, item) => {
+            if (item.point_type === '쓴 포인트') {
+                return total - (item.points || 0);  // 쓴 포인트는 음수로 처리
+            } else if (item.point_type === '만기 포인트') {
+                return total;  // 만기 포인트는 합계에서 제외
+            } else {
+                return total + (item.points || 0);  // 번 포인트는 양수로 처리
+            }
+        }, 0);
+    }, [filteredData]);
+
     return (
         <View style={styles.container}>
             <BackMypageHeaderLayout title="포인트 내역" />
@@ -785,37 +972,27 @@ export default function PointHistoryScreen() {
 
                 <View style={styles.pointDetailsSection}>
                     <View style={styles.pointDetailItem}>
-                        <Text style={styles.detailLabel}>번 포인트</Text>
+                        <Text style={styles.detailLabel}>오늘 번 포인트</Text>
                         <View style={styles.detailValueContainer}>
                             <Image
                                 source={require("../../../assets/img/pimage.png")}
                                 style={styles.detailPointIcon}
                             />
-                            <Text style={styles.detailPointValue}>{pointData?.get_points}</Text>
+                            {/* API에서 가져온 오늘 번 포인트 표시 */}
+                            <Text style={styles.detailPointValue}>{todayPoints}</Text>
                             <Text style={styles.detailWonText}>포인트</Text>
                         </View>
                     </View>
 
                     <View style={styles.pointDetailItem}>
-                        <Text style={styles.detailLabel}>쓴 포인트</Text>
+                        <Text style={styles.detailLabel}>총 적립 포인트</Text>
                         <View style={styles.detailValueContainer}>
                             <Image
                                 source={require("../../../assets/img/pimage.png")}
                                 style={styles.detailPointIcon}
                             />
-                            <Text style={styles.detailPointValue}>{pointData?.lose_points}</Text>
-                            <Text style={styles.detailWonText}>포인트</Text>
-                        </View>
-                    </View>
-
-                    <View style={styles.pointDetailItem}>
-                        <Text style={styles.detailLabel}>만기 포인트</Text>
-                        <View style={styles.detailValueContainer}>
-                            <Image
-                                source={require("../../../assets/img/pimage.png")}
-                                style={styles.detailPointIcon}
-                            />
-                            <Text style={styles.detailPointValue}>{pointData?.delete_points}</Text>
+                            {/* API에서 가져온 총 적립 포인트 표시 */}
+                            <Text style={styles.detailPointValue}>{totalPoints}</Text>
                             <Text style={styles.detailWonText}>포인트</Text>
                         </View>
                     </View>
@@ -835,7 +1012,7 @@ export default function PointHistoryScreen() {
             <View style={styles.topSection}>
                 <View style={styles.totalCount}>
                     <Text style={styles.totalCountText}>총 </Text>
-                    <Text style={styles.totalCountNumber}>{userData.length}</Text>
+                    <Text style={styles.totalCountNumber}>{filteredData.length}</Text>
                     <Text style={styles.totalCountText}>건</Text>
                 </View>
                 <View style={styles.filterButtons}>
@@ -872,6 +1049,22 @@ export default function PointHistoryScreen() {
                 </View>
             </View>
 
+            {/* 총 포인트 섹션 (새로 추가) */}
+            <View style={styles.filteredTotalSection}>
+                <Text style={styles.filteredTotalLabel}>총 포인트</Text>
+                <View style={styles.filteredTotalValueContainer}>
+                    <Text style={styles.filteredTotalValue}>{filteredTotalPoints}</Text>
+                    <Text style={styles.filteredTotalUnit}>포인트</Text>
+                </View>
+            </View>
+
+            {/* 로딩 인디케이터 */}
+            {loadingHistory && (
+                <View style={styles.loadingContainer}>
+                    <ActivityIndicator size="large" color="#75C2B8" />
+                </View>
+            )}
+
             {/* 포인트 내역 리스트 */}
             <FlatList
                 data={filteredData}
@@ -905,6 +1098,11 @@ export default function PointHistoryScreen() {
                 style={styles.historyList}
                 contentContainerStyle={styles.historyListContent}
                 showsVerticalScrollIndicator={false}
+                ListEmptyComponent={
+                    <View style={styles.emptyListContainer}>
+                        <Text style={styles.emptyListText}>포인트 내역이 없습니다.</Text>
+                    </View>
+                }
             />
         </View>
     );
@@ -935,8 +1133,6 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         alignItems: 'center',
         paddingBottom: 16,
-        borderBottomWidth: 1,
-        borderBottomColor: '#EEEEEE',
     },
     currentPointSection: {
         flex: 1,
@@ -1001,8 +1197,8 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
         alignItems: 'center',
         paddingVertical: 12,
-        borderBottomWidth: 1,
-        borderBottomColor: '#EEEEEE',
+        borderTopWidth: 1,
+        borderTopColor: '#EEEEEE',
     },
     detailLabel: {
         fontSize: 14,
@@ -1088,6 +1284,43 @@ const styles = StyleSheet.create({
         borderBottomColor: '#E5E5E5',
         paddingVertical: 10,
     },
+    // 총 포인트 섹션 (새로 추가)
+    filteredTotalSection: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        backgroundColor: 'white',
+        borderRadius: 12,
+        padding: 16,
+        marginBottom: 12,
+        shadowColor: "#000",
+        shadowOffset: {
+            width: 0,
+            height: 1,
+        },
+        shadowOpacity: 0.1,
+        shadowRadius: 2,
+        elevation: 2,
+    },
+    filteredTotalLabel: {
+        fontSize: 16,
+        fontWeight: '600',
+        color: '#333',
+    },
+    filteredTotalValueContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    filteredTotalValue: {
+        fontSize: 24,
+        fontWeight: 'bold',
+        color: '#75C2B8',
+        marginRight: 4,
+    },
+    filteredTotalUnit: {
+        fontSize: 16,
+        color: '#333',
+    },
     historyList: {
         flex: 1,
     },
@@ -1144,5 +1377,26 @@ const styles = StyleSheet.create({
     },
     expiredPoints: {
         color: '#9E9E9E',
+    },
+    loadingContainer: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: 'rgba(255, 255, 255, 0.7)',
+        zIndex: 999,
+    },
+    emptyListContainer: {
+        padding: 40,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    emptyListText: {
+        fontSize: 16,
+        color: '#888',
+        textAlign: 'center',
     },
 });

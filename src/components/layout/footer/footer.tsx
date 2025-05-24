@@ -12,8 +12,8 @@ export default function FooterLayout() {
   const { route, navigation } = useNativeNavigation();
 
   const linkState = useSelector(
-    (state: combineType) => state.link,
-    shallowEqual
+      (state: combineType) => state.link,
+      shallowEqual
   );
 
   const { name: routeName } = route;
@@ -39,34 +39,29 @@ export default function FooterLayout() {
       off_img: require(`../../../assets/img/navbar_m03_off.png`),
       route: "HymnScreen",
     },
-    // {
-    //   name: '뉴스',
-    //   open_img: require(`../../../assets/img/navbar_m06_on.png`),
-    //   off_img: require(`../../../assets/img/navbar_m06_off.png`),
-    //   url: link
-    // },
     {
-      name: "후원쇼핑",
-      open_img: require(`../../../assets/img/navbar_m04_on.png`),
-      off_img: require(`../../../assets/img/navbar_m04_off.png`),
-      url: "https://m.1000y.co.kr/" /* linkState[0].link ?? */,
+      name: "혜택",
+      open_img: require(`../../../assets/img/navbar_point.png`),
+      off_img: require(`../../../assets/img/navbar_point.png`),
+      route: "MyPageScreen",
+      params: { selectedTabIndex: 1 },
     },
     {
-      name: "후원판촉",
-      open_img: require(`../../../assets/img/navbar_m05_on.png`),
-      off_img: require(`../../../assets/img/navbar_m05_off.png`),
-      url: 'https://wishgift.co.kr/'
+      name: "후원몰",
+      open_img: require(`../../../assets/img/navbar_wishtalk.png`),
+      off_img: require(`../../../assets/img/navbar_wishtalk.png`),
+      url: "https://wishtem.co.kr/",
     },
     {
-      name: '내정보',
+      name: "나의정보",
       open_img: require(`../../../assets/img/user_on.png`),
       off_img: require(`../../../assets/img/user_off.png`),
-      route: 'MyPageScreen'
-    }
+      route: "MyPageScreen",
+    },
   ];
-  /* linkState[1].link ?? '' */
-  const onNavigate = (route: string | undefined, url: string | undefined) => {
-    route && navigation.navigate(route, {});
+
+  const onNavigate = (route: string | undefined, url: string | undefined, params?: object) => {
+    route && navigation.navigate(route, params || {});
     url && Linking.openURL(url);
     // navigation.navigate('WordScreen', {
     //   data: { uri: url, back: true }
@@ -75,61 +70,58 @@ export default function FooterLayout() {
 
   useEffect(() => {
     axios
-      .get("https://bible25backend.givemeprice.co.kr/board?type=6")
-      .then((res) => {
-        setLink(res.data.data.link);
-      });
+        .get("https://bible25backend.givemeprice.co.kr/board?type=6")
+        .then((res) => {
+          setLink(res.data.data.link);
+        });
   }, []);
 
   return (
-    <Box
-      borderTopColor={color.gray2}
-      borderLeftColor={color.gray2}
-      borderRightColor={color.gray2}
-      borderTopStyle={"solid"}
-      borderLeftStyle={"solid"}
-      borderRightStyle={"solid"}
-      borderTopWidth={1}
-      // borderLeftWidth={1}
-      // borderRightWidth={1}
-      // borderTopRadius={10}
-      bg="white"
-      width="100%"
-      height={Platform.OS === "android" ? 45 : 70}
-      alignSelf="center"
-    >
-      <HStack justifyContent={"space-around"}>
-        {object.map(({ name, open_img, off_img, route, url }) => (
-          <Pressable
-            key={name}
-            style={{
-              width: `${100 / object.length}%`,
-              marginTop: 0,
-            }}
-            onPress={() => onNavigate(route, url)}
-          >
-            <Center>
-              <Image
-                width={"24px"}
-                height={"24px"}
-                source={route === routeName ? open_img : off_img}
-                alt={name}
-              />
-              <Text
-                style={{
-                  color: route === routeName ? color.bible : color.gray9,
-                }}
-                fontWeight={900}
-                fontFamily={gFontTitle}
-                fontSize={"13px"}
-                textAlign={"center"}
+      <Box
+          borderTopColor={color.gray2}
+          borderLeftColor={color.gray2}
+          borderRightColor={color.gray2}
+          borderTopStyle={"solid"}
+          borderLeftStyle={"solid"}
+          borderRightStyle={"solid"}
+          borderTopWidth={1}
+          bg="white"
+          width="100%"
+          height={Platform.OS === "android" ? 45 : 70}
+          alignSelf="center"
+      >
+        <HStack justifyContent={"space-around"}>
+          {object.map(({ name, open_img, off_img, route, url, params }) => (
+              <Pressable
+                  key={name}
+                  style={{
+                    width: `${100 / object.length}%`,
+                    marginTop: 0,
+                  }}
+                  onPress={() => onNavigate(route, url, params)}
               >
-                {name}
-              </Text>
-            </Center>
-          </Pressable>
-        ))}
-      </HStack>
-    </Box>
+                <Center>
+                  <Image
+                      width={"24px"}
+                      height={"24px"}
+                      source={route === routeName ? open_img : off_img}
+                      alt={name}
+                  />
+                  <Text
+                      style={{
+                        color: route === routeName ? color.bible : color.gray9,
+                      }}
+                      fontWeight={900}
+                      fontFamily={gFontTitle}
+                      fontSize={"13px"}
+                      textAlign={"center"}
+                  >
+                    {name}
+                  </Text>
+                </Center>
+              </Pressable>
+          ))}
+        </HStack>
+      </Box>
   );
 }

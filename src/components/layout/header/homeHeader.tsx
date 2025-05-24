@@ -114,25 +114,18 @@ export default function HomeHeaderLayout() {
             variant={"unstyled"}
             height={"auto"}
             onPress={() => {
-              navigation.navigate("WordScreen", {
-                data: {
-                  uri: process.env.WEB_WIEW_BASE_URL + "/board?type=2",
-                  back: true,
-                },
-              });
-              // navigation.navigate('CommonScreen', { data: `board?type=2` });
-              // });
+              navigation.navigate("MyPageScreen", {});
             }}
             paddingTop={1}
             size={8}
           >
             <Image
               size={8}
-              source={require("../../../assets/img/associate_icon.png")}
+              source={require("../../../assets/img/mypage_icon.png")}
               alt="1"
             />
             <Text fontSize="12" textAlign={"center"}>
-              제휴
+              혜택
             </Text>
           </Button>
           <Button
