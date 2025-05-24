@@ -1,13 +1,26 @@
-import { Box, Button, HStack, Text, VStack, Actionsheet, useDisclose } from 'native-base';
+import { Box, Button, HStack, Text, VStack, Actionsheet, useDisclose, Badge } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../../hooks';
 import Calender from '../../../section/calendar';
 
 import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
-import { Animated, ScrollView, View } from 'react-native';
+import { ScrollView, View, Alert } from 'react-native';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
 import { bibleSetting, fetchSql } from '../../../../utils';
 import { defaultStorage } from '../../../../utils/mmkv';
+import {
+  loadBiblePlanData,
+  saveBiblePlanData,
+  deleteBiblePlanData,
+  calculateMissedChapters,
+  formatDate,
+  calculateProgress
+} from '../../../../utils/biblePlanUtils';
+import {
+  DETAILED_BIBLE_PLAN_TYPES,
+  calculateReadingPlan,
+  type BiblePlanTypeDetail
+} from '../../../../utils/biblePlanCalculator';
 
 interface Props {
   readState: any;
@@ -23,6 +36,12 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
   // 바텀시트 상태 관리
   const { isOpen, onOpen, onClose } = useDisclose();
 
+  // 성경일독 상태 관리
+  const [planData, setPlanData] = useState<any>(null);
+  const [selectedPlanType, setSelectedPlanType] = useState<string>('');
+  const [missedCount, setMissedCount] = useState(0);
+  const [calculationResult, setCalculationResult] = useState<any>(null);
+
   // ! 시작, 끝 날짜 분리
   const [calendarState, setCalenderState] = useState<{
     start: string;
@@ -34,7 +53,6 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
 
   const convertDate = (type: 'start' | 'end') => {
     const result: { [key: string]: string } = calendarState;
-
     return dayjs(
         result[type].replace('년', '-').replace('월', '-').replace('일', '')
     );
@@ -42,36 +60,69 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
 
   const s1Day = () => {
     const result = dayjs(convertDate('end')).diff(convertDate('start'), 'day');
-
-    if (result >= 0) {
-      return result;
-    } else {
-      return 0;
-    }
+    return result >= 0 ? result + 1 : 1;
   };
 
   const s2Day = () => {
     const nowDate = dayjs(new Date());
-    // 날짜 편차 === number
     const result = dayjs(nowDate).diff(convertDate('start'), 'day');
-
-    if (result >= 0) {
-      return result;
-    } else {
-      return 0;
-    }
+    return result >= 0 ? result + 1 : 1;
   };
 
   const lapseDif = () => {
     const result = (s2Day() / s1Day()) * 100;
-
-    return result ? result?.toFixed(1) : 0;
+    return result ? result.toFixed(1) : 0;
   };
 
   const sturdyDif = () => {
+    if (planData) {
+      const progress = calculateProgress(planData);
+      return progress.progressPercentage.toFixed(1);
+    }
     const result = (readState?.length / 1189) * 100;
+    return result ? result.toFixed(1) : 0;
+  };
 
-    return result ? result?.toFixed(1) : 0;
+  useEffect(() => {
+    loadExistingPlan();
+    if (mmkv) {
+      const result = JSON.parse(mmkv);
+      setCalenderState({
+        start: dayjs(result.start ?? new Date()).format('YYYY년MM월DD일'),
+        end: dayjs(result.end ?? new Date()).format('YYYY년MM월DD일')
+      });
+    }
+  }, []);
+
+  useEffect(() => {
+    // 선택된 타입과 날짜가 있을 때 계산 수행
+    if (selectedPlanType && calendarState.start && calendarState.end) {
+      try {
+        const startDate = convertDate('start').toDate();
+        const endDate = convertDate('end').toDate();
+
+        if (endDate > startDate) {
+          const calculation = calculateReadingPlan(selectedPlanType, startDate, endDate);
+          setCalculationResult(calculation);
+        }
+      } catch (error) {
+        console.log('계산 오류:', error);
+        setCalculationResult(null);
+      }
+    }
+  }, [selectedPlanType, calendarState]);
+
+  const loadExistingPlan = () => {
+    const existingPlan = loadBiblePlanData();
+    if (existingPlan) {
+      setPlanData(existingPlan);
+      setMissedCount(calculateMissedChapters(existingPlan));
+
+      setCalenderState({
+        start: dayjs(existingPlan.startDate).format('YYYY년MM월DD일'),
+        end: dayjs(existingPlan.targetDate).format('YYYY년MM월DD일')
+      });
+    }
   };
 
   const onDateChange = (date: string) => {
@@ -83,7 +134,7 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
       if (afterChecked) {
         Toast.show({
           type: 'error',
-          text1: '날짜를 확인해주세요'
+          text1: '시작일은 목표일보다 이전이어야 합니다'
         });
         return;
       }
@@ -92,13 +143,13 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
         ...pre,
         start: dayjs(date).format('YYYY년MM월DD일')
       }));
+
       if (mmkv) {
         const { end } = JSON.parse(mmkv);
         const result = Object.assign({
           start: new Date(date),
           ...(end && { end })
         });
-
         defaultStorage.set('calender', JSON.stringify(result));
       } else {
         const result = Object.assign({
@@ -114,7 +165,7 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
       if (beforeChecked) {
         Toast.show({
           type: 'error',
-          text1: '날짜를 확인해주세요'
+          text1: '목표일은 오늘 이후여야 합니다'
         });
         return;
       }
@@ -126,12 +177,10 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
 
       if (mmkv) {
         const { start } = JSON.parse(mmkv);
-
         const result = Object.assign({
           ...(start && { start }),
           end: new Date(date)
         });
-
         defaultStorage.set('calender', JSON.stringify(result));
       } else {
         const result = Object.assign({
@@ -142,41 +191,118 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
     }
   };
 
-  useEffect(() => {
-    if (mmkv) {
-      const result = JSON.parse(mmkv);
-
-      setCalenderState({
-        start: dayjs(result.start ?? new Date()).format('YYYY년MM월DD일'),
-        end: dayjs(result.end ?? new Date()).format('YYYY년MM월DD일')
+  const onNavigate = () => {
+    if (planData) {
+      // 현재 화면에서 처리 (별도 화면 이동 없음)
+      return;
+    } else {
+      // 기존 진도 화면으로 이동
+      navigation.navigate('ProgressScreen', {
+        parcent: s2Day(),
+        total: s1Day()
       });
     }
-  }, []);
-
-  const onNavigate = () => {
-    navigation.navigate('ProgressScreen', {
-      parcent: s2Day(),
-      total: s1Day()
-    });
   };
 
   const onReset = () => {
-    const deleteSql = `DELETE FROM reading_table`;
-    fetchSql(bibleSetting, deleteSql, []).then(() => {
-      onTrigger();
-      setCalenderState({
-        start: dayjs(new Date()).format('YYYY년MM월DD일'),
-        end: dayjs(new Date()).format('YYYY년MM월DD일')
-      });
-      defaultStorage.delete('calender');
-    });
+    Alert.alert(
+        '설정 초기화',
+        planData ? '일독 설정과 읽기 기록을 모두 초기화하시겠습니까?' : '읽기 기록을 초기화하시겠습니까?',
+        [
+          { text: '취소', style: 'cancel' },
+          {
+            text: '초기화',
+            style: 'destructive',
+            onPress: () => {
+              const deleteSql = `DELETE FROM reading_table`;
+              fetchSql(bibleSetting, deleteSql, []).then(() => {
+                onTrigger();
+
+                if (planData) {
+                  deleteBiblePlanData();
+                  setPlanData(null);
+                  setMissedCount(0);
+                }
+
+                setCalenderState({
+                  start: dayjs(new Date()).format('YYYY년MM월DD일'),
+                  end: dayjs(new Date()).format('YYYY년MM월DD일')
+                });
+                defaultStorage.delete('calender');
+
+                Toast.show({
+                  type: 'success',
+                  text1: '설정이 초기화되었습니다'
+                });
+              });
+            }
+          }
+        ]
+    );
   };
 
   const handleSelectBibleCategory = (category: string) => {
-    // 여기서 선택된 카테고리를 처리
+    const selectedType = DETAILED_BIBLE_PLAN_TYPES.find(type => type.name === category);
+    if (selectedType) {
+      setSelectedPlanType(selectedType.id);
+    }
     console.log("선택된 카테고리:", category);
+  };
+
+  const handleCompletePlanSetup = () => {
+    if (!selectedPlanType) {
+      Toast.show({
+        type: 'error',
+        text1: '성경일독 타입을 선택해주세요'
+      });
+      return;
+    }
+
+    if (!calculationResult) {
+      Toast.show({
+        type: 'error',
+        text1: '올바른 시작일과 목표일을 설정해주세요'
+      });
+      return;
+    }
+
+    const selectedPlan = DETAILED_BIBLE_PLAN_TYPES.find(plan => plan.id === selectedPlanType);
+    if (!selectedPlan) return;
+
+    const newPlanData = {
+      planType: selectedPlanType,
+      planName: selectedPlan.name,
+      startDate: convertDate('start').toISOString(),
+      targetDate: convertDate('end').toISOString(),
+      totalDays: calculationResult.totalDays,
+      chaptersPerDay: calculationResult.chaptersPerDay,
+      minutesPerDay: calculationResult.minutesPerDay,
+      totalChapters: selectedPlan.totalChapters,
+      currentDay: 1,
+      readChapters: [],
+      createdAt: new Date().toISOString(),
+      dailySchedule: calculationResult.dailySchedule,
+      weeklyBreakdown: calculationResult.weeklyBreakdown
+    };
+
+    // 데이터 저장
+    saveBiblePlanData(newPlanData);
+
+    // 로컬 상태 업데이트
+    setPlanData(newPlanData);
+    setSelectedPlanType('');
+    setCalculationResult(null);
     onClose();
-    // 추가적인 처리 로직 구현
+
+    // 성공 메시지
+    Toast.show({
+      type: 'success',
+      text1: `${selectedPlan.name} 일독이 설정되었습니다`,
+      text2: `하루 ${calculationResult.chaptersPerDay}장씩 ${calculationResult.totalDays}일간 진행`
+    });
+
+    // 상위 컴포넌트에 즉시 변경사항 알림
+    onTrigger();
   };
 
   return (
@@ -184,12 +310,34 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
         <ScrollView style={{ backgroundColor: color.white }}>
           <Calender isOpen={open} onClose={setOpen} onChange={onDateChange} />
           <Box bg={color.white}>
+            {/* 일독 진행 상태 표시 */}
+            {planData && (
+                <Box bg="#E8F8F7" p={4} mx={4} mt={4} borderRadius="md">
+                  <HStack justifyContent="space-between" alignItems="center">
+                    <VStack>
+                      <Text fontSize="16" fontWeight="600" color="#37C4B9">
+                        📖 {planData.planName} 일독 진행중
+                      </Text>
+                      <Text fontSize="12" color="#666" mt={1}>
+                        하루 {planData.chaptersPerDay}장 • 예상시간 {planData.minutesPerDay}분
+                      </Text>
+                      <Text fontSize="12" color="#666">
+                        진행률: {sturdyDif()}% • 기간: {formatDate(planData.startDate)} ~ {formatDate(planData.targetDate)}
+                      </Text>
+                    </VStack>
+                    {missedCount > 0 && (
+                        <Badge colorScheme="danger" rounded="full">
+                          {missedCount}
+                        </Badge>
+                    )}
+                  </HStack>
+                </Box>
+            )}
+
             {/* 읽기 현황 섹션 */}
-            <Box w="100%" h={38} bg="#F0F0F0" justifyContent="center">
-              {/*<Text fontSize={16} marginLeft={4} fontWeight={600}>*/}
-              {/*  읽기 현황*/}
-              {/*</Text>*/}
+            <Box w="100%" h={38} bg="#F0F0F0" justifyContent="center" mt={planData ? 4 : 0}>
             </Box>
+
             {/* 진도 보기 버튼이 있는 행 */}
             <HStack
                 h={70}
@@ -199,7 +347,9 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
                 borderBottomColor="#F0F0F0"
                 borderBottomWidth={1}
             >
-              <Text fontSize={16} fontWeight={600}>읽기 현황</Text>
+              <Text fontSize={16} fontWeight={600}>
+                {planData ? '일독 진행 현황' : '읽기 현황'}
+              </Text>
               <Button
                   w={120}
                   h={45}
@@ -210,9 +360,12 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
                   }}
                   onPress={onNavigate}
               >
-                <Text color={color.white} fontWeight={500}>진도 보기</Text>
+                <Text color={color.white} fontWeight={500}>
+                  {planData ? '일독 보기' : '진도 보기'}
+                </Text>
               </Button>
             </HStack>
+
             <Box w="100%" h={38} bg="#F0F0F0" justifyContent="center">
             </Box>
 
@@ -234,12 +387,13 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
               <Button
                   w={120}
                   h={45}
-                  bg="#37C4B9"
+                  bg={planData ? "#CCCCCC" : "#37C4B9"}
                   borderRadius="md"
                   _pressed={{
-                    bg: "#2BA89E"
+                    bg: planData ? "#CCCCCC" : "#2BA89E"
                   }}
-                  onPress={() => setOpen(1)}
+                  onPress={() => planData ? null : setOpen(1)}
+                  isDisabled={!!planData}
               >
                 <Text color={color.white} fontWeight={500}>시작일 선택</Text>
               </Button>
@@ -263,21 +417,46 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
               <Button
                   w={120}
                   h={45}
-                  bg="#37C4B9"
+                  bg={planData ? "#CCCCCC" : "#37C4B9"}
                   borderRadius="md"
                   _pressed={{
-                    bg: "#2BA89E"
+                    bg: planData ? "#CCCCCC" : "#2BA89E"
                   }}
-                  onPress={() => setOpen(2)}
+                  onPress={() => planData ? null : setOpen(2)}
+                  isDisabled={!!planData}
               >
                 <Text color={color.white} fontWeight={500}>목표일 선택</Text>
               </Button>
             </HStack>
-            {/*<Box w="100%" h={38} bg="#F0F0F0" justifyContent="center">*/}
-            {/*  <Text fontSize={16} marginLeft={4} fontWeight={400}>*/}
-            {/*    읽기 현황*/}
-            {/*  </Text>*/}
-            {/*</Box>*/}
+
+            {/* 계산 결과 표시 */}
+            {!planData && selectedPlanType && calculationResult && (
+                <Box bg="#F0F9FF" p={4} mx={4} mt={4} borderRadius="md">
+                  <Text fontSize="16" color="#333333" textAlign="center" mb="2" fontWeight="600">
+                    📋 일독 계획 요약
+                  </Text>
+                  <VStack space={2}>
+                    <HStack justifyContent="space-between">
+                      <Text fontSize="14" color="#666">전체 기간:</Text>
+                      <Text fontSize="14" color="#333333" fontWeight="500">
+                        {calculationResult.totalDays}일
+                      </Text>
+                    </HStack>
+                    <HStack justifyContent="space-between">
+                      <Text fontSize="14" color="#666">하루 평균:</Text>
+                      <Text fontSize="14" color="#333333" fontWeight="500">
+                        {calculationResult.chaptersPerDay}장
+                      </Text>
+                    </HStack>
+                    <HStack justifyContent="space-between">
+                      <Text fontSize="14" color="#666">예상 시간:</Text>
+                      <Text fontSize="14" color="#333333" fontWeight="500">
+                        {calculationResult.minutesPerDay}분/일
+                      </Text>
+                    </HStack>
+                  </VStack>
+                </Box>
+            )}
 
             {/* 하단 버튼들 */}
             <View
@@ -287,19 +466,38 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
                   marginBottom: 20
                 }}
             >
-              <Button
-                  w="100%"
-                  h={55}
-                  bg="#37C4B9"
-                  borderRadius="md"
-                  mb={3}
-                  _pressed={{
-                    bg: "#2BA89E"
-                  }}
-                  onPress={onOpen}
-              >
-                <Text color={color.white} fontSize={16} fontWeight={500}>일독 설정하기</Text>
-              </Button>
+              {!planData ? (
+                  <Button
+                      w="100%"
+                      h={55}
+                      bg="#37C4B9"
+                      borderRadius="md"
+                      mb={3}
+                      _pressed={{
+                        bg: "#2BA89E"
+                      }}
+                      onPress={onOpen}
+                  >
+                    <Text color={color.white} fontSize={16} fontWeight={500}>일독 설정하기</Text>
+                  </Button>
+              ) : (
+                  <Button
+                      w="100%"
+                      h={55}
+                      bg="#4CAF50"
+                      borderRadius="md"
+                      mb={3}
+                      _pressed={{
+                        bg: "#45A049"
+                      }}
+                      onPress={() => {
+                        // 현재 화면에서 첫 번째 탭으로 이동
+                        onTrigger();
+                      }}
+                  >
+                    <Text color={color.white} fontSize={16} fontWeight={500}>일독 계속하기</Text>
+                  </Button>
+              )}
 
               <Button
                   w="100%"
@@ -322,89 +520,103 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
         {/* 바텀시트 컴포넌트 */}
         <Actionsheet isOpen={isOpen} onClose={onClose}>
           <Actionsheet.Content borderTopRadius="15" bg="white">
-            <Box w="100%" h={60} px={4} justifyContent="center" alignItems="center">
-              <Text fontSize={18} fontWeight="600">
-                성경 일독 선택 <Text color="#37C4B9">(탭 1)</Text>
+            <Box w="100%" h={60} px={4} justifyContent="center" alignItems="center" borderBottomWidth={1} borderBottomColor="#F0F0F0">
+              <Text fontSize={18} fontWeight="600" color="#333333">
+                성경 일독 선택
               </Text>
+              {selectedPlanType && (
+                  <Text fontSize={14} color="#37C4B9" mt={1}>
+                    {DETAILED_BIBLE_PLAN_TYPES.find(t => t.id === selectedPlanType)?.name} 선택됨
+                  </Text>
+              )}
             </Box>
 
-            <View style={{ width: '100%', padding: 16, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
-              {/* 카테고리 버튼들 */}
-              <Button
-                  w="30%"
-                  h={55}
-                  m={1}
-                  bg="#37C4B9"
-                  borderRadius="md"
-                  _pressed={{ bg: "#2BA89E" }}
-                  onPress={() => handleSelectBibleCategory("성경")}
-              >
-                <Text color="white" fontWeight="500">성경</Text>
-              </Button>
+            <View style={{ width: '100%', padding: 16 }}>
+              {/* 카테고리 버튼들 - 3x2 그리드 */}
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
+                {DETAILED_BIBLE_PLAN_TYPES.map((planType) => (
+                    <Button
+                        key={planType.id}
+                        w="48%"
+                        h={65}
+                        mb={3}
+                        bg={selectedPlanType === planType.id ? "#37C4B9" : "#F8F9FA"}
+                        borderRadius="md"
+                        borderWidth={selectedPlanType === planType.id ? 0 : 1}
+                        borderColor="#E0E0E0"
+                        _pressed={{
+                          bg: selectedPlanType === planType.id ? "#2BA89E" : "#F0F0F0"
+                        }}
+                        onPress={() => handleSelectBibleCategory(planType.name)}
+                    >
+                      <HStack w="100%" justifyContent="space-between" alignItems="center" px={4}>
+                        <VStack alignItems="flex-start" space={1}>
+                          <Text
+                              color={selectedPlanType === planType.id ? "white" : "#333333"}
+                              fontWeight="600"
+                              fontSize="16"
+                          >
+                            {planType.name}
+                          </Text>
+                          <Text
+                              color={selectedPlanType === planType.id ? "#E8F8F7" : "#666666"}
+                              fontSize="12"
+                          >
+                            {planType.totalChapters}장
+                          </Text>
+                        </VStack>
+                      </HStack>
+                    </Button>
+                ))}
+              </View>
 
-              <Button
-                  w="30%"
-                  h={55}
-                  m={1}
-                  bg="#E8F8F7"
-                  borderRadius="md"
-                  _pressed={{ bg: "#D5F0EE" }}
-                  onPress={() => handleSelectBibleCategory("구약")}
-              >
-                <Text color="#37C4B9" fontWeight="500">구약</Text>
-              </Button>
+              {/* 선택된 타입의 상세 정보 */}
+              {selectedPlanType && (
+                  <Box bg="#F0F9FF" p={3} borderRadius="md" mt={2}>
+                    <Text fontSize={14} color="#666" textAlign="center">
+                      {DETAILED_BIBLE_PLAN_TYPES.find(t => t.id === selectedPlanType)?.description}
+                    </Text>
 
-              <Button
-                  w="30%"
-                  h={55}
-                  m={1}
-                  bg="#E8F8F7"
-                  borderRadius="md"
-                  _pressed={{ bg: "#D5F0EE" }}
-                  onPress={() => handleSelectBibleCategory("신약")}
-              >
-                <Text color="#37C4B9" fontWeight="500">신약</Text>
-              </Button>
-
-              <Button
-                  w="30%"
-                  h={55}
-                  m={1}
-                  bg="#E8F8F7"
-                  borderRadius="md"
-                  _pressed={{ bg: "#D5F0EE" }}
-                  onPress={() => handleSelectBibleCategory("모세오경")}
-              >
-                <Text color="#37C4B9" fontWeight="500">모세오경</Text>
-              </Button>
-
-              <Button
-                  w="30%"
-                  h={55}
-                  m={1}
-                  bg="#E8F8F7"
-                  borderRadius="md"
-                  _pressed={{ bg: "#D5F0EE" }}
-                  onPress={() => handleSelectBibleCategory("시편")}
-              >
-                <Text color="#37C4B9" fontWeight="500">시편</Text>
-              </Button>
+                    {/* 실시간 계산 결과 */}
+                    {calculationResult && (
+                        <VStack mt={2} pt={2} borderTopWidth={1} borderTopColor="#37C4B9">
+                          <Text fontSize={12} color="#37C4B9" textAlign="center" fontWeight="600">
+                            🎯 계산 결과
+                          </Text>
+                          <HStack justifyContent="space-between" mt={1}>
+                            <Text fontSize={11} color="#666">하루 목표:</Text>
+                            <Text fontSize={11} color="#37C4B9" fontWeight="500">
+                              {calculationResult.chaptersPerDay}장 / {calculationResult.minutesPerDay}분
+                            </Text>
+                          </HStack>
+                          <HStack justifyContent="space-between">
+                            <Text fontSize={11} color="#666">총 기간:</Text>
+                            <Text fontSize={11} color="#37C4B9" fontWeight="500">
+                              {calculationResult.totalDays}일
+                            </Text>
+                          </HStack>
+                        </VStack>
+                    )}
+                  </Box>
+              )}
             </View>
 
             <Box w="100%" p={4}>
               <Button
                   w="100%"
                   h={55}
-                  mb={2}
-                  bg="#37C4B9"
+                  bg={selectedPlanType && calculationResult ? "#37C4B9" : "#CCCCCC"}
                   borderRadius="md"
-                  _pressed={{ bg: "#2BA89E" }}
-                  onPress={() => {
-                    // 여기에 일독 설정 완료 로직
-                    onClose();
-                  }}
+                  _pressed={{ bg: selectedPlanType && calculationResult ? "#2BA89E" : "#CCCCCC" }}
+                  onPress={handleCompletePlanSetup}
+                  isDisabled={!selectedPlanType || !calculationResult}
               >
-                <Text color="white" fontSize={16} fontWeight="500">일독 설정 완료</Text>
+                <Text color="white" fontSize={16} fontWeight={500}>
+                  {calculationResult ?
+                      `일독 설정 완료 (${calculationResult.totalDays}일간)` :
+                      "일독 설정 완료"
+                  }
+                </Text>
               </Button>
             </Box>
           </Actionsheet.Content>

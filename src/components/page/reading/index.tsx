@@ -7,25 +7,75 @@ import New from "./_side/new";
 import Old from "./_side/old";
 import SettingSidePage from "./_side/setting";
 import { Platform, View } from "react-native";
+import { Box, Text, VStack, HStack, Progress, Button, Badge, ScrollView } from "native-base";
 import BannerAdMain from "../../../adforus/BannerAdMain";
+import { loadBiblePlanData, calculateProgress, calculateMissedChapters, formatDate, deleteBiblePlanData } from "../../../utils/biblePlanUtils";
+import { useBaseStyle } from "../../../hooks";
+import { Alert } from "react-native";
+import { Toast } from "react-native-toast-message/lib/src/Toast";
 
 export default function ReadingBibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(2);
   const [mark, setmark] = useState<any>(null);
+  const [planData, setPlanData] = useState<any>(null);
+  const [menuList, setMenuList] = useState<string[]>(["구약", "신약", "설정"]);
   const isFocused = useIsFocused();
+  const { color } = useBaseStyle();
+
   const onMenuChange = useCallback(
-    (index: number) => {
-      setMenuIndex(index);
-    },
-    [menuIndex]
+      (index: number) => {
+        setMenuIndex(index);
+      },
+      [menuIndex]
   );
+
   const settingSelectSql = `${defineSQL(["*"], "SELECT", "reading_table", {
     WHERE: { read: "?" },
   })}`;
 
+  // 일독 데이터 로드 및 메뉴 설정
+  const updateMenuAndData = () => {
+    const existingPlan = loadBiblePlanData();
+
+    if (existingPlan) {
+      setPlanData(existingPlan);
+
+      // 일독 타입에 따른 메뉴 설정
+      switch (existingPlan.planType) {
+        case 'full_bible':
+          setMenuList(["맥체인", "진도"]);
+          break;
+        case 'old_testament':
+          setMenuList(["구약", "진도"]);
+          break;
+        case 'new_testament':
+          setMenuList(["신약", "진도"]);
+          break;
+        case 'pentateuch':
+          setMenuList(["모세오경", "진도"]);
+          break;
+        case 'psalms':
+          setMenuList(["시편", "진도"]);
+          break;
+        default:
+          setMenuList(["구약", "신약", "설정"]);
+      }
+
+      // 첫 번째 탭으로 이동
+      setMenuIndex(0);
+    } else {
+      setPlanData(null);
+      setMenuList(["구약", "신약", "설정"]);
+      setMenuIndex(2);
+    }
+  };
+
   useEffect(() => {
     if (isFocused) {
-      console.log(isFocused);
+      // 일독 데이터 로드 및 메뉴 설정
+      updateMenuAndData();
+
+      // 읽기 상태 로드
       fetchSql(bibleSetting, settingSelectSql, ["true"]).then((res) => {
         setmark(res);
       });
@@ -33,37 +83,269 @@ export default function ReadingBibleScreen() {
   }, [isFocused]);
 
   const handleChangeUpdateData = async () => {
+    // 읽기 데이터 업데이트
     const data = await fetchSql(bibleSetting, settingSelectSql, ["true"]);
-    console.log(data);
     setmark(data);
+
+    // 일독 데이터 새로고침
+    updateMenuAndData();
+  };
+
+  // 간단한 진도 표시 컴포넌트
+  const ProgressView = () => {
+    if (!planData) return null;
+
+    const progress = calculateProgress(planData);
+    const missedCount = calculateMissedChapters(planData);
+
+    const getDaysRemaining = () => {
+      const endDate = new Date(planData.targetDate);
+      const today = new Date();
+      const diffTime = endDate.getTime() - today.getTime();
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      return Math.max(0, diffDays);
+    };
+
+    const getStatusColor = (percentage: number) => {
+      if (percentage >= 80) return '#4CAF50';
+      if (percentage >= 60) return '#FF9800';
+      return '#F44336';
+    };
+
+    const handleResetPlan = () => {
+      Alert.alert(
+          '일독 초기화',
+          '현재 일독 계획을 초기화하시겠습니까?',
+          [
+            { text: '취소', style: 'cancel' },
+            {
+              text: '초기화',
+              style: 'destructive',
+              onPress: () => {
+                deleteBiblePlanData();
+                updateMenuAndData();
+                Toast.show({
+                  type: 'success',
+                  text1: '일독 계획이 초기화되었습니다'
+                });
+              }
+            }
+          ]
+      );
+    };
+
+    return (
+        <ScrollView style={{ backgroundColor: color.white }}>
+          <VStack space={4} p={4}>
+
+            {/* 일독 헤더 정보 */}
+            <Box bg="#E8F8F7" p={4} borderRadius="12">
+              <VStack space={2}>
+                <HStack justifyContent="space-between" alignItems="center">
+                  <Text fontSize="18" fontWeight="700" color="#37C4B9">
+                    📖 {planData.planName} 일독
+                  </Text>
+                  {missedCount > 0 && (
+                      <Badge colorScheme="danger" rounded="full">
+                        놓친 장: {missedCount}
+                      </Badge>
+                  )}
+                </HStack>
+
+                <Text fontSize="14" color="#666">
+                  {formatDate(planData.startDate)} ~ {formatDate(planData.targetDate)}
+                </Text>
+
+                <HStack justifyContent="space-between">
+                  <Text fontSize="12" color="#666">
+                    하루 목표: {planData.chaptersPerDay}장
+                  </Text>
+                  <Text fontSize="12" color="#666">
+                    예상시간: {planData.minutesPerDay}분
+                  </Text>
+                  <Text fontSize="12" color="#666">
+                    남은 일수: {getDaysRemaining()}일
+                  </Text>
+                </HStack>
+              </VStack>
+            </Box>
+
+            {/* 전체 진행률 */}
+            <Box bg="white" p={4} borderRadius="12" borderWidth={1} borderColor="#F0F0F0">
+              <VStack space={3}>
+                <HStack justifyContent="space-between" alignItems="center">
+                  <Text fontSize="16" fontWeight="600">전체 진행률</Text>
+                  <Text fontSize="16" fontWeight="700" color={getStatusColor(progress.progressPercentage)}>
+                    {progress.progressPercentage.toFixed(1)}%
+                  </Text>
+                </HStack>
+
+                <Progress
+                    value={progress.progressPercentage}
+                    bg="#F0F0F0"
+                    _filledTrack={{
+                      bg: getStatusColor(progress.progressPercentage)
+                    }}
+                    size="lg"
+                />
+
+                <HStack justifyContent="space-between">
+                  <Text fontSize="12" color="#666">
+                    {progress.completedChapters} / {progress.totalChapters} 장
+                  </Text>
+                  <Text fontSize="12" color="#666">
+                    {progress.daysElapsed} / {progress.totalDays} 일
+                  </Text>
+                </HStack>
+              </VStack>
+            </Box>
+
+            {/* 통계 정보 */}
+            <Box bg="white" p={4} borderRadius="12" borderWidth={1} borderColor="#F0F0F0">
+              <VStack space={3}>
+                <Text fontSize="16" fontWeight="600">일독 정보</Text>
+
+                <VStack space={2}>
+                  <HStack justifyContent="space-between">
+                    <Text fontSize="14" color="#666">총 장수</Text>
+                    <Text fontSize="14" fontWeight="600">
+                      {planData.totalChapters}장
+                    </Text>
+                  </HStack>
+
+                  <HStack justifyContent="space-between">
+                    <Text fontSize="14" color="#666">읽은 장수</Text>
+                    <Text fontSize="14" fontWeight="600">
+                      {progress.completedChapters}장
+                    </Text>
+                  </HStack>
+
+                  <HStack justifyContent="space-between">
+                    <Text fontSize="14" color="#666">남은 장수</Text>
+                    <Text fontSize="14" fontWeight="600">
+                      {progress.totalChapters - progress.completedChapters}장
+                    </Text>
+                  </HStack>
+
+                  <HStack justifyContent="space-between">
+                    <Text fontSize="14" color="#666">예상 완료일</Text>
+                    <Text fontSize="14" fontWeight="600" color="#37C4B9">
+                      {formatDate(planData.targetDate)}
+                    </Text>
+                  </HStack>
+                </VStack>
+              </VStack>
+            </Box>
+
+            {/* 일독 관리 버튼들 */}
+            <VStack space={3} mt={4} mb={6}>
+              <Button
+                  variant="outline"
+                  borderColor="#37C4B9"
+                  _text={{ color: "#37C4B9" }}
+                  _pressed={{ bg: "#F0F9FF" }}
+                  size="lg"
+                  onPress={() => {
+                    // 메뉴를 설정 탭으로 변경
+                    const newMenuList = [...menuList.slice(0, -1), "설정"];
+                    setMenuList(newMenuList);
+                    setMenuIndex(newMenuList.length - 1);
+                  }}
+              >
+                <Text color="#37C4B9" fontSize="16" fontWeight="600">
+                  일독 설정 변경
+                </Text>
+              </Button>
+
+              <Button
+                  variant="outline"
+                  borderColor="#FF5722"
+                  _text={{ color: "#FF5722" }}
+                  _pressed={{ bg: "#FFF3E0" }}
+                  size="lg"
+                  onPress={handleResetPlan}
+              >
+                <Text color="#FF5722" fontSize="16" fontWeight="600">
+                  일독 계획 초기화
+                </Text>
+              </Button>
+            </VStack>
+          </VStack>
+        </ScrollView>
+    );
+  };
+
+  // 메뉴에 따른 컴포넌트 렌더링
+  const renderContent = () => {
+    const currentMenuName = menuList[menuIndex];
+
+    // 설정 탭
+    if (currentMenuName === "설정") {
+      return <SettingSidePage readState={mark} onTrigger={handleChangeUpdateData} />;
+    }
+
+    // 진도 탭
+    if (currentMenuName === "진도") {
+      return <ProgressView />;
+    }
+
+    // 일독이 없는 경우 - 기본 구약/신약
+    if (!planData) {
+      if (menuIndex === 0) {
+        return isFocused && mark && <Old readState={mark} menuIndex={menuIndex} />;
+      } else if (menuIndex === 1) {
+        return isFocused && mark && <New readState={mark} menuIndex={menuIndex} />;
+      }
+    }
+
+    // 일독이 있는 경우 - 첫 번째 탭의 내용
+    if (planData) {
+      switch (planData.planType) {
+        case 'full_bible':
+          // 맥체인: 구약 + 신약 모두 표시
+          return isFocused && mark && (
+              <>
+                <Old readState={mark} menuIndex={menuIndex} />
+                <New readState={mark} menuIndex={menuIndex} />
+              </>
+          );
+
+        case 'old_testament':
+          return isFocused && mark && <Old readState={mark} menuIndex={menuIndex} />;
+
+        case 'new_testament':
+          return isFocused && mark && <New readState={mark} menuIndex={menuIndex} />;
+
+        case 'pentateuch':
+          return isFocused && mark && <Old readState={mark} menuIndex={menuIndex} filterBooks={[1, 2, 3, 4, 5]} />;
+
+        case 'psalms':
+          return isFocused && mark && <Old readState={mark} menuIndex={menuIndex} filterBooks={[19]} />;
+      }
+    }
+
+    // 기본값
+    return <SettingSidePage readState={mark} onTrigger={handleChangeUpdateData} />;
   };
 
   return (
-    <>
-      <ReadingHeaderLayout
-        {...{
-          list: ["구약", "신약", "설정"],
-          menuIndex,
-          onMenuChange,
-        }}
-      />
-      {Platform.OS === "android" && (
-        <View style={{ marginTop: 15 }}>
-          <BannerAdMain />
-        </View>
-      )}
-      {menuIndex === 0 ? (
-        <>
-          {isFocused && mark && <Old readState={mark} menuIndex={menuIndex} />}
-        </>
-      ) : menuIndex === 1 ? (
-        <>
-          {isFocused && mark && <New readState={mark} menuIndex={menuIndex} />}
-        </>
-      ) : (
-        <SettingSidePage readState={mark} onTrigger={handleChangeUpdateData} />
-      )}
-      <FooterLayout />
-    </>
+      <>
+        <ReadingHeaderLayout
+            {...{
+              list: menuList,
+              menuIndex,
+              onMenuChange,
+            }}
+        />
+        {Platform.OS === "android" && (
+            <View style={{ marginTop: 15 }}>
+              <BannerAdMain />
+            </View>
+        )}
+
+        {renderContent()}
+
+        <FooterLayout />
+      </>
   );
 }
