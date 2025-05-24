@@ -248,6 +248,20 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
     NativeModules.GreenpModule.show();
   };
 
+  const mottoClick = () => {
+    console.log('모토클릭 클릭됨');
+    setLastCompany('모토클릭');
+
+    // WordScreen으로 이동 (모토클릭 전용 모드)
+    navigation.navigate('WordScreen', {
+      data: {
+        isMotto: true,
+        userId: point?.userId?.toString(),
+        adId: point?.adid?.toString(),
+      }
+    });
+  };
+
   return (
       <>
         {/* 커스텀 토스트 메시지 */}
@@ -276,6 +290,13 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
 
         <View>
           <View style={styles.participationSection}>
+            <TouchableOpacity style={styles.coupangBanner} onPress={mottoClick}>
+              <Image
+                  source={require("../../../assets/img/buzbill.png")}
+                  style={{ width: "100%", height: 100 }}
+                  resizeMode="cover"
+              />
+            </TouchableOpacity>
             <TouchableOpacity style={styles.coupangBanner} onPress={mangoLabClick}>
               <Image
                   source={require("../../../assets/img/mangolab.png")}
