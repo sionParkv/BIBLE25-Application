@@ -44,6 +44,10 @@ const RNAdPopcornRewardModule = NativeModules.RNAdPopcornRewardModule;
 const { ReactWrapperModule } = NativeModules;
 const { width } = Dimensions.get('window');
 
+// 모토클릭 설정 상수 - 실제 pubKey로 교체해야 합니다
+const MOTTO_PUB_KEY = "YOUR_ACTUAL_PUB_KEY_HERE";
+const MOTTO_BASE_URL = "http://app.motto.kr:8070/login";
+
 export default function Dalant({ point, user, hmacData }: DalantProps) {
   const navigation = useNavigation();
   const appState = useRef(AppState.currentState);
@@ -242,6 +246,21 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
     }
   };
 
+  // 모토클릭 함수 - WordScreen으로 이동 (모토클릭 모드)
+  const mottoClick = () => {
+    console.log('모토클릭 클릭됨');
+    setLastCompany('모토클릭');
+
+    // WordScreen으로 이동 (모토클릭 전용 모드)
+    navigation.navigate('WordScreen', {
+      data: {
+        isMotto: true,
+        userId: point?.userId?.toString(),
+        adId: point?.adid?.toString(),
+      }
+    });
+  };
+
   const tnkClick = () => {
     console.log('TNK팩토리 클릭됨');
     setLastCompany('TNK팩토리');
@@ -322,6 +341,13 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
             <Text style={styles.participationTitle}>
               참여 포인트도 놓치지 마세요
             </Text>
+            <TouchableOpacity style={styles.coupangBanner} onPress={mottoClick}>
+              <Image
+                  source={require("../../../assets/img/buzbill.png")}
+                  style={{ width: "100%", height: 100 }}
+                  resizeMode="cover"
+              />
+            </TouchableOpacity>
             <TouchableOpacity style={styles.coupangBanner} onPress={mangoLabClick}>
               <Image
                   source={require("../../../assets/img/mangolab.png")}
@@ -356,9 +382,8 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
   );
 }
 
-// 스타일은 변경 없이 그대로 사용
+// 스타일은 기존과 동일
 const styles = StyleSheet.create({
-  // 기존 스타일 그대로 유지
   dalantCard: {
     backgroundColor: "#ffffff",
     borderRadius: 20,
