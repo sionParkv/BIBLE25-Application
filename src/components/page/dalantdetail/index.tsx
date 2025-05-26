@@ -59,7 +59,7 @@ export default function PointHistoryScreen() {
   const [naverId, setNaverId] = useState(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [naverPayInfo, setNaverPayInfo] = useState<NaverPayMemberInfo | null>(
-    null
+      null
   );
   const [uniqueId, setUniqueId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -73,14 +73,13 @@ export default function PointHistoryScreen() {
   const [todayPoints, setTodayPoints] = useState<number>(0);
   const [totalPoints, setTotalPoints] = useState<number>(0);
 
-  // 첫 번째 드롭다운 상태
+  // 첫 번째 드롭다운 상태 - 만기 포인트 제거
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState("전체");
   const [items, setItems] = useState([
     { label: "전체", value: "전체" },
     { label: "쓴 포인트", value: "쓴 포인트" },
     { label: "번 포인트", value: "번 포인트" },
-    { label: "만기 포인트", value: "만기 포인트" },
   ]);
 
   // 두 번째 드롭다운 상태
@@ -112,23 +111,27 @@ export default function PointHistoryScreen() {
         }
 
         const response = await axios.get(
-          `https://bible25backend.givemeprice.co.kr/login/finduser`,
-          { params: { adid: adid.id } }
+            `https://bible25backend.givemeprice.co.kr/login/finduser`,
+            { params: { adid: adid.id } }
         );
 
         if (response.data && response.data.userId) {
           const response1 = await axios.get(
-            `https://bible25backend.givemeprice.co.kr/point`,
-            {
-              params: {
-                userId: response.data.userId,
-                type: "all",
-                period: "all",
-              },
-            }
+              `https://bible25backend.givemeprice.co.kr/point`,
+              {
+                params: {
+                  userId: response.data.userId,
+                  type: "all",
+                  period: "all",
+                },
+              }
           );
 
-          setUserData(response1.data.list || []);
+          // 만기포인트 제외한 데이터만 설정
+          const filteredData = response1.data.list ?
+              response1.data.list.filter(item => item.point_type !== "만기 포인트") :
+              [];
+          setUserData(filteredData);
         }
       } catch (error) {
         console.error("Error fetching data:", error);
@@ -144,7 +147,7 @@ export default function PointHistoryScreen() {
 
   const currentPoints = pointData?.points || 0;
   const isPointButtonEnabled =
-    currentPoints >= APP_CONFIG.MINIMUM_POINTS_REQUIRED && !loading;
+      currentPoints >= APP_CONFIG.MINIMUM_POINTS_REQUIRED && !loading;
 
   // ADID/IDFA 정보 가져오기
   useEffect(() => {
@@ -196,12 +199,12 @@ export default function PointHistoryScreen() {
 
         // 2. 오늘 번 포인트 조회
         const todayPointResponse = await axios.get(
-          `https://bible25backend.givemeprice.co.kr/point/sum?userId=${userId}&type=today`
+            `https://bible25backend.givemeprice.co.kr/point/sum?userId=${userId}&type=today`
         );
 
         // 3. 총 적립 포인트 조회
         const totalPointResponse = await axios.get(
-          `https://bible25backend.givemeprice.co.kr/point/sum?userId=${userId}&type=sum`
+            `https://bible25backend.givemeprice.co.kr/point/sum?userId=${userId}&type=sum`
         );
 
         console.log("todayPointResponse", todayPointResponse.data);
@@ -241,8 +244,11 @@ export default function PointHistoryScreen() {
         });
 
         if (userDataResponse.data && userDataResponse.data.history) {
-          // 응답에 이력 데이터가 포함되어 있다면 사용
-          setUserData(userDataResponse.data.history);
+          // 만기포인트를 제외한 데이터만 필터링
+          const filteredHistory = userDataResponse.data.history.filter(
+              item => item.point_type !== "만기 포인트"
+          );
+          setUserData(filteredHistory);
         }
       }
     } catch (error) {
@@ -339,7 +345,11 @@ export default function PointHistoryScreen() {
         // 4. 히스토리 데이터도 필요시 업데이트
         // 히스토리 데이터가 포함되어 있다면 업데이트
         if (pointResponse.data.history) {
-          setUserData(pointResponse.data.history);
+          // 만기포인트를 제외한 데이터만 필터링
+          const filteredHistory = pointResponse.data.history.filter(
+              item => item.point_type !== "만기 포인트"
+          );
+          setUserData(filteredHistory);
         } else {
           // 포인트 이력 별도 조회
           await fetchPointHistory(userId);
@@ -347,37 +357,37 @@ export default function PointHistoryScreen() {
 
         // 5. 오늘 포인트와 총 적립 포인트 조회 업데이트
         const todayPointResponse = await axios.get(
-          `https://bible25backend.givemeprice.co.kr/point/sum`,
-          {
-            params: { userId, type: "today" },
-          }
+            `https://bible25backend.givemeprice.co.kr/point/sum`,
+            {
+              params: { userId, type: "today" },
+            }
         );
 
         const totalPointResponse = await axios.get(
-          `https://bible25backend.givemeprice.co.kr/point/sum`,
-          {
-            params: { userId, type: "sum" },
-          }
+            `https://bible25backend.givemeprice.co.kr/point/sum`,
+            {
+              params: { userId, type: "sum" },
+            }
         );
 
         if (
-          todayPointResponse.data &&
-          todayPointResponse.data.data !== undefined
+            todayPointResponse.data &&
+            todayPointResponse.data.data !== undefined
         ) {
           setTodayPoints(todayPointResponse.data.data);
         }
 
         if (
-          totalPointResponse.data &&
-          totalPointResponse.data.data !== undefined
+            totalPointResponse.data &&
+            totalPointResponse.data.data !== undefined
         ) {
           setTotalPoints(totalPointResponse.data.data);
         }
       }
     } catch (error) {
       console.error(
-        "포인트 정보 새로고침 오류:",
-        error.response?.data || error.message
+          "포인트 정보 새로고침 오류:",
+          error.response?.data || error.message
       );
     }
   };
@@ -409,7 +419,7 @@ export default function PointHistoryScreen() {
       return result;
     } catch (error) {
       throw new Error(
-        "개인정보 암호화 중 오류가 발생했습니다: " + error.message
+          "개인정보 암호화 중 오류가 발생했습니다: " + error.message
       );
     }
   };
@@ -424,14 +434,14 @@ export default function PointHistoryScreen() {
 
       // 토큰 발급 API 호출
       const response = await axios.post(
-        `${DAWU_API_CONFIG.BASE_URL}/v1/auth/token`,
-        { apiKey: DAWU_API_CONFIG.API_KEY },
-        {
-          headers: {
-            "Content-Type": "application/json",
-            "pointbox-partner-code": DAWU_API_CONFIG.PARTNER_CODE,
-          },
-        }
+          `${DAWU_API_CONFIG.BASE_URL}/v1/auth/token`,
+          { apiKey: DAWU_API_CONFIG.API_KEY },
+          {
+            headers: {
+              "Content-Type": "application/json",
+              "pointbox-partner-code": DAWU_API_CONFIG.PARTNER_CODE,
+            },
+          }
       );
 
       // 응답 데이터 확인
@@ -441,7 +451,7 @@ export default function PointHistoryScreen() {
         // expiresIn은 초 단위로 제공됨 (예: 3600초 = 1시간)
         // 약간의 여유를 두고 만료 시간 설정 (10초 전)
         AUTH_CACHE.tokenExpireTime =
-          now + (parseInt(response.data.expiresIn) - 10) * 1000;
+            now + (parseInt(response.data.expiresIn) - 10) * 1000;
 
         return AUTH_CACHE.accessToken;
       } else {
@@ -449,8 +459,8 @@ export default function PointHistoryScreen() {
       }
     } catch (error) {
       console.error(
-        "접근 토큰 발급 오류:",
-        error.response?.data || error.message
+          "접근 토큰 발급 오류:",
+          error.response?.data || error.message
       );
       throw new Error("접근 토큰 발급 중 오류가 발생했습니다.");
     }
@@ -474,7 +484,7 @@ export default function PointHistoryScreen() {
 
       if (!clientId || !clientSecret) {
         throw new Error(
-          "네이버 앱 clientId 또는 clientSecret이 누락되었습니다."
+            "네이버 앱 clientId 또는 clientSecret이 누락되었습니다."
         );
       }
 
@@ -494,28 +504,28 @@ export default function PointHistoryScreen() {
 
       // API 호출
       const response = await axios.post(
-        `${DAWU_API_CONFIG.BASE_URL}/v1/npay/members/nid`,
-        requestData,
-        {
-          headers: {
-            "Content-Type": "application/json",
-            "pointbox-partner-code": DAWU_API_CONFIG.PARTNER_CODE,
-            Authorization: `Bearer ${accessToken}`,
-          },
-        }
+          `${DAWU_API_CONFIG.BASE_URL}/v1/npay/members/nid`,
+          requestData,
+          {
+            headers: {
+              "Content-Type": "application/json",
+              "pointbox-partner-code": DAWU_API_CONFIG.PARTNER_CODE,
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
       );
 
       return response.data;
     } catch (error) {
       console.error(
-        "네이버페이 회원 정보 조회 오류:",
-        error.response?.data || error.message
+          "네이버페이 회원 정보 조회 오류:",
+          error.response?.data || error.message
       );
 
       if (error.response?.data) {
         console.error(
-          "오류 상세:",
-          JSON.stringify(error.response.data, null, 2)
+            "오류 상세:",
+            JSON.stringify(error.response.data, null, 2)
         );
       }
 
@@ -524,30 +534,30 @@ export default function PointHistoryScreen() {
 
       if (errorCode === "41001" && errorMessage === "파라미터 복호화 실패") {
         throw new Error(
-          "API 서버에서 암호화된 파라미터를 복호화하지 못했습니다. 다우기술에 정확한 암호화 키와 예제를 문의하세요."
+            "API 서버에서 암호화된 파라미터를 복호화하지 못했습니다. 다우기술에 정확한 암호화 키와 예제를 문의하세요."
         );
       } else if (errorCode === "41000") {
         throw new Error(`필수 파라미터가 누락되었습니다: ${errorMessage}`);
       } else if (errorCode === "40015" && errorMessage === "비어있는 jwt") {
         throw new Error(
-          "JWT 토큰이 비어있습니다. 접근 토큰 발급을 확인하세요."
+            "JWT 토큰이 비어있습니다. 접근 토큰 발급을 확인하세요."
         );
       } else if (
-        errorCode === "40012" &&
-        errorMessage === "유효하지 않은 jwt"
+          errorCode === "40012" &&
+          errorMessage === "유효하지 않은 jwt"
       ) {
         throw new Error(
-          "JWT 토큰이 유효하지 않습니다. 접근 토큰 발급을 확인하세요."
+            "JWT 토큰이 유효하지 않습니다. 접근 토큰 발급을 확인하세요."
         );
       } else if (errorCode === "429") {
         throw new Error(
-          "API 호출 한도를 초과했습니다. 잠시 후 다시 시도하세요."
+            "API 호출 한도를 초과했습니다. 잠시 후 다시 시도하세요."
         );
       } else {
         throw new Error(
-          `네이버페이 회원 정보 조회 중 오류가 발생했습니다: ${
-            errorMessage || "알 수 없는 오류"
-          }`
+            `네이버페이 회원 정보 조회 중 오류가 발생했습니다: ${
+                errorMessage || "알 수 없는 오류"
+            }`
         );
       }
     }
@@ -584,13 +594,13 @@ export default function PointHistoryScreen() {
 
       // 백엔드 서버 API 호출
       const response = await axios.post(
-        API_CONFIG.BIBLE25_BACKEND_URL,
-        requestData,
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
+          API_CONFIG.BIBLE25_BACKEND_URL,
+          requestData,
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
       );
 
       console.log("백엔드 서버 응답 결과:", response.data);
@@ -606,16 +616,16 @@ export default function PointHistoryScreen() {
         await fetchPointHistory(userId);
       } catch (refreshError) {
         console.log(
-          "백엔드 포인트 정보 새로고침 실패 (UI는 업데이트됨):",
-          refreshError
+            "백엔드 포인트 정보 새로고침 실패 (UI는 업데이트됨):",
+            refreshError
         );
       }
 
       return response.data;
     } catch (error) {
       console.error(
-        "백엔드 서버 통신 오류:",
-        error.response?.data || error.message
+          "백엔드 서버 통신 오류:",
+          error.response?.data || error.message
       );
 
       // 백엔드 통신 실패해도 UI는 업데이트
@@ -669,15 +679,15 @@ export default function PointHistoryScreen() {
 
       // API 호출
       const response = await axios.post(
-        `${DAWU_API_CONFIG.BASE_URL}/v1/npay/point`,
-        requestData,
-        {
-          headers: {
-            "Content-Type": "application/json",
-            "pointbox-partner-code": DAWU_API_CONFIG.PARTNER_CODE,
-            Authorization: `Bearer ${accessToken}`,
-          },
-        }
+          `${DAWU_API_CONFIG.BASE_URL}/v1/npay/point`,
+          requestData,
+          {
+            headers: {
+              "Content-Type": "application/json",
+              "pointbox-partner-code": DAWU_API_CONFIG.PARTNER_CODE,
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
       );
 
       // 응답 확인
@@ -687,15 +697,15 @@ export default function PointHistoryScreen() {
       return response.data;
     } catch (error) {
       console.error(
-        "네이버페이 포인트 적립 오류:",
-        error.response?.data || error.message
+          "네이버페이 포인트 적립 오류:",
+          error.response?.data || error.message
       );
 
       // 오류 응답에서 상세 정보 추출하여 로깅
       if (error.response?.data) {
         console.error(
-          "오류 상세:",
-          JSON.stringify(error.response.data, null, 2)
+            "오류 상세:",
+            JSON.stringify(error.response.data, null, 2)
         );
       }
 
@@ -705,30 +715,30 @@ export default function PointHistoryScreen() {
 
       if (errorCode === "41001" && errorMessage === "파라미터 복호화 실패") {
         throw new Error(
-          "API 서버에서 암호화된 파라미터를 복호화하지 못했습니다. 다우기술에 정확한 암호화 키와 예제를 문의하세요."
+            "API 서버에서 암호화된 파라미터를 복호화하지 못했습니다. 다우기술에 정확한 암호화 키와 예제를 문의하세요."
         );
       } else if (errorCode === "41000") {
         throw new Error(`필수 파라미터가 누락되었습니다: ${errorMessage}`);
       } else if (errorCode === "40015" && errorMessage === "비어있는 jwt") {
         throw new Error(
-          "JWT 토큰이 비어있습니다. 접근 토큰 발급을 확인하세요."
+            "JWT 토큰이 비어있습니다. 접근 토큰 발급을 확인하세요."
         );
       } else if (
-        errorCode === "40012" &&
-        errorMessage === "유효하지 않은 jwt"
+          errorCode === "40012" &&
+          errorMessage === "유효하지 않은 jwt"
       ) {
         throw new Error(
-          "JWT 토큰이 유효하지 않습니다. 접근 토큰 발급을 확인하세요."
+            "JWT 토큰이 유효하지 않습니다. 접근 토큰 발급을 확인하세요."
         );
       } else if (errorCode === "429") {
         throw new Error(
-          "API 호출 한도를 초과했습니다. 잠시 후 다시 시도하세요."
+            "API 호출 한도를 초과했습니다. 잠시 후 다시 시도하세요."
         );
       } else {
         throw new Error(
-          `네이버페이 포인트 적립 중 오류가 발생했습니다: ${
-            errorMessage || "알 수 없는 오류"
-          }`
+            `네이버페이 포인트 적립 중 오류가 발생했습니다: ${
+                errorMessage || "알 수 없는 오류"
+            }`
         );
       }
     }
@@ -738,8 +748,8 @@ export default function PointHistoryScreen() {
   const handleNaverLoginAndAddPoint = async () => {
     if (Platform.OS !== "android") {
       Alert.alert(
-        "지원되지 않는 플랫폼",
-        "네이버 로그인은 안드로이드에서만 지원됩니다."
+          "지원되지 않는 플랫폼",
+          "네이버 로그인은 안드로이드에서만 지원됩니다."
       );
       return;
     }
@@ -751,8 +761,8 @@ export default function PointHistoryScreen() {
       const pointsToAdd = currentPoints;
       if (pointsToAdd < APP_CONFIG.MINIMUM_POINTS_REQUIRED) {
         Alert.alert(
-          "포인트 전환 실패",
-          `최소 ${APP_CONFIG.MINIMUM_POINTS_REQUIRED}원 이상의 포인트가 필요합니다.`
+            "포인트 전환 실패",
+            `최소 ${APP_CONFIG.MINIMUM_POINTS_REQUIRED}원 이상의 포인트가 필요합니다.`
         );
         setLoading(false);
         return;
@@ -776,8 +786,8 @@ export default function PointHistoryScreen() {
 
       if (!isAvailable) {
         Alert.alert(
-          "알림",
-          "일일 포인트 사용 한도(10,000원)를 초과하였습니다. 내일 다시 시도해주세요."
+            "알림",
+            "일일 포인트 사용 한도(10,000원)를 초과하였습니다. 내일 다시 시도해주세요."
         );
         setLoading(false);
         return;
@@ -785,15 +795,15 @@ export default function PointHistoryScreen() {
 
       // 1. 네이버 로그인 실행
       const { isSuccess, successResponse, failureResponse } =
-        await NaverLogin.login();
+          await NaverLogin.login();
 
       if (!isSuccess || !successResponse) {
         if (failureResponse?.isCancel) {
           Alert.alert("로그인 취소", "네이버 로그인이 취소되었습니다.");
         } else {
           Alert.alert(
-            "로그인 실패",
-            failureResponse?.message || "네이버 로그인에 실패했습니다."
+              "로그인 실패",
+              failureResponse?.message || "네이버 로그인에 실패했습니다."
           );
         }
         setLoading(false);
@@ -802,7 +812,7 @@ export default function PointHistoryScreen() {
 
       // 2. 프로필 정보 가져오기
       const profileResult = await NaverLogin.getProfile(
-        successResponse.accessToken
+          successResponse.accessToken
       );
       if (!profileResult?.response?.id) {
         Alert.alert("오류", "네이버 사용자 정보를 가져오지 못했습니다.");
@@ -821,45 +831,45 @@ export default function PointHistoryScreen() {
 
       // 4. 네이버페이 포인트 적립
       Alert.alert(
-        "네이버페이 포인트 전환",
-        `${APP_CONFIG.MINIMUM_POINTS_REQUIRED}원을 네이버페이 포인트로 전환하시겠습니까?`,
-        [
-          {
-            text: "취소",
-            style: "cancel",
-            onPress: () => setLoading(false),
-          },
-          {
-            text: "전환",
-            onPress: async () => {
-              try {
-                // 5. 포인트 적립 실행
-                const pointResult = await addNaverPayPoint(
-                  naverPayMemberInfo.userKey,
-                  APP_CONFIG.MINIMUM_POINTS_REQUIRED
-                );
-
-                // 6. 백엔드 서버에 결과 통지 및 포인트 정보 새로고침
-                await notifyBackend();
-
-                // 7. 완료 알림
-                Alert.alert(
-                  "네이버페이 포인트 전환 완료",
-                  `${APP_CONFIG.MINIMUM_POINTS_REQUIRED}원이 네이버페이 포인트로 전환되었습니다.\n거래번호: ${pointResult.txNo}`,
-                  [{ text: "확인" }]
-                );
-              } catch (error) {
-                console.error("포인트 전환 처리 오류:", error);
-                Alert.alert(
-                  "포인트 전환 실패",
-                  error.message || "네이버페이 포인트 전환에 실패했습니다."
-                );
-              } finally {
-                setLoading(false);
-              }
+          "네이버페이 포인트 전환",
+          `${APP_CONFIG.MINIMUM_POINTS_REQUIRED}원을 네이버페이 포인트로 전환하시겠습니까?`,
+          [
+            {
+              text: "취소",
+              style: "cancel",
+              onPress: () => setLoading(false),
             },
-          },
-        ]
+            {
+              text: "전환",
+              onPress: async () => {
+                try {
+                  // 5. 포인트 적립 실행
+                  const pointResult = await addNaverPayPoint(
+                      naverPayMemberInfo.userKey,
+                      APP_CONFIG.MINIMUM_POINTS_REQUIRED
+                  );
+
+                  // 6. 백엔드 서버에 결과 통지 및 포인트 정보 새로고침
+                  await notifyBackend();
+
+                  // 7. 완료 알림
+                  Alert.alert(
+                      "네이버페이 포인트 전환 완료",
+                      `${APP_CONFIG.MINIMUM_POINTS_REQUIRED}원이 네이버페이 포인트로 전환되었습니다.\n거래번호: ${pointResult.txNo}`,
+                      [{ text: "확인" }]
+                  );
+                } catch (error) {
+                  console.error("포인트 전환 처리 오류:", error);
+                  Alert.alert(
+                      "포인트 전환 실패",
+                      error.message || "네이버페이 포인트 전환에 실패했습니다."
+                  );
+                } finally {
+                  setLoading(false);
+                }
+              },
+            },
+          ]
       );
     } catch (error) {
       console.error("네이버 로그인 및 포인트 적립 오류:", error);
@@ -877,10 +887,10 @@ export default function PointHistoryScreen() {
 
       // 포인트 사용 가능 여부 API 호출
       const response = await axios.get(
-        `https://bible25backend.givemeprice.co.kr/point/availabe`,
-        {
-          params: { userId },
-        }
+          `https://bible25backend.givemeprice.co.kr/point/availabe`,
+          {
+            params: { userId },
+          }
       );
 
       console.log("포인트 사용 가능 여부 응답:", response.data);
@@ -889,8 +899,8 @@ export default function PointHistoryScreen() {
       return response.data === "ok";
     } catch (error) {
       console.error(
-        "포인트 사용 가능 여부 확인 오류:",
-        error.response?.data || error.message
+          "포인트 사용 가능 여부 확인 오류:",
+          error.response?.data || error.message
       );
       throw new Error("포인트 사용 가능 여부 확인 중 오류가 발생했습니다.");
     }
@@ -901,8 +911,8 @@ export default function PointHistoryScreen() {
     // 최소 금액 확인
     if (currentPoints < APP_CONFIG.MINIMUM_POINTS_REQUIRED) {
       Alert.alert(
-        "알림",
-        `포인트 사용을 위해서는 최소 ${APP_CONFIG.MINIMUM_POINTS_REQUIRED}원 이상이 필요합니다.`
+          "알림",
+          `포인트 사용을 위해서는 최소 ${APP_CONFIG.MINIMUM_POINTS_REQUIRED}원 이상이 필요합니다.`
       );
       return;
     }
@@ -928,8 +938,8 @@ export default function PointHistoryScreen() {
 
       if (!isAvailable) {
         Alert.alert(
-          "알림",
-          "일일 포인트 사용 한도(10,000원)를 초과하였습니다. 내일 다시 시도해주세요."
+            "알림",
+            "일일 포인트 사용 한도(10,000원)를 초과하였습니다. 내일 다시 시도해주세요."
         );
         setLoading(false);
         return;
@@ -938,42 +948,42 @@ export default function PointHistoryScreen() {
       // 이미 로그인 상태면 바로 포인트 적립으로 진행
       if (isLoggedIn && naverPayInfo?.userKey) {
         Alert.alert(
-          "네이버페이 포인트 전환",
-          `${APP_CONFIG.MINIMUM_POINTS_REQUIRED}포인트를 네이버페이 포인트로 전환하시겠습니까?`,
-          [
-            {
-              text: "취소",
-              style: "cancel",
-              onPress: () => setLoading(false),
-            },
-            {
-              text: "전환",
-              onPress: async () => {
-                try {
-                  const pointResult = await addNaverPayPoint(
-                    naverPayInfo.userKey,
-                    APP_CONFIG.MINIMUM_POINTS_REQUIRED
-                  );
-
-                  // 백엔드 서버에 결과 통지 및 포인트 정보 새로고침
-                  await notifyBackend();
-
-                  Alert.alert(
-                    "네이버페이 포인트 전환 완료",
-                    `${APP_CONFIG.MINIMUM_POINTS_REQUIRED}포인트가 네이버페이 포인트로 전환되었습니다.\n거래번호: ${pointResult.txNo}`,
-                    [{ text: "확인" }]
-                  );
-                } catch (error) {
-                  Alert.alert(
-                    "포인트 전환 실패",
-                    error.message || "네이버페이 포인트 전환에 실패했습니다."
-                  );
-                } finally {
-                  setLoading(false);
-                }
+            "네이버페이 포인트 전환",
+            `${APP_CONFIG.MINIMUM_POINTS_REQUIRED}포인트를 네이버페이 포인트로 전환하시겠습니까?`,
+            [
+              {
+                text: "취소",
+                style: "cancel",
+                onPress: () => setLoading(false),
               },
-            },
-          ]
+              {
+                text: "전환",
+                onPress: async () => {
+                  try {
+                    const pointResult = await addNaverPayPoint(
+                        naverPayInfo.userKey,
+                        APP_CONFIG.MINIMUM_POINTS_REQUIRED
+                    );
+
+                    // 백엔드 서버에 결과 통지 및 포인트 정보 새로고침
+                    await notifyBackend();
+
+                    Alert.alert(
+                        "네이버페이 포인트 전환 완료",
+                        `${APP_CONFIG.MINIMUM_POINTS_REQUIRED}포인트가 네이버페이 포인트로 전환되었습니다.\n거래번호: ${pointResult.txNo}`,
+                        [{ text: "확인" }]
+                    );
+                  } catch (error) {
+                    Alert.alert(
+                        "포인트 전환 실패",
+                        error.message || "네이버페이 포인트 전환에 실패했습니다."
+                    );
+                  } finally {
+                    setLoading(false);
+                  }
+                },
+              },
+            ]
         );
       } else {
         // 로그인되어 있지 않으면 로그인부터 시작해서 포인트 적립까지 한번에 진행
@@ -981,8 +991,8 @@ export default function PointHistoryScreen() {
       }
     } catch (error) {
       Alert.alert(
-        "오류 발생",
-        error.message || "포인트 사용 중 오류가 발생했습니다."
+          "오류 발생",
+          error.message || "포인트 사용 중 오류가 발생했습니다."
       );
       setLoading(false);
     }
@@ -1016,8 +1026,8 @@ export default function PointHistoryScreen() {
         case "세달": {
           const threeMonthsAgo = subMonths(koreanToday, 3);
           return (
-            isAfter(itemDate, threeMonthsAgo) ||
-            isSameDay(itemDate, threeMonthsAgo)
+              isAfter(itemDate, threeMonthsAgo) ||
+              isSameDay(itemDate, threeMonthsAgo)
           );
         }
         default:
@@ -1057,13 +1067,11 @@ export default function PointHistoryScreen() {
 
   const filteredData = getFilteredData();
 
-  // 필터링된 데이터의 총 포인트 계산
+  // 필터링된 데이터의 총 포인트 계산 - 만기포인트 로직 제거
   const filteredTotalPoints = useMemo(() => {
     return filteredData.reduce((total, item) => {
       if (item.point_type === "쓴 포인트") {
         return total - (item.points || 0); // 쓴 포인트는 음수로 처리
-      } else if (item.point_type === "만기 포인트") {
-        return total; // 만기 포인트는 합계에서 제외
       } else {
         return total + (item.points || 0); // 번 포인트는 양수로 처리
       }
@@ -1071,179 +1079,175 @@ export default function PointHistoryScreen() {
   }, [filteredData]);
 
   return (
-    <View style={styles.container}>
-      <BackMypageHeaderLayout title="포인트 내역" />
+      <View style={styles.container}>
+        <BackMypageHeaderLayout title="포인트 내역" />
 
-      {/* 상단 포인트 카드 섹션 */}
-      <View style={styles.pointCard}>
-        <View style={styles.headerSection}>
-          <View style={styles.currentPointSection}>
-            <Text style={styles.mainLabel}>출금가능 포인트</Text>
-            <View style={styles.pointValueContainer}>
-              <Image
-                source={require("../../../assets/img/pimage.png")}
-                style={styles.mainPointIcon}
-              />
-              <Text style={styles.mainPointValue}>{currentPoints}</Text>
-              <Text style={styles.wonText}>포인트</Text>
-            </View>
-          </View>
-          <TouchableOpacity
-            style={[
-              styles.usePointButton,
-              !isPointButtonEnabled && styles.usePointButtonDisabled,
-            ]}
-            onPress={handleUsePointPress}
-            disabled={!isPointButtonEnabled}
-          >
-            <Text style={styles.usePointButtonText}>포인트 사용</Text>
-          </TouchableOpacity>
-        </View>
-
-        <View style={styles.pointDetailsSection}>
-          <View style={styles.pointDetailItem}>
-            <Text style={styles.detailLabel}>오늘 번 포인트</Text>
-            <View style={styles.detailValueContainer}>
-              <Image
-                source={require("../../../assets/img/pimage.png")}
-                style={styles.detailPointIcon}
-              />
-              {/* API에서 가져온 오늘 번 포인트 표시 */}
-              <Text style={styles.detailPointValue}>{todayPoints}</Text>
-              <Text style={styles.detailWonText}>포인트</Text>
-            </View>
-          </View>
-
-          <View style={styles.pointDetailItem}>
-            <Text style={styles.detailLabel}>총 적립 포인트</Text>
-            <View style={styles.detailValueContainer}>
-              <Image
-                source={require("../../../assets/img/pimage.png")}
-                style={styles.detailPointIcon}
-              />
-              {/* API에서 가져온 총 적립 포인트 표시 */}
-              <Text style={styles.detailPointValue}>{totalPoints}</Text>
-              <Text style={styles.detailWonText}>포인트</Text>
-            </View>
-          </View>
-        </View>
-
-        {/* 최소 달란트 요구 사항 안내 */}
-        {currentPoints < APP_CONFIG.MINIMUM_POINTS_REQUIRED && (
-          <View style={styles.minimumPointsNotice}>
-            <Text style={styles.minimumPointsText}>
-              포인트는 {APP_CONFIG.MINIMUM_POINTS_REQUIRED}원 이상부터 사용
-              가능합니다.
-            </Text>
-          </View>
-        )}
-      </View>
-
-      {/* 상단 총 건수 및 필터 섹션 */}
-      <View style={styles.topSection}>
-        <View style={styles.totalCount}>
-          <Text style={styles.totalCountText}>총 </Text>
-          <Text style={styles.totalCountNumber}>{filteredData.length}</Text>
-          <Text style={styles.totalCountText}>건</Text>
-        </View>
-        <View style={styles.filterButtons}>
-          <View style={styles.dropdownContainer}>
-            <DropDownPicker
-              open={open}
-              value={value}
-              items={items}
-              setOpen={setOpen}
-              setValue={setValue}
-              setItems={setItems}
-              style={styles.dropdown}
-              textStyle={styles.dropdownText}
-              dropDownContainerStyle={styles.dropdownPanel}
-              listItemContainerStyle={styles.dropdownItemContainer}
-              zIndex={2000}
-            />
-          </View>
-          <View style={styles.dropdownContainer}>
-            <DropDownPicker
-              open={open2}
-              value={value2}
-              items={items2}
-              setOpen={setOpen2}
-              setValue={setValue2}
-              setItems={setItems2}
-              style={styles.dropdown}
-              textStyle={styles.dropdownText}
-              dropDownContainerStyle={styles.dropdownPanel}
-              listItemContainerStyle={styles.dropdownItemContainer}
-              zIndex={1000}
-            />
-          </View>
-        </View>
-      </View>
-
-      {/* 총 포인트 섹션 (새로 추가) */}
-      <View style={styles.filteredTotalSection}>
-        <Text style={styles.filteredTotalLabel}>총 포인트</Text>
-        <View style={styles.filteredTotalValueContainer}>
-          <Text style={styles.filteredTotalValue}>{filteredTotalPoints}</Text>
-          <Text style={styles.filteredTotalUnit}>포인트</Text>
-        </View>
-      </View>
-
-      {/* 로딩 인디케이터 */}
-      {loadingHistory && (
-        <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color="#75C2B8" />
-        </View>
-      )}
-
-      {/* 포인트 내역 리스트 */}
-      <FlatList
-        data={filteredData}
-        renderItem={({ item }) => (
-          <View style={styles.historyItemCard}>
-            <Text style={styles.historyDateTime}>
-              {item.today} | {item.time}
-            </Text>
-            <View style={styles.historyContent}>
-              <View style={styles.historyTitleContainer}>
-                <Text style={styles.historyTitle}>{item.point_type}</Text>
-                {item.company && (
-                  <Text style={styles.historyCompany}>{item.company}</Text>
-                )}
-              </View>
-              <View style={styles.historyPoints}>
+        {/* 상단 포인트 카드 섹션 */}
+        <View style={styles.pointCard}>
+          <View style={styles.headerSection}>
+            <View style={styles.currentPointSection}>
+              <Text style={styles.mainLabel}>출금가능 포인트</Text>
+              <View style={styles.pointValueContainer}>
                 <Image
-                  source={require("../../../assets/img/pimage.png")}
-                  style={styles.historyPointIcon}
+                    source={require("../../../assets/img/pimage.png")}
+                    style={styles.mainPointIcon}
                 />
-                <Text
-                  style={[
-                    styles.historyPointValue,
-                    item.point_type.includes("쓴")
-                      ? styles.usedPoints
-                      : item.point_type.includes("만기")
-                      ? styles.expiredPoints
-                      : styles.earnedPoints,
-                  ]}
-                >
-                  {item.point_type.includes("쓴") ? "-" : ""}
-                  {item.points}포인트
+                <Text style={styles.mainPointValue}>{currentPoints}</Text>
+                <Text style={styles.wonText}>포인트</Text>
+              </View>
+            </View>
+            <TouchableOpacity
+                style={[
+                  styles.usePointButton,
+                  !isPointButtonEnabled && styles.usePointButtonDisabled,
+                ]}
+                onPress={handleUsePointPress}
+                disabled={!isPointButtonEnabled}
+            >
+              <Text style={styles.usePointButtonText}>포인트 사용</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.pointDetailsSection}>
+            <View style={styles.pointDetailItem}>
+              <Text style={styles.detailLabel}>오늘 번 포인트</Text>
+              <View style={styles.detailValueContainer}>
+                <Image
+                    source={require("../../../assets/img/pimage.png")}
+                    style={styles.detailPointIcon}
+                />
+                <Text style={styles.detailPointValue}>{todayPoints}</Text>
+                <Text style={styles.detailWonText}>포인트</Text>
+              </View>
+            </View>
+
+            <View style={styles.pointDetailItem}>
+              <Text style={styles.detailLabel}>총 적립 포인트</Text>
+              <View style={styles.detailValueContainer}>
+                <Image
+                    source={require("../../../assets/img/pimage.png")}
+                    style={styles.detailPointIcon}
+                />
+                <Text style={styles.detailPointValue}>{totalPoints}</Text>
+                <Text style={styles.detailWonText}>포인트</Text>
+              </View>
+            </View>
+          </View>
+
+          {/* 최소 달란트 요구 사항 안내 */}
+          {currentPoints < APP_CONFIG.MINIMUM_POINTS_REQUIRED && (
+              <View style={styles.minimumPointsNotice}>
+                <Text style={styles.minimumPointsText}>
+                  포인트는 {APP_CONFIG.MINIMUM_POINTS_REQUIRED}원 이상부터 사용
+                  가능합니다.
                 </Text>
               </View>
+          )}
+        </View>
+
+        {/* 상단 총 건수 및 필터 섹션 */}
+        <View style={styles.topSection}>
+          <View style={styles.totalCount}>
+            <Text style={styles.totalCountText}>총 </Text>
+            <Text style={styles.totalCountNumber}>{filteredData.length}</Text>
+            <Text style={styles.totalCountText}>건</Text>
+          </View>
+          <View style={styles.filterButtons}>
+            <View style={styles.dropdownContainer}>
+              <DropDownPicker
+                  open={open}
+                  value={value}
+                  items={items}
+                  setOpen={setOpen}
+                  setValue={setValue}
+                  setItems={setItems}
+                  style={styles.dropdown}
+                  textStyle={styles.dropdownText}
+                  dropDownContainerStyle={styles.dropdownPanel}
+                  listItemContainerStyle={styles.dropdownItemContainer}
+                  zIndex={2000}
+              />
+            </View>
+            <View style={styles.dropdownContainer}>
+              <DropDownPicker
+                  open={open2}
+                  value={value2}
+                  items={items2}
+                  setOpen={setOpen2}
+                  setValue={setValue2}
+                  setItems={setItems2}
+                  style={styles.dropdown}
+                  textStyle={styles.dropdownText}
+                  dropDownContainerStyle={styles.dropdownPanel}
+                  listItemContainerStyle={styles.dropdownItemContainer}
+                  zIndex={1000}
+              />
             </View>
           </View>
-        )}
-        keyExtractor={(item) => item.id.toString()}
-        style={styles.historyList}
-        contentContainerStyle={styles.historyListContent}
-        showsVerticalScrollIndicator={false}
-        ListEmptyComponent={
-          <View style={styles.emptyListContainer}>
-            <Text style={styles.emptyListText}>포인트 내역이 없습니다.</Text>
+        </View>
+
+        {/* 총 포인트 섹션 */}
+        <View style={styles.filteredTotalSection}>
+          <Text style={styles.filteredTotalLabel}>총 포인트</Text>
+          <View style={styles.filteredTotalValueContainer}>
+            <Text style={styles.filteredTotalValue}>{filteredTotalPoints}</Text>
+            <Text style={styles.filteredTotalUnit}>포인트</Text>
           </View>
-        }
-      />
-    </View>
+        </View>
+
+        {/* 로딩 인디케이터 */}
+        {loadingHistory && (
+            <View style={styles.loadingContainer}>
+              <ActivityIndicator size="large" color="#75C2B8" />
+            </View>
+        )}
+
+        {/* 포인트 내역 리스트 */}
+        <FlatList
+            data={filteredData}
+            renderItem={({ item }) => (
+                <View style={styles.historyItemCard}>
+                  <Text style={styles.historyDateTime}>
+                    {item.today} | {item.time}
+                  </Text>
+                  <View style={styles.historyContent}>
+                    <View style={styles.historyTitleContainer}>
+                      <Text style={styles.historyTitle}>{item.point_type}</Text>
+                      {item.company && (
+                          <Text style={styles.historyCompany}>{item.company}</Text>
+                      )}
+                    </View>
+                    <View style={styles.historyPoints}>
+                      <Image
+                          source={require("../../../assets/img/pimage.png")}
+                          style={styles.historyPointIcon}
+                      />
+                      <Text
+                          style={[
+                            styles.historyPointValue,
+                            item.point_type.includes("쓴")
+                                ? styles.usedPoints
+                                : styles.earnedPoints,
+                          ]}
+                      >
+                        {item.point_type.includes("쓴") ? "-" : ""}
+                        {item.points}포인트
+                      </Text>
+                    </View>
+                  </View>
+                </View>
+            )}
+            keyExtractor={(item) => item.id.toString()}
+            style={styles.historyList}
+            contentContainerStyle={styles.historyListContent}
+            showsVerticalScrollIndicator={false}
+            ListEmptyComponent={
+              <View style={styles.emptyListContainer}>
+                <Text style={styles.emptyListText}>포인트 내역이 없습니다.</Text>
+              </View>
+            }
+        />
+      </View>
   );
 }
 
@@ -1423,7 +1427,6 @@ const styles = StyleSheet.create({
     borderBottomColor: "#E5E5E5",
     paddingVertical: 10,
   },
-  // 총 포인트 섹션 (새로 추가)
   filteredTotalSection: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -1513,9 +1516,6 @@ const styles = StyleSheet.create({
   },
   earnedPoints: {
     color: "#4CAF50",
-  },
-  expiredPoints: {
-    color: "#9E9E9E",
   },
   loadingContainer: {
     position: "absolute",

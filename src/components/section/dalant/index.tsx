@@ -206,11 +206,21 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
 
       appState.current = nextAppState;
     });
+    const unsubscribe = navigation.addListener('focus', () => {
+      // 모토클릭에서 돌아온 경우 포인트 체크
+      if (lastCompany === "모토") {
+        console.log("모토클릭에서 돌아왔습니다 - 포인트 조회");
+        setTimeout(() => {
+          fetchTodayPoints("motto-return");
+        }, 3000); // 포인트 반영 시간을 고려한 지연
+      }
+    });
 
     return () => {
+      unsubscribe();
       subscription.remove();
     };
-  }, [fetchTodayPoints]);
+  }, [fetchTodayPoints,lastCompany]);
 
   // 화면 포커스 효과 - 앱 상태와 중복 방지
   useFocusEffect(
@@ -263,7 +273,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
   // 모토클릭 함수 - WordScreen으로 이동 (모토클릭 모드)
   const mottoClick = () => {
     console.log("모토클릭 클릭됨");
-    setLastCompany("모토클릭");
+    setLastCompany("모토");
 
     // WordScreen으로 이동 (모토클릭 전용 모드)
     navigation.navigate("WordScreen", {
