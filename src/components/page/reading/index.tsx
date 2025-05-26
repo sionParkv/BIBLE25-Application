@@ -302,12 +302,31 @@ export default function ReadingBibleScreen() {
     if (planData) {
       switch (planData.planType) {
         case 'full_bible':
-          // 맥체인: 구약 + 신약 모두 표시
-          return isFocused && mark && (
-              <>
-                <Old readState={mark} menuIndex={menuIndex} />
-                <New readState={mark} menuIndex={menuIndex} />
-              </>
+          // 맥체인: 구약 + 신약 모두 표시 (상단에 일독 진행 상태 표시)
+          return (
+              <ScrollView style={{ backgroundColor: color.white }}>
+                {/* 일독 진행 상태 표시 */}
+                <Box bg="#E8F8F7" p={4} mx={4} mt={4} borderRadius="md">
+                  <VStack alignItems="center" space={2}>
+                    <Text fontSize="16" fontWeight="600" color="#37C4B9">
+                      📖 성경 일독 진행중
+                    </Text>
+                    <Text fontSize="12" color="#666" textAlign="center">
+                      하루 {planData.chaptersPerDay}장씩 • 예상시간 {planData.minutesPerDay}분
+                    </Text>
+                  </VStack>
+                </Box>
+
+                {/* 구약 섹션 */}
+                <Box>
+                  {isFocused && mark && <Old readState={mark} menuIndex={menuIndex} />}
+                </Box>
+
+                {/* 신약 섹션 */}
+                <Box>
+                  {isFocused && mark && <New readState={mark} menuIndex={menuIndex} />}
+                </Box>
+              </ScrollView>
           );
 
         case 'old_testament':

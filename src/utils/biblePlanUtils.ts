@@ -1,5 +1,4 @@
 import { Platform, AppState } from 'react-native';
-import PushNotificationIOS from '@react-native-community/push-notification-ios';
 import {defaultStorage} from "./mmkv";
 
 

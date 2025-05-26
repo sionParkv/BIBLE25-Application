@@ -1,19 +1,14 @@
 import { useState, useEffect, useCallback } from 'react';
-import { defaultStorage } from '../../../utils/mmkv';
-import {
-    loadBiblePlanData,
-    saveBiblePlanData,
-    calculateMissedChapters,
-    BiblePlanData
-} from '../../../utils/biblePlanUtils';
-import {
-    DETAILED_BIBLE_PLAN_TYPES,
-    getDailyReading,
-    calculateProgress,
-    estimateCompletionDate,
-    type DailyReading
-} from '../../../utils/biblePlanCalculator';
 import { Toast } from 'react-native-toast-message/lib/src/Toast';
+import {BiblePlanData, calculateMissedChapters, loadBiblePlanData, saveBiblePlanData} from "./biblePlanUtils";
+import {
+    calculateProgress, ChapterReading,
+    DailyReading,
+    DETAILED_BIBLE_PLAN_TYPES,
+    estimateCompletionDate,
+    getDailyReading
+} from "./biblePlanCalculator";
+
 
 interface ReadingStatus {
     book: number;

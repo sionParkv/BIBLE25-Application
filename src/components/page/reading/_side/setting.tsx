@@ -310,32 +310,8 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
         <ScrollView style={{ backgroundColor: color.white }}>
           <Calender isOpen={open} onClose={setOpen} onChange={onDateChange} />
           <Box bg={color.white}>
-            {/* 일독 진행 상태 표시 */}
-            {planData && (
-                <Box bg="#E8F8F7" p={4} mx={4} mt={4} borderRadius="md">
-                  <HStack justifyContent="space-between" alignItems="center">
-                    <VStack>
-                      <Text fontSize="16" fontWeight="600" color="#37C4B9">
-                        📖 {planData.planName} 일독 진행중
-                      </Text>
-                      <Text fontSize="12" color="#666" mt={1}>
-                        하루 {planData.chaptersPerDay}장 • 예상시간 {planData.minutesPerDay}분
-                      </Text>
-                      <Text fontSize="12" color="#666">
-                        진행률: {sturdyDif()}% • 기간: {formatDate(planData.startDate)} ~ {formatDate(planData.targetDate)}
-                      </Text>
-                    </VStack>
-                    {missedCount > 0 && (
-                        <Badge colorScheme="danger" rounded="full">
-                          {missedCount}
-                        </Badge>
-                    )}
-                  </HStack>
-                </Box>
-            )}
-
             {/* 읽기 현황 섹션 */}
-            <Box w="100%" h={38} bg="#F0F0F0" justifyContent="center" mt={planData ? 4 : 0}>
+            <Box w="100%" h={38} bg="#F0F0F0" justifyContent="center">
             </Box>
 
             {/* 진도 보기 버튼이 있는 행 */}
