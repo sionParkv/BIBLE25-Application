@@ -615,12 +615,12 @@ export default function DrawerLayout({ props }: Props) {
         </Box>
 
         {/* 캐시 영역 - 교환 버튼 위치 수정 */}
-        <TouchableOpacity style={{
+        <View style={{
           margin: 16,
           borderRadius: 16,
           height: 80,
           position: 'relative'
-        }} onPress={()=>{navigation.navigate('MyPageScreen')}}>
+        }}>
           <LinearGradient
               colors={['#2AC1BC', '#03A29C']}
               style={{
@@ -671,7 +671,7 @@ export default function DrawerLayout({ props }: Props) {
           >
             <Text color="#25BBA3" fontWeight="medium">교환</Text>
           </TouchableOpacity>
-        </TouchableOpacity>
+        </View>
 
         {/* 아이콘 메뉴 - 포인트 아이콘 클릭 시 마이페이지 혜택 탭으로 이동하도록 수정 */}
         <HStack bg="white" justifyContent="flex-start" pl="4" pb="4" borderBottomWidth="1" borderBottomColor="#E5E5E5">
