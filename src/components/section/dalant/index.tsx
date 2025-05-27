@@ -206,7 +206,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
 
       appState.current = nextAppState;
     });
-    const unsubscribe = navigation.addListener('focus', () => {
+    const unsubscribe = navigation.addListener("focus", () => {
       // 모토클릭에서 돌아온 경우 포인트 체크
       if (lastCompany === "모토") {
         console.log("모토클릭에서 돌아왔습니다 - 포인트 조회");
@@ -220,7 +220,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
       unsubscribe();
       subscription.remove();
     };
-  }, [fetchTodayPoints,lastCompany]);
+  }, [fetchTodayPoints, lastCompany]);
 
   // 화면 포커스 효과 - 앱 상태와 중복 방지
   useFocusEffect(
@@ -369,7 +369,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
           <Text style={styles.participationTitle}>
             참여 포인트도 놓치지 마세요
           </Text>
-          <TouchableOpacity
+          {/* <TouchableOpacity
             style={[styles.coupangBanner, { width: "100%" }]}
             onPress={mottoClick}
           >
@@ -378,7 +378,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
               style={{ width: "100%", height: 100, borderRadius: 12 }}
               resizeMode="contain"
             />
-          </TouchableOpacity>
+          </TouchableOpacity> */}
           <TouchableOpacity style={styles.coupangBanner} onPress={tnkClick}>
             <Image
               source={require("../../../assets/img/tnk.png")}
