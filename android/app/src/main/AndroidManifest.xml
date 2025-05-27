@@ -51,6 +51,10 @@
       </intent-filter>
     </activity>
         <activity android:name="com.tnkfactory.ad.AdWallActivity" android:exported="true" android:screenOrientation="portrait"/>
+        <activity
+                android:name=".MottoWebActivity"
+                android:exported="false"
+                android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
     </application>
 
       <!-- 🚨 Keep only the permissions used in your app 🚨 -->
