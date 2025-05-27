@@ -36,7 +36,7 @@ export default function HomeScreen() {
     lon: 0,
   });
 
-  const uri = process.env.WEB_WIEW_BASE_URL!;
+  const uri = process.env.WEB_WIEW_BASE_URL;
 
   const { navigation, route } = useNativeNavigation();
 

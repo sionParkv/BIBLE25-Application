@@ -33,6 +33,9 @@ import NewsScreen from '../components/page/news';
 import NoteScreen from '../components/page/note';
 import IllDocSettingScreen from '../components/page/setting/illDoc';
 import IllDocTranslateScreen from '../components/page/translate/illDoc';
+import MyPageScreen from "../components/page/mypage";
+import PointHistoryScreen from "../components/page/dalantdetail";
+import MottoScreen from "../components/page/motto";
 
 export const route = [
   {
@@ -174,5 +177,9 @@ export const route = [
   {
     name: 'KakaoScreen',
     component: KakaoScreen
-  }
+  },
+  {
+    name: 'PointHistoryScreen',
+    component : PointHistoryScreen
+  },
 ];

@@ -30,19 +30,21 @@ import { defaultStorage } from "./src/utils/mmkv";
 import ReactNativeIdfaAaid from "@sparkfabrik/react-native-idfa-aaid";
 import axios from "axios";
 import {
-  AdEventType,
   InterstitialAd,
+  AdEventType,
   MobileAds,
 } from "react-native-google-mobile-ads";
 
 const adUnitId = "ca-app-pub-1162719494234001/2683008272";
 const interstitial = InterstitialAd.createForAdRequest(adUnitId);
+const RNAdPopcornRewardModule = NativeModules.RNAdPopcornRewardModule;
 
 function App(): JSX.Element {
   const { isUpdating, syncProgress, codePushAppVersion } = useCodePush();
   const [point, setPoint] = useState(null);
   const [user, setUser] = useState([]);
   const [playerInitialized, setPlayerInitialized] = useState(false);
+
   useEffect(() => {
     if (Platform.OS === "android") {
       const backHandler = BackHandler.addEventListener(
@@ -115,6 +117,53 @@ function App(): JSX.Element {
 
     fetchData();
   }, []);
+  useEffect(() => {
+    const unsubscribe = interstitial.addAdEventListener(
+      AdEventType.LOADED,
+      () => {
+        console.log("Ad preloaded and ready to show");
+      }
+    );
+
+    // 미리 로드 시작
+    interstitial.load();
+
+    return unsubscribe;
+  }, []);
+  useEffect(() => {
+    const task = InteractionManager.runAfterInteractions(() => {
+      MobileAds()
+        .initialize()
+        .then(() => {
+          console.log("Mobile Ads initialized successfully");
+        })
+        .catch((error) => {
+          console.error("Mobile Ads initialization failed:", error);
+        });
+    });
+
+    return () => {
+      task.cancel();
+    };
+  }, []);
+  useEffect(() => {
+    // SDK 초기화
+    if (point?.userId) {
+      if (Platform.OS === "android") {
+        NativeModules.GreenpModule.initialized(
+          "E2AUb4tZJ6",
+          point?.userId || "",
+          (result: boolean, message: string) => {
+            if (result) {
+              console.log("Greenp 초기화 성공");
+            } else {
+              console.log("Greenp 초기화 실패:", message);
+            }
+          }
+        );
+      }
+    }
+  }, [point?.userId]);
 
   // TrackPlayer 초기화 - 안정적인 설정을 위한 로직 개선
   useEffect(() => {
@@ -178,7 +227,6 @@ function App(): JSX.Element {
         }
       }
     );
-
     const setupTrackPlayer = async () => {
       try {
         // 1초 지연 후 설정 시도 (안정성 향상)
@@ -333,42 +381,49 @@ function App(): JSX.Element {
     };
   }, []);
 
-  // URL 이동 공통 처리 함수
-  const handleNotificationNavigation = useCallback(
-    (data: { url?: string; localUrl?: string }) => {
-      if (data?.url && !data?.localUrl) {
-        setTimeout(() => {
-          Linking.openURL(data.url!);
-        }, 1000);
-      } else if (!data?.url && data?.localUrl) {
-        try {
-          const { screen } = JSON.parse(data.localUrl!);
-          setTimeout(() => {
-            RootNavigation.navigate(screen);
-          }, 2500);
-        } catch (error) {
-          console.error("localUrl 파싱 오류:", error);
-        }
-      }
-    },
-    []
-  );
+  const moveUrl = useCallback((url: string) => {
+    setTimeout(() => {
+      Linking.openURL(`${url}`);
+    }, 1000);
+  }, []);
 
-  // 알림 클릭 시 처리 (iOS)
+  const localMoveUrl = useCallback((localUrl: any) => {
+    const parseLocalUrl = JSON.parse(localUrl);
+    const screen = parseLocalUrl.screen;
+    setTimeout(() => {
+      RootNavigation.navigate(`${screen}`);
+    }, 2500);
+  }, []);
+
   const iosRemoteMessage = useCallback(async () => {
     const message = (await notifee.getInitialNotification()) as any;
-    if (message?.notification?.data) {
-      handleNotificationNavigation(message.notification.data);
-    }
-  }, [handleNotificationNavigation]);
 
-  // 알림 클릭 시 처리 (Android)
+    if (
+      message?.notification?.data?.url &&
+      !message?.notification?.data?.localUrl
+    ) {
+      moveUrl(message?.notification?.data?.url);
+    }
+
+    if (
+      !message?.notification?.data?.url &&
+      message?.notification?.data?.localUrl
+    ) {
+      localMoveUrl(message?.notification?.data?.localUrl);
+    }
+  }, []);
+
   const androidRemoteMessage = useCallback(async () => {
     const message = await messaging().getInitialNotification();
-    if (message?.data) {
-      handleNotificationNavigation(message.data);
+
+    if (message?.data?.url && !message?.data?.localUrl) {
+      moveUrl(message?.data?.url);
     }
-  }, [handleNotificationNavigation]);
+
+    if (!message?.data?.url && message?.data?.localUrl) {
+      localMoveUrl(message?.data?.localUrl);
+    }
+  }, []);
 
   useEffect(() => {
     const bibleNames = ["nkrv"];
@@ -414,11 +469,19 @@ function App(): JSX.Element {
     TrackPlayer.setupPlayer();
 
     const firebaseUnsubscribe = messaging().onMessage(async (remoteMessage) => {
-      notifee.onForegroundEvent(({ type }) => {
-        if (type === EventType.PRESS && remoteMessage?.data) {
-          handleNotificationNavigation(remoteMessage.data);
+      notifee.onForegroundEvent(
+        ({ type, detail }: { type: EventType; detail: any }) => {
+          if (type === EventType.PRESS) {
+            if (remoteMessage?.data?.url && !remoteMessage?.data?.localUrl) {
+              moveUrl(remoteMessage?.data?.url);
+            }
+
+            if (!remoteMessage?.data?.url && remoteMessage?.data?.localUrl) {
+              localMoveUrl(remoteMessage?.data?.localUrl);
+            }
+          }
         }
-      });
+      );
     });
 
     if (Platform.OS === "ios") {
