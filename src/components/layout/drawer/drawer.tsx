@@ -724,7 +724,7 @@ export default function DrawerLayout({ props }: Props) {
           <TouchableOpacity onPress={onPressMypage}>
             <View>
               <Text fontSize="12" color="white" style={{ marginTop: 18 }}>
-                보유캐시
+                보유포인트
               </Text>
               <View
                 style={{
