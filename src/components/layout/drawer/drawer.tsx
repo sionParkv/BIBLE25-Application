@@ -57,6 +57,7 @@ export default function DrawerLayout({ props }: Props) {
     isAdTrackingLimited: false,
   });
   const [pointData, setPointData] = useState(null);
+  const [totalPoints, setTotalPoints] = useState(0); // 총 포인트 상태 추가
   const [loading, setLoading] = useState(false);
   const [naverId, setNaverId] = useState(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -92,7 +93,7 @@ export default function DrawerLayout({ props }: Props) {
     getAdvertisingId();
   }, []);
 
-  // 포인트 정보 가져오기
+  // 포인트 정보 가져오기 - 총 포인트 API 추가
   const fetchPointData = async (adid) => {
     try {
       if (!adid) {
@@ -102,8 +103,8 @@ export default function DrawerLayout({ props }: Props) {
 
       // 유저 정보 조회
       const userResponse = await axios.get(
-        `https://bible25backend.givemeprice.co.kr/login/finduser`,
-        { params: { adid: adid } }
+          `https://bible25backend.givemeprice.co.kr/login/finduser`,
+          { params: { adid: adid } }
       );
 
       if (!userResponse.data || !userResponse.data.userId) {
@@ -113,19 +114,18 @@ export default function DrawerLayout({ props }: Props) {
 
       const userId = userResponse.data.userId;
 
-      // 포인트 정보 조회
-      const pointResponse = await axios.get(
-        `https://bible25backend.givemeprice.co.kr/point`,
-        {
-          params: {
-            userId: userId,
-            type: "all",
-            period: "all",
-          },
-        }
+      // 총 포인트 조회
+      const totalPointsResponse = await axios.get(
+          `https://bible25backend.givemeprice.co.kr/point/sum`,
+          {
+            params: {
+              userId: userId,
+              type: "sum",
+            },
+          }
       );
 
-      if (pointResponse.data && userResponse.data) {
+      if (userResponse.data) {
         setPointData({
           points: userResponse.data.points || 0,
           get_points: userResponse.data.get_points || 0,
@@ -133,6 +133,15 @@ export default function DrawerLayout({ props }: Props) {
           delete_points: userResponse.data.delete_points || 0,
           userId: userId,
         });
+
+        // 총 포인트 설정
+        let totalPointsValue = 0;
+        if (totalPointsResponse.data && totalPointsResponse.data.data !== undefined) {
+          totalPointsValue = totalPointsResponse.data.data;
+        } else {
+          totalPointsValue = totalPointsResponse.data || 0;
+        }
+        setTotalPoints(totalPointsValue);
       }
     } catch (error) {
       console.error("포인트 정보 조회 오류:", error);
@@ -148,18 +157,18 @@ export default function DrawerLayout({ props }: Props) {
 
       // 포인트 사용 가능 여부 API 호출
       const response = await axios.get(
-        `https://bible25backend.givemeprice.co.kr/point/availabe`,
-        {
-          params: { userId },
-        }
+          `https://bible25backend.givemeprice.co.kr/point/availabe`,
+          {
+            params: { userId },
+          }
       );
 
       // 응답이 'ok'인 경우에만 true 반환
       return response.data === "ok";
     } catch (error) {
       console.error(
-        "포인트 사용 가능 여부 확인 오류:",
-        error.response?.data || error.message
+          "포인트 사용 가능 여부 확인 오류:",
+          error.response?.data || error.message
       );
       throw new Error("포인트 사용 가능 여부 확인 중 오류가 발생했습니다.");
     }
@@ -191,7 +200,7 @@ export default function DrawerLayout({ props }: Props) {
       return encrypted.toString();
     } catch (error) {
       throw new Error(
-        "개인정보 암호화 중 오류가 발생했습니다: " + error.message
+          "개인정보 암호화 중 오류가 발생했습니다: " + error.message
       );
     }
   };
@@ -207,14 +216,14 @@ export default function DrawerLayout({ props }: Props) {
 
       // 토큰 발급 API 호출
       const response = await axios.post(
-        `${DAWU_API_CONFIG.BASE_URL}/v1/auth/token`,
-        { apiKey: DAWU_API_CONFIG.API_KEY },
-        {
-          headers: {
-            "Content-Type": "application/json",
-            "pointbox-partner-code": DAWU_API_CONFIG.PARTNER_CODE,
-          },
-        }
+          `${DAWU_API_CONFIG.BASE_URL}/v1/auth/token`,
+          { apiKey: DAWU_API_CONFIG.API_KEY },
+          {
+            headers: {
+              "Content-Type": "application/json",
+              "pointbox-partner-code": DAWU_API_CONFIG.PARTNER_CODE,
+            },
+          }
       );
 
       // 응답 데이터 확인
@@ -224,7 +233,7 @@ export default function DrawerLayout({ props }: Props) {
         // expiresIn은 초 단위로 제공됨 (예: 3600초 = 1시간)
         // 약간의 여유를 두고 만료 시간 설정 (10초 전)
         AUTH_CACHE.tokenExpireTime =
-          now + (parseInt(response.data.expiresIn) - 10) * 1000;
+            now + (parseInt(response.data.expiresIn) - 10) * 1000;
 
         return AUTH_CACHE.accessToken;
       } else {
@@ -232,8 +241,8 @@ export default function DrawerLayout({ props }: Props) {
       }
     } catch (error) {
       console.error(
-        "접근 토큰 발급 오류:",
-        error.response?.data || error.message
+          "접근 토큰 발급 오류:",
+          error.response?.data || error.message
       );
       throw new Error("접근 토큰 발급 중 오류가 발생했습니다.");
     }
@@ -255,7 +264,7 @@ export default function DrawerLayout({ props }: Props) {
 
       if (!clientId || !clientSecret) {
         throw new Error(
-          "네이버 앱 clientId 또는 clientSecret이 누락되었습니다."
+            "네이버 앱 clientId 또는 clientSecret이 누락되었습니다."
         );
       }
 
@@ -273,27 +282,27 @@ export default function DrawerLayout({ props }: Props) {
 
       // API 호출
       const response = await axios.post(
-        `${DAWU_API_CONFIG.BASE_URL}/v1/npay/members/nid`,
-        requestData,
-        {
-          headers: {
-            "Content-Type": "application/json",
-            "pointbox-partner-code": DAWU_API_CONFIG.PARTNER_CODE,
-            Authorization: `Bearer ${accessToken}`,
-          },
-        }
+          `${DAWU_API_CONFIG.BASE_URL}/v1/npay/members/nid`,
+          requestData,
+          {
+            headers: {
+              "Content-Type": "application/json",
+              "pointbox-partner-code": DAWU_API_CONFIG.PARTNER_CODE,
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
       );
 
       return response.data;
     } catch (error) {
       console.error(
-        "네이버페이 회원 정보 조회 오류:",
-        error.response?.data || error.message
+          "네이버페이 회원 정보 조회 오류:",
+          error.response?.data || error.message
       );
       throw new Error(
-        `네이버페이 회원 정보 조회 중 오류가 발생했습니다: ${
-          error.message || "알 수 없는 오류"
-        }`
+          `네이버페이 회원 정보 조회 중 오류가 발생했습니다: ${
+              error.message || "알 수 없는 오류"
+          }`
       );
     }
   };
@@ -330,15 +339,15 @@ export default function DrawerLayout({ props }: Props) {
 
       // API 호출
       const response = await axios.post(
-        `${DAWU_API_CONFIG.BASE_URL}/v1/npay/point`,
-        requestData,
-        {
-          headers: {
-            "Content-Type": "application/json",
-            "pointbox-partner-code": DAWU_API_CONFIG.PARTNER_CODE,
-            Authorization: `Bearer ${accessToken}`,
-          },
-        }
+          `${DAWU_API_CONFIG.BASE_URL}/v1/npay/point`,
+          requestData,
+          {
+            headers: {
+              "Content-Type": "application/json",
+              "pointbox-partner-code": DAWU_API_CONFIG.PARTNER_CODE,
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
       );
 
       // 응답 확인
@@ -348,13 +357,13 @@ export default function DrawerLayout({ props }: Props) {
       return response.data;
     } catch (error) {
       console.error(
-        "네이버페이 포인트 적립 오류:",
-        error.response?.data || error.message
+          "네이버페이 포인트 적립 오류:",
+          error.response?.data || error.message
       );
       throw new Error(
-        `네이버페이 포인트 적립 중 오류가 발생했습니다: ${
-          error.message || "알 수 없는 오류"
-        }`
+          `네이버페이 포인트 적립 중 오류가 발생했습니다: ${
+              error.message || "알 수 없는 오류"
+          }`
       );
     }
   };
@@ -385,13 +394,13 @@ export default function DrawerLayout({ props }: Props) {
 
       // 백엔드 서버 API 호출
       const response = await axios.post(
-        API_CONFIG.BIBLE25_BACKEND_URL,
-        requestData,
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
+          API_CONFIG.BIBLE25_BACKEND_URL,
+          requestData,
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
       );
 
       // UI 포인트 즉시 업데이트 (임시적인 UI 업데이트)
@@ -400,8 +409,8 @@ export default function DrawerLayout({ props }: Props) {
       return response.data;
     } catch (error) {
       console.error(
-        "백엔드 서버 통신 오류:",
-        error.response?.data || error.message
+          "백엔드 서버 통신 오류:",
+          error.response?.data || error.message
       );
 
       // 백엔드 통신 실패해도 UI는 일단 업데이트
@@ -413,6 +422,10 @@ export default function DrawerLayout({ props }: Props) {
 
   // 즉시 화면에 포인트 업데이트 적용하기
   const updatePointsImmediately = (spentPoints) => {
+    // 총 포인트에서 차감
+    setTotalPoints((prevTotal) => Math.max(0, prevTotal - spentPoints));
+
+    // 기존 포인트 데이터도 업데이트
     setPointData((prevPoint) => {
       if (!prevPoint) return prevPoint;
 
@@ -451,8 +464,8 @@ export default function DrawerLayout({ props }: Props) {
   const handleNaverLoginAndAddPoint = async () => {
     if (Platform.OS !== "android") {
       Alert.alert(
-        "지원되지 않는 플랫폼",
-        "네이버 로그인은 안드로이드에서만 지원됩니다."
+          "지원되지 않는 플랫폼",
+          "네이버 로그인은 안드로이드에서만 지원됩니다."
       );
       return;
     }
@@ -460,14 +473,14 @@ export default function DrawerLayout({ props }: Props) {
     try {
       setLoading(true);
 
-      // 보유한 포인트를 확인
-      const pointsToAdd = pointData?.points || 0;
+      // 총 포인트로 변경하여 체크
+      const pointsToAdd = totalPoints;
       const minimumPoints = APP_CONFIG?.MINIMUM_POINTS_REQUIRED || 1000;
 
       if (pointsToAdd < minimumPoints) {
         Alert.alert(
-          "포인트 전환 실패",
-          `최소 ${minimumPoints}원 이상의 포인트가 필요합니다.`
+            "포인트 전환 실패",
+            `최소 ${minimumPoints}원 이상의 포인트가 필요합니다.`
         );
         setLoading(false);
         return;
@@ -478,8 +491,8 @@ export default function DrawerLayout({ props }: Props) {
 
       if (!isAvailable) {
         Alert.alert(
-          "알림",
-          "일일 포인트 사용 한도(10,000원)를 초과하였습니다. 내일 다시 시도해주세요."
+            "알림",
+            "일일 포인트 사용 한도(10,000원)를 초과하였습니다. 내일 다시 시도해주세요."
         );
         setLoading(false);
         return;
@@ -487,15 +500,15 @@ export default function DrawerLayout({ props }: Props) {
 
       // 1. 네이버 로그인 실행
       const { isSuccess, successResponse, failureResponse } =
-        await NaverLogin.login();
+          await NaverLogin.login();
 
       if (!isSuccess || !successResponse) {
         if (failureResponse?.isCancel) {
           Alert.alert("로그인 취소", "네이버 로그인이 취소되었습니다.");
         } else {
           Alert.alert(
-            "로그인 실패",
-            failureResponse?.message || "네이버 로그인에 실패했습니다."
+              "로그인 실패",
+              failureResponse?.message || "네이버 로그인에 실패했습니다."
           );
         }
         setLoading(false);
@@ -504,7 +517,7 @@ export default function DrawerLayout({ props }: Props) {
 
       // 2. 프로필 정보 가져오기
       const profileResult = await NaverLogin.getProfile(
-        successResponse.accessToken
+          successResponse.accessToken
       );
       if (!profileResult?.response?.id) {
         Alert.alert("오류", "네이버 사용자 정보를 가져오지 못했습니다.");
@@ -523,50 +536,50 @@ export default function DrawerLayout({ props }: Props) {
 
       // 4. 네이버페이 포인트 적립
       Alert.alert(
-        "네이버페이 포인트 전환",
-        `${minimumPoints}원을 네이버페이 포인트로 전환하시겠습니까?`,
-        [
-          {
-            text: "취소",
-            style: "cancel",
-            onPress: () => setLoading(false),
-          },
-          {
-            text: "전환",
-            onPress: async () => {
-              try {
-                // 5. 포인트 적립 실행
-                const pointResult = await addNaverPayPoint(
-                  naverPayMemberInfo.userKey,
-                  minimumPoints
-                );
-
-                // 6. 백엔드 서버에 결과 통지
-                await notifyBackend();
-
-                // 7. 최신 포인트 데이터 다시 로드
-                if (adidInfo && adidInfo.id) {
-                  await fetchPointData(adidInfo.id);
-                }
-
-                // 8. 완료 알림
-                Alert.alert(
-                  "네이버페이 포인트 전환 완료",
-                  `${minimumPoints}원이 네이버페이 포인트로 전환되었습니다.\n거래번호: ${pointResult.txNo}`,
-                  [{ text: "확인" }]
-                );
-              } catch (error) {
-                console.error("포인트 전환 처리 오류:", error);
-                Alert.alert(
-                  "포인트 전환 실패",
-                  error.message || "네이버페이 포인트 전환에 실패했습니다."
-                );
-              } finally {
-                setLoading(false);
-              }
+          "네이버페이 포인트 전환",
+          `${minimumPoints}원을 네이버페이 포인트로 전환하시겠습니까?`,
+          [
+            {
+              text: "취소",
+              style: "cancel",
+              onPress: () => setLoading(false),
             },
-          },
-        ]
+            {
+              text: "전환",
+              onPress: async () => {
+                try {
+                  // 5. 포인트 적립 실행
+                  const pointResult = await addNaverPayPoint(
+                      naverPayMemberInfo.userKey,
+                      minimumPoints
+                  );
+
+                  // 6. 백엔드 서버에 결과 통지
+                  await notifyBackend();
+
+                  // 7. 최신 포인트 데이터 다시 로드
+                  if (adidInfo && adidInfo.id) {
+                    await fetchPointData(adidInfo.id);
+                  }
+
+                  // 8. 완료 알림
+                  Alert.alert(
+                      "네이버페이 포인트 전환 완료",
+                      `${minimumPoints}원이 네이버페이 포인트로 전환되었습니다.\n거래번호: ${pointResult.txNo}`,
+                      [{ text: "확인" }]
+                  );
+                } catch (error) {
+                  console.error("포인트 전환 처리 오류:", error);
+                  Alert.alert(
+                      "포인트 전환 실패",
+                      error.message || "네이버페이 포인트 전환에 실패했습니다."
+                  );
+                } finally {
+                  setLoading(false);
+                }
+              },
+            },
+          ]
       );
     } catch (error) {
       console.error("네이버 로그인 및 포인트 적립 오류:", error);
@@ -580,18 +593,18 @@ export default function DrawerLayout({ props }: Props) {
     try {
       if (!pointData || !pointData.userId) {
         Alert.alert(
-          "알림",
-          "포인트 정보를 로드 중입니다. 잠시 후 다시 시도해주세요."
+            "알림",
+            "포인트 정보를 로드 중입니다. 잠시 후 다시 시도해주세요."
         );
         return;
       }
 
-      // 최소 포인트 체크
+      // 최소 포인트 체크 - 총 포인트로 변경
       const minimumPoints = APP_CONFIG?.MINIMUM_POINTS_REQUIRED || 1000;
-      if (pointData.points < minimumPoints) {
+      if (totalPoints < minimumPoints) {
         Alert.alert(
-          "알림",
-          `포인트 교환을 위해서는 최소 ${minimumPoints}원 이상이 필요합니다.`
+            "알림",
+            `포인트 교환을 위해서는 최소 ${minimumPoints}원 이상이 필요합니다.`
         );
         return;
       }
@@ -602,8 +615,8 @@ export default function DrawerLayout({ props }: Props) {
 
       if (!isAvailable) {
         Alert.alert(
-          "알림",
-          "일일 포인트 사용 한도(10,000원)를 초과하였습니다. 내일 다시 시도해주세요."
+            "알림",
+            "일일 포인트 사용 한도(10,000원)를 초과하였습니다. 내일 다시 시도해주세요."
         );
         setLoading(false);
         return;
@@ -612,47 +625,47 @@ export default function DrawerLayout({ props }: Props) {
       // 이미 로그인 상태면 바로 포인트 적립으로 진행
       if (isLoggedIn && naverPayInfo?.userKey) {
         Alert.alert(
-          "네이버페이 포인트 전환",
-          `${minimumPoints}포인트를 네이버페이 포인트로 전환하시겠습니까?`,
-          [
-            {
-              text: "취소",
-              style: "cancel",
-              onPress: () => setLoading(false),
-            },
-            {
-              text: "전환",
-              onPress: async () => {
-                try {
-                  const pointResult = await addNaverPayPoint(
-                    naverPayInfo.userKey,
-                    minimumPoints
-                  );
-
-                  // 백엔드 서버에 결과 통지
-                  await notifyBackend();
-
-                  // 최신 포인트 데이터 다시 로드
-                  if (adidInfo && adidInfo.id) {
-                    await fetchPointData(adidInfo.id);
-                  }
-
-                  Alert.alert(
-                    "네이버페이 포인트 전환 완료",
-                    `${minimumPoints}포인트가 네이버페이 포인트로 전환되었습니다.\n거래번호: ${pointResult.txNo}`,
-                    [{ text: "확인" }]
-                  );
-                } catch (error) {
-                  Alert.alert(
-                    "포인트 전환 실패",
-                    error.message || "네이버페이 포인트 전환에 실패했습니다."
-                  );
-                } finally {
-                  setLoading(false);
-                }
+            "네이버페이 포인트 전환",
+            `${minimumPoints}포인트를 네이버페이 포인트로 전환하시겠습니까?`,
+            [
+              {
+                text: "취소",
+                style: "cancel",
+                onPress: () => setLoading(false),
               },
-            },
-          ]
+              {
+                text: "전환",
+                onPress: async () => {
+                  try {
+                    const pointResult = await addNaverPayPoint(
+                        naverPayInfo.userKey,
+                        minimumPoints
+                    );
+
+                    // 백엔드 서버에 결과 통지
+                    await notifyBackend();
+
+                    // 최신 포인트 데이터 다시 로드
+                    if (adidInfo && adidInfo.id) {
+                      await fetchPointData(adidInfo.id);
+                    }
+
+                    Alert.alert(
+                        "네이버페이 포인트 전환 완료",
+                        `${minimumPoints}포인트가 네이버페이 포인트로 전환되었습니다.\n거래번호: ${pointResult.txNo}`,
+                        [{ text: "확인" }]
+                    );
+                  } catch (error) {
+                    Alert.alert(
+                        "포인트 전환 실패",
+                        error.message || "네이버페이 포인트 전환에 실패했습니다."
+                    );
+                  } finally {
+                    setLoading(false);
+                  }
+                },
+              },
+            ]
         );
       } else {
         // 로그인되어 있지 않으면 로그인부터 시작해서 포인트 적립까지 한번에 진행
@@ -660,8 +673,8 @@ export default function DrawerLayout({ props }: Props) {
       }
     } catch (error) {
       Alert.alert(
-        "오류 발생",
-        error.message || "포인트 사용 중 오류가 발생했습니다."
+          "오류 발생",
+          error.message || "포인트 사용 중 오류가 발생했습니다."
       );
       setLoading(false);
     }
@@ -675,145 +688,144 @@ export default function DrawerLayout({ props }: Props) {
   }, []);
 
   console.log("point", pointData);
+  console.log("totalPoints", totalPoints);
 
   return (
-    <>
-      <StatusBar barStyle="light-content" />
-      <Box safeAreaTop bg={color.status} />
+      <>
+        <StatusBar barStyle="light-content" />
+        <Box safeAreaTop bg={color.status} />
 
-      <Box bgColor="#25BBA3" px="1" py="0" flexDirection={"row"}>
-        <IconButton
-          bg="#25BBA3"
-          marginTop={"14px"}
-          marginBottom={"10px"}
-          icon={<Icon name="close" color={color.white} size={24} />}
-          onPress={onClose}
-        />
-        <TouchableOpacity onPress={() => onMenuPress("DrawerScreens")}>
-          <Text
-            fontSize="28"
-            marginTop={"10px"}
-            marginBottom={"12px"}
-            fontFamily={gFontTitle}
-            style={{ color: color.white, textAlignVertical: "top" }}
-          >
-            바이블 25
-          </Text>
-        </TouchableOpacity>
-      </Box>
+        <Box bgColor="#25BBA3" px="1" py="0" flexDirection={"row"}>
+          <IconButton
+              bg="#25BBA3"
+              marginTop={"14px"}
+              marginBottom={"10px"}
+              icon={<Icon name="close" color={color.white} size={24} />}
+              onPress={onClose}
+          />
+          <TouchableOpacity onPress={() => onMenuPress("DrawerScreens")}>
+            <Text
+                fontSize="28"
+                marginTop={"10px"}
+                marginBottom={"12px"}
+                fontFamily={gFontTitle}
+                style={{ color: color.white, textAlignVertical: "top" }}
+            >
+              바이블 25
+            </Text>
+          </TouchableOpacity>
+        </Box>
 
-      {/* 캐시 영역 - 교환 버튼 위치 수정 */}
-      <View
-        style={{
-          margin: 16,
-          borderRadius: 16,
-          height: 80,
-          position: "relative",
-        }}
-      >
-        <LinearGradient
-          colors={["#2AC1BC", "#03A29C"]}
-          style={{
-            width: "100%",
-            height: "100%",
-            borderRadius: 16,
-            paddingLeft: 18,
-            justifyContent: "center",
-          }}
+        {/* 캐시 영역 - 총 포인트 표시로 변경 */}
+        <View
+            style={{
+              margin: 16,
+              borderRadius: 16,
+              height: 80,
+              position: "relative",
+            }}
         >
-          <TouchableOpacity onPress={onPressMypage}>
-            <View>
-              <Text fontSize="12" color="white" style={{ marginTop: 18 }}>
-                보유캐시
-              </Text>
-              <View
-                style={{
-                  flexDirection: "row",
-                  alignItems: "center",
-                  marginBottom: 16,
-                }}
-              >
-                <Text fontSize="30" fontWeight="bold" color="white">
-                  {pointData?.points || 0}
+          <LinearGradient
+              colors={["#2AC1BC", "#03A29C"]}
+              style={{
+                width: "100%",
+                height: "100%",
+                borderRadius: 16,
+                paddingLeft: 18,
+                justifyContent: "center",
+              }}
+          >
+            <TouchableOpacity onPress={onPressMypage}>
+              <View>
+                <Text fontSize="12" color="white" style={{ marginTop: 18 }}>
+                  보유캐시
                 </Text>
                 <View
-                  style={{
-                    marginLeft: 8,
-                  }}
-                >
-                  <Image
-                    source={require("../../../assets/img/P.png")}
                     style={{
-                      width: 28,
-                      height: 28,
+                      flexDirection: "row",
+                      alignItems: "center",
+                      marginBottom: 16,
                     }}
-                  />
+                >
+                  <Text fontSize="30" fontWeight="bold" color="white">
+                    {totalPoints}
+                  </Text>
+                  <View
+                      style={{
+                        marginLeft: 8,
+                      }}
+                  >
+                    <Image
+                        source={require("../../../assets/img/P.png")}
+                        style={{
+                          width: 28,
+                          height: 28,
+                        }}
+                    />
+                  </View>
                 </View>
               </View>
-            </View>
-          </TouchableOpacity>
-        </LinearGradient>
+            </TouchableOpacity>
+          </LinearGradient>
 
-        {/* 교환 버튼 - 오른쪽 하단에 16px 위치에 고정 */}
-        <TouchableOpacity
-          style={{
-            position: "absolute",
-            bottom: 16,
-            right: 16,
-            backgroundColor: "white",
-            paddingHorizontal: 12,
-            paddingVertical: 4,
-            borderRadius: 5000,
-            opacity:
-              loading ||
-              (pointData?.points || 0) <
-                (APP_CONFIG?.MINIMUM_POINTS_REQUIRED || 1000)
-                ? 0.7
-                : 1,
-          }}
-          onPress={onPressExchange}
-          disabled={
-            loading ||
-            (pointData?.points || 0) <
-              (APP_CONFIG?.MINIMUM_POINTS_REQUIRED || 1000)
-          }
-        >
-          <Text color="#25BBA3" fontWeight="medium">
-            교환
-          </Text>
-        </TouchableOpacity>
-      </View>
-
-      {/* 아이콘 메뉴 - 포인트 아이콘 클릭 시 마이페이지 혜택 탭으로 이동하도록 수정 */}
-      <HStack
-        bg="white"
-        justifyContent="flex-start"
-        pl="4"
-        pb="4"
-        borderBottomWidth="1"
-        borderBottomColor="#E5E5E5"
-      >
-        <TouchableOpacity onPress={onPressPointIcon}>
-          <Box alignItems="center">
-            <Image
-              source={require("../../../assets/img/picon.png")}
+          {/* 교환 버튼 - 총 포인트 기준으로 활성화 */}
+          <TouchableOpacity
               style={{
-                width: 32,
-                height: 32,
+                position: "absolute",
+                bottom: 16,
+                right: 16,
+                backgroundColor: "white",
+                paddingHorizontal: 12,
+                paddingVertical: 4,
+                borderRadius: 5000,
+                opacity:
+                    loading ||
+                    totalPoints < (APP_CONFIG?.MINIMUM_POINTS_REQUIRED || 1000)
+                        ? 0.7
+                        : 1,
               }}
-            />
-            <Text color="#333333">적립하기</Text>
-          </Box>
-        </TouchableOpacity>
-      </HStack>
+              onPress={onPressExchange}
+              disabled={
+                  loading ||
+                  totalPoints < (APP_CONFIG?.MINIMUM_POINTS_REQUIRED || 1000)
+              }
+          >
+            <Text color="#25BBA3" fontWeight="medium">
+              교환
+            </Text>
+          </TouchableOpacity>
+        </View>
 
-      <DrawerContentScrollView
-        {...props}
-        contentContainerStyle={{ paddingTop: 0 }}
-      >
-        <ListComponent navigationData={navigationData} navigate={navigate} />
-      </DrawerContentScrollView>
-    </>
+        {/* 아이콘 메뉴 - 포인트 아이콘 클릭 시 마이페이지 혜택 탭으로 이동하도록 수정 */}
+        <HStack
+            bg="white"
+            justifyContent="flex-start"
+            pl="4"
+            pb="4"
+            borderBottomWidth="1"
+            borderBottomColor="#E5E5E5"
+        >
+          <TouchableOpacity onPress={onPressPointIcon}>
+            <Box alignItems="center">
+              <Image
+                  source={require("../../../assets/img/picon.png")}
+                  style={{
+                    width: 32,
+                    height: 32,
+                  }}
+              />
+              <Text color="#333333">적립하기</Text>
+            </Box>
+          </TouchableOpacity>
+        </HStack>
+
+        <DrawerContentScrollView
+            {...props}
+            contentContainerStyle={{ paddingTop: 0 }}
+        >
+          <ListComponent navigationData={navigationData} navigate={navigate} />
+        </DrawerContentScrollView>
+      </>
   );
 }
 
@@ -849,18 +861,18 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
               adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
               if (!adid) {
                 adid =
-                  await ReactNativeIdfaAaid.getAdvertisingInfoAndCheckAuthorization(
-                    true
-                  );
+                    await ReactNativeIdfaAaid.getAdvertisingInfoAndCheckAuthorization(
+                        true
+                    );
               }
             }
           }
           adid = await ReactNativeIdfaAaid.getAdvertisingInfo();
           await axios.delete(
-            `https://bible25backend.givemeprice.co.kr/login/deleteid`,
-            {
-              params: { adid: adid.id },
-            }
+              `https://bible25backend.givemeprice.co.kr/login/deleteid`,
+              {
+                params: { adid: adid.id },
+              }
           );
         } catch (error) {
           console.log(error);
@@ -871,19 +883,19 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
       return;
     }
     if (
-      name === "개선사항" ||
-      name === "개인정보처리방침" ||
-      name === "이용약관"
+        name === "개선사항" ||
+        name === "개인정보처리방침" ||
+        name === "이용약관"
     ) {
       Linking.openURL(route);
       return;
     }
 
     if (
-      name === "북마크" ||
-      name === "형광펜" ||
-      name === "즐겨찾기" ||
-      name === "말씀노트"
+        name === "북마크" ||
+        name === "형광펜" ||
+        name === "즐겨찾기" ||
+        name === "말씀노트"
     ) {
       navigate(route, { name });
     } else if (name === "문의요청") {
@@ -896,67 +908,67 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
   };
 
   return (
-    <Box pt={["3", "3"]}>
-      {navigationData.map(
-        ({ name, svg, sub, route, type }: typeof navigationData) => (
-          <Box key={name} paddingTop={1}>
-            <Pressable
-              onPress={() => {
-                sub ? setActive((pre) => !pre) : onMenuPress(route, name, type);
-              }}
-            >
-              <Box
-                pl={["0", "4"]}
-                pr={["3", "5"]}
-                py="2"
-                marginLeft={6}
-                flexDirection={"row"}
-                justifyContent={"space-between"}
-              >
-                <HStack
-                  space={[2, 3]}
-                  color={"#000000"}
-                  justifyContent={"flex-start"}
-                  alignItems={"center"}
-                >
-                  <Svg Svg={svg} />
-                  <Text fontWeight={"medium"} fontSize={18}>
-                    {name}
-                  </Text>
-                </HStack>
-                {sub && <Svg Svg={upDownIcon} />}
-              </Box>
-            </Pressable>
-
-            {sub?.map(({ name: subName, route: subRoute, svg, sub }: any) => (
-              <Box
-                key={subName}
-                pl={["6", "4"]}
-                pr={["3", "5"]}
-                py="2"
-                marginLeft={6}
-                flexDirection={"row"}
-                justifyContent={"space-between"}
-                display={active ? "flex" : "none"}
-              >
-                <Pressable onPress={() => onMenuPress(subRoute, subName, sub)}>
-                  <HStack
-                    space={[2, 3]}
-                    color={"#000000"}
-                    justifyContent={"flex-start"}
-                    alignItems={"center"}
+      <Box pt={["3", "3"]}>
+        {navigationData.map(
+            ({ name, svg, sub, route, type }: typeof navigationData) => (
+                <Box key={name} paddingTop={1}>
+                  <Pressable
+                      onPress={() => {
+                        sub ? setActive((pre) => !pre) : onMenuPress(route, name, type);
+                      }}
                   >
-                    <Svg Svg={svg} />
-                    <Text fontWeight={"medium"} fontSize={16}>
-                      {subName}
-                    </Text>
-                  </HStack>
-                </Pressable>
-              </Box>
-            ))}
-          </Box>
-        )
-      )}
-    </Box>
+                    <Box
+                        pl={["0", "4"]}
+                        pr={["3", "5"]}
+                        py="2"
+                        marginLeft={6}
+                        flexDirection={"row"}
+                        justifyContent={"space-between"}
+                    >
+                      <HStack
+                          space={[2, 3]}
+                          color={"#000000"}
+                          justifyContent={"flex-start"}
+                          alignItems={"center"}
+                      >
+                        <Svg Svg={svg} />
+                        <Text fontWeight={"medium"} fontSize={18}>
+                          {name}
+                        </Text>
+                      </HStack>
+                      {sub && <Svg Svg={upDownIcon} />}
+                    </Box>
+                  </Pressable>
+
+                  {sub?.map(({ name: subName, route: subRoute, svg, sub }: any) => (
+                      <Box
+                          key={subName}
+                          pl={["6", "4"]}
+                          pr={["3", "5"]}
+                          py="2"
+                          marginLeft={6}
+                          flexDirection={"row"}
+                          justifyContent={"space-between"}
+                          display={active ? "flex" : "none"}
+                      >
+                        <Pressable onPress={() => onMenuPress(subRoute, subName, sub)}>
+                          <HStack
+                              space={[2, 3]}
+                              color={"#000000"}
+                              justifyContent={"flex-start"}
+                              alignItems={"center"}
+                          >
+                            <Svg Svg={svg} />
+                            <Text fontWeight={"medium"} fontSize={16}>
+                              {subName}
+                            </Text>
+                          </HStack>
+                        </Pressable>
+                      </Box>
+                  ))}
+                </Box>
+            )
+        )}
+      </Box>
   );
 };

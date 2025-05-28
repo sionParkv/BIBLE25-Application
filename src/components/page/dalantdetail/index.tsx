@@ -56,6 +56,7 @@ export default function PointHistoryScreen() {
   const route = useRoute();
   const [pointData, setPointData] = useState(route.params?.point);
   const [userData, setUserData] = useState([]);
+  const [total,setTotal] = useState(0);
   const [naverId, setNaverId] = useState(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [naverPayInfo, setNaverPayInfo] = useState<NaverPayMemberInfo | null>(
@@ -75,7 +76,7 @@ export default function PointHistoryScreen() {
 
   // 첫 번째 드롭다운 상태 - 만기 포인트 제거
   const [open, setOpen] = useState(false);
-  const [value, setValue] = useState("전체");
+  const [value, setValue] = useState("번 포인트");
   const [items, setItems] = useState([
     { label: "전체", value: "전체" },
     { label: "쓴 포인트", value: "쓴 포인트" },
@@ -84,7 +85,7 @@ export default function PointHistoryScreen() {
 
   // 두 번째 드롭다운 상태
   const [open2, setOpen2] = useState(false);
-  const [value2, setValue2] = useState("전체");
+  const [value2, setValue2] = useState("한달");
   const [items2, setItems2] = useState([
     { label: "전체", value: "전체" },
     { label: "일주일", value: "일주일" },
@@ -126,12 +127,9 @@ export default function PointHistoryScreen() {
                 },
               }
           );
-
-          // 만기포인트 제외한 데이터만 설정
-          const filteredData = response1.data.list ?
-              response1.data.list.filter(item => item.point_type !== "만기 포인트") :
-              [];
+          const filteredData = response1.data.list
           setUserData(filteredData);
+          setTotal(response1.data.total)
         }
       } catch (error) {
         console.error("Error fetching data:", error);
@@ -1067,6 +1065,7 @@ export default function PointHistoryScreen() {
 
   const filteredData = getFilteredData();
 
+
   // 필터링된 데이터의 총 포인트 계산 - 만기포인트 로직 제거
   const filteredTotalPoints = useMemo(() => {
     return filteredData.reduce((total, item) => {
@@ -1149,7 +1148,7 @@ export default function PointHistoryScreen() {
         <View style={styles.topSection}>
           <View style={styles.totalCount}>
             <Text style={styles.totalCountText}>총 </Text>
-            <Text style={styles.totalCountNumber}>{filteredData.length}</Text>
+            <Text style={styles.totalCountNumber}>{total}</Text>
             <Text style={styles.totalCountText}>건</Text>
           </View>
           <View style={styles.filterButtons}>
