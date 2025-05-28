@@ -16,6 +16,7 @@ import { navigate } from "../../../../RootNavigation";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
 import { useCallback, useState, useRef, useEffect } from "react";
 import axios from "axios";
+import {openMottoWeb} from "../../../utils/MottoWeb";
 
 interface DalantProps {
   point?: {
@@ -271,18 +272,12 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
   };
 
   // 모토클릭 함수 - WordScreen으로 이동 (모토클릭 모드)
-  const mottoClick = () => {
+  const mottoClick = async () => {
     console.log("모토클릭 클릭됨");
     setLastCompany("모토");
+    const pubKey = '682fd8b91f7e7';
+    await openMottoWeb(pubKey, point?.userId, point?.adid);
 
-    // WordScreen으로 이동 (모토클릭 전용 모드)
-    navigation.navigate("WordScreen", {
-      data: {
-        isMotto: true,
-        userId: point?.userId?.toString(),
-        adId: point?.adid?.toString(),
-      },
-    });
   };
 
   const tnkClick = () => {

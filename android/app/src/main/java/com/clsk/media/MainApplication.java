@@ -41,6 +41,7 @@ public class MainApplication extends Application implements ReactApplication {
           packages.add(new GreenpPackage());
           packages.add(new RNAdPopcornRewardPackage());
           packages.add(new ReactWrapperPackage());
+          packages.add(new MottoWebPackage());
           // Packages that cannot be autolinked yet can be added manually here, for example:
           // packages.add(new MyReactNativePackage());
           return packages;
