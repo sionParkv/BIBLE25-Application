@@ -7,7 +7,8 @@ import SettingsTab from "../../section/setting";
 import ReactNativeIdfaAaid from "@sparkfabrik/react-native-idfa-aaid";
 import axios from "axios";
 import Benefit from "../../section/benefit";
-import {useRoute} from "@react-navigation/native";
+import { useRoute } from "@react-navigation/native";
+import BannerAdMyPage from "../../../adforus/BannerAdMypage";
 
 export default function MyPageScreen() {
   const route = useRoute();
@@ -98,6 +99,9 @@ export default function MyPageScreen() {
         selectedIndex={tab}
       />
       {content}
+      <View style={styles.adContainer}>
+        <BannerAdMyPage />
+      </View>
     </View>
   );
 }
@@ -106,5 +110,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#f5f5f5",
+  },
+  adContainer: {
+    marginTop: 10,
+    marginBottom: 10,
+    justifyContent: "center",
+    alignItems: "center",
   },
 });

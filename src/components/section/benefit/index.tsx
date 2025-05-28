@@ -16,7 +16,7 @@ import { navigate } from "../../../../RootNavigation";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
 import { useEffect, useRef, useState, useCallback } from "react";
 import axios from "axios";
-import {openMottoWeb} from "../../../utils/MottoWeb";
+import { openMottoWeb } from "../../../utils/MottoWeb";
 
 interface DalantProps {
   point?: {
@@ -282,7 +282,7 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
   const mottoClick = async () => {
     console.log("모토클릭 클릭됨");
     setLastCompany("모토");
-    const pubKey = '682fd8b91f7e7';
+    const pubKey = "682fd8b91f7e7";
     await openMottoWeb(pubKey, point?.userId, point?.adid);
   };
 
@@ -340,16 +340,16 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
               resizeMode="cover"
             />
           </TouchableOpacity>
-          {/* <TouchableOpacity
-                style={[styles.coupangBanner, { width: "100%" }]}
-                onPress={mottoClick}
-            >
-              <Image
-                  source={require("../../../assets/img/motto.png")}
-                  style={{ width: "100%", height: 100, borderRadius: 12 }}
-                  resizeMode="contain"
-              />
-            </TouchableOpacity> */}
+          <TouchableOpacity
+            style={[styles.coupangBanner, { width: "100%" }]}
+            onPress={mottoClick}
+          >
+            <Image
+              source={require("../../../assets/img/motto.png")}
+              style={{ width: "100%", height: 100, borderRadius: 12 }}
+              resizeMode="contain"
+            />
+          </TouchableOpacity>
           <TouchableOpacity
             style={styles.coupangBanner}
             onPress={mangoLabClick}
