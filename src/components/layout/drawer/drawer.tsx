@@ -36,6 +36,7 @@ import CryptoJS from "crypto-js";
 import { format } from "date-fns";
 import { toZonedTime } from "date-fns-tz";
 import BannerAdMyPage from "../../../adforus/BannerAdMypage";
+import BannerAdDrawer from "../../../adforus/BannerAdDrawer";
 
 // 네이버 로그인 설정
 const naverLoginConfig = {
@@ -970,7 +971,7 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
                 </Box>
             )
         )}
-        <View style={{width:"100%"}}><BannerAdMyPage/></View>
+       {/*<BannerAdDrawer/>*/}
 
       </Box>
   );

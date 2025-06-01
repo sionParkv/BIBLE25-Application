@@ -16,8 +16,7 @@ import { navigate } from "../../../../RootNavigation";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
 import { useCallback, useState, useRef, useEffect } from "react";
 import axios from "axios";
-import { openMottoWeb } from "../../../utils/MottoWeb";
-import BannerAdMyPage from "../../../adforus/BannerAdMypage";
+import {openMottoWeb} from "../../../utils/MottoWeb";
 
 interface DalantProps {
   point?: {
@@ -129,7 +128,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
               `https://bible25backend.givemeprice.co.kr/point/sum?userId=${point.userId}&type=today`,
               {
                 signal: controller.signal,
-                timeout: 1000 // 5초 타임아웃으로 여유있게 설정
+                timeout: 5000 // 5초 타임아웃으로 여유있게 설정
               }
           );
 
@@ -146,10 +145,10 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
             newPoints = response.data;
           }
 
-          console.log(`[${source}] 포인트 조회 결과:`,  response.data);
+          console.log(`[${source}] 포인트 조회 결과:`, { oldPoints, newPoints });
 
           // 즉시 상태 업데이트
-          setTodayPoints(response.data);
+          setTodayPoints(newPoints);
 
           // 첫 실행이 아니고 포인트가 증가했을 때만 토스트 표시
           if (!isFirstRun.current) {
@@ -209,7 +208,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
 
   // 모토클릭에서 돌아올 때만 별도 처리
   useEffect(() => {
-    const unsubscribe = navigation.addListener("focus", () => {
+    const unsubscribe = navigation.addListener('focus', () => {
       // 모토클릭에서 돌아온 경우에만 포인트 재조회
       if (lastCompany === "모토") {
         console.log("모토클릭에서 돌아옴 - 포인트 조회");
@@ -260,7 +259,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
   const mottoClick = async () => {
     console.log("모토클릭 클릭됨");
     setLastCompany("모토");
-    const pubKey = "682fd8b91f7e7";
+    const pubKey = '682fd8b91f7e7';
     await openMottoWeb(pubKey, point?.userId, point?.adid);
   };
 
@@ -323,7 +322,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
                 <Text style={{ fontSize: 14, marginTop: 100 }}>포인트</Text>
               </View>
               <Image
-                  source={require("../../../assets/img/Npay.png")}
+                  source={require("../../../assets/img/daller.png")}
                   style={styles.moneyBagImage}
               />
             </View>
@@ -336,13 +335,11 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
                       source={require("../../../assets/img/pimage.png")}
                       style={styles.subIcon}
                   />
-                  <Text style={{fontSize:30,fontWeight:700}}>{todayPoints || 0}</Text>
-                  <Text style={styles.subPoints}>
-                    포인트
-                  </Text>
+                  <Text style={styles.subPointsNumber}>{todayPoints}</Text>
+                  <Text style={styles.subPointsText}>포인트</Text>
                 </View>
               </View>
-             <Image source={require("../../../assets/img/mypagewarnning.png")} style={{ borderRadius:10,width:'100%'}}/>
+              <Image source={require("../../../assets/img/mypagewarnning.png")} />
             </View>
           </TouchableOpacity>
 
@@ -350,7 +347,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
             <Text style={styles.participationTitle}>
               참여 포인트도 놓치지 마세요
             </Text>
-            {/*<TouchableOpacity
+            <TouchableOpacity
                 style={[styles.coupangBanner, { width: "100%" }]}
                 onPress={mottoClick}
             >
@@ -359,7 +356,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
                   style={{ width: "100%", height: 100, borderRadius: 12 }}
                   resizeMode="contain"
               />
-            </TouchableOpacity>*/}
+            </TouchableOpacity>
             <TouchableOpacity style={styles.coupangBanner} onPress={tnkClick}>
               <Image
                   source={require("../../../assets/img/tnk.png")}
@@ -455,7 +452,7 @@ const styles = StyleSheet.create({
   subTitleContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
-    alignItems: "center",
+    alignItems: "baseline",
     marginBottom: 8,
   },
   subTitle: {
@@ -464,22 +461,55 @@ const styles = StyleSheet.create({
   },
   subPointContainer: {
     flexDirection: "row",
-    alignItems: "center",
+    alignItems: "baseline",
   },
   subIcon: {
     width: 16,
     height: 16,
     marginRight: 4,
   },
-  subPoints: {
-    fontSize: 13,
-    marginTop: 15,
+  subPointsNumber: {
+    fontSize: 30,
+    fontWeight: Platform.OS === 'android' ? '700' : 'bold',
     color: "#333333",
+    fontFamily: Platform.OS === 'android' ? 'sans-serif-medium' : undefined,
+    includeFontPadding: false,
+    textAlignVertical: 'center',
+  },
+  subPointsText: {
+    fontSize: 16,
+    color: "#333333",
+    marginLeft: 4,
+    fontWeight: Platform.OS === 'android' ? '400' : 'normal',
+    fontFamily: Platform.OS === 'android' ? 'sans-serif' : undefined,
+    includeFontPadding: false,
+    textAlignVertical: 'center',
+  },
+  subPoints: {
+    fontSize: 16,
+    color: "#333333",
+  },
+  noteContainer: {
+    flexDirection: "row",
+    alignItems: "stretch",
+    backgroundColor: "#FFF4E6",
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+    marginTop: 4,
+  },
+  noteBar: {
+    width: 4,
+    backgroundColor: "#FF8A50",
+    borderRadius: 2,
+    marginRight: 12,
+    alignSelf: "stretch",
   },
   noteText: {
     fontSize: 12,
-    color: "#888888",
-    marginTop: 4,
+    color: "#8B5A2B",
+    lineHeight: 16,
+    flex: 1,
   },
   divider: {
     height: 1,
