@@ -78,6 +78,17 @@ export default function SettingsTab() {
     }
   };
 
+  const handleOperwall = () => {
+    if (nativeNav.navigation) {
+      nativeNav.navigation.navigate("WordScreen", {
+        data: {
+          uri: "https://bible25frontend.givemeprice.co.kr/terms/faq",
+          back: true,
+        },
+      });
+    }
+  };
+
   const handleMarketPress = () => {
     if (nativeNav.navigation) {
       nativeNav.navigation.navigate("WordScreen", {
@@ -207,8 +218,9 @@ export default function SettingsTab() {
         <Text style={styles.sectionTitle}>앱정보</Text>
         <MenuItems
           items={[
-            { title: "공지사항", onPress: handleNoticePress },
-            { title: "FAQ", onPress: handleFAQ },
+            { title: "공지사항 (업데이트 현황)", onPress: handleNoticePress },
+            { title: "자주묻는질문(FAQ)", onPress: handleOperwall },
+            { title: "수정요청(오류,개선)", onPress: handleFAQ },
             { title: "개인정보 취급 방침", onPress: handlePrivacyPress },
             { title: "서비스 이용약관", onPress: handlePrivacyPress },
             { title: "마케팅 정보 수집 방침", onPress: handlePrivacyPress },

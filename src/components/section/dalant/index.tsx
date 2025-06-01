@@ -16,7 +16,7 @@ import { navigate } from "../../../../RootNavigation";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
 import { useCallback, useState, useRef, useEffect } from "react";
 import axios from "axios";
-import {openMottoWeb} from "../../../utils/MottoWeb";
+import { openMottoWeb } from "../../../utils/MottoWeb";
 
 interface DalantProps {
   point?: {
@@ -45,10 +45,6 @@ const RNAdPopcornRewardModule = NativeModules.RNAdPopcornRewardModule;
 const { ReactWrapperModule } = NativeModules;
 const { width } = Dimensions.get("window");
 
-// 모토클릭 설정 상수
-const MOTTO_PUB_KEY = "YOUR_ACTUAL_PUB_KEY_HERE";
-const MOTTO_BASE_URL = "http://app.motto.kr:8070/login";
-
 export default function Dalant({ point, user, hmacData }: DalantProps) {
   const navigation = useNavigation();
   const appState = useRef(AppState.currentState);
@@ -57,7 +53,10 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
   const [showToast, setShowToast] = useState<boolean>(false);
   const [earnedPoints, setEarnedPoints] = useState<number>(0);
   const [lastCompany, setLastCompany] = useState<string>("");
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const isFirstRun = useRef(true); // 첫 실행 여부를 확인하는 ref 추가
+  const isToastActive = useRef(false); // 토스트가 현재 표시중인지 추적
+  const pendingToastCheck = useRef(false); // 토스트 체크가 진행 중인지 추적
+  const lastPointCheck = useRef(Date.now()); // 마지막 포인트 체크 시간 기록
 
   // 최적화된 상태 관리
   const isFirstRun = useRef(true);
@@ -196,7 +195,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
     });
 
     // 화면 포커스 리스너 최적화
-    const unsubscribe = navigation.addListener('focus', () => {
+    const unsubscribe = navigation.addListener("focus", () => {
       if (lastCompany === "모토") {
         console.log("모토클릭에서 돌아옴 - 포인트 조회");
         // 지연 시간을 1초로 단축
@@ -271,7 +270,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
   const mottoClick = async () => {
     console.log("모토클릭 클릭됨");
     setLastCompany("모토");
-    const pubKey = '682fd8b91f7e7';
+    const pubKey = "682fd8b91f7e7";
     await openMottoWeb(pubKey, point?.userId, point?.adid);
   };
 
@@ -362,7 +361,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
             <Text style={styles.participationTitle}>
               참여 포인트도 놓치지 마세요
             </Text>
-            <TouchableOpacity
+            {/*<TouchableOpacity
                 style={[styles.coupangBanner, { width: "100%" }]}
                 onPress={mottoClick}
             >
@@ -371,7 +370,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
                   style={{ width: "100%", height: 100, borderRadius: 12 }}
                   resizeMode="contain"
               />
-            </TouchableOpacity>
+            </TouchableOpacity>*/}
             <TouchableOpacity style={styles.coupangBanner} onPress={tnkClick}>
               <Image
                   source={require("../../../assets/img/tnk.png")}
