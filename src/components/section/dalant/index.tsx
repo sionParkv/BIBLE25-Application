@@ -129,7 +129,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
               `https://bible25backend.givemeprice.co.kr/point/sum?userId=${point.userId}&type=today`,
               {
                 signal: controller.signal,
-                timeout: 5000 // 5초 타임아웃으로 여유있게 설정
+                timeout: 1000 // 5초 타임아웃으로 여유있게 설정
               }
           );
 
@@ -146,10 +146,10 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
             newPoints = response.data;
           }
 
-          console.log(`[${source}] 포인트 조회 결과:`, { oldPoints, newPoints });
+          console.log(`[${source}] 포인트 조회 결과:`,  response.data);
 
           // 즉시 상태 업데이트
-          setTodayPoints(newPoints);
+          setTodayPoints(response.data);
 
           // 첫 실행이 아니고 포인트가 증가했을 때만 토스트 표시
           if (!isFirstRun.current) {
@@ -336,7 +336,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
                       source={require("../../../assets/img/pimage.png")}
                       style={styles.subIcon}
                   />
-                  <Text style={{fontSize:30,fontWeight:700}}>{todayPoints}</Text>
+                  <Text style={{fontSize:30,fontWeight:700}}>{todayPoints || 0}</Text>
                   <Text style={styles.subPoints}>
                     포인트
                   </Text>

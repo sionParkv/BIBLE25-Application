@@ -970,7 +970,8 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
                 </Box>
             )
         )}
-        <BannerAdMyPage/>
+        <View style={{width:"100%"}}><BannerAdMyPage/></View>
+
       </Box>
   );
 };
