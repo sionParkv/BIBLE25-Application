@@ -35,6 +35,7 @@ import NaverLogin from "@react-native-seoul/naver-login";
 import CryptoJS from "crypto-js";
 import { format } from "date-fns";
 import { toZonedTime } from "date-fns-tz";
+import BannerAdMyPage from "../../../adforus/BannerAdMypage";
 
 // 네이버 로그인 설정
 const naverLoginConfig = {
@@ -969,6 +970,7 @@ const ListComponent = ({ navigationData, navigate }: any): JSX.Element => {
                 </Box>
             )
         )}
+        <BannerAdMyPage/>
       </Box>
   );
 };

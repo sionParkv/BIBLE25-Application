@@ -17,6 +17,7 @@ import { useNavigation, useFocusEffect } from "@react-navigation/native";
 import { useCallback, useState, useRef, useEffect } from "react";
 import axios from "axios";
 import { openMottoWeb } from "../../../utils/MottoWeb";
+import BannerAdMyPage from "../../../adforus/BannerAdMypage";
 
 interface DalantProps {
   point?: {
@@ -53,10 +54,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
   const [showToast, setShowToast] = useState<boolean>(false);
   const [earnedPoints, setEarnedPoints] = useState<number>(0);
   const [lastCompany, setLastCompany] = useState<string>("");
-  const isFirstRun = useRef(true); // 첫 실행 여부를 확인하는 ref 추가
-  const isToastActive = useRef(false); // 토스트가 현재 표시중인지 추적
-  const pendingToastCheck = useRef(false); // 토스트 체크가 진행 중인지 추적
-  const lastPointCheck = useRef(Date.now()); // 마지막 포인트 체크 시간 기록
+  const [toastCompany, setToastCompany] = useState<string>(""); // 토스트용 별도 상태
 
   // 최적화된 상태 관리
   const isFirstRun = useRef(true);
@@ -64,14 +62,14 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
   const lastPointCheck = useRef(0);
   const fetchController = useRef<AbortController | null>(null);
 
-  // 토스트 메시지 표시 함수 - 최적화
+  // 토스트 메시지 표시 함수 - 회사명을 파라미터로 직접 받도록 개선
   const showCustomToast = useCallback(
       (company: string, points: number) => {
         if (isToastActive.current) return;
 
         isToastActive.current = true;
         setEarnedPoints(points);
-        setLastCompany(company);
+        setToastCompany(company); // 토스트용 별도 상태에 저장
         setShowToast(true);
 
         toastAnimation.setValue(-100);
@@ -79,10 +77,10 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
         Animated.sequence([
           Animated.timing(toastAnimation, {
             toValue: 20,
-            duration: 300, // 더 빠른 애니메이션
+            duration: 300,
             useNativeDriver: true,
           }),
-          Animated.delay(2000), // 더 짧은 표시 시간
+          Animated.delay(2000),
           Animated.timing(toastAnimation, {
             toValue: -100,
             duration: 300,
@@ -96,7 +94,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
       [toastAnimation]
   );
 
-  // 대폭 최적화된 포인트 조회 함수
+  // 즉시 포인트 조회 함수 - 안정성 개선
   const fetchTodayPoints = useCallback(
       async (source: string = "unknown", forceUpdate: boolean = false) => {
         // 기본 유효성 검사
@@ -105,45 +103,46 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
           return;
         }
 
-        // 중복 요청 방지 - 간격을 200ms로 대폭 단축
+        // 중복 요청 방지 - 초기 로드는 항상 허용
         const now = Date.now();
-        if (!forceUpdate && now - lastPointCheck.current < 200) {
+        if (!forceUpdate && source !== "initial-load" && now - lastPointCheck.current < 500) {
           console.log(`[${source}] 너무 빠른 요청 - 무시`);
           return;
         }
 
-        // 진행 중인 요청 취소
-        if (fetchController.current) {
+        // 진행 중인 요청이 있고, 초기 로드가 아닌 경우에만 취소
+        if (fetchController.current && source !== "initial-load") {
           fetchController.current.abort();
         }
 
-        fetchController.current = new AbortController();
+        const controller = new AbortController();
+        fetchController.current = controller;
         lastPointCheck.current = now;
 
         try {
           console.log(`[${source}] 포인트 조회 시작`);
-          setIsLoading(true);
 
           const oldPoints = todayPoints;
 
-          // 타임아웃을 3초로 단축
-          const response = await Promise.race([
-            axios.get(
-                `https://bible25backend.givemeprice.co.kr/point/sum?userId=${point.userId}&type=today`,
-                {
-                  signal: fetchController.current.signal,
-                  timeout: 3000 // 3초 타임아웃
-                }
-            ),
-            new Promise((_, reject) =>
-                setTimeout(() => reject(new Error('Request timeout')), 3000)
-            )
-          ]) as any;
+          // 더 간단한 axios 요청
+          const response = await axios.get(
+              `https://bible25backend.givemeprice.co.kr/point/sum?userId=${point.userId}&type=today`,
+              {
+                signal: controller.signal,
+                timeout: 5000 // 5초 타임아웃으로 여유있게 설정
+              }
+          );
+
+          // 요청이 취소된 경우 처리하지 않음
+          if (controller.signal.aborted) {
+            console.log(`[${source}] 요청이 취소됨`);
+            return;
+          }
 
           let newPoints = 0;
           if (response.data && response.data.data !== undefined) {
             newPoints = response.data.data;
-          } else {
+          } else if (typeof response.data === 'number') {
             newPoints = response.data;
           }
 
@@ -164,12 +163,17 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
           }
 
         } catch (error: any) {
-          if (error.name !== 'AbortError') {
+          // AbortError와 canceled 오류는 무시
+          if (error.name !== 'AbortError' && !error.message?.includes('canceled')) {
             console.error(`[${source}] 포인트 조회 오류:`, error.message || error);
+          } else {
+            console.log(`[${source}] 요청이 정상적으로 취소됨`);
           }
         } finally {
-          setIsLoading(false);
-          fetchController.current = null;
+          // 현재 컨트롤러와 같은 경우에만 null로 설정
+          if (fetchController.current === controller) {
+            fetchController.current = null;
+          }
         }
       },
       [point?.userId, todayPoints, lastCompany, showCustomToast]
@@ -177,7 +181,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
 
   // 최적화된 앱 상태 변화 감지
   useEffect(() => {
-    // 즉시 포인트 조회
+    // 초기 로드 시에만 포인트 조회
     fetchTodayPoints("initial-load", true);
 
     const subscription = AppState.addEventListener("change", (nextAppState) => {
@@ -186,53 +190,39 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
           nextAppState === "active"
       ) {
         console.log("앱 활성화 - 포인트 조회");
-        // 지연 시간을 500ms로 대폭 단축
+        // 앱이 백그라운드에서 돌아올 때만 조회
         setTimeout(() => {
           fetchTodayPoints("app-state-change", true);
-        }, 500);
+        }, 300);
       }
       appState.current = nextAppState;
     });
 
-    // 화면 포커스 리스너 최적화
+    return () => {
+      subscription.remove();
+      // 컴포넌트 언마운트 시에만 요청 취소
+      if (fetchController.current) {
+        fetchController.current.abort();
+      }
+    };
+  }, [fetchTodayPoints]);
+
+  // 모토클릭에서 돌아올 때만 별도 처리
+  useEffect(() => {
     const unsubscribe = navigation.addListener("focus", () => {
+      // 모토클릭에서 돌아온 경우에만 포인트 재조회
       if (lastCompany === "모토") {
         console.log("모토클릭에서 돌아옴 - 포인트 조회");
-        // 지연 시간을 1초로 단축
         setTimeout(() => {
           fetchTodayPoints("motto-return", true);
         }, 1000);
-      } else {
-        // 일반적인 경우 즉시 조회
-        fetchTodayPoints("screen-focus");
       }
     });
 
     return () => {
       unsubscribe();
-      subscription.remove();
-      // 진행 중인 요청 취소
-      if (fetchController.current) {
-        fetchController.current.abort();
-      }
     };
   }, [fetchTodayPoints, lastCompany]);
-
-  // useFocusEffect 최적화 - 지연 시간 단축
-  useFocusEffect(
-      useCallback(() => {
-        // 지연 시간을 300ms로 대폭 단축
-        const timer = setTimeout(() => {
-          fetchTodayPoints("screen-focus");
-        }, 300);
-
-        return () => {
-          clearTimeout(timer);
-        };
-      }, [fetchTodayPoints])
-  );
-
-  // 포인트 새로고침 함수 제거
 
   const onclick = () => {
     navigation.navigate("PointHistoryScreen", {
@@ -307,7 +297,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
               />
               <View style={styles.toastTextContainer}>
                 <Text style={styles.toastTitle}>
-                  {lastCompany} 포인트 적립 성공!
+                  {toastCompany} 포인트 적립 성공!
                 </Text>
                 <Text style={styles.toastMessage}>
                   {earnedPoints}P가 적립되었습니다.
@@ -333,7 +323,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
                 <Text style={{ fontSize: 14, marginTop: 100 }}>포인트</Text>
               </View>
               <Image
-                  source={require("../../../assets/img/daller.png")}
+                  source={require("../../../assets/img/Npay.png")}
                   style={styles.moneyBagImage}
               />
             </View>
@@ -346,14 +336,13 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
                       source={require("../../../assets/img/pimage.png")}
                       style={styles.subIcon}
                   />
-                  <Text style={[styles.subPoints, isLoading && styles.loadingText]}>
-                    {isLoading ? "로딩중..." : `${todayPoints}포인트`}
+                  <Text style={{fontSize:30,fontWeight:700}}>{todayPoints}</Text>
+                  <Text style={styles.subPoints}>
+                    포인트
                   </Text>
                 </View>
               </View>
-              <Text style={styles.noteText}>
-                당일 적립한 포인트는 다음 날 적용됩니다
-              </Text>
+             <Image source={require("../../../assets/img/mypagewarnning.png")} style={{ borderRadius:10,width:'100%'}}/>
             </View>
           </TouchableOpacity>
 
@@ -483,12 +472,9 @@ const styles = StyleSheet.create({
     marginRight: 4,
   },
   subPoints: {
-    fontSize: 16,
+    fontSize: 13,
+    marginTop: 15,
     color: "#333333",
-  },
-  loadingText: {
-    color: "#25BBA3",
-    fontStyle: "italic",
   },
   noteText: {
     fontSize: 12,
