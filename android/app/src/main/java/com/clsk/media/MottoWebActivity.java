@@ -12,30 +12,18 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 public class MottoWebActivity extends Activity {
-    private String pubKey;
-    private String uid;
-    private String adId;
-    private String baseUrl;
+    // 서버 요청에 필요한 파라미터 값
+    private final String pubKey = "{pubKey}";
+    private final String uid = "{uid}";
+    private final String adId = "{adId}";
+    // 호출할 웹페이지의 초기 URL
+    private final String baseUrl = "https://api.motto.kr/login?pubKey=" + pubKey + "&uid=" + uid + "&adId=" + adId;
     private WebView webView;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        // Intent에서 파라미터 받기
-        Intent intent = getIntent();
-        pubKey = intent.getStringExtra("pubKey");
-        uid = intent.getStringExtra("uid");
-        adId = intent.getStringExtra("adId");
-
-        // 기본값 설정 (파라미터가 없을 경우)
-        if (pubKey == null) pubKey = "{pubKey}";
-        if (uid == null) uid = "{uid}";
-        if (adId == null) adId = "{adId}";
-
-        // URL 생성
-        baseUrl = "http://app.motto.kr:8070/login?pubKey=" + pubKey + "&uid=" + uid + "&adId=" + adId;
 
         // WebView 인스턴스 생성 및 전체 화면으로 설정
         webView = new WebView(this);
