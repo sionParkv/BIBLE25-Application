@@ -813,7 +813,7 @@ export default function DrawerLayout({ props }: Props) {
         <TouchableOpacity onPress={onPressPointIcon}>
           <Box alignItems="center">
             <Image
-              source={require("../../../assets/img/picon.png")}
+              source={require("../../../assets/img/Money.png")}
               style={{
                 width: 32,
                 height: 32,

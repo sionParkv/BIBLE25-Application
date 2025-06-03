@@ -351,7 +351,14 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
                 <Text style={styles.subPointsText}>포인트</Text>
               </View>
             </View>
-            <Image source={require("../../../assets/img/mypagewarnning.png")} />
+            <View style={{marginTop: 10,
+              paddingVertical: 8,
+              paddingHorizontal: 12,
+              backgroundColor: "#FFF9C4",
+              borderRadius: 8,
+              borderLeftWidth: 6,
+              borderLeftColor: "#FFC107"}}><Text style={{fontSize: 16,fontWeight:400,
+              color: "#555",}}>당일 적립한 포인트는 다음 날 적용됩니다.</Text></View>
           </View>
         </TouchableOpacity>
 
