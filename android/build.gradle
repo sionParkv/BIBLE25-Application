@@ -11,7 +11,6 @@ buildscript {
         ndkVersion = "23.1.7779620"
     }
 
-
     repositories {
         google()
         mavenCentral()
@@ -23,23 +22,18 @@ buildscript {
         classpath("com.facebook.react:react-native-gradle-plugin")
     }
 }
-//adfit 관련 코드
+
 allprojects {
     repositories {
         google()
-        jcenter()
         mavenCentral()
-        maven{
-                    url 'https://nexus.adforus.com/repository/greenp/'
-        }
-        maven {
-                url 'https://artifact.bytedance.com/repository/pangle/'
-        }
-        maven{
-                    url "https://maven.google.com"
-        }
+        maven { url "https://dl.buzzvil.com/public/maven" } // 버즈빌 저장소
         maven { url 'https://devrepo.kakao.com/nexus/content/groups/public/' }
-        maven { url "https://naver.jfrog.io/artifactory/maven/" }
+        maven { url 'https://nexus.adforus.com/repository/greenp/' }
+        maven { url 'https://artifact.bytedance.com/repository/pangle/' }
+        maven { url "https://maven.google.com" }
         maven { url 'https://repository.tnkad.net:8443/repository/public/' }
+        maven { url "https://naver.jfrog.io/artifactory/maven/" }
+        jcenter()
     }
 }
