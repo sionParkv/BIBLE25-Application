@@ -813,13 +813,13 @@ export default function DrawerLayout({ props }: Props) {
         <TouchableOpacity onPress={onPressPointIcon}>
           <Box alignItems="center">
             <Image
-              source={require("../../../assets/img/picon.png")}
+              source={require("../../../assets/img/Money.png")}
               style={{
-                width: 32,
-                height: 32,
+                width: 42,
+                height: 42,
               }}
             />
-            <Text color="#333333">적립하기</Text>
+            <Text color="#8F8E94">적립하기</Text>
           </Box>
         </TouchableOpacity>
       </HStack>
