@@ -123,6 +123,8 @@ export default function HomeScreen() {
         navigation.navigate("HymnScreen", {});
       } else if (event?.name === "성경일독") {
         navigation.navigate("ReadingBibleScreen", {});
+      } else if (event?.name === "mypage") {
+        navigation.navigate("MyPageScreen", {});
       } else if (event?.name === "share") {
       } else {
         navigation.navigate("WordScreen", { data: { uri: event?.url } });
