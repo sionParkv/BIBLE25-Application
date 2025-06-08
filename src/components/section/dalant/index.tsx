@@ -55,11 +55,106 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
   const [lastCompany, setLastCompany] = useState<string>("");
   const [toastCompany, setToastCompany] = useState<string>(""); // 토스트용 별도 상태
 
+  // 롤링 알림을 위한 상태 추가
+  const [currentNoticeIndex, setCurrentNoticeIndex] = useState<number>(0);
+  const [nextNoticeIndex, setNextNoticeIndex] = useState<number>(1);
+  const rollingAnimation = useRef(new Animated.Value(0)).current;
+  const rollingInterval = useRef<NodeJS.Timeout | null>(null);
+  const fadeAnimation = useRef(new Animated.Value(1)).current;
+
+  // 알림 메시지 배열
+  const noticeMessages = [
+    {
+      text: "당일 적립한 포인트는 다음 날 적용됩니다.",
+      backgroundColor: "#FFF9C4",
+      borderColor: "#FFC107",
+      textColor: "#555"
+    },
+    {
+      text: "포인트 사용방법이 궁금하다면 클릭!",
+      backgroundColor: "#E8F5E8",
+      borderColor: "#4CAF50",
+      textColor: "#2E7D32",
+      isClickable: true
+    }
+  ];
+
   // 최적화된 상태 관리
   const isFirstRun = useRef(true);
   const isToastActive = useRef(false);
   const lastPointCheck = useRef(0);
   const fetchController = useRef<AbortController | null>(null);
+
+  // 롤링 애니메이션 시작
+  useEffect(() => {
+    const startRolling = () => {
+      rollingInterval.current = setInterval(() => {
+        // 부드러운 페이드와 슬라이드 조합 애니메이션
+        Animated.parallel([
+          Animated.timing(fadeAnimation, {
+            toValue: 0,
+            duration: 300,
+            useNativeDriver: true,
+          }),
+          Animated.timing(rollingAnimation, {
+            toValue: -30, // 위로 슬라이드
+            duration: 300,
+            useNativeDriver: true,
+          }),
+        ]).start(() => {
+          // 메시지 변경
+          setCurrentNoticeIndex((prevIndex) => {
+            const nextIndex = (prevIndex + 1) % noticeMessages.length;
+            setNextNoticeIndex((nextIndex + 1) % noticeMessages.length);
+            return nextIndex;
+          });
+
+          // 아래에서 나타나는 애니메이션
+          rollingAnimation.setValue(30);
+          Animated.parallel([
+            Animated.timing(fadeAnimation, {
+              toValue: 1,
+              duration: 300,
+              useNativeDriver: true,
+            }),
+            Animated.timing(rollingAnimation, {
+              toValue: 0,
+              duration: 300,
+              useNativeDriver: true,
+            }),
+          ]).start();
+        });
+      }, 4000); // 4초마다 롤링
+    };
+
+    // 초기 지연 후 시작
+    const initialDelay = setTimeout(() => {
+      startRolling();
+    }, 2000); // 2초 후 시작
+
+    return () => {
+      if (rollingInterval.current) {
+        clearInterval(rollingInterval.current);
+      }
+      clearTimeout(initialDelay);
+    };
+  }, [rollingAnimation, fadeAnimation, noticeMessages.length]);
+
+  // 포인트 사용방법 클릭 핸들러
+  const handlePointUsageClick = async () => {
+    try {
+      const url = 'https://wishtem.co.kr/bbs/content.php?co_id=44';
+      const supported = await Linking.canOpenURL(url);
+
+      if (supported) {
+        await Linking.openURL(url);
+      } else {
+        console.error("Can't open URL:", url);
+      }
+    } catch (error) {
+      console.error("Error opening point usage guide URL:", error);
+    }
+  };
 
   // 토스트 메시지 표시 함수 - 회사명을 파라미터로 직접 받도록 개선
   const showCustomToast = useCallback(
@@ -277,6 +372,8 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
     NativeModules.GreenpModule.show();
   };
 
+  const currentNotice = noticeMessages[currentNoticeIndex];
+
   return (
       <>
         {/* 토스트 메시지 */}
@@ -339,7 +436,32 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
                   <Text style={styles.subPointsText}>포인트</Text>
                 </View>
               </View>
-              <Image source={require("../../../assets/img/mypagewarnning.png")} />
+
+              {/* 롤링 알림 컨테이너 */}
+              <View style={styles.rollingContainer}>
+                <Animated.View
+                    style={[
+                      styles.noticeItem,
+                      {
+                        backgroundColor: currentNotice.backgroundColor,
+                        borderLeftColor: currentNotice.borderColor,
+                        transform: [{ translateY: rollingAnimation }],
+                        opacity: fadeAnimation,
+                      },
+                    ]}
+                >
+                  <TouchableOpacity
+                      onPress={currentNotice.isClickable ? handlePointUsageClick : undefined}
+                      disabled={!currentNotice.isClickable}
+                      style={{ flex: 1 }}
+                      activeOpacity={currentNotice.isClickable ? 0.7 : 1}
+                  >
+                    <Text style={[styles.noticeText, { color: currentNotice.textColor }]}>
+                      {currentNotice.text}
+                    </Text>
+                  </TouchableOpacity>
+                </Animated.View>
+              </View>
             </View>
           </TouchableOpacity>
 
@@ -489,6 +611,33 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: "#333333",
   },
+  // 롤링 알림을 위한 새로운 스타일
+  rollingContainer: {
+    marginTop: 10,
+    height: 56, // 약간 더 넉넉한 높이
+    overflow: 'hidden', // 넘치는 부분 숨김
+    justifyContent: 'center',
+  },
+  noticeItem: {
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderRadius: 10,
+    borderLeftWidth: 5,
+    minHeight: 48,
+    justifyContent: 'center',
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    elevation: 2,
+  },
+  noticeText: {
+    fontSize: 16,
+    fontWeight: "400",
+  },
   noteContainer: {
     flexDirection: "row",
     alignItems: "stretch",
@@ -505,7 +654,7 @@ const styles = StyleSheet.create({
     marginRight: 12,
     alignSelf: "stretch",
   },
-  noteText: {
+  noteTextOld: {
     fontSize: 12,
     color: "#8B5A2B",
     lineHeight: 16,
