@@ -20,7 +20,7 @@ export default function MyPageScreen() {
   const [point, setPoint] = useState(null);
   const [user, setUser] = useState([]);
   const [hmacData, setHmacData] = useState(null);
-  const [adData, setAdData] = useState({ lat: 1, lon: 1, jang: 'main01' }); // 광고 데이터 상태 추가
+
   const [isAdvertisingVisible, setIsAdvertisingVisible] = useState(true);
 
   useEffect(() => {
@@ -103,13 +103,7 @@ export default function MyPageScreen() {
             selectedIndex={tab}
         />
         {/* 탭 컨텐츠 */}
-        <Advertising
-            type="slider"
-            name="main01"
-            default={adData}
-            isValidating={false}
-            style={{marginTop:6}}
-        />
+
         {content}
 
         {/* 기존 광고 */}

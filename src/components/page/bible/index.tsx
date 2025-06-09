@@ -1,6 +1,6 @@
 import Clipboard from "@react-native-clipboard/clipboard";
 import { useIsFocused } from "@react-navigation/native";
-import React, { useCallback, useLayoutEffect, useState } from "react";
+import React, {useCallback, useEffect, useLayoutEffect, useState} from "react";
 import { Platform, Share, View } from "react-native";
 import { FloatingAction } from "react-native-floating-action";
 import { Toast } from "react-native-toast-message/lib/src/Toast";
@@ -29,105 +29,104 @@ export default function BibleScreen() {
   const dispatch = useDispatch();
 
   const [sound, setSound] = useState(false);
-  console.log("🚀 ~ BibleScreen ~ sound:", sound);
   const [isPlaying, setIsPlaying] = useState(false);
   const [autoPlay, setAutoPlay] = useState<boolean>(false);
 
-  const book = defaultStorage.getNumber("bible_book") ?? 1;
-  const jang = defaultStorage.getNumber("bible_jang") ?? 1;
+  // MMKV에서 직접 읽어오기 (Redux와 동기화)
+  const book = defaultStorage.getNumber("bible_book") ??
+      defaultStorage.getNumber("bible_book_connec") ?? 1;
+  const jang = defaultStorage.getNumber("bible_jang") ??
+      defaultStorage.getNumber("bible_jang_connec") ?? 1;
 
-  const onPressforward = useCallback(
-    async (jang: number) => {
-      console.log("🚀 ~ onPressforward ~ sound:", sound);
-      const curJang = jang - 1;
+  // Redux 상태와 동기화
+  const BOOK = useSelector((state: any) => state.bibleMenu.book) || book;
+  const JANG = useSelector((state: any) => state.bibleMenu.jang) || jang;
 
-      if (curJang === 0) {
-        if (BOOK > 1) {
-          defaultStorage.set("bible_book", BOOK - 1);
-          defaultStorage.set("bible_jang", BibleStep[BOOK - 2].count);
-          dispatch(
-            bibleSelectSlice.actions.changePage({
-              book: BOOK - 1,
-              jang: BibleStep[BOOK - 2].count,
-            })
-          );
-          defaultStorage.set("bible_book_connec", BOOK - 1);
-          defaultStorage.set("bible_jang", BibleStep[BOOK - 2].count);
-        }
+  // 상태 동기화 함수 추가
+  const syncStates = useCallback((newBook: number, newJang: number) => {
+    // MMKV 업데이트
+    defaultStorage.set("bible_book", newBook);
+    defaultStorage.set("bible_jang", newJang);
+    defaultStorage.set("bible_book_connec", newBook);
+    defaultStorage.set("bible_jang_connec", newJang);
+
+    // Redux 업데이트
+    dispatch(bibleSelectSlice.actions.changePage({ book: newBook, jang: newJang }));
+    dispatch(bibleTextSlice.actions.reset());
+
+    console.log(`[BIBLE_SCREEN] 상태 동기화: ${newBook}권 ${newJang}장`);
+  }, [dispatch]);
+
+  // 이전 장 함수 개선
+  const onPressforward = useCallback(async (currentJang: number) => {
+    console.log("🚀 ~ onPressforward ~ sound:", sound);
+
+    const curJang = currentJang - 1;
+    let newBook = BOOK;
+    let newJang = curJang;
+
+    if (curJang === 0) {
+      if (BOOK > 1) {
+        newBook = BOOK - 1;
+        newJang = BibleStep[BOOK - 2].count;
       } else {
-        defaultStorage.set("bible_jang", curJang);
-        dispatch(
-          bibleSelectSlice.actions.changePage({
-            book: BOOK,
-            jang: curJang,
-          })
-        );
+        return; // 첫 번째 장이면 아무것도 하지 않음
       }
+    }
 
-      if (sound) {
-        handleUpdateData();
-        setAutoPlay(true);
-        setIsPlaying(false);
-      }
-      dispatch(bibleTextSlice.actions.reset());
-    },
-    [sound, jang]
-  );
+    // 상태 동기화
+    syncStates(newBook, newJang);
 
-  const onPressNext = useCallback(
-    (jang: number) => {
-      console.log("🚀 ~ onPressforward ~ sound:", sound);
-      const curJang = jang + 1;
-      const totalJang = BibleStep[BOOK - 1].count;
-      if (curJang > totalJang) {
-        if (BOOK === 66) {
-          return;
-        } else {
-          defaultStorage.set("bible_book", BOOK + 1);
-          defaultStorage.set("bible_jang", 1);
-          dispatch(
-            bibleSelectSlice.actions.changePage({
-              book: BOOK + 1,
-              jang: 1,
-            })
-          );
-        }
+    // 사운드가 켜져있으면 자동 재생 준비
+    if (sound) {
+      handleUpdateData();
+      setAutoPlay(true);
+      setIsPlaying(false);
+    }
+  }, [BOOK, sound, syncStates, handleUpdateData]);
+
+  // 다음 장 함수 개선
+  const onPressNext = useCallback((currentJang: number) => {
+    console.log("🚀 ~ onPressNext ~ sound:", sound);
+
+    const curJang = currentJang + 1;
+    const totalJang = BibleStep[BOOK - 1].count;
+    let newBook = BOOK;
+    let newJang = curJang;
+
+    if (curJang > totalJang) {
+      if (BOOK === 66) {
+        return; // 마지막 장이면 아무것도 하지 않음
       } else {
-        defaultStorage.set("bible_jang", jang + 1);
-        dispatch(
-          bibleSelectSlice.actions.changePage({
-            book: BOOK,
-            jang: jang + 1,
-          })
-        );
+        newBook = BOOK + 1;
+        newJang = 1;
       }
+    }
 
-      if (sound) {
-        handleUpdateData();
-        setAutoPlay(true);
-        setIsPlaying(false);
-      }
-      dispatch(bibleTextSlice.actions.reset());
-    },
-    [sound, jang]
-  );
+    // 상태 동기화
+    syncStates(newBook, newJang);
 
-  dispatch(bibleSelectSlice.actions.changePage({ book, jang }));
+    // 사운드가 켜져있으면 자동 재생 준비
+    if (sound) {
+      handleUpdateData();
+      setAutoPlay(true);
+      setIsPlaying(false);
+    }
+  }, [BOOK, sound, syncStates, handleUpdateData]);
 
-  const BOOK = useSelector(
-    (state: any) => state.bibleMenu.book,
-    (left, right) => left.book !== right.book
-  );
-  const JANG = useSelector(
-    (state: any) => state.bibleMenu.jang,
-    (left, right) => left.jang !== right.jang
-  );
+  // 초기 Redux 상태 설정 - 한 번만 실행
+  useEffect(() => {
+    if (book && jang) {
+      dispatch(bibleSelectSlice.actions.changePage({ book, jang }));
+    }
+  }, []); // 빈 dependency array로 초기에만 실행
+
+  // 나머지 코드는 동일...
   const selectSql = `SELECT type, color, jul FROM 'bible_setting'
   WHERE book = ${BOOK} and jang = ${JANG}`;
   const bibleName = `${BibleStep?.[BOOK - 1]?.name} ${JANG}장` ?? "";
 
   const [menuIndex, setMenuIndex] = useState<number>(0);
-
   const isFocused = useIsFocused();
 
   const fetcher = async (url: string) => {
@@ -135,22 +134,16 @@ export default function BibleScreen() {
     return data;
   };
 
-  // ! 하단
   const { data: markData, mutate } = useSWR(selectSql, fetcher);
 
-  // ! 하단
   const handleUpdateData = useCallback(async () => {
     const data = await fetchSql(bibleSetting, selectSql, []);
-
     return mutate(selectSql, data);
-  }, [BOOK, JANG]);
+  }, [BOOK, JANG, selectSql, mutate]);
 
-  const onMenuPress = useCallback(
-    (index: number) => {
-      setMenuIndex(index);
-    },
-    [menuIndex]
-  );
+  const onMenuPress = useCallback((index: number) => {
+    setMenuIndex(index);
+  }, []);
 
   const MenusRenderIndex = useCallback(() => {
     switch (menuIndex) {
@@ -174,56 +167,56 @@ export default function BibleScreen() {
       setMenuIndex(0);
       handleUpdateData();
     }
-  }, [isFocused]);
+  }, [isFocused, handleUpdateData]);
 
   const { WebView, isNetWork } = useWebview({
     uri: "https://bible25frontend.givemeprice.co.kr/bible",
   });
 
   return (
-    <>
-      <SectionBibleHeaderLayout
-        {...{
-          open: sound,
-          setOpen: setSound,
-          name: bibleName,
-          darkmode: false,
-        }}
-      />
-
-      <BibleList vector={false} menuIndex={menuIndex} onPress={onMenuPress} />
-
-      {menuIndex === 0 ? (
-        <>
-          <BibleSubPage
+      <>
+        <SectionBibleHeaderLayout
             {...{
-              BOOK,
-              JANG,
-              markData,
-              onPressforward,
-              onPressNext,
-              isPlaying,
-              setIsPlaying,
-              autoPlay,
-              setAutoPlay,
+              open: sound,
+              setOpen: setSound,
+              name: bibleName,
+              darkmode: false,
             }}
-          />
-          {!sound && <FooterLayout />}
-          <PlayFooterLayout onTrigger={handleUpdateData} openSound={sound} />
-        </>
-      ) : (
-        <>
-          <OtherPage uri={MenusRenderIndex()} />
-          <FooterLayout />
-        </>
-      )}
-      <FloatingActionContainer
-        BOOK={BOOK}
-        JANG={JANG}
-        handleUpdateData={handleUpdateData}
-      />
-      <View style={{ width: 0, display: "none" }}>{WebView}</View>
-    </>
+        />
+
+        <BibleList vector={false} menuIndex={menuIndex} onPress={onMenuPress} />
+
+        {menuIndex === 0 ? (
+            <>
+              <BibleSubPage
+                  {...{
+                    BOOK,
+                    JANG,
+                    markData,
+                    onPressforward: () => onPressforward(JANG),
+                    onPressNext: () => onPressNext(JANG),
+                    isPlaying,
+                    setIsPlaying,
+                    autoPlay,
+                    setAutoPlay,
+                  }}
+              />
+              {!sound && <FooterLayout />}
+              <PlayFooterLayout onTrigger={handleUpdateData} openSound={sound} />
+            </>
+        ) : (
+            <>
+              <OtherPage uri={MenusRenderIndex()} />
+              <FooterLayout />
+            </>
+        )}
+        <FloatingActionContainer
+            BOOK={BOOK}
+            JANG={JANG}
+            handleUpdateData={handleUpdateData}
+        />
+        <View style={{ width: 0, display: "none" }}>{WebView}</View>
+      </>
   );
 }
 
