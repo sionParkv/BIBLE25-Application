@@ -37,8 +37,8 @@ export default function BibleConectionScreen() {
   const { navigation } = useNativeNavigation();
   const book = defaultStorage.getNumber("bible_book_connec") ?? 1;
   const jang = defaultStorage.getNumber("bible_jang_connec") ?? 1;
-    const audioPlayerRef = useRef(null);
-
+  const audioPlayerRef = useRef(null);
+ //gn
   const onPressforward = useCallback(
       async (jang: number) => {
         const curJang = jang - 1;
