@@ -11,7 +11,7 @@ import {
   ActivityIndicator,
 } from "react-native";
 import BackMypageHeaderLayout from "../../layout/header/backMypageHeaer";
-import { useNavigation, useRoute } from "@react-navigation/native";
+import {useFocusEffect, useNavigation, useRoute} from "@react-navigation/native";
 import { useCallback, useEffect, useState, useMemo } from "react";
 import DropDownPicker from "react-native-dropdown-picker";
 import {
@@ -70,7 +70,7 @@ export default function PointHistoryScreen() {
     id: "",
     isAdTrackingLimited: false,
   });
-
+  const [totalPoint,setTotalPoint] = useState(0);
   // 새로 추가된 상태
   const [todayPoints, setTodayPoints] = useState<number>(0);
   const [totalPoints, setTotalPoints] = useState<number>(0);
@@ -227,6 +227,34 @@ export default function PointHistoryScreen() {
 
     fetchPointData();
   }, [adidInfo.id]);
+
+  const fetchPointSum = async () => {
+    try {
+
+      const response = await axios.get(
+          `https://bible25backend.givemeprice.co.kr/point/sum?userId=${pointData?.userId}&type=sum`
+      );
+
+      // 응답 구조에 따라 적절한 필드를 선택하여 상태 업데이트
+      const pointValue = response.data.totalPoint || response.data.sum || response.data || 0;
+      setTotalPoint(pointValue);
+
+    } catch (error) {
+      console.error('포인트 API 호출 실패:', error);
+      if (axios.isAxiosError(error)) {
+        console.error('에러 상세:', {
+          message: error.message,
+          status: error.response?.status,
+          data: error.response?.data
+        });
+      }
+    }
+  };
+  useFocusEffect(
+      useCallback(() => {
+        fetchPointSum();
+      }, [fetchPointSum])
+  );
 
   // 포인트 이력 조회 함수
   const fetchPointHistory = async (userId) => {
@@ -1077,180 +1105,188 @@ export default function PointHistoryScreen() {
       }
     }, 0);
   }, [filteredData]);
-
+  console.log("detailtotalPoint",totalPoint);
   return (
-    <View style={styles.container}>
-      <BackMypageHeaderLayout title="포인트 내역" />
+      <View style={styles.container}>
+        <BackMypageHeaderLayout
+            title="포인트 내역"
+            totalSumPoint={totalPoint} // 헤더에 표시할 포인트 값
+            point={{
+              userId: pointData?.userId // API 호출을 위한 userId
+            }}
+            user={route.params?.user}
+            showPoints={true} // 포인트 표시 활성화
+        />
 
-      {/* 상단 포인트 카드 섹션 */}
-      <View style={styles.pointCard}>
-        <View style={styles.headerSection}>
-          <View style={styles.currentPointSection}>
-            <Text style={styles.mainLabel}>출금가능 포인트</Text>
-            <View style={styles.pointValueContainer}>
-              <Image
-                source={require("../../../assets/img/pimage.png")}
-                style={styles.mainPointIcon}
-              />
-              <Text style={styles.mainPointValue}>{currentPoints}</Text>
-              <Text style={styles.wonText}>포인트</Text>
-            </View>
-          </View>
-          <TouchableOpacity
-            style={[
-              styles.usePointButton,
-              !isPointButtonEnabled && styles.usePointButtonDisabled,
-            ]}
-            onPress={handleUsePointPress}
-            disabled={!isPointButtonEnabled}
-          >
-            <Text style={styles.usePointButtonText}>포인트 사용</Text>
-          </TouchableOpacity>
-        </View>
-
-        <View style={styles.pointDetailsSection}>
-          <View style={styles.pointDetailItem}>
-            <Text style={styles.detailLabel}>오늘 번 포인트</Text>
-            <View style={styles.detailValueContainer}>
-              <Image
-                source={require("../../../assets/img/pimage.png")}
-                style={styles.detailPointIcon}
-              />
-              <Text style={styles.detailPointValue}>{todayPoints}</Text>
-              <Text style={styles.detailWonText}>포인트</Text>
-            </View>
-          </View>
-
-          <View style={styles.pointDetailItem}>
-            <Text style={styles.detailLabel}>총 적립 포인트</Text>
-            <View style={styles.detailValueContainer}>
-              <Image
-                source={require("../../../assets/img/pimage.png")}
-                style={styles.detailPointIcon}
-              />
-              <Text style={styles.detailPointValue}>{totalPoints}</Text>
-              <Text style={styles.detailWonText}>포인트</Text>
-            </View>
-          </View>
-        </View>
-
-        {/* 최소 달란트 요구 사항 안내 */}
-        {currentPoints < APP_CONFIG.MINIMUM_POINTS_REQUIRED && (
-          <View style={styles.minimumPointsNotice}>
-            <Text style={styles.minimumPointsText}>
-              포인트는 {APP_CONFIG.MINIMUM_POINTS_REQUIRED}원 이상부터 사용
-              가능합니다.
-            </Text>
-          </View>
-        )}
-      </View>
-
-      {/* 상단 총 건수 및 필터 섹션 */}
-      <View style={styles.topSection}>
-        <View style={styles.totalCount}>
-          <Text style={styles.totalCountText}>총 </Text>
-          <Text style={styles.totalCountNumber}>{total}</Text>
-          <Text style={styles.totalCountText}>건</Text>
-        </View>
-        <View style={styles.filterButtons}>
-          <View style={styles.dropdownContainer}>
-            <DropDownPicker
-              open={open}
-              value={value}
-              items={items}
-              setOpen={setOpen}
-              setValue={setValue}
-              setItems={setItems}
-              style={styles.dropdown}
-              textStyle={styles.dropdownText}
-              dropDownContainerStyle={styles.dropdownPanel}
-              listItemContainerStyle={styles.dropdownItemContainer}
-              zIndex={2000}
-            />
-          </View>
-          <View style={styles.dropdownContainer}>
-            <DropDownPicker
-              open={open2}
-              value={value2}
-              items={items2}
-              setOpen={setOpen2}
-              setValue={setValue2}
-              setItems={setItems2}
-              style={styles.dropdown}
-              textStyle={styles.dropdownText}
-              dropDownContainerStyle={styles.dropdownPanel}
-              listItemContainerStyle={styles.dropdownItemContainer}
-              zIndex={1000}
-            />
-          </View>
-        </View>
-      </View>
-
-      {/* 총 포인트 섹션 */}
-      <View style={styles.filteredTotalSection}>
-        <Text style={styles.filteredTotalLabel}>총 포인트</Text>
-        <View style={styles.filteredTotalValueContainer}>
-          <Text style={styles.filteredTotalValue}>{filteredTotalPoints}</Text>
-          <Text style={styles.filteredTotalUnit}>포인트</Text>
-        </View>
-      </View>
-
-      {/* 로딩 인디케이터 */}
-      {loadingHistory && (
-        <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color="#75C2B8" />
-        </View>
-      )}
-
-      {/* 포인트 내역 리스트 */}
-      <FlatList
-        data={filteredData}
-        renderItem={({ item }) => (
-          <View style={styles.historyItemCard}>
-            <Text style={styles.historyDateTime}>
-              {item.today} | {item.time}
-            </Text>
-            <View style={styles.historyContent}>
-              <View style={styles.historyTitleContainer}>
-                <Text style={styles.historyTitle}>{item.point_type}</Text>
-                {item.company && (
-                  <Text style={styles.historyCompany}>{item.company}</Text>
-                )}
-              </View>
-              <View style={styles.historyPoints}>
+        {/* 상단 포인트 카드 섹션 */}
+        <View style={styles.pointCard}>
+          <View style={styles.headerSection}>
+            <View style={styles.currentPointSection}>
+              <Text style={styles.mainLabel}>출금가능 포인트</Text>
+              <View style={styles.pointValueContainer}>
                 <Image
-                  source={require("../../../assets/img/pimage.png")}
-                  style={styles.historyPointIcon}
+                    source={require("../../../assets/img/pimage.png")}
+                    style={styles.mainPointIcon}
                 />
-                <Text
-                  style={[
-                    styles.historyPointValue,
-                    item.point_type.includes("쓴")
-                      ? styles.usedPoints
-                      : styles.earnedPoints,
-                  ]}
-                >
-                  {item.point_type.includes("쓴") ? "-" : ""}
-                  {item.points}포인트
+                <Text style={styles.mainPointValue}>{currentPoints}</Text>
+                <Text style={styles.wonText}>포인트</Text>
+              </View>
+            </View>
+            <TouchableOpacity
+                style={[
+                  styles.usePointButton,
+                  !isPointButtonEnabled && styles.usePointButtonDisabled,
+                ]}
+                onPress={handleUsePointPress}
+                disabled={!isPointButtonEnabled}
+            >
+              <Text style={styles.usePointButtonText}>포인트 사용</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.pointDetailsSection}>
+            <View style={styles.pointDetailItem}>
+              <Text style={styles.detailLabel}>오늘 번 포인트</Text>
+              <View style={styles.detailValueContainer}>
+                <Image
+                    source={require("../../../assets/img/pimage.png")}
+                    style={styles.detailPointIcon}
+                />
+                <Text style={styles.detailPointValue}>{todayPoints}</Text>
+                <Text style={styles.detailWonText}>포인트</Text>
+              </View>
+            </View>
+
+            <View style={styles.pointDetailItem}>
+              <Text style={styles.detailLabel}>총 적립 포인트</Text>
+              <View style={styles.detailValueContainer}>
+                <Image
+                    source={require("../../../assets/img/pimage.png")}
+                    style={styles.detailPointIcon}
+                />
+                <Text style={styles.detailPointValue}>{totalPoints}</Text>
+                <Text style={styles.detailWonText}>포인트</Text>
+              </View>
+            </View>
+          </View>
+
+          {/* 최소 달란트 요구 사항 안내 */}
+          {currentPoints < APP_CONFIG.MINIMUM_POINTS_REQUIRED && (
+              <View style={styles.minimumPointsNotice}>
+                <Text style={styles.minimumPointsText}>
+                  포인트는 {APP_CONFIG.MINIMUM_POINTS_REQUIRED}원 이상부터 사용
+                  가능합니다.
                 </Text>
               </View>
+          )}
+        </View>
+
+        {/* 상단 총 건수 및 필터 섹션 */}
+        <View style={styles.topSection}>
+          <View style={styles.totalCount}>
+            <Text style={styles.totalCountText}>총 </Text>
+            <Text style={styles.totalCountNumber}>{total}</Text>
+            <Text style={styles.totalCountText}>건</Text>
+          </View>
+          <View style={styles.filterButtons}>
+            <View style={styles.dropdownContainer}>
+              <DropDownPicker
+                  open={open}
+                  value={value}
+                  items={items}
+                  setOpen={setOpen}
+                  setValue={setValue}
+                  setItems={setItems}
+                  style={styles.dropdown}
+                  textStyle={styles.dropdownText}
+                  dropDownContainerStyle={styles.dropdownPanel}
+                  listItemContainerStyle={styles.dropdownItemContainer}
+                  zIndex={2000}
+              />
+            </View>
+            <View style={styles.dropdownContainer}>
+              <DropDownPicker
+                  open={open2}
+                  value={value2}
+                  items={items2}
+                  setOpen={setOpen2}
+                  setValue={setValue2}
+                  setItems={setItems2}
+                  style={styles.dropdown}
+                  textStyle={styles.dropdownText}
+                  dropDownContainerStyle={styles.dropdownPanel}
+                  listItemContainerStyle={styles.dropdownItemContainer}
+                  zIndex={1000}
+              />
             </View>
           </View>
-        )}
-        keyExtractor={(item) => item.id.toString()}
-        style={styles.historyList}
-        contentContainerStyle={styles.historyListContent}
-        showsVerticalScrollIndicator={false}
-        ListEmptyComponent={
-          <View style={styles.emptyListContainer}>
-            <Text style={styles.emptyListText}>포인트 내역이 없습니다.</Text>
+        </View>
+
+        {/* 총 포인트 섹션 */}
+        <View style={styles.filteredTotalSection}>
+          <Text style={styles.filteredTotalLabel}>총 포인트</Text>
+          <View style={styles.filteredTotalValueContainer}>
+            <Text style={styles.filteredTotalValue}>{filteredTotalPoints}</Text>
+            <Text style={styles.filteredTotalUnit}>포인트</Text>
           </View>
-        }
-      />
-      <View style={styles.adContainer}>
-        <BannerAdMyPage />
+        </View>
+
+        {/* 로딩 인디케이터 */}
+        {loadingHistory && (
+            <View style={styles.loadingContainer}>
+              <ActivityIndicator size="large" color="#75C2B8" />
+            </View>
+        )}
+
+        {/* 포인트 내역 리스트 */}
+        <FlatList
+            data={filteredData}
+            renderItem={({ item }) => (
+                <View style={styles.historyItemCard}>
+                  <Text style={styles.historyDateTime}>
+                    {item.today} | {item.time}
+                  </Text>
+                  <View style={styles.historyContent}>
+                    <View style={styles.historyTitleContainer}>
+                      <Text style={styles.historyTitle}>{item.point_type}</Text>
+                      {item.company && (
+                          <Text style={styles.historyCompany}>{item.company}</Text>
+                      )}
+                    </View>
+                    <View style={styles.historyPoints}>
+                      <Image
+                          source={require("../../../assets/img/pimage.png")}
+                          style={styles.historyPointIcon}
+                      />
+                      <Text
+                          style={[
+                            styles.historyPointValue,
+                            item.point_type.includes("쓴")
+                                ? styles.usedPoints
+                                : styles.earnedPoints,
+                          ]}
+                      >
+                        {item.point_type.includes("쓴") ? "-" : ""}
+                        {item.points}포인트
+                      </Text>
+                    </View>
+                  </View>
+                </View>
+            )}
+            keyExtractor={(item) => item.id.toString()}
+            style={styles.historyList}
+            contentContainerStyle={styles.historyListContent}
+            showsVerticalScrollIndicator={false}
+            ListEmptyComponent={
+              <View style={styles.emptyListContainer}>
+                <Text style={styles.emptyListText}>포인트 내역이 없습니다.</Text>
+              </View>
+            }
+        />
+        <View style={styles.adContainer}>
+          <BannerAdMyPage />
+        </View>
       </View>
-    </View>
   );
 }
 

@@ -14,9 +14,10 @@ import {
 } from "react-native";
 import { navigate } from "../../../../RootNavigation";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
-import { useEffect, useRef, useState, useCallback } from "react";
+import React, { useEffect, useRef, useState, useCallback } from "react";
 import axios from "axios";
 import { openMottoWeb } from "../../../utils/MottoWeb";
+import Advertising from "../advertising";
 
 interface DalantProps {
   point?: {
@@ -56,7 +57,7 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
   const isToastActive = useRef(false);
   const pendingToastCheck = useRef(false);
   const lastPointCheck = useRef(Date.now());
-
+  const [adData, setAdData] = useState({ lat: 1, lon: 1, jang: 'main01' });
   // 토스트 메시지 표시 함수 개선
   const showCustomToast = useCallback(
     (company: string, points: number) => {
@@ -315,6 +316,13 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
       )}
 
       <View>
+        <Advertising
+            type="slider"
+            name="main01"
+            default={adData}
+            isValidating={false}
+            style={{marginTop:6}}
+        />
         <View style={styles.participationSection}>
           <TouchableOpacity style={styles.coupangBanner} onPress={tnkClick}>
             <Image
