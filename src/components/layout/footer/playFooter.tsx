@@ -31,7 +31,7 @@ export const bibleAudioList: string[] = [
   'Jud', 'Rev'
 ];
 
-// 플레이어 초기화 함수
+// 플레이어 초기화 함수 - 단순화
 const setupPlayer = async (): Promise<boolean> => {
   try {
     let isSetup = false;
@@ -43,12 +43,8 @@ const setupPlayer = async (): Promise<boolean> => {
 
     if (!isSetup) {
       await TrackPlayer.setupPlayer({
-        autoHandleInterruptions: true,
+        autoHandleInterruptions: false, // 자동 인터럽션 처리 비활성화
         waitForBuffer: true,
-        maxBuffer: 50,
-        minBuffer: 15,
-        playBuffer: 2.5,
-        backBuffer: 0,
       });
     }
 
@@ -63,20 +59,13 @@ const setupPlayer = async (): Promise<boolean> => {
         Capability.Play,
         Capability.Pause,
       ],
-      progressUpdateEventInterval: 0.5,
+      progressUpdateEventInterval: 1, // 1초마다 업데이트
       android: {
         appKilledPlaybackBehavior: AppKilledPlaybackBehavior.StopPlaybackAndRemoveNotification,
         alwaysPauseOnInterruption: true,
         stoppingAppPausesPlayback: true,
       },
-      notification: {
-        channel: {
-          id: 'bible-audio',
-          name: '성경 오디오',
-          importance: 'high',
-        },
-        stopWithApp: true,
-      },
+      // 명시적으로 단일 트랙만 재생하도록 설정
       repeatMode: RepeatMode.Off,
     });
 
@@ -84,7 +73,7 @@ const setupPlayer = async (): Promise<boolean> => {
     defaultStorage.set("auto_next_chapter_enabled", true);
     await TrackPlayer.setRepeatMode(RepeatMode.Off);
 
-    console.log("TrackPlayer initialized successfully - PlayFooterLayout");
+    console.log("TrackPlayer initialized successfully - PlayFooterLayout (Simplified)");
     return true;
   } catch (error) {
     console.error('TrackPlayer 초기화 실패:', error);
@@ -137,6 +126,10 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
   const isFocused = useIsFocused();
   const appStateRef = useRef(AppState.currentState);
 
+  // 현재 재생 중인 트랙 정보를 추적하는 ref 추가
+  const currentTrackRef = useRef<{book: number, jang: number} | null>(null);
+  const lastProcessedChapterRef = useRef<{book: number, jang: number} | null>(null);
+
   // TrackPlayer 훅
   const playbackState = usePlaybackState();
   const progress = useProgress();
@@ -144,9 +137,18 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
   // 재생 상태 계산
   const isPlaying = playbackState.state === State.Playing;
 
-  // 상태 동기화 함수
+  // 상태 동기화 함수 - 중복 방지 강화
   const syncBibleState = useCallback((book: number, jang: number) => {
-    console.log(`[SYNC] 상태 동기화: ${book}권 ${jang}장`);
+    // 현재 상태와 동일하면 동기화하지 않음
+    const currentStoredBook = defaultStorage.getNumber("bible_book");
+    const currentStoredJang = defaultStorage.getNumber("bible_jang");
+
+    if (currentStoredBook === book && currentStoredJang === jang) {
+      console.log(`[SYNC] ⚠️ 이미 동일한 상태입니다. 동기화 건너뜀: ${book}권 ${jang}장`);
+      return;
+    }
+
+    console.log(`[SYNC] 상태 동기화: ${currentStoredBook}:${currentStoredJang} → ${book}권 ${jang}장`);
 
     // MMKV 저장소 업데이트
     defaultStorage.set("bible_book", book);
@@ -166,6 +168,7 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
     try {
       dispatch(bibleSelectSlice.actions.changePage({ book, jang }));
       dispatch(illdocSelectSlice.actions.changePage({ book, jang }));
+      console.log(`[SYNC] ✅ 상태 동기화 완료: ${book}권 ${jang}장`);
     } catch (error) {
       console.error("Redux 상태 업데이트 실패:", error);
     }
@@ -192,10 +195,18 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
     }
   }, [soundUrl]);
 
-  // 트랙 로딩 함수
+  // 트랙 로딩 함수 - 중복 방지 강화
   const loadTrack = useCallback(async (book: number, jang: number): Promise<boolean> => {
     try {
       console.log(`[LOAD] 트랙 로딩 시작: ${book}권 ${jang}장`);
+
+      // 현재 재생 중인 트랙과 동일한지 확인
+      if (currentTrackRef.current &&
+          currentTrackRef.current.book === book &&
+          currentTrackRef.current.jang === jang) {
+        console.log(`[LOAD] ❌ 이미 동일한 트랙이 로드됨. 건너뜀: ${book}권 ${jang}장`);
+        return true;
+      }
 
       if (!isPlayerInitialized) {
         const initialized = await setupPlayer();
@@ -214,16 +225,28 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
         return false;
       }
 
-      // 현재 큐 리셋
-      await TrackPlayer.reset();
+      // 현재 큐 완전 초기화
+      try {
+        await TrackPlayer.pause();
+        await TrackPlayer.stop();
+        await TrackPlayer.reset();
+        console.log(`[LOAD] 기존 큐 완전 초기화 완료`);
+      } catch (error) {
+        console.warn(`[LOAD] 큐 초기화 중 경고:`, error);
+      }
 
+      // 새 트랙 추가
+      const trackId = `bible-${book}-${jang}-${Date.now()}`; // 타임스탬프로 고유성 보장
       await TrackPlayer.add({
-        id: `bible-${book}-${jang}`,
+        id: trackId,
         url: soundUrl(book, jang),
         title: `${bibleAudioList[book - 1]} ${jang}장`,
         artist: 'Bible Audio',
         artwork: require('../../../assets/img/bibile25.png'),
       });
+
+      // 현재 트랙 정보 업데이트
+      currentTrackRef.current = { book, jang };
 
       // 재생 속도 및 설정 적용
       if (soundSpeed !== 1) {
@@ -232,24 +255,33 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
 
       await TrackPlayer.setRepeatMode(RepeatMode.Off);
 
-      console.log(`[LOAD] 트랙 로딩 완료: ${book}권 ${jang}장`);
+      console.log(`[LOAD] ✅ 트랙 로딩 완료: ${book}권 ${jang}장 (ID: ${trackId})`);
       return true;
     } catch (error) {
       console.error('[LOAD] 트랙 로딩 실패:', error);
+      // 실패 시 현재 트랙 정보 초기화
+      currentTrackRef.current = null;
       return false;
     }
   }, [isPlayerInitialized, soundSpeed, soundUrl, validateAudioUrl]);
 
-  // 자동 다음 장 처리 함수
+  // 자동 다음 장 처리 함수 - 완전히 재작성
   const handleAutoNextChapter = useCallback(async () => {
     console.log(`[AUTO_NEXT] === 자동 다음 장 처리 시작 ===`);
-    console.log(`[AUTO_NEXT] 현재 상태:`);
-    console.log(`  - currentBook: ${currentBook}`);
-    console.log(`  - currentJang: ${currentJang}`);
-    console.log(`  - enableAutoNext: ${enableAutoNext}`);
-    console.log(`  - isProcessingAction: ${isProcessingAction}`);
-    console.log(`  - openSound: ${openSound}`);
 
+    // 현재 상태 로깅
+    const currentState = {
+      currentBook,
+      currentJang,
+      enableAutoNext,
+      isProcessingAction,
+      openSound,
+      currentTrack: currentTrackRef.current,
+      lastProcessed: lastProcessedChapterRef.current
+    };
+    console.log(`[AUTO_NEXT] 현재 상태:`, currentState);
+
+    // 기본 조건 체크
     if (isProcessingAction) {
       console.log(`[AUTO_NEXT] ❌ 이미 처리 중이므로 종료`);
       return;
@@ -260,24 +292,38 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
       return;
     }
 
+    // 현재 재생 중인 트랙 정보로 다음 장 계산
+    const sourceBook = currentTrackRef.current?.book ?? currentBook;
+    const sourceJang = currentTrackRef.current?.jang ?? currentJang;
+
+    console.log(`[AUTO_NEXT] 소스 장: ${sourceBook}권 ${sourceJang}장`);
+
+    // 이미 처리한 장인지 확인
+    if (lastProcessedChapterRef.current &&
+        lastProcessedChapterRef.current.book === sourceBook &&
+        lastProcessedChapterRef.current.jang === sourceJang) {
+      console.log(`[AUTO_NEXT] ❌ 이미 처리한 장입니다: ${sourceBook}권 ${sourceJang}장`);
+      return;
+    }
+
     try {
       setIsProcessingAction(true);
       console.log(`[AUTO_NEXT] ✅ 처리 상태 활성화`);
 
       // 다음 장 계산
-      const totalJang = BibleStep[currentBook - 1]?.count ?? 1;
-      let nextBook = currentBook;
-      let nextJang = currentJang + 1;
+      const totalJang = BibleStep[sourceBook - 1]?.count ?? 1;
+      let nextBook = sourceBook;
+      let nextJang = sourceJang + 1;
 
       console.log(`[AUTO_NEXT] 현재 책의 총 장수: ${totalJang}`);
       console.log(`[AUTO_NEXT] 계산된 다음 장: ${nextJang}`);
 
       if (nextJang > totalJang) {
-        if (currentBook === 66) {
+        if (sourceBook === 66) {
           console.log(`[AUTO_NEXT] ❌ 성경의 마지막 장에 도달, 종료`);
           return;
         } else {
-          nextBook = currentBook + 1;
+          nextBook = sourceBook + 1;
           nextJang = 1;
           console.log(`[AUTO_NEXT] 📖 다음 책으로 이동: ${nextBook}권 1장`);
         }
@@ -285,15 +331,23 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
 
       console.log(`[AUTO_NEXT] 🎯 목표: ${nextBook}권 ${nextJang}장`);
 
-      // 플레이어 상태 확인
-      const currentState = await TrackPlayer.getState();
-      console.log(`[AUTO_NEXT] 현재 플레이어 상태: ${currentState}`);
+      // 현재 처리한 장 기록
+      lastProcessedChapterRef.current = { book: sourceBook, jang: sourceJang };
 
-      // 플레이어 리셋
-      console.log(`[AUTO_NEXT] 🔄 플레이어 리셋 시작`);
-      await TrackPlayer.pause();
-      await TrackPlayer.reset();
-      console.log(`[AUTO_NEXT] ✅ 플레이어 리셋 완료`);
+      // 플레이어 완전 정지 및 초기화
+      console.log(`[AUTO_NEXT] 🔄 플레이어 완전 정지 시작`);
+      try {
+        await TrackPlayer.pause();
+        await TrackPlayer.stop();
+        await TrackPlayer.reset();
+
+        // 현재 트랙 정보 초기화
+        currentTrackRef.current = null;
+
+        console.log(`[AUTO_NEXT] ✅ 플레이어 완전 정지 완료`);
+      } catch (error) {
+        console.warn(`[AUTO_NEXT] 플레이어 정지 중 경고:`, error);
+      }
 
       // 상태 동기화
       console.log(`[AUTO_NEXT] 🔄 상태 동기화 시작`);
@@ -301,38 +355,58 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
       onTrigger();
       console.log(`[AUTO_NEXT] ✅ 상태 동기화 완료`);
 
-      // 새 트랙 로드
+      // 충분한 대기 시간
+      await new Promise(resolve => setTimeout(resolve, 500));
+
+      // 새 트랙 로드 및 재생
       console.log(`[AUTO_NEXT] 🔄 새 트랙 로드 시작`);
       const loadSuccess = await loadTrack(nextBook, nextJang);
 
       if (loadSuccess) {
         console.log(`[AUTO_NEXT] ✅ 트랙 로드 성공`);
 
-        // 잠시 대기 후 재생
+        // 추가 대기 후 재생
         setTimeout(async () => {
           try {
             await TrackPlayer.play();
-            console.log(`[AUTO_NEXT] ✅ 자동 재생 시작 성공`);
+            console.log(`[AUTO_NEXT] ✅ 자동 재생 시작: ${nextBook}권 ${nextJang}장`);
+
+            // 재생 성공 후 최종 상태 확인
+            const finalState = {
+              storageBook: defaultStorage.getNumber("bible_book"),
+              storageJang: defaultStorage.getNumber("bible_jang"),
+              currentTrack: currentTrackRef.current,
+              localBook: currentBook,
+              localJang: currentJang
+            };
+            console.log(`[AUTO_NEXT] 🔍 최종 상태:`, finalState);
+
           } catch (error) {
             console.error(`[AUTO_NEXT] ❌ 자동 재생 실패:`, error);
           }
-        }, 500);
+        }, 800);
       } else {
         console.error(`[AUTO_NEXT] ❌ 트랙 로드 실패`);
+        // 로드 실패 시 현재 트랙 정보 초기화
+        currentTrackRef.current = null;
       }
 
     } catch (error) {
       console.error(`[AUTO_NEXT] ❌ 전체 처리 실패:`, error);
+      // 오류 시 상태 초기화
+      currentTrackRef.current = null;
+      lastProcessedChapterRef.current = null;
     } finally {
+      // 처리 완료 후 충분한 시간 후 플래그 해제
       setTimeout(() => {
         setIsProcessingAction(false);
         console.log(`[AUTO_NEXT] ✅ 처리 상태 해제`);
         console.log(`[AUTO_NEXT] === 자동 다음 장 처리 완료 ===`);
-      }, 1000);
+      }, 2000); // 2초로 증가
     }
   }, [currentBook, currentJang, enableAutoNext, isProcessingAction, syncBibleState, onTrigger, loadTrack, openSound]);
 
-  // 재생/일시정지 토글 함수
+  // 재생/일시정지 토글 함수 - 트랙 정보 관리 강화
   const onPlaySwitch = useCallback(async () => {
     if (isProcessingAction) {
       console.log("[PLAY] 이미 처리 중");
@@ -365,8 +439,15 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
           }
         }
 
+        // 현재 트랙 정보 업데이트 (재생 시작 시)
+        currentTrackRef.current = { book: currentBook, jang: currentJang };
+
+        // 이전 처리 기록 초기화 (새로운 재생 시작)
+        lastProcessedChapterRef.current = null;
+
         await TrackPlayer.play();
         console.log(`[PLAY] 재생 시작: ${currentBook}권 ${currentJang}장`);
+        console.log(`[PLAY] 트랙 정보 업데이트:`, currentTrackRef.current);
       }
     } catch (error) {
       console.error("[PLAY] 재생/정지 오류:", error);
@@ -377,7 +458,7 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
     }
   }, [isPlaying, isPlayerInitialized, currentBook, currentJang, loadTrack, isProcessingAction]);
 
-  // 다음 장 버튼 핸들러
+  // 다음 장 버튼 핸들러 - 트랙 정보 관리 강화
   const onPressNext = useCallback(async () => {
     if (isProcessingAction) return;
 
@@ -394,8 +475,15 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
         nextJang = 1;
       }
 
+      console.log(`[NEXT_BTN] 수동 다음 장: ${currentBook}:${currentJang} → ${nextBook}:${nextJang}`);
+
       await TrackPlayer.pause();
+      await TrackPlayer.stop();
       await TrackPlayer.reset();
+
+      // 트랙 정보 초기화
+      currentTrackRef.current = null;
+      lastProcessedChapterRef.current = null;
 
       syncBibleState(nextBook, nextJang);
       onTrigger();
@@ -410,7 +498,7 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
     }
   }, [currentBook, currentJang, isProcessingAction, syncBibleState, onTrigger]);
 
-  // 이전 장 버튼 핸들러
+  // 이전 장 버튼 핸들러 - 트랙 정보 관리 강화
   const onPressforward = useCallback(async () => {
     if (isProcessingAction) return;
 
@@ -426,8 +514,15 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
         nextJang = BibleStep[nextBook - 1]?.count ?? 1;
       }
 
+      console.log(`[PREV_BTN] 수동 이전 장: ${currentBook}:${currentJang} → ${nextBook}:${nextJang}`);
+
       await TrackPlayer.pause();
+      await TrackPlayer.stop();
       await TrackPlayer.reset();
+
+      // 트랙 정보 초기화
+      currentTrackRef.current = null;
+      lastProcessedChapterRef.current = null;
 
       syncBibleState(nextBook, nextJang);
       onTrigger();
@@ -534,65 +629,109 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
     };
   }, [isPlayerInitialized, enableAutoNext, isProcessingAction, currentBook, currentJang]);
 
-  // 2. 트랙 종료 이벤트 처리 (Primary)
+  // 2. 트랙 종료 이벤트 처리 - 더 엄격한 중복 방지
   useEffect(() => {
     if (!isPlayerInitialized || !enableAutoNext) return;
 
-    let timeoutId: NodeJS.Timeout | null = null;
+    let lastEventTime = 0;
+    let isEventProcessing = false;
+    let eventCounter = 0;
 
     const playbackQueueEndedListener = TrackPlayer.addEventListener(
         Event.PlaybackQueueEnded,
-        () => {
-          console.log(`[EVENT] 🎵 PlaybackQueueEnded 이벤트 발생!`);
+        async () => {
+          const currentTime = Date.now();
+          eventCounter++;
 
-          // 중복 실행 방지를 위한 디바운싱
-          if (timeoutId) {
-            clearTimeout(timeoutId);
+          console.log(`[EVENT] 🎵 PlaybackQueueEnded 이벤트 #${eventCounter} 발생!`);
+
+          // 현재 재생 중인 트랙 정보 확인
+          const currentTrackInfo = currentTrackRef.current;
+          console.log(`[EVENT] 현재 트랙 정보:`, currentTrackInfo);
+          console.log(`[EVENT] 이벤트 처리 상태:`);
+          console.log(`  - enableAutoNext: ${enableAutoNext}`);
+          console.log(`  - isProcessingAction: ${isProcessingAction}`);
+          console.log(`  - isEventProcessing: ${isEventProcessing}`);
+          console.log(`  - 마지막 이벤트로부터: ${currentTime - lastEventTime}ms`);
+
+          // TrackPlayer 상태 확인
+          try {
+            const playerState = await TrackPlayer.getState();
+            const queue = await TrackPlayer.getQueue();
+            console.log(`[EVENT] 플레이어 상태: ${playerState}, 큐 길이: ${queue.length}`);
+          } catch (error) {
+            console.log(`[EVENT] 플레이어 상태 확인 실패:`, error);
           }
 
-          timeoutId = setTimeout(() => {
-            if (!isProcessingAction) {
-              console.log(`[EVENT] ✅ 자동 다음 장 처리 시작`);
-              handleAutoNextChapter();
-            } else {
-              console.log(`[EVENT] ❌ 이미 처리 중이므로 자동 다음 장 건너뜀`);
-            }
-          }, 100);
+          // 엄격한 중복 이벤트 방지 (3초 이내의 중복 이벤트 무시)
+          if (currentTime - lastEventTime < 3000) {
+            console.log(`[EVENT] ❌ 중복 이벤트 무시 (${currentTime - lastEventTime}ms 간격)`);
+            return;
+          }
+
+          // 이미 처리 중이면 무시
+          if (isProcessingAction || isEventProcessing) {
+            console.log(`[EVENT] ❌ 이미 처리 중이므로 자동 다음 장 건너뜀`);
+            return;
+          }
+
+          // 현재 트랙이 없으면 무시
+          if (!currentTrackInfo) {
+            console.log(`[EVENT] ❌ 현재 트랙 정보가 없음. 이벤트 무시`);
+            return;
+          }
+
+          lastEventTime = currentTime;
+          isEventProcessing = true;
+
+          console.log(`[EVENT] ✅ 자동 다음 장 처리 시작`);
+
+          // 처리 완료 후 플래그 해제
+          try {
+            await handleAutoNextChapter();
+          } catch (error) {
+            console.error(`[EVENT] 자동 다음 장 처리 중 오류:`, error);
+          } finally {
+            setTimeout(() => {
+              isEventProcessing = false;
+              console.log(`[EVENT] 이벤트 처리 플래그 해제`);
+            }, 3000); // 3초로 증가
+          }
         }
     );
 
     return () => {
-      if (timeoutId) {
-        clearTimeout(timeoutId);
-      }
       playbackQueueEndedListener.remove();
     };
   }, [isPlayerInitialized, enableAutoNext, handleAutoNextChapter, isProcessingAction]);
 
-  // 3. 진행률 기반 자동 다음 장 처리 (Fallback)
+  // 3. 진행률 기반 처리 완전 비활성화 (PlaybackQueueEnded만 사용)
+  // 진행률 기반 체크는 디버깅용으로만 사용
   useEffect(() => {
-    if (!isPlayerInitialized || !isPlaying || !enableAutoNext) return;
+    if (!isPlayerInitialized || !isPlaying) return;
 
-    const checkProgress = () => {
+    const logProgress = () => {
       if (progress.position > 0 && progress.duration > 0) {
         const percentage = (progress.position / progress.duration) * 100;
         const remainingTime = progress.duration - progress.position;
 
-        // 98% 이상이거나 남은 시간이 1초 미만일 때
-        if ((percentage >= 98 || remainingTime <= 1) && !isProcessingAction) {
-          console.log(`[PROGRESS] 🎵 진행률 기반 자동 다음 장 트리거`);
-          console.log(`[PROGRESS] 진행률: ${percentage.toFixed(1)}%, 남은시간: ${remainingTime.toFixed(1)}s`);
+        // 95% 이상일 때만 로그 출력 (자동 넘김은 하지 않음)
+        if (percentage >= 95) {
+          console.log(`[PROGRESS_LOG] 진행률: ${percentage.toFixed(1)}%, 남은시간: ${remainingTime.toFixed(1)}s`);
 
-          handleAutoNextChapter();
+          // 99.8% 이상이면 곧 끝날 것이라는 알림만
+          if (percentage >= 99.8) {
+            console.log(`[PROGRESS_LOG] ⚠️ 트랙이 곧 종료됩니다. PlaybackQueueEnded 이벤트 대기 중...`);
+          }
         }
       }
     };
 
-    const interval = setInterval(checkProgress, 200); // 200ms마다 체크
+    const interval = setInterval(logProgress, 1000); // 1초마다 로그만 출력
     return () => clearInterval(interval);
-  }, [progress.position, progress.duration, isPlaying, isPlayerInitialized, enableAutoNext, handleAutoNextChapter, isProcessingAction]);
+  }, [progress.position, progress.duration, isPlaying, isPlayerInitialized]);
 
-  // 4. 자동 재생 처리
+  // 4. 자동 재생 처리 - 트랙 정보 관리 강화
   useEffect(() => {
     if (!autoPlayPending || !isPlayerInitialized || !openSound) return;
 
@@ -600,16 +739,26 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
       try {
         console.log(`[AUTO_PLAY] 자동 재생 시작: ${currentBook}권 ${currentJang}장`);
 
+        // 기존 트랙 정보 초기화
+        currentTrackRef.current = null;
+        lastProcessedChapterRef.current = null;
+
         const success = await loadTrack(currentBook, currentJang);
         if (success) {
+          // 트랙 로드 성공 시 트랙 정보 업데이트
+          currentTrackRef.current = { book: currentBook, jang: currentJang };
+
           await TrackPlayer.play();
           console.log("[AUTO_PLAY] 자동 재생 성공");
+          console.log(`[AUTO_PLAY] 트랙 정보 설정:`, currentTrackRef.current);
         }
 
         setAutoPlayPending(false);
       } catch (error) {
         console.error("[AUTO_PLAY] 자동 재생 실패:", error);
         setAutoPlayPending(false);
+        // 실패 시 트랙 정보 초기화
+        currentTrackRef.current = null;
       }
     };
 
@@ -914,29 +1063,71 @@ const PlayFooterLayout = ({ onTrigger, openSound }: PlayFooterLayoutProps) => {
               </Button>
             </Box>
 
-            {/* 자동 다음 장 토글 버튼 (개발용) */}
-            {isDevelopment && (
-                <Box flexDirection="row" justifyContent="center" mt={2}>
-                  <Button
-                      onPress={toggleAutoNext}
-                      size="sm"
-                      variant={enableAutoNext ? "solid" : "outline"}
-                      colorScheme={enableAutoNext ? "green" : "gray"}
-                  >
-                    <Text fontSize={10}>
-                      자동 다음장: {enableAutoNext ? 'ON' : 'OFF'}
-                    </Text>
-                  </Button>
+            {/* 자동 다음 장 토글 버튼 - 항상 표시 */}
+            <Box flexDirection="row" justifyContent="center" mt={1} py={1}>
+              <Button
+                  onPress={toggleAutoNext}
+                  size="xs"
+                  variant={enableAutoNext ? "solid" : "outline"}
+                  colorScheme={enableAutoNext ? "green" : "red"}
+                  borderRadius="full"
+                  px={3}
+              >
+                <Text fontSize={9} fontWeight="bold">
+                  자동 다음장: {enableAutoNext ? 'ON' : 'OFF'}
+                </Text>
+              </Button>
 
-                  <Button
-                      onPress={testAutoNext}
-                      size="sm"
-                      variant="outline"
-                      colorScheme="blue"
-                      ml={2}
-                  >
-                    <Text fontSize={10}>테스트 자동 다음장</Text>
-                  </Button>
+              {/* 개발 모드에서만 테스트 버튼 표시 */}
+              {isDevelopment && (
+                  <>
+                    <Button
+                        onPress={testAutoNext}
+                        size="xs"
+                        variant="outline"
+                        colorScheme="blue"
+                        ml={2}
+                        borderRadius="full"
+                        px={2}
+                    >
+                      <Text fontSize={8}>테스트</Text>
+                    </Button>
+
+                    <Button
+                        onPress={() => {
+                          console.log("=== 현재 상태 디버그 ===");
+                          console.log("currentBook:", currentBook);
+                          console.log("currentJang:", currentJang);
+                          console.log("currentTrackRef:", currentTrackRef.current);
+                          console.log("lastProcessedChapterRef:", lastProcessedChapterRef.current);
+                          console.log("isProcessingAction:", isProcessingAction);
+                          console.log("enableAutoNext:", enableAutoNext);
+                          console.log("storage bible_book:", defaultStorage.getNumber("bible_book"));
+                          console.log("storage bible_jang:", defaultStorage.getNumber("bible_jang"));
+                          console.log("=== 디버그 종료 ===");
+                        }}
+                        size="xs"
+                        variant="outline"
+                        colorScheme="purple"
+                        ml={1}
+                        borderRadius="full"
+                        px={2}
+                    >
+                      <Text fontSize={8}>상태</Text>
+                    </Button>
+                  </>
+              )}
+            </Box>
+
+            {/* 개발 모드에서 현재 트랙 정보 표시 */}
+            {isDevelopment && currentTrackRef.current && (
+                <Box bg="gray.100" p={1} borderRadius="md" mt={1}>
+                  <Text fontSize={8} textAlign="center" color="gray.600">
+                    현재 트랙: {currentTrackRef.current.book}권 {currentTrackRef.current.jang}장
+                    {lastProcessedChapterRef.current &&
+                        ` | 마지막 처리: ${lastProcessedChapterRef.current.book}권 ${lastProcessedChapterRef.current.jang}장`
+                    }
+                  </Text>
                 </Box>
             )}
           </VStack>
