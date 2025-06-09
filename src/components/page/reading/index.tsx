@@ -316,8 +316,7 @@ export default function ReadingBibleScreen() {
                     </Text>
                   </VStack>
                 </Box>
-
-                {/* 구약 섹션 */}
+                
                 <Box>
                   {isFocused && mark && <Old readState={mark} menuIndex={menuIndex} />}
                 </Box>
