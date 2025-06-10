@@ -9,8 +9,6 @@ import {
   ViewStyle,
 } from "react-native";
 import { defaultStorage } from "../../../utils/mmkv";
-import Advertisting from "../../section/advertising";
-
 import ConectionPageBar from "../pagebar/connec";
 import BannerAdMain from "../../../adforus/BannerAdMain";
 
@@ -24,20 +22,22 @@ interface Props extends FlatListProps<any> {
   setIsPlaying: any;
   autoPlay: any;
   setAutoPlay: any;
+  onReadStatusChange?: (book: number, chapter: number, isRead: boolean) => void;
 }
 
 const ConectionContainerFlatList = ({
-  style,
-  contentContainerStyle,
-  onRefresh,
-  onPressforward,
-  onPressNext,
-  isPlaying,
-  setIsPlaying,
-  autoPlay,
-  setAutoPlay,
-  ...rest
-}: Props) => {
+                                      style,
+                                      contentContainerStyle,
+                                      onRefresh,
+                                      onPressforward,
+                                      onPressNext,
+                                      isPlaying,
+                                      setIsPlaying,
+                                      autoPlay,
+                                      setAutoPlay,
+                                      onReadStatusChange,
+                                      ...rest
+                                    }: Props) => {
   const scrollRef = useRef<FlatList>(null);
   const latlon = defaultStorage.getString("latlon")?.split("|");
   const latData = latlon?.[0] ?? 0;
@@ -48,8 +48,9 @@ const ConectionContainerFlatList = ({
 
   useEffect(() => {
     scrollRef.current &&
-      scrollRef.current.scrollToOffset({ offset: 0, animated: false });
+    scrollRef.current.scrollToOffset({ offset: 0, animated: false });
   }, [BOOK, JANG]);
+
   const handlePressNext = (...args: any[]) => {
     setAdKey((prev) => prev + 1); // 광고 리로드
     onPressNext(...args);
@@ -61,52 +62,37 @@ const ConectionContainerFlatList = ({
   };
 
   return (
-    <View style={[styles.container, style]}>
-      {/*<Advertisting*/}
-      {/*  default={{*/}
-      {/*    lat: latData,*/}
-      {/*    lon: lonData,*/}
-      {/*    jang: JANG*/}
-      {/*  }}*/}
-      {/*  name={'ildok'}*/}
-      {/*  isValidating={false}*/}
-      {/*  type="img"*/}
-      {/*  style={{*/}
-      {/*    marginBottom: 20,*/}
-      {/*    position: 'absolute',*/}
-      {/*    top: 0,*/}
-      {/*    left: 0,*/}
-      {/*    right: 0,*/}
-      {/*    zIndex: 1000*/}
-      {/*  }}*/}
-      {/*/>*/}
-      {Platform.OS === "android" && (
-        <View style={{ marginTop: 20 }}>
-          <BannerAdMain />
-        </View>
-      )}
-      <FlatList
-        contentInsetAdjustmentBehavior="always"
-        ref={scrollRef}
-        contentContainerStyle={[
-          styles.flexGrow,
-          contentContainerStyle,
-          { paddingTop: 30, paddingBottom: 30 }, // 광고 위치 확보를 위해 paddingTop 추가
-        ]}
-        scrollEventThrottle={200}
-        showsVerticalScrollIndicator={false}
-        showsHorizontalScrollIndicator={false}
-        {...rest}
-      />
-      <ConectionPageBar
-        onPressforward={handlePressForward}
-        onPressNext={handlePressNext}
-        isPlaying={isPlaying}
-        setIsPlaying={setIsPlaying}
-        autoPlay={autoPlay}
-        setAutoPlay={setAutoPlay}
-      />
-    </View>
+      <View style={[styles.container, style]}>
+        {Platform.OS === "android" && (
+            <View style={{ marginTop: 20 }}>
+              <BannerAdMain />
+            </View>
+        )}
+
+        <FlatList
+            contentInsetAdjustmentBehavior="always"
+            ref={scrollRef}
+            contentContainerStyle={[
+              styles.flexGrow,
+              contentContainerStyle,
+              { paddingTop: 30, paddingBottom: 30 },
+            ]}
+            scrollEventThrottle={200}
+            showsVerticalScrollIndicator={false}
+            showsHorizontalScrollIndicator={false}
+            {...rest}
+        />
+
+        <ConectionPageBar
+            onPressforward={handlePressForward}
+            onPressNext={handlePressNext}
+            isPlaying={isPlaying}
+            setIsPlaying={setIsPlaying}
+            autoPlay={autoPlay}
+            setAutoPlay={setAutoPlay}
+            onReadStatusChange={onReadStatusChange}
+        />
+      </View>
   );
 };
 

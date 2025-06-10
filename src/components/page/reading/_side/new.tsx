@@ -50,20 +50,17 @@ function NewTestament({ readState, menuIndex }: Props) {
         const statuses: ChapterStatus[] = [];
         let chapterIndex = 0;
 
-        // 신약 전용 일독이거나 전체 성경 일독의 신약 부분 처리
         const bibleData = data.planType === 'new_testament' ? NewBibleStep :
             data.planType === 'full_bible' ? NewBibleStep : [];
 
         if (bibleData.length === 0) return;
 
-        // 전체 성경 일독인 경우 구약 장수만큼 오프셋 적용
-        const offset = data.planType === 'full_bible' ? 939 : 0; // 구약 총 장수
+        const offset = data.planType === 'full_bible' ? 939 : 0;
 
         for (let day = 1; day <= data.totalDays; day++) {
             const chaptersForDay = Math.min(data.chaptersPerDay, data.totalChapters - chapterIndex);
 
             for (let i = 0; i < chaptersForDay && chapterIndex < data.totalChapters; i++) {
-                // 전체 성경인 경우 신약 시작점 이후만 처리
                 if (data.planType === 'full_bible' && chapterIndex < offset) {
                     chapterIndex++;
                     continue;
@@ -111,65 +108,62 @@ function NewTestament({ readState, menuIndex }: Props) {
     };
 
     const getChapterStyle = (book: number, chapter: number) => {
-        // 일독 계획이 있는 경우
         if (planData && (planData.planType === 'full_bible' || planData.planType === 'new_testament')) {
             const chapterStatus = chapterStatuses.find(
                 status => status.book === book && status.chapter === chapter
             );
 
             if (chapterStatus) {
+                // 동그라미 기본 스타일
+                const circleStyle = {
+                    borderRadius: 17.5,
+                    width: 35,
+                    height: 35,
+                    justifyContent: 'center' as const,
+                    alignItems: 'center' as const,
+                };
+
+                if (chapterStatus.isRead) {
+                    // 2. 읽은 장 - 초록색 배경, 흰색 텍스트
+                    return {
+                        ...circleStyle,
+                        backgroundColor: '#4CAF50',
+                        color: 'white',
+                    };
+                }
+
                 switch (chapterStatus.status) {
-                    case 'completed':
-                        return {
-                            backgroundColor: '#4CAF50',
-                            color: 'white',
-                            borderRadius: 20,
-                            width: 35,
-                            height: 35,
-                            justifyContent: 'center',
-                            alignItems: 'center'
-                        };
                     case 'today':
+                        // 4. 오늘 읽을 장 - 빨간색 배경, 흰색 텍스트
                         return {
+                            ...circleStyle,
                             backgroundColor: '#F44336',
                             color: 'white',
-                            borderRadius: 20,
-                            width: 35,
-                            height: 35,
-                            justifyContent: 'center',
-                            alignItems: 'center'
                         };
                     case 'yesterday':
+                        // 3. 어제 읽을 장 - 파란색 배경, 흰색 텍스트
                         return {
+                            ...circleStyle,
                             backgroundColor: '#2196F3',
                             color: 'white',
-                            borderRadius: 20,
-                            width: 35,
-                            height: 35,
-                            justifyContent: 'center',
-                            alignItems: 'center'
                         };
                     case 'missed':
+                        // 5. 이전에 못 읽은 장 - 검정색 테두리, 검정색 텍스트
                         return {
+                            ...circleStyle,
                             backgroundColor: 'transparent',
                             color: '#333333',
-                            borderRadius: 20,
-                            width: 35,
-                            height: 35,
-                            justifyContent: 'center',
-                            alignItems: 'center',
                             borderWidth: 1,
-                            borderColor: '#333333'
+                            borderColor: '#333333',
                         };
                     default: // future
+                        // 1. 안 읽은 장 - 검정색 텍스트 (동그라미 없음)
                         return {
-                            backgroundColor: 'transparent',
-                            color: '#666666',
-                            borderRadius: 20,
                             width: 35,
                             height: 35,
-                            justifyContent: 'center',
-                            alignItems: 'center'
+                            justifyContent: 'center' as const,
+                            alignItems: 'center' as const,
+                            color: '#333333',
                         };
                 }
             }
@@ -180,9 +174,9 @@ function NewTestament({ readState, menuIndex }: Props) {
             return {
                 color: color.black,
                 width: 35,
-                height: 30,
-                justifyContent: 'center',
-                alignItems: 'center'
+                height: 35,
+                justifyContent: 'center' as const,
+                alignItems: 'center' as const,
             };
         }
 
@@ -194,17 +188,17 @@ function NewTestament({ readState, menuIndex }: Props) {
             return {
                 color: color.bible,
                 width: 35,
-                height: 30,
-                justifyContent: 'center',
-                alignItems: 'center'
+                height: 35,
+                justifyContent: 'center' as const,
+                alignItems: 'center' as const,
             };
         } else {
             return {
                 color: color.black,
                 width: 35,
-                height: 30,
-                justifyContent: 'center',
-                alignItems: 'center'
+                height: 35,
+                justifyContent: 'center' as const,
+                alignItems: 'center' as const,
             };
         }
     };
@@ -220,15 +214,7 @@ function NewTestament({ readState, menuIndex }: Props) {
     };
 
     const RenderItems = useCallback(
-        ({
-             book,
-             title,
-             length
-         }: {
-            book: number;
-            title: string;
-            length: number;
-        }) => {
+        ({ book, title, length }: { book: number; title: string; length: number }) => {
             return (
                 <>
                     <Center>
@@ -279,19 +265,29 @@ function NewTestament({ readState, menuIndex }: Props) {
                                         >
                                             {chapter}
                                         </Text>
-                                        {chapterStatus?.status === 'missed' && (
+                                    </View>
+                                    {/* 5. 이전에 못 읽은 장 - 느낌표 아이콘 표시 */}
+                                    {chapterStatus?.status === 'missed' && !chapterStatus?.isRead && (
+                                        <View
+                                            style={{
+                                                position: 'absolute',
+                                                top: -3,
+                                                right: -3,
+                                                backgroundColor: '#F44336',
+                                                borderRadius: 8,
+                                                width: 16,
+                                                height: 16,
+                                                justifyContent: 'center',
+                                                alignItems: 'center'
+                                            }}
+                                        >
                                             <Icon
                                                 name="priority-high"
-                                                size={12}
-                                                color="#F44336"
-                                                style={{
-                                                    position: 'absolute',
-                                                    top: -2,
-                                                    right: -2
-                                                }}
+                                                size={10}
+                                                color="white"
                                             />
-                                        )}
-                                    </View>
+                                        </View>
+                                    )}
                                 </TouchableOpacity>
                             );
                         })}
@@ -304,16 +300,7 @@ function NewTestament({ readState, menuIndex }: Props) {
 
     return (
         <>
-            {planData && (planData.planType === 'new_testament' || planData.planType === 'full_bible') && (
-                <View style={{ padding: 10, backgroundColor: '#F0F9FF' }}>
-                    <Text style={{ textAlign: 'center', fontSize: 14, color: '#666' }}>
-                        📖 {planData.planName} 일독 진행중
-                    </Text>
-                    <Text style={{ textAlign: 'center', fontSize: 12, color: '#666', marginTop: 2 }}>
-                        하루 {planData.chaptersPerDay}장씩 • 예상시간 {planData.minutesPerDay}분
-                    </Text>
-                </View>
-            )}
+
 
             <FlashList
                 renderItem={({ item }) => {
