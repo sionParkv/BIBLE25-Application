@@ -57,7 +57,7 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
   const isToastActive = useRef(false);
   const pendingToastCheck = useRef(false);
   const lastPointCheck = useRef(Date.now());
-  const [adData, setAdData] = useState({ lat: 1, lon: 1, jang: 'main01' });
+  const [adData, setAdData] = useState({ lat: 1, lon: 1, jang: "main01" });
   // 토스트 메시지 표시 함수 개선
   const showCustomToast = useCallback(
     (company: string, points: number) => {
@@ -317,11 +317,11 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
 
       <View>
         <Advertising
-            type="slider"
-            name="main01"
-            default={adData}
-            isValidating={false}
-            style={{marginTop:6}}
+          type="slider"
+          name="main01"
+          default={adData}
+          isValidating={false}
+          style={{ marginTop: 6 }}
         />
         <View style={styles.participationSection}>
           <TouchableOpacity style={styles.coupangBanner} onPress={tnkClick}>
@@ -348,7 +348,7 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
               resizeMode="cover"
             />
           </TouchableOpacity>
-          <TouchableOpacity
+          {/* <TouchableOpacity
             style={[styles.coupangBanner, { width: "100%" }]}
             onPress={mottoClick}
           >
@@ -357,7 +357,7 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
               style={{ width: "100%", height: 100, borderRadius: 12 }}
               resizeMode="contain"
             />
-          </TouchableOpacity>
+          </TouchableOpacity> */}
           <TouchableOpacity
             style={styles.coupangBanner}
             onPress={mangoLabClick}
