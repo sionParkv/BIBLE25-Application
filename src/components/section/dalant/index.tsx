@@ -12,8 +12,7 @@ import {
   Animated,
   Dimensions,
 } from "react-native";
-import { navigate } from "../../../../RootNavigation";
-import { useNavigation, useFocusEffect } from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";
 import { useCallback, useState, useRef, useEffect } from "react";
 import axios from "axios";
 import { openMottoWeb } from "../../../utils/MottoWeb";
@@ -370,6 +369,13 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
     await openMottoWeb(pubKey, point?.userId, point?.adid);
   };
 
+  const stampClick = () => {
+    const moreUrl = `https://doublebenefit.co.kr/static/stamp.html?mkey=1175&mckey=10676&adid=${point?.adid}&user_id=${point?.userId}`;
+    Linking.openURL(moreUrl).catch((err) =>
+      console.error("URL을 열 수 없습니다.", err)
+    );
+  };
+
   const tnkClick = () => {
     console.log("TNK팩토리 클릭됨");
     setLastCompany("TNK팩토리");
@@ -530,6 +536,13 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
           >
             <Image
               source={require("../../../assets/img/mangolab.png")}
+              style={{ width: "100%", height: 100 }}
+              resizeMode="cover"
+            />
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.coupangBanner} onPress={stampClick}>
+            <Image
+              source={require("../../../assets/img/coupang_stamp.png")}
               style={{ width: "100%", height: 100 }}
               resizeMode="cover"
             />

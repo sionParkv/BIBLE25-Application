@@ -57,7 +57,7 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
   const isToastActive = useRef(false);
   const pendingToastCheck = useRef(false);
   const lastPointCheck = useRef(Date.now());
-  const [adData, setAdData] = useState({ lat: 1, lon: 1, jang: "main01" });
+  const [adData, setAdData] = useState({ lat: 1, lon: 1, jang: "mypage" });
   // 토스트 메시지 표시 함수 개선
   const showCustomToast = useCallback(
     (company: string, points: number) => {
@@ -247,6 +247,13 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
     RNAdPopcornRewardModule.openOfferwall();
   };
 
+  const stampClick = () => {
+    const moreUrl = `https://doublebenefit.co.kr/static/stamp.html?mkey=1175&mckey=10676&adid=${point?.adid}&user_id=${point?.userId}`;
+    Linking.openURL(moreUrl).catch((err) =>
+      console.error("URL을 열 수 없습니다.", err)
+    );
+  };
+
   const mangoLabClick = async () => {
     try {
       console.log("자몽랩 클릭됨");
@@ -318,7 +325,7 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
       <View>
         <Advertising
           type="slider"
-          name="main01"
+          name="mypage"
           default={adData}
           isValidating={false}
           style={{ marginTop: 6 }}
@@ -364,6 +371,13 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
           >
             <Image
               source={require("../../../assets/img/mangolab.png")}
+              style={{ width: "100%", height: 100 }}
+              resizeMode="cover"
+            />
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.coupangBanner} onPress={stampClick}>
+            <Image
+              source={require("../../../assets/img/coupang_stamp.png")}
               style={{ width: "100%", height: 100 }}
               resizeMode="cover"
             />
