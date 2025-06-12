@@ -295,7 +295,7 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
   };
 
   return (
-    <>
+    <ScrollView style={{ flex: 1 }}>
       {/* 커스텀 토스트 메시지 */}
       {showToast && (
         <Animated.View
@@ -384,7 +384,7 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
           </TouchableOpacity>
         </View>
       </View>
-    </>
+    </ScrollView>
   );
 }
 
