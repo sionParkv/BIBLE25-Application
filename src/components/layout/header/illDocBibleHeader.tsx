@@ -3,7 +3,7 @@ import { Box, Button, IconButton, StatusBar, Text } from 'native-base';
 import { memo } from 'react';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import SettingOff from '../../../assets/svg/SettingOff.svg';
 import SoundOff from '../../../assets/svg/SoundOff.svg';
@@ -93,18 +93,19 @@ function IllDocBibleHeaderLayout({ name, darkmode, ...props }: any) {
         </View>
 
         <View style={styles.secondView}>
-          <Button
-            bg={color.status}
-            size={0}
-            w={'65px'}
-            h={8}
-            onPress={onNavigate}
-            _pressed={{ bg: color.white }}
-          >
-            <Text fontSize={14} color={color.bible}>
-              개역개정
-            </Text>
-          </Button>
+          {/*<Button*/}
+          {/*  bg={color.status}*/}
+          {/*  size={0}*/}
+          {/*  w={'65px'}*/}
+          {/*  h={8}*/}
+          {/*  onPress={onNavigate}*/}
+          {/*  _pressed={{ bg: color.white }}*/}
+          {/*>*/}
+          {/*  <Text fontSize={14} color={color.bible}>*/}
+          {/*    개역개정*/}
+          {/*  </Text>*/}
+          {/*</Button>*/}
+          <Image source={require("../../../assets/img/search.png")} style={{width:24,height:24}}/>
           <TouchableOpacity
             onPress={() => props.setOpen((pre: boolean) => !pre)}
           >

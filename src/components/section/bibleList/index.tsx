@@ -12,7 +12,7 @@ function BibleList({ vector, menuIndex, onPress }: Props) {
   const { color } = useBaseStyle();
   const list = vector
     ? ['공유', '복사', '북마크', '형광펜', '취소']
-    : ['성경', '스터디', '핵심', '묵상', 'QA', '포토'];
+    : ['성경', '스터디', '핵심', '묵상','포인트'];
 
   const width = 100 / list.length;
 
