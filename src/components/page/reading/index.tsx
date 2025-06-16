@@ -13,6 +13,7 @@ import { loadBiblePlanData, calculateProgress, calculateMissedChapters, formatDa
 import { useBaseStyle } from "../../../hooks";
 import { Alert } from "react-native";
 import { Toast } from "react-native-toast-message/lib/src/Toast";
+import { useNavigation } from "@react-navigation/native";
 
 export default function ReadingBibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(2);
@@ -21,6 +22,7 @@ export default function ReadingBibleScreen() {
   const [menuList, setMenuList] = useState<string[]>(["구약", "신약", "설정"]);
   const isFocused = useIsFocused();
   const { color } = useBaseStyle();
+  const navigation = useNavigation();
 
   const onMenuChange = useCallback(
       (index: number) => {
@@ -89,6 +91,11 @@ export default function ReadingBibleScreen() {
 
     // 일독 데이터 새로고침
     updateMenuAndData();
+  };
+
+  // 진도현황 화면으로 이동
+  const navigateToProgress = () => {
+    navigation.navigate('ProgressScreen' as never);
   };
 
   // 간단한 진도 표시 컴포넌트
@@ -245,15 +252,10 @@ export default function ReadingBibleScreen() {
                   _text={{ color: "#37C4B9" }}
                   _pressed={{ bg: "#F0F9FF" }}
                   size="lg"
-                  onPress={() => {
-                    // 메뉴를 설정 탭으로 변경
-                    const newMenuList = [...menuList.slice(0, -1), "설정"];
-                    setMenuList(newMenuList);
-                    setMenuIndex(newMenuList.length - 1);
-                  }}
+                  onPress={navigateToProgress}
               >
                 <Text color="#37C4B9" fontSize="16" fontWeight="600">
-                  일독 설정 변경
+                  진도현황
                 </Text>
               </Button>
 
@@ -266,7 +268,7 @@ export default function ReadingBibleScreen() {
                   onPress={handleResetPlan}
               >
                 <Text color="#FF5722" fontSize="16" fontWeight="600">
-                  일독 계획 초기화
+                  설정 초기화
                 </Text>
               </Button>
             </VStack>
@@ -316,7 +318,7 @@ export default function ReadingBibleScreen() {
                     </Text>
                   </VStack>
                 </Box>
-                
+
                 <Box>
                   {isFocused && mark && <Old readState={mark} menuIndex={menuIndex} />}
                 </Box>

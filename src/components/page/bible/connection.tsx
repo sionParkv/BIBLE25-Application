@@ -286,7 +286,7 @@ export default function BibleConectionScreen() {
         // 일독 계획 데이터 새로고침
         loadPlan();
 
-        console.log(`Chapter ${book}:${chapter} read status changed to ${isRead}`);
+        // console.log(`Chapter ${book}:${chapter} read status changed to ${isRead}`);
     }, [handleUpdateData, loadPlan]);
 
     const [menuIndex, setMenuIndex] = useState<number>(0);
@@ -352,6 +352,8 @@ export default function BibleConectionScreen() {
                             autoPlay,
                             setAutoPlay,
                             onReadStatusChange: handleReadStatusChange,
+                            isAutoProgressEnabled, // 자동 진행 상태 전달
+                            sound, // 오디오 플레이어 상태 전달
                         }}
                     />
                     {!sound && <FooterLayout />}
@@ -359,7 +361,7 @@ export default function BibleConectionScreen() {
                         ref={audioPlayerRef}
                         onTrigger={handleUpdateData}
                         openSound={sound}
-                        isAutoProgressEnabled={isAutoProgressEnabled} // 자동 진행 상태 전달
+                        isAutoProgressEnabled={isAutoProgressEnabled}
                     />
                 </>
             ) : (

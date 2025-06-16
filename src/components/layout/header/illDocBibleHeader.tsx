@@ -93,19 +93,18 @@ function IllDocBibleHeaderLayout({ name, darkmode, ...props }: any) {
         </View>
 
         <View style={styles.secondView}>
-          {/*<Button*/}
-          {/*  bg={color.status}*/}
-          {/*  size={0}*/}
-          {/*  w={'65px'}*/}
-          {/*  h={8}*/}
-          {/*  onPress={onNavigate}*/}
-          {/*  _pressed={{ bg: color.white }}*/}
-          {/*>*/}
-          {/*  <Text fontSize={14} color={color.bible}>*/}
-          {/*    개역개정*/}
-          {/*  </Text>*/}
-          {/*</Button>*/}
-          <Image source={require("../../../assets/img/search.png")} style={{width:24,height:24}}/>
+          <Button
+            bg={color.status}
+            size={0}
+            w={'65px'}
+            h={8}
+            onPress={onNavigate}
+            _pressed={{ bg: color.white }}
+          >
+            <Text fontSize={14} color={color.bible}>
+              개역개정
+            </Text>
+          </Button>
           <TouchableOpacity
             onPress={() => props.setOpen((pre: boolean) => !pre)}
           >
