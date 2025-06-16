@@ -2,17 +2,14 @@ import {
   Image,
   Linking,
   NativeModules,
-  Platform,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
   Animated,
-  Dimensions,
   AppState,
 } from "react-native";
-import { navigate } from "../../../../RootNavigation";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import axios from "axios";
@@ -355,7 +352,7 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
               resizeMode="cover"
             />
           </TouchableOpacity>
-          {/* <TouchableOpacity
+          <TouchableOpacity
             style={[styles.coupangBanner, { width: "100%" }]}
             onPress={mottoClick}
           >
@@ -364,7 +361,7 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
               style={{ width: "100%", height: 100, borderRadius: 12 }}
               resizeMode="contain"
             />
-          </TouchableOpacity> */}
+          </TouchableOpacity>
           <TouchableOpacity
             style={styles.coupangBanner}
             onPress={mangoLabClick}
