@@ -15,7 +15,7 @@ import axios from "axios";
 import { unlink } from "@react-native-seoul/kakao-login";
 import { useEffect, useState } from "react";
 import VersionCheck from "react-native-version-check";
-import { useBaseStyle, useNativeNavigation } from "../../../hooks";
+import { useNativeNavigation } from "../../../hooks";
 
 export default function SettingsTab() {
   const nativeNav = useNativeNavigation();

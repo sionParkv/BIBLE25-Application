@@ -35,7 +35,7 @@ public class MottoWebActivity extends Activity {
         if (adId == null) adId = "{adId}";
 
         // URL 생성
-        baseUrl = "http://app.motto.kr:8070/login?pubKey=" + pubKey + "&uid=" + uid + "&adId=" + adId;
+        baseUrl = "https://api.motto.kr/login?pubKey=" + pubKey + "&uid=" + uid + "&adId=" + adId;
 
         // WebView 인스턴스 생성 및 전체 화면으로 설정
         webView = new WebView(this);

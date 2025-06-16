@@ -2,17 +2,14 @@ import {
   Image,
   Linking,
   NativeModules,
-  Platform,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
   Animated,
-  Dimensions,
   AppState,
 } from "react-native";
-import { navigate } from "../../../../RootNavigation";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import axios from "axios";
@@ -57,7 +54,7 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
   const isToastActive = useRef(false);
   const pendingToastCheck = useRef(false);
   const lastPointCheck = useRef(Date.now());
-  const [adData, setAdData] = useState({ lat: 1, lon: 1, jang: 'main01' });
+  const [adData, setAdData] = useState({ lat: 1, lon: 1, jang: "mypage" });
   // 토스트 메시지 표시 함수 개선
   const showCustomToast = useCallback(
     (company: string, points: number) => {
@@ -247,6 +244,13 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
     RNAdPopcornRewardModule.openOfferwall();
   };
 
+  const stampClick = () => {
+    const moreUrl = `https://doublebenefit.co.kr/static/stamp.html?mkey=1175&mckey=10676&adid=${point?.adid}&user_id=${point?.userId}`;
+    Linking.openURL(moreUrl).catch((err) =>
+      console.error("URL을 열 수 없습니다.", err)
+    );
+  };
+
   const mangoLabClick = async () => {
     try {
       console.log("자몽랩 클릭됨");
@@ -288,7 +292,7 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
   };
 
   return (
-    <>
+    <ScrollView style={{ flex: 1 }}>
       {/* 커스텀 토스트 메시지 */}
       {showToast && (
         <Animated.View
@@ -317,11 +321,11 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
 
       <View>
         <Advertising
-            type="slider"
-            name="main01"
-            default={adData}
-            isValidating={false}
-            style={{marginTop:6}}
+          type="slider"
+          name="mypage"
+          default={adData}
+          isValidating={false}
+          style={{ marginTop: 6 }}
         />
         <View style={styles.participationSection}>
           <TouchableOpacity style={styles.coupangBanner} onPress={tnkClick}>
@@ -348,7 +352,7 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
               resizeMode="cover"
             />
           </TouchableOpacity>
-          {/* <TouchableOpacity
+          <TouchableOpacity
             style={[styles.coupangBanner, { width: "100%" }]}
             onPress={mottoClick}
           >
@@ -357,7 +361,7 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
               style={{ width: "100%", height: 100, borderRadius: 12 }}
               resizeMode="contain"
             />
-          </TouchableOpacity> */}
+          </TouchableOpacity>
           <TouchableOpacity
             style={styles.coupangBanner}
             onPress={mangoLabClick}
@@ -368,9 +372,16 @@ export default function Benefit({ point, user, hmacData }: DalantProps) {
               resizeMode="cover"
             />
           </TouchableOpacity>
+          <TouchableOpacity style={styles.coupangBanner} onPress={stampClick}>
+            <Image
+              source={require("../../../assets/img/coupang_stamp.png")}
+              style={{ width: "100%", height: 100 }}
+              resizeMode="cover"
+            />
+          </TouchableOpacity>
         </View>
       </View>
-    </>
+    </ScrollView>
   );
 }
 

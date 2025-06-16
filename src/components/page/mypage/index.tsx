@@ -1,7 +1,7 @@
-import { NativeModules, Platform, StyleSheet, Text, View } from "react-native";
+import { NativeModules, Platform, StyleSheet, View } from "react-native";
 import BackMypageHeaderLayout from "../../layout/header/backMypageHeaer";
 import Tabs from "../../layout/tab/tabs";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Dalant from "../../section/dalant";
 import SettingsTab from "../../section/setting";
 import ReactNativeIdfaAaid from "@sparkfabrik/react-native-idfa-aaid";
@@ -9,8 +9,6 @@ import axios from "axios";
 import Benefit from "../../section/benefit";
 import { useRoute } from "@react-navigation/native";
 import BannerAdMyPage from "../../../adforus/BannerAdMypage";
-import Advertising from "../../section/advertising";
-
 
 export default function MyPageScreen() {
   const route = useRoute();
@@ -20,8 +18,6 @@ export default function MyPageScreen() {
   const [point, setPoint] = useState(null);
   const [user, setUser] = useState([]);
   const [hmacData, setHmacData] = useState(null);
-
-  const [isAdvertisingVisible, setIsAdvertisingVisible] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -41,27 +37,27 @@ export default function MyPageScreen() {
         }
 
         const response = await axios.get(
-            `https://bible25backend.givemeprice.co.kr/login/finduser`,
-            { params: { adid: adid.id } }
+          `https://bible25backend.givemeprice.co.kr/login/finduser`,
+          { params: { adid: adid.id } }
         );
 
         // HMAC 엔드포인트 호출 추가
         const hmacResponse = await axios.get(
-            `https://bible25backend.givemeprice.co.kr/login/hmac`,
-            { params: { adid: adid.id } }
+          `https://bible25backend.givemeprice.co.kr/login/hmac`,
+          { params: { adid: adid.id } }
         );
         setHmacData(hmacResponse.data);
 
         if (response.data && response.data.userId) {
           const response1 = await axios.get(
-              `https://bible25backend.givemeprice.co.kr/point`,
-              {
-                params: {
-                  userId: response.data.userId,
-                  type: "all",
-                  period: "all",
-                },
-              }
+            `https://bible25backend.givemeprice.co.kr/point`,
+            {
+              params: {
+                userId: response.data.userId,
+                type: "all",
+                period: "all",
+              },
+            }
           );
 
           setPoint(response.data);
@@ -93,24 +89,24 @@ export default function MyPageScreen() {
   }, [tab, point, user, hmacData]);
 
   return (
-      <View style={styles.container}>
-        <BackMypageHeaderLayout title="바이블25" point={point} user={user}/>
-        <Tabs
-            menus={["홈", "혜택", "설정"]}
-            onSelectHandler={(index) => {
-              setTab(index);
-            }}
-            selectedIndex={tab}
-        />
-        {/* 탭 컨텐츠 */}
+    <View style={styles.container}>
+      <BackMypageHeaderLayout title="바이블25" point={point} user={user} />
+      <Tabs
+        menus={["홈", "혜택", "설정"]}
+        onSelectHandler={(index) => {
+          setTab(index);
+        }}
+        selectedIndex={tab}
+      />
+      {/* 탭 컨텐츠 */}
 
-        {content}
+      {content}
 
-        {/* 기존 광고 */}
-        <View style={styles.adContainer}>
-          <BannerAdMyPage />
-        </View>
+      {/* 기존 광고 */}
+      <View style={styles.adContainer}>
+        <BannerAdMyPage />
       </View>
+    </View>
   );
 }
 
@@ -120,8 +116,8 @@ const styles = StyleSheet.create({
     backgroundColor: "#f5f5f5",
   },
   advertisingStyle: {
-    width: '100%',
-    backgroundColor: 'transparent',
+    width: "100%",
+    backgroundColor: "transparent",
   },
   adContainer: {
     marginTop: 10,

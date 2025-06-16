@@ -44,17 +44,24 @@ export default function BibleScreen() {
 
   // 상태 동기화 함수 추가
   const syncStates = useCallback((newBook: number, newJang: number) => {
-    // MMKV 업데이트
-    defaultStorage.set("bible_book", newBook);
-    defaultStorage.set("bible_jang", newJang);
-    defaultStorage.set("bible_book_connec", newBook);
-    defaultStorage.set("bible_jang_connec", newJang);
+    try {
+      // MMKV 업데이트 (타입 안전성 보장)
+      defaultStorage.set("bible_book", Number(newBook));
+      defaultStorage.set("bible_jang", Number(newJang));
+      defaultStorage.set("bible_book_connec", Number(newBook));
+      defaultStorage.set("bible_jang_connec", Number(newJang));
 
-    // Redux 업데이트
-    dispatch(bibleSelectSlice.actions.changePage({ book: newBook, jang: newJang }));
-    dispatch(bibleTextSlice.actions.reset());
+      // Redux 업데이트
+      dispatch(bibleSelectSlice.actions.changePage({
+        book: Number(newBook),
+        jang: Number(newJang)
+      }));
+      dispatch(bibleTextSlice.actions.reset());
 
-    console.log(`[BIBLE_SCREEN] 상태 동기화: ${newBook}권 ${newJang}장`);
+      console.log(`[BIBLE_SCREEN] 상태 동기화: ${newBook}권 ${newJang}장`);
+    } catch (error) {
+      console.error('MMKV 동기화 오류:', error);
+    }
   }, [dispatch]);
 
   // 이전 장 함수 개선
@@ -164,10 +171,20 @@ export default function BibleScreen() {
 
   useLayoutEffect(() => {
     if (isFocused) {
+      // MMKV에서 최신 값 읽어오기
+      const latestBook = defaultStorage.getNumber("bible_book") ?? 1;
+      const latestJang = defaultStorage.getNumber("bible_jang") ?? 1;
+
+      // Redux와 동기화
+      dispatch(bibleSelectSlice.actions.changePage({
+        book: latestBook,
+        jang: latestJang
+      }));
+
       setMenuIndex(0);
       handleUpdateData();
     }
-  }, [isFocused, handleUpdateData]);
+  }, [isFocused, dispatch, handleUpdateData]);
 
   const { WebView, isNetWork } = useWebview({
     uri: "https://bible25frontend.givemeprice.co.kr/bible",

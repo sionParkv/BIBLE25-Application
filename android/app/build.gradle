@@ -100,8 +100,8 @@ android {
         applicationId "com.clsk.media"
         minSdk 24
         targetSdk 34
-        versionCode 150
-        versionName "5.2.8"
+        versionCode 154
+        versionName "5.3.3"
 //        signingConfig signingConfigs.release
     }
     dexOptions {
@@ -199,6 +199,9 @@ dependencies {
     debugImplementation("com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}") {
         exclude group:'com.squareup.okhttp3', module:'okhttp'
     }
+    def buzzvilBomVersion = "6.1.+"
+    api platform("com.buzzvil:buzzvil-bom:$buzzvilBomVersion")
+    implementation "com.buzzvil:buzzvil-sdk"
 
     debugImplementation("com.facebook.flipper:flipper-fresco-plugin:${FLIPPER_VERSION}")
     if (hermesEnabled.toBoolean()) {

@@ -12,11 +12,10 @@ import {
   Animated,
   Dimensions,
 } from "react-native";
-import { navigate } from "../../../../RootNavigation";
-import { useNavigation, useFocusEffect } from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";
 import { useCallback, useState, useRef, useEffect } from "react";
 import axios from "axios";
-import {openMottoWeb} from "../../../utils/MottoWeb";
+import { openMottoWeb } from "../../../utils/MottoWeb";
 
 interface DalantProps {
   point?: {
@@ -68,15 +67,15 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
       text: "당일 적립한 포인트는 다음 날 적용됩니다.",
       backgroundColor: "#FFF9C4",
       borderColor: "#FFC107",
-      textColor: "#555"
+      textColor: "#555",
     },
     {
       text: "포인트 사용방법이 궁금하다면 클릭!",
       backgroundColor: "#E8F5E8",
       borderColor: "#4CAF50",
       textColor: "#2E7D32",
-      isClickable: true
-    }
+      isClickable: true,
+    },
   ];
 
   // 최적화된 상태 관리
@@ -143,7 +142,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
   // 포인트 사용방법 클릭 핸들러
   const handlePointUsageClick = async () => {
     try {
-      const url = 'https://wishtem.co.kr/bbs/content.php?co_id=44';
+      const url = "https://wishtem.co.kr/bbs/content.php?co_id=44";
       const supported = await Linking.canOpenURL(url);
 
       if (supported) {
@@ -158,119 +157,131 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
 
   // 토스트 메시지 표시 함수 - 회사명을 파라미터로 직접 받도록 개선
   const showCustomToast = useCallback(
-      (company: string, points: number) => {
-        if (isToastActive.current) return;
+    (company: string, points: number) => {
+      if (isToastActive.current) return;
 
-        isToastActive.current = true;
-        setEarnedPoints(points);
-        setToastCompany(company); // 토스트용 별도 상태에 저장
-        setShowToast(true);
+      isToastActive.current = true;
+      setEarnedPoints(points);
+      setToastCompany(company); // 토스트용 별도 상태에 저장
+      setShowToast(true);
 
-        toastAnimation.setValue(-100);
+      toastAnimation.setValue(-100);
 
-        Animated.sequence([
-          Animated.timing(toastAnimation, {
-            toValue: 20,
-            duration: 300,
-            useNativeDriver: true,
-          }),
-          Animated.delay(2000),
-          Animated.timing(toastAnimation, {
-            toValue: -100,
-            duration: 300,
-            useNativeDriver: true,
-          }),
-        ]).start(() => {
-          setShowToast(false);
-          isToastActive.current = false;
-        });
-      },
-      [toastAnimation]
+      Animated.sequence([
+        Animated.timing(toastAnimation, {
+          toValue: 20,
+          duration: 300,
+          useNativeDriver: true,
+        }),
+        Animated.delay(2000),
+        Animated.timing(toastAnimation, {
+          toValue: -100,
+          duration: 300,
+          useNativeDriver: true,
+        }),
+      ]).start(() => {
+        setShowToast(false);
+        isToastActive.current = false;
+      });
+    },
+    [toastAnimation]
   );
 
   // 즉시 포인트 조회 함수 - 안정성 개선
   const fetchTodayPoints = useCallback(
-      async (source: string = "unknown", forceUpdate: boolean = false) => {
-        // 기본 유효성 검사
-        if (!point?.userId) {
-          console.log(`[${source}] userId가 없습니다`);
+    async (source: string = "unknown", forceUpdate: boolean = false) => {
+      // 기본 유효성 검사
+      if (!point?.userId) {
+        console.log(`[${source}] userId가 없습니다`);
+        return;
+      }
+
+      // 중복 요청 방지 - 초기 로드는 항상 허용
+      const now = Date.now();
+      if (
+        !forceUpdate &&
+        source !== "initial-load" &&
+        now - lastPointCheck.current < 500
+      ) {
+        console.log(`[${source}] 너무 빠른 요청 - 무시`);
+        return;
+      }
+
+      // 진행 중인 요청이 있고, 초기 로드가 아닌 경우에만 취소
+      if (fetchController.current && source !== "initial-load") {
+        fetchController.current.abort();
+      }
+
+      const controller = new AbortController();
+      fetchController.current = controller;
+      lastPointCheck.current = now;
+
+      try {
+        console.log(`[${source}] 포인트 조회 시작`);
+
+        const oldPoints = todayPoints;
+
+        // 더 간단한 axios 요청
+        const response = await axios.get(
+          `https://bible25backend.givemeprice.co.kr/point/sum?userId=${point.userId}&type=today`,
+          {
+            signal: controller.signal,
+            timeout: 5000, // 5초 타임아웃으로 여유있게 설정
+          }
+        );
+
+        // 요청이 취소된 경우 처리하지 않음
+        if (controller.signal.aborted) {
+          console.log(`[${source}] 요청이 취소됨`);
           return;
         }
 
-        // 중복 요청 방지 - 초기 로드는 항상 허용
-        const now = Date.now();
-        if (!forceUpdate && source !== "initial-load" && now - lastPointCheck.current < 500) {
-          console.log(`[${source}] 너무 빠른 요청 - 무시`);
-          return;
+        let newPoints = 0;
+        if (response.data && response.data.data !== undefined) {
+          newPoints = response.data.data;
+        } else if (typeof response.data === "number") {
+          newPoints = response.data;
         }
 
-        // 진행 중인 요청이 있고, 초기 로드가 아닌 경우에만 취소
-        if (fetchController.current && source !== "initial-load") {
-          fetchController.current.abort();
+        console.log(`[${source}] 포인트 조회 결과:`, { oldPoints, newPoints });
+
+        // 즉시 상태 업데이트
+        setTodayPoints(newPoints);
+
+        // 첫 실행이 아니고 포인트가 증가했을 때만 토스트 표시
+        if (!isFirstRun.current) {
+          const pointsDiff = newPoints - oldPoints;
+          if (pointsDiff > 0 && appState.current === "active" && lastCompany) {
+            console.log(`[${source}] 토스트 표시:`, {
+              pointsDiff,
+              lastCompany,
+            });
+            showCustomToast(lastCompany, pointsDiff);
+          }
+        } else {
+          isFirstRun.current = false;
         }
-
-        const controller = new AbortController();
-        fetchController.current = controller;
-        lastPointCheck.current = now;
-
-        try {
-          console.log(`[${source}] 포인트 조회 시작`);
-
-          const oldPoints = todayPoints;
-
-          // 더 간단한 axios 요청
-          const response = await axios.get(
-              `https://bible25backend.givemeprice.co.kr/point/sum?userId=${point.userId}&type=today`,
-              {
-                signal: controller.signal,
-                timeout: 5000 // 5초 타임아웃으로 여유있게 설정
-              }
+      } catch (error: any) {
+        // AbortError와 canceled 오류는 무시
+        if (
+          error.name !== "AbortError" &&
+          !error.message?.includes("canceled")
+        ) {
+          console.error(
+            `[${source}] 포인트 조회 오류:`,
+            error.message || error
           );
-
-          // 요청이 취소된 경우 처리하지 않음
-          if (controller.signal.aborted) {
-            console.log(`[${source}] 요청이 취소됨`);
-            return;
-          }
-
-          let newPoints = 0;
-          if (response.data && response.data.data !== undefined) {
-            newPoints = response.data.data;
-          } else if (typeof response.data === 'number') {
-            newPoints = response.data;
-          }
-
-          console.log(`[${source}] 포인트 조회 결과:`, { oldPoints, newPoints });
-
-          // 즉시 상태 업데이트
-          setTodayPoints(newPoints);
-
-          // 첫 실행이 아니고 포인트가 증가했을 때만 토스트 표시
-          if (!isFirstRun.current) {
-            const pointsDiff = newPoints - oldPoints;
-            if (pointsDiff > 0 && appState.current === "active" && lastCompany) {
-              console.log(`[${source}] 토스트 표시:`, { pointsDiff, lastCompany });
-              showCustomToast(lastCompany, pointsDiff);
-            }
-          } else {
-            isFirstRun.current = false;
-          }
-
-        } catch (error: any) {
-          // AbortError와 canceled 오류는 무시
-          if (error.name !== 'AbortError' && !error.message?.includes('canceled')) {
-            console.error(`[${source}] 포인트 조회 오류:`, error.message || error);
-          } else {
-            console.log(`[${source}] 요청이 정상적으로 취소됨`);
-          }
-        } finally {
-          // 현재 컨트롤러와 같은 경우에만 null로 설정
-          if (fetchController.current === controller) {
-            fetchController.current = null;
-          }
+        } else {
+          console.log(`[${source}] 요청이 정상적으로 취소됨`);
         }
-      },
-      [point?.userId, todayPoints, lastCompany, showCustomToast]
+      } finally {
+        // 현재 컨트롤러와 같은 경우에만 null로 설정
+        if (fetchController.current === controller) {
+          fetchController.current = null;
+        }
+      }
+    },
+    [point?.userId, todayPoints, lastCompany, showCustomToast]
   );
 
   // 최적화된 앱 상태 변화 감지
@@ -280,8 +291,8 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
 
     const subscription = AppState.addEventListener("change", (nextAppState) => {
       if (
-          appState.current.match(/inactive|background/) &&
-          nextAppState === "active"
+        appState.current.match(/inactive|background/) &&
+        nextAppState === "active"
       ) {
         console.log("앱 활성화 - 포인트 조회");
         // 앱이 백그라운드에서 돌아올 때만 조회
@@ -303,7 +314,7 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
 
   // 모토클릭에서 돌아올 때만 별도 처리
   useEffect(() => {
-    const unsubscribe = navigation.addListener('focus', () => {
+    const unsubscribe = navigation.addListener("focus", () => {
       // 모토클릭에서 돌아온 경우에만 포인트 재조회
       if (lastCompany === "모토") {
         console.log("모토클릭에서 돌아옴 - 포인트 조회");
@@ -354,8 +365,15 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
   const mottoClick = async () => {
     console.log("모토클릭 클릭됨");
     setLastCompany("모토");
-    const pubKey = '682fd8b91f7e7';
+    const pubKey = "682fd8b91f7e7";
     await openMottoWeb(pubKey, point?.userId, point?.adid);
+  };
+
+  const stampClick = () => {
+    const moreUrl = `https://doublebenefit.co.kr/static/stamp.html?mkey=1175&mckey=10676&adid=${point?.adid}&user_id=${point?.userId}`;
+    Linking.openURL(moreUrl).catch((err) =>
+      console.error("URL을 열 수 없습니다.", err)
+    );
   };
 
   const tnkClick = () => {
@@ -375,147 +393,163 @@ export default function Dalant({ point, user, hmacData }: DalantProps) {
   const currentNotice = noticeMessages[currentNoticeIndex];
 
   return (
-      <>
-        {/* 토스트 메시지 */}
-        {showToast && (
-            <Animated.View
+    <>
+      {/* 토스트 메시지 */}
+      {showToast && (
+        <Animated.View
+          style={[
+            styles.toastContainer,
+            {
+              transform: [{ translateY: toastAnimation }],
+            },
+          ]}
+        >
+          <Image
+            source={require("../../../assets/img/bibile25.png")}
+            style={styles.toastLogo}
+            resizeMode="contain"
+          />
+          <View style={styles.toastTextContainer}>
+            <Text style={styles.toastTitle}>
+              {toastCompany} 포인트 적립 성공!
+            </Text>
+            <Text style={styles.toastMessage}>
+              {earnedPoints}P가 적립되었습니다.
+            </Text>
+          </View>
+        </Animated.View>
+      )}
+
+      <ScrollView>
+        <TouchableOpacity style={styles.dalantCard} onPress={onclick}>
+          <View style={styles.titleContainer}>
+            <Text style={styles.title}>
+              {point?.name}님 총 출금 가능 포인트
+            </Text>
+          </View>
+          <View style={styles.mainContent}>
+            <View style={styles.pointContainer}>
+              <Image
+                source={require("../../../assets/img/pimage.png")}
+                style={styles.mainIcon}
+              />
+              <Text style={styles.mainPoints}>{point?.points}</Text>
+              <Text style={{ fontSize: 14, marginTop: 100 }}>포인트</Text>
+            </View>
+            <Image
+              source={require("../../../assets/img/daller.png")}
+              style={styles.moneyBagImage}
+            />
+          </View>
+          <View style={styles.divider} />
+          <View style={styles.subContainer}>
+            <View style={styles.subTitleContainer}>
+              <Text style={styles.subTitle}>오늘 번 포인트</Text>
+              <View style={styles.subPointContainer}>
+                <Image
+                  source={require("../../../assets/img/pimage.png")}
+                  style={styles.subIcon}
+                />
+                <Text style={styles.subPointsNumber}>{todayPoints}</Text>
+                <Text style={styles.subPointsText}>포인트</Text>
+              </View>
+            </View>
+
+            {/* 롤링 알림 컨테이너 */}
+            <View style={styles.rollingContainer}>
+              <Animated.View
                 style={[
-                  styles.toastContainer,
+                  styles.noticeItem,
                   {
-                    transform: [{ translateY: toastAnimation }],
+                    backgroundColor: currentNotice.backgroundColor,
+                    borderLeftColor: currentNotice.borderColor,
+                    transform: [{ translateY: rollingAnimation }],
+                    opacity: fadeAnimation,
                   },
                 ]}
-            >
-              <Image
-                  source={require("../../../assets/img/bibile25.png")}
-                  style={styles.toastLogo}
-                  resizeMode="contain"
-              />
-              <View style={styles.toastTextContainer}>
-                <Text style={styles.toastTitle}>
-                  {toastCompany} 포인트 적립 성공!
-                </Text>
-                <Text style={styles.toastMessage}>
-                  {earnedPoints}P가 적립되었습니다.
-                </Text>
-              </View>
-            </Animated.View>
-        )}
-
-        <ScrollView>
-          <TouchableOpacity style={styles.dalantCard} onPress={onclick}>
-            <View style={styles.titleContainer}>
-              <Text style={styles.title}>
-                {point?.name}님 총 출금 가능 포인트
-              </Text>
-            </View>
-            <View style={styles.mainContent}>
-              <View style={styles.pointContainer}>
-                <Image
-                    source={require("../../../assets/img/pimage.png")}
-                    style={styles.mainIcon}
-                />
-                <Text style={styles.mainPoints}>{point?.points}</Text>
-                <Text style={{ fontSize: 14, marginTop: 100 }}>포인트</Text>
-              </View>
-              <Image
-                  source={require("../../../assets/img/daller.png")}
-                  style={styles.moneyBagImage}
-              />
-            </View>
-            <View style={styles.divider} />
-            <View style={styles.subContainer}>
-              <View style={styles.subTitleContainer}>
-                <Text style={styles.subTitle}>오늘 번 포인트</Text>
-                <View style={styles.subPointContainer}>
-                  <Image
-                      source={require("../../../assets/img/pimage.png")}
-                      style={styles.subIcon}
-                  />
-                  <Text style={styles.subPointsNumber}>{todayPoints}</Text>
-                  <Text style={styles.subPointsText}>포인트</Text>
-                </View>
-              </View>
-
-              {/* 롤링 알림 컨테이너 */}
-              <View style={styles.rollingContainer}>
-                <Animated.View
-                    style={[
-                      styles.noticeItem,
-                      {
-                        backgroundColor: currentNotice.backgroundColor,
-                        borderLeftColor: currentNotice.borderColor,
-                        transform: [{ translateY: rollingAnimation }],
-                        opacity: fadeAnimation,
-                      },
-                    ]}
+              >
+                <TouchableOpacity
+                  onPress={
+                    currentNotice.isClickable
+                      ? handlePointUsageClick
+                      : undefined
+                  }
+                  disabled={!currentNotice.isClickable}
+                  style={{ flex: 1 }}
+                  activeOpacity={currentNotice.isClickable ? 0.7 : 1}
                 >
-                  <TouchableOpacity
-                      onPress={currentNotice.isClickable ? handlePointUsageClick : undefined}
-                      disabled={!currentNotice.isClickable}
-                      style={{ flex: 1 }}
-                      activeOpacity={currentNotice.isClickable ? 0.7 : 1}
+                  <Text
+                    style={[
+                      styles.noticeText,
+                      { color: currentNotice.textColor },
+                    ]}
                   >
-                    <Text style={[styles.noticeText, { color: currentNotice.textColor }]}>
-                      {currentNotice.text}
-                    </Text>
-                  </TouchableOpacity>
-                </Animated.View>
-              </View>
+                    {currentNotice.text}
+                  </Text>
+                </TouchableOpacity>
+              </Animated.View>
             </View>
-          </TouchableOpacity>
-
-          <View style={styles.participationSection}>
-            <Text style={styles.participationTitle}>
-              참여 포인트도 놓치지 마세요
-            </Text>
-            <TouchableOpacity
-                style={[styles.coupangBanner, { width: "100%" }]}
-                onPress={mottoClick}
-            >
-              <Image
-                  source={require("../../../assets/img/motto.png")}
-                  style={{ width: "100%", height: 100, borderRadius: 12 }}
-                  resizeMode="contain"
-              />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.coupangBanner} onPress={tnkClick}>
-              <Image
-                  source={require("../../../assets/img/tnk.png")}
-                  style={{ width: "100%", height: 100 }}
-                  resizeMode="cover"
-              />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.coupangBanner} onPress={greenpClick}>
-              <Image
-                  source={require("../../../assets/img/point.png")}
-                  style={{ width: "100%", height: 100 }}
-                  resizeMode="cover"
-              />
-            </TouchableOpacity>
-            <TouchableOpacity
-                style={styles.coupangBanner}
-                onPress={adpopcornClick}
-            >
-              <Image
-                  source={require("../../../assets/img/adpopcorn.png")}
-                  style={{ width: "100%", height: 100 }}
-                  resizeMode="cover"
-              />
-            </TouchableOpacity>
-            <TouchableOpacity
-                style={styles.coupangBanner}
-                onPress={mangoLabClick}
-            >
-              <Image
-                  source={require("../../../assets/img/mangolab.png")}
-                  style={{ width: "100%", height: 100 }}
-                  resizeMode="cover"
-              />
-            </TouchableOpacity>
           </View>
-        </ScrollView>
-      </>
+        </TouchableOpacity>
+
+        <View style={styles.participationSection}>
+          <Text style={styles.participationTitle}>
+            참여 포인트도 놓치지 마세요
+          </Text>
+          <TouchableOpacity
+            style={[styles.coupangBanner, { width: "100%" }]}
+            onPress={mottoClick}
+          >
+            <Image
+              source={require("../../../assets/img/motto.png")}
+              style={{ width: "100%", height: 100, borderRadius: 12 }}
+              resizeMode="contain"
+            />
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.coupangBanner} onPress={tnkClick}>
+            <Image
+              source={require("../../../assets/img/tnk.png")}
+              style={{ width: "100%", height: 100 }}
+              resizeMode="cover"
+            />
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.coupangBanner} onPress={greenpClick}>
+            <Image
+              source={require("../../../assets/img/point.png")}
+              style={{ width: "100%", height: 100 }}
+              resizeMode="cover"
+            />
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.coupangBanner}
+            onPress={adpopcornClick}
+          >
+            <Image
+              source={require("../../../assets/img/adpopcorn.png")}
+              style={{ width: "100%", height: 100 }}
+              resizeMode="cover"
+            />
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.coupangBanner}
+            onPress={mangoLabClick}
+          >
+            <Image
+              source={require("../../../assets/img/mangolab.png")}
+              style={{ width: "100%", height: 100 }}
+              resizeMode="cover"
+            />
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.coupangBanner} onPress={stampClick}>
+            <Image
+              source={require("../../../assets/img/coupang_stamp.png")}
+              style={{ width: "100%", height: 100 }}
+              resizeMode="cover"
+            />
+          </TouchableOpacity>
+        </View>
+      </ScrollView>
+    </>
   );
 }
 
@@ -592,20 +626,20 @@ const styles = StyleSheet.create({
   },
   subPointsNumber: {
     fontSize: 30,
-    fontWeight: Platform.OS === 'android' ? '700' : 'bold',
+    fontWeight: Platform.OS === "android" ? "700" : "bold",
     color: "#333333",
-    fontFamily: Platform.OS === 'android' ? 'sans-serif-medium' : undefined,
+    fontFamily: Platform.OS === "android" ? "sans-serif-medium" : undefined,
     includeFontPadding: false,
-    textAlignVertical: 'center',
+    textAlignVertical: "center",
   },
   subPointsText: {
     fontSize: 16,
     color: "#333333",
     marginLeft: 4,
-    fontWeight: Platform.OS === 'android' ? '400' : 'normal',
-    fontFamily: Platform.OS === 'android' ? 'sans-serif' : undefined,
+    fontWeight: Platform.OS === "android" ? "400" : "normal",
+    fontFamily: Platform.OS === "android" ? "sans-serif" : undefined,
     includeFontPadding: false,
-    textAlignVertical: 'center',
+    textAlignVertical: "center",
   },
   subPoints: {
     fontSize: 16,
@@ -615,8 +649,8 @@ const styles = StyleSheet.create({
   rollingContainer: {
     marginTop: 10,
     height: 56, // 약간 더 넉넉한 높이
-    overflow: 'hidden', // 넘치는 부분 숨김
-    justifyContent: 'center',
+    overflow: "hidden", // 넘치는 부분 숨김
+    justifyContent: "center",
   },
   noticeItem: {
     paddingVertical: 12,
@@ -624,7 +658,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     borderLeftWidth: 5,
     minHeight: 48,
-    justifyContent: 'center',
+    justifyContent: "center",
     shadowColor: "#000",
     shadowOffset: {
       width: 0,
