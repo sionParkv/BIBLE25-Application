@@ -20,6 +20,7 @@ import { defaultStorage } from '../../../utils/mmkv';
 import FooterLayout from '../../layout/footer/footer';
 import BackHeaderLayout from '../../layout/header/backHeader';
 import FontSelectModal from '../../modal/illDocFont';
+import IlldocBackHeaderLayout from "../../layout/header/illdocBackHeader";
 
 export default function IllDocSettingScreen() {
   const { color } = useBaseStyle();
@@ -69,7 +70,7 @@ export default function IllDocSettingScreen() {
   return (
     <>
       <FontSelectModal isOpen={isOpen} onClose={onClose} />
-      <BackHeaderLayout
+      <IlldocBackHeaderLayout
         title={'성경일독 환경설정'}
         onNavigate={() => navigation.navigate('BibleConectionScreen', {})}
       />

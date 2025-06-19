@@ -336,7 +336,7 @@ export default function BibleConectionScreen() {
                     onToggleAutoProgress: toggleAutoProgress, // 토글 함수 전달
                 }}
             />
-            <BibleList vector={false} menuIndex={menuIndex} onPress={onMenuPress} />
+
 
             {menuIndex === 0 ? (
                 <>
@@ -356,7 +356,7 @@ export default function BibleConectionScreen() {
                             sound, // 오디오 플레이어 상태 전달
                         }}
                     />
-                    {!sound && <FooterLayout />}
+                    {!sound && <BibleList vector={false} menuIndex={menuIndex} onPress={onMenuPress} />}
                     <IllDocPlayFooterLayout
                         ref={audioPlayerRef}
                         onTrigger={handleUpdateData}
