@@ -25,7 +25,7 @@ export const useBibleReading = () => {
     const [todayReading, setTodayReading] = useState<DailyReading | null>(null);
     const [yesterdayReading, setYesterdayReading] = useState<DailyReading | null>(null);
     const [progressInfo, setProgressInfo] = useState<any>(null);
-    const [readingTableData, setReadingTableData] = useState<{[key: string]: boolean}>({});
+    const [readingTableData, setReadingTableData] = useState<{ [key: string]: boolean }>({});
     const appStateRef = useRef(AppState.currentState);
 
     useEffect(() => {
@@ -61,14 +61,6 @@ export const useBibleReading = () => {
 
     // 앱 뱃지 업데이트 (Android 전용)
     const updateAppBadge = useCallback((count: number) => {
-        // Android 뱃지 업데이트
-        // react-native-badge 라이브러리 사용시:
-        // import { ShortcutBadger } from 'react-native-badge';
-        // ShortcutBadger.applyCount(count);
-
-        // 또는 네이티브 모듈 직접 호출
-        // NativeModules.BadgeModule?.setBadgeCount(count);
-
         console.log(`앱 뱃지 업데이트: ${count}개 놓친 장`);
     }, []);
 
@@ -112,7 +104,7 @@ export const useBibleReading = () => {
         }
     };
 
-    // 어제 읽기 계획 업데이트 추가
+    // 어제 읽기 계획 업데이트
     const updateYesterdayReading = () => {
         if (!planData) return;
 
@@ -178,7 +170,7 @@ export const useBibleReading = () => {
     const loadReadingTableData = useCallback(async (book: number, chapter: number): Promise<boolean> => {
         try {
             const settingSelectSql = `${defineSQL(['read'], 'SELECT', 'reading_table', {
-                WHERE: { BOOK: '?', JANG: '?' }
+                WHERE: {BOOK: '?', JANG: '?'}
             })}`;
 
             const result = await fetchSql(bibleSetting, settingSelectSql, [book, chapter], 0);
@@ -289,7 +281,7 @@ export const useBibleReading = () => {
         }
     }, [planData, updateAppBadge]);
 
-    // 개선된 장 상태 확인 함수 (4일차 예시 요구사항 반영)
+    // 개선된 장 상태 확인 함수 (오늘/어제/놓친 장만 표시)
     const getChapterStatus = useCallback((book: number, chapter: number): 'today' | 'yesterday' | 'missed' | 'completed' | 'future' | 'normal' => {
         if (!planData) return 'normal';
 
@@ -297,12 +289,12 @@ export const useBibleReading = () => {
         const isRead = isChapterReadSync(book, chapter);
         if (isRead) return 'completed';
 
-        // 오늘 읽을 장인지 확인 (빨간색, 고정 3개)
+        // 오늘 읽을 장인지 확인
         if (todayReading?.chapters.some(ch => ch.bookIndex === book && ch.chapter === chapter)) {
             return 'today';
         }
 
-        // 어제 읽을 장인지 확인 (파란색, 고정 3개)
+        // 어제 읽을 장인지 확인
         if (yesterdayReading?.chapters.some(ch => ch.bookIndex === book && ch.chapter === chapter)) {
             return 'yesterday';
         }
@@ -315,7 +307,7 @@ export const useBibleReading = () => {
         const chapterIndex = getChapterIndex(book, chapter, planData.planType);
         const expectedDay = Math.ceil(chapterIndex / planData.chaptersPerDay);
 
-        // 이틀 전 이상에 읽어야 했던 장 = 놓친 장 (검정 테두리 + 느낌표)
+        // 이틀 전 이상에 읽어야 했던 장 = 놓친 장
         if (expectedDay < daysPassed - 1) {
             return 'missed';
         }
@@ -369,7 +361,7 @@ export const useBibleReading = () => {
         };
     }, [todayReading, isChapterReadSync]);
 
-    // 어제 진도 확인 함수 추가
+    // 어제 진도 확인 함수
     const getYesterdayProgress = useCallback((): {
         totalChapters: number;
         completedChapters: number;
@@ -414,17 +406,17 @@ export const useBibleReading = () => {
         planData,
         missedCount,
         todayReading,
-        yesterdayReading, // 추가
+        yesterdayReading,
         progressInfo,
         markChapterAsRead,
         markChapterAsUnread,
         isChapterReadSync,
         getChapterStatus,
         getTodayProgress,
-        getYesterdayProgress, // 추가
+        getYesterdayProgress,
         loadPlan,
         loadReadingTableData,
         updateReadingTableCache,
-        updateMissedCountAndBadge // 추가
+        updateMissedCountAndBadge
     };
-};
+}
