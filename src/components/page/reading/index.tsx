@@ -9,7 +9,13 @@ import SettingSidePage from "./_side/setting";
 import { Platform, View } from "react-native";
 import { Box, Text, VStack, HStack, Progress, Button, Badge, ScrollView } from "native-base";
 import BannerAdMain from "../../../adforus/BannerAdMain";
-import { loadBiblePlanData, calculateProgress, calculateMissedChapters, formatDate, deleteBiblePlanData } from "../../../utils/biblePlanUtils";
+import {
+  loadBiblePlanData,
+  calculateProgress,
+  calculateMissedChapters,
+  formatDate,
+  deleteBiblePlanData
+} from "../../../utils/biblePlanUtils";
 import { useBaseStyle } from "../../../hooks";
 import { Alert } from "react-native";
 import { Toast } from "react-native-toast-message/lib/src/Toast";
@@ -17,9 +23,10 @@ import { useNavigation } from "@react-navigation/native";
 
 export default function ReadingBibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(2);
-  const [mark, setmark] = useState<any>(null);
+  const [mark, setMark] = useState<any>(null);
   const [planData, setPlanData] = useState<any>(null);
   const [menuList, setMenuList] = useState<string[]>(["구약", "신약", "설정"]);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const isFocused = useIsFocused();
   const { color } = useBaseStyle();
   const navigation = useNavigation();
@@ -28,7 +35,7 @@ export default function ReadingBibleScreen() {
       (index: number) => {
         setMenuIndex(index);
       },
-      [menuIndex]
+      []
   );
 
   const settingSelectSql = `${defineSQL(["*"], "SELECT", "reading_table", {
@@ -36,70 +43,117 @@ export default function ReadingBibleScreen() {
   })}`;
 
   // 일독 데이터 로드 및 메뉴 설정
-  const updateMenuAndData = () => {
-    const existingPlan = loadBiblePlanData();
+  const updateMenuAndData = useCallback(() => {
+    try {
+      const existingPlan = loadBiblePlanData();
 
-    if (existingPlan) {
-      setPlanData(existingPlan);
+      if (existingPlan) {
+        setPlanData(existingPlan);
 
-      // 일독 타입에 따른 메뉴 설정
-      switch (existingPlan.planType) {
-        case 'full_bible':
-          setMenuList(["맥체인", "진도"]);
-          break;
-        case 'old_testament':
-          setMenuList(["구약", "진도"]);
-          break;
-        case 'new_testament':
-          setMenuList(["신약", "진도"]);
-          break;
-        case 'pentateuch':
-          setMenuList(["모세오경", "진도"]);
-          break;
-        case 'psalms':
-          setMenuList(["시편", "진도"]);
-          break;
-        default:
-          setMenuList(["구약", "신약", "설정"]);
+        // 일독 타입에 따른 메뉴 설정
+        switch (existingPlan.planType) {
+          case 'full_bible':
+            setMenuList(["맥체인", "진도"]);
+            break;
+          case 'old_testament':
+            setMenuList(["구약", "진도"]);
+            break;
+          case 'new_testament':
+            setMenuList(["신약", "진도"]);
+            break;
+          case 'pentateuch':
+            setMenuList(["모세오경", "진도"]);
+            break;
+          case 'psalms':
+            setMenuList(["시편", "진도"]);
+            break;
+          default:
+            setMenuList(["구약", "신약", "설정"]);
+        }
+
+        // 첫 번째 탭으로 이동
+        setMenuIndex(0);
+      } else {
+        setPlanData(null);
+        setMenuList(["구약", "신약", "설정"]);
+        setMenuIndex(2);
       }
-
-      // 첫 번째 탭으로 이동
-      setMenuIndex(0);
-    } else {
+    } catch (error) {
+      console.error('일독 데이터 로드 오류:', error);
       setPlanData(null);
       setMenuList(["구약", "신약", "설정"]);
       setMenuIndex(2);
     }
-  };
+  }, []);
+
+  // 읽기 상태 로드
+  const loadReadingState = useCallback(async () => {
+    try {
+      const res = await fetchSql(bibleSetting, settingSelectSql, ["true"]);
+      setMark(res);
+    } catch (error) {
+      console.error('읽기 상태 로드 오류:', error);
+      setMark(null);
+    }
+  }, [settingSelectSql]);
 
   useEffect(() => {
-    if (isFocused) {
-      // 일독 데이터 로드 및 메뉴 설정
+    let isMounted = true;
+
+    const initializeData = async () => {
+      if (isFocused) {
+        setIsLoading(true);
+
+        try {
+          // 일독 데이터 로드 및 메뉴 설정
+          updateMenuAndData();
+
+          // 읽기 상태 로드
+          await loadReadingState();
+        } catch (error) {
+          console.error('데이터 초기화 오류:', error);
+        } finally {
+          if (isMounted) {
+            setIsLoading(false);
+          }
+        }
+      }
+    };
+
+    initializeData();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [isFocused, updateMenuAndData, loadReadingState]);
+
+  const handleChangeUpdateData = useCallback(async () => {
+    try {
+      setIsLoading(true);
+
+      // 읽기 데이터 업데이트
+      await loadReadingState();
+
+      // 일독 데이터 새로고침
       updateMenuAndData();
-
-      // 읽기 상태 로드
-      fetchSql(bibleSetting, settingSelectSql, ["true"]).then((res) => {
-        setmark(res);
+    } catch (error) {
+      console.error('데이터 업데이트 오류:', error);
+      Toast.show({
+        type: 'error',
+        text1: '데이터 업데이트 중 오류가 발생했습니다'
       });
+    } finally {
+      setIsLoading(false);
     }
-  }, [isFocused]);
-
-  const handleChangeUpdateData = async () => {
-    // 읽기 데이터 업데이트
-    const data = await fetchSql(bibleSetting, settingSelectSql, ["true"]);
-    setmark(data);
-
-    // 일독 데이터 새로고침
-    updateMenuAndData();
-  };
+  }, [loadReadingState, updateMenuAndData]);
 
   // 진도현황 화면으로 이동
-  const navigateToProgress = () => {
+  const navigateToProgress = useCallback(() => {
     navigation.navigate('ProgressScreen' as never);
-  };
+  }, [navigation]);
 
   // 간단한 진도 표시 컴포넌트
-  const ProgressView = () => {
+  const ProgressView = useCallback(() => {
     if (!planData) return null;
 
     const progress = calculateProgress(planData);
@@ -122,19 +176,27 @@ export default function ReadingBibleScreen() {
     const handleResetPlan = () => {
       Alert.alert(
           '일독 초기화',
-          '현재 일독 계획을 초기화하시겠습니까?',
+          '현재 일독 계획을 초기화하시겠습니까?\n\n⚠️ 이 작업은 되돌릴 수 없습니다.',
           [
             { text: '취소', style: 'cancel' },
             {
               text: '초기화',
               style: 'destructive',
-              onPress: () => {
-                deleteBiblePlanData();
-                updateMenuAndData();
-                Toast.show({
-                  type: 'success',
-                  text1: '일독 계획이 초기화되었습니다'
-                });
+              onPress: async () => {
+                try {
+                  deleteBiblePlanData();
+                  updateMenuAndData();
+                  Toast.show({
+                    type: 'success',
+                    text1: '일독 계획이 초기화되었습니다'
+                  });
+                } catch (error) {
+                  console.error('일독 초기화 오류:', error);
+                  Toast.show({
+                    type: 'error',
+                    text1: '초기화 중 오류가 발생했습니다'
+                  });
+                }
               }
             }
           ]
@@ -144,7 +206,6 @@ export default function ReadingBibleScreen() {
     return (
         <ScrollView style={{ backgroundColor: color.white }}>
           <VStack space={4} p={4}>
-
             {/* 일독 헤더 정보 */}
             <Box bg="#E8F8F7" p={4} borderRadius="12">
               <VStack space={2}>
@@ -275,10 +336,18 @@ export default function ReadingBibleScreen() {
           </VStack>
         </ScrollView>
     );
-  };
+  }, [planData, color.white, updateMenuAndData, navigateToProgress]);
 
   // 메뉴에 따른 컴포넌트 렌더링
-  const renderContent = () => {
+  const renderContent = useCallback(() => {
+    if (isLoading) {
+      return (
+          <Box flex={1} justifyContent="center" alignItems="center">
+            <Text>로딩 중...</Text>
+          </Box>
+      );
+    }
+
     const currentMenuName = menuList[menuIndex];
 
     // 설정 탭
@@ -346,7 +415,7 @@ export default function ReadingBibleScreen() {
 
     // 기본값
     return <SettingSidePage readState={mark} onTrigger={handleChangeUpdateData} />;
-  };
+  }, [isLoading, menuList, menuIndex, mark, handleChangeUpdateData, ProgressView, planData, isFocused, color.white]);
 
   return (
       <>

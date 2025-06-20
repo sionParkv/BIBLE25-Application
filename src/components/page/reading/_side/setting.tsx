@@ -84,14 +84,27 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
   };
 
   useEffect(() => {
-    loadExistingPlan();
-    if (mmkv) {
-      const result = JSON.parse(mmkv);
-      setCalenderState({
-        start: dayjs(result.start ?? new Date()).format('YYYY년MM월DD일'),
-        end: dayjs(result.end ?? new Date()).format('YYYY년MM월DD일')
-      });
-    }
+    // 컴포넌트 마운트 시 상태 정리
+    const initializeComponent = () => {
+      loadExistingPlan();
+
+      if (mmkv) {
+        const result = JSON.parse(mmkv);
+        setCalenderState({
+          start: dayjs(result.start ?? new Date()).format('YYYY년MM월DD일'),
+          end: dayjs(result.end ?? new Date()).format('YYYY년MM월DD일')
+        });
+      } else {
+        // MMKV 데이터가 없으면 오늘 날짜로 초기화
+        const today = dayjs(new Date()).format('YYYY년MM월DD일');
+        setCalenderState({
+          start: today,
+          end: today
+        });
+      }
+    };
+
+    initializeComponent();
   }, []);
 
   useEffect(() => {
@@ -207,34 +220,64 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
   const onReset = () => {
     Alert.alert(
         '설정 초기화',
-        planData ? '일독 설정과 읽기 기록을 모두 초기화하시겠습니까?' : '읽기 기록을 초기화하시겠습니까?',
+        planData
+            ? '일독 설정과 읽기 기록을 모두 초기화하시겠습니까?\n\n⚠️ 이 작업은 되돌릴 수 없습니다.'
+            : '읽기 기록을 초기화하시겠습니까?\n\n⚠️ 이 작업은 되돌릴 수 없습니다.',
         [
           { text: '취소', style: 'cancel' },
           {
             text: '초기화',
             style: 'destructive',
-            onPress: () => {
-              const deleteSql = `DELETE FROM reading_table`;
-              fetchSql(bibleSetting, deleteSql, []).then(() => {
-                onTrigger();
+            onPress: async () => {
+              try {
+                // 1. 읽기 기록 삭제
+                const deleteSql = `DELETE FROM reading_table`;
+                await fetchSql(bibleSetting, deleteSql, []);
 
+                // 2. 일독 계획 데이터 완전 초기화
                 if (planData) {
                   deleteBiblePlanData();
                   setPlanData(null);
                   setMissedCount(0);
                 }
 
+                // 3. 선택된 계획 타입 초기화
+                setSelectedPlanType('');
+                setCalculationResult(null);
+
+                // 4. 캘린더 상태를 오늘 날짜로 초기화
+                const today = dayjs(new Date()).format('YYYY년MM월DD일');
                 setCalenderState({
-                  start: dayjs(new Date()).format('YYYY년MM월DD일'),
-                  end: dayjs(new Date()).format('YYYY년MM월DD일')
+                  start: today,
+                  end: today
                 });
+
+                // 5. MMKV 저장소에서 캘린더 데이터 삭제
                 defaultStorage.delete('calender');
 
+                // 6. 바텀시트가 열려있다면 닫기
+                if (isOpen) {
+                  onClose();
+                }
+
+                // 7. 상위 컴포넌트에 변경사항 알림
+                onTrigger();
+
+                // 8. 성공 메시지 표시
                 Toast.show({
                   type: 'success',
-                  text1: '설정이 초기화되었습니다'
+                  text1: '설정이 완전히 초기화되었습니다',
+                  text2: planData ? '일독 계획과 읽기 기록이 모두 삭제되었습니다' : '읽기 기록이 삭제되었습니다'
                 });
-              });
+
+              } catch (error) {
+                console.error('초기화 중 오류 발생:', error);
+                Toast.show({
+                  type: 'error',
+                  text1: '초기화 중 오류가 발생했습니다',
+                  text2: '다시 시도해주세요'
+                });
+              }
             }
           }
         ]
