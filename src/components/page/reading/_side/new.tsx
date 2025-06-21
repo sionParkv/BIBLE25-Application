@@ -122,9 +122,23 @@ function NewTestament({ readState, menuIndex }: Props) {
             if (!planData) {
                 const isRead = isChapterReadSync(book, chapter);
 
+                // 창세기 1장 특별 처리 - 강제로 검은색 적용
+                if (book === 1 && chapter === 1) {
+                    console.log('=== 창세기 1장 강제 검은색 적용 ===', {
+                        isRead,
+                        '원래 적용될 색상': isRead ? color.bible : color.black,
+                        '강제 적용 색상': '#000000'
+                    });
+
+                    return {
+                        ...baseStyle,
+                        color: '#000000', // 강제로 검은색 적용
+                    };
+                }
+
                 return {
                     ...baseStyle,
-                    color: isRead ? color.bible : color.black,
+                    color: '#000000',
                 };
             }
 
@@ -137,7 +151,7 @@ function NewTestament({ readState, menuIndex }: Props) {
                 const isRead = isChapterReadSync(book, chapter);
                 return {
                     ...baseStyle,
-                    color: isRead ? '#4CAF50' : color.black, // 읽은 장은 초록색, 안 읽은 장은 검은색
+                    color: isRead ? '#4CAF50' : "#000000", // 읽은 장은 초록색, 안 읽은 장은 검은색
                 };
             }
 
@@ -179,14 +193,14 @@ function NewTestament({ readState, menuIndex }: Props) {
                     // 기타 (미래 장) - 검은색 글자
                     return {
                         ...baseStyle,
-                        color: color.black,
+                        color: "#000000",
                     };
             }
         } catch (error) {
             console.error('장 스타일 계산 오류:', error);
             return {
                 ...baseStyle,
-                color: color.black,
+                color: "#000000",
             };
         }
     }, [planData, isChapterReadSync, getChapterStatus, color, visibleChapters, refreshKey, readingTableData]);
