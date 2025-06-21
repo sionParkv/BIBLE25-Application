@@ -21,6 +21,7 @@ import {
   calculateReadingPlan,
   type BiblePlanTypeDetail
 } from '../../../../utils/biblePlanCalculator';
+import {useBibleReading} from "../../../../utils/useBibleReading";
 
 interface Props {
   readState: any;
@@ -32,6 +33,7 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
   const [open, setOpen] = useState<number>(0);
   const { navigation } = useNativeNavigation();
   const mmkv = defaultStorage.getString('calender');
+  const { resetAllData } = useBibleReading();
 
   // 바텀시트 상태 관리
   const { isOpen, onOpen, onClose } = useDisclose();
@@ -230,45 +232,64 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
             style: 'destructive',
             onPress: async () => {
               try {
-                // 1. 읽기 기록 삭제
-                const deleteSql = `DELETE FROM reading_table`;
-                await fetchSql(bibleSetting, deleteSql, []);
+                console.log('=== 초기화 프로세스 시작 ===');
 
-                // 2. 일독 계획 데이터 완전 초기화
+                // 1. useBibleReading 훅의 완전 초기화 함수 호출
+                const resetSuccess = await resetAllData();
+
+                if (!resetSuccess) {
+                  throw new Error('데이터 초기화 실패');
+                }
+
+                // 2. 로컬 상태 초기화
                 if (planData) {
-                  deleteBiblePlanData();
                   setPlanData(null);
                   setMissedCount(0);
                 }
 
-                // 3. 선택된 계획 타입 초기화
                 setSelectedPlanType('');
                 setCalculationResult(null);
 
-                // 4. 캘린더 상태를 오늘 날짜로 초기화
+                // 3. 캘린더 상태를 오늘 날짜로 초기화
                 const today = dayjs(new Date()).format('YYYY년MM월DD일');
                 setCalenderState({
                   start: today,
                   end: today
                 });
 
-                // 5. MMKV 저장소에서 캘린더 데이터 삭제
-                defaultStorage.delete('calender');
-
-                // 6. 바텀시트가 열려있다면 닫기
+                // 4. 바텀시트가 열려있다면 닫기
                 if (isOpen) {
                   onClose();
                 }
 
-                // 7. 상위 컴포넌트에 변경사항 알림
+                // 5. 상위 컴포넌트에 변경사항 알림 (다중 호출로 확실한 전파)
+                console.log('상위 컴포넌트 트리거 시작');
                 onTrigger();
 
-                // 8. 성공 메시지 표시
+                // 6. 약간의 지연 후 추가 트리거들
+                setTimeout(() => {
+                  onTrigger();
+                  console.log('지연된 트리거 1 실행');
+                }, 100);
+
+                setTimeout(() => {
+                  onTrigger();
+                  console.log('지연된 트리거 2 실행');
+                }, 300);
+
+                setTimeout(() => {
+                  onTrigger();
+                  console.log('최종 트리거 실행');
+                }, 800);
+
+                // 7. 성공 메시지 표시
                 Toast.show({
                   type: 'success',
                   text1: '설정이 완전히 초기화되었습니다',
                   text2: planData ? '일독 계획과 읽기 기록이 모두 삭제되었습니다' : '읽기 기록이 삭제되었습니다'
                 });
+
+                console.log('=== 초기화 프로세스 완료 ===');
 
               } catch (error) {
                 console.error('초기화 중 오류 발생:', error);

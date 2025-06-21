@@ -18,17 +18,20 @@ function NewTestament({ readState, menuIndex }: Props) {
     const { color } = useBaseStyle();
     const { navigation } = useNativeNavigation();
 
+    // 🔥 readState를 훅에 전달
     const {
         planData,
         isChapterReadSync,
         getChapterStatus,
         loadPlan,
-        loadReadingTableData,
+        loadAllReadingTableData,
         getTodayProgress,
-        getYesterdayProgress
-    } = useBibleReading();
+        getYesterdayProgress,
+        refreshKey,
+        forceRefresh,
+        readingTableData
+    } = useBibleReading(readState); // readState 전달
 
-    const [refreshKey, setRefreshKey] = useState(0);
     const [visibleChapters, setVisibleChapters] = useState<Set<string>>(new Set());
 
     // 표시할 장들 업데이트 (오늘 + 어제 못 읽은 장)
@@ -58,6 +61,7 @@ function NewTestament({ readState, menuIndex }: Props) {
             }
 
             setVisibleChapters(chaptersToShow);
+            console.log('NewTestament - 표시할 장들 업데이트:', chaptersToShow.size, '개');
         } catch (error) {
             console.error('표시할 장 업데이트 오류:', error);
             setVisibleChapters(new Set());
@@ -67,31 +71,38 @@ function NewTestament({ readState, menuIndex }: Props) {
     // 컴포넌트가 포커스될 때마다 데이터 새로고침
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
-            loadPlan();
-            loadReadingTableData();
-            // 약간의 지연 후 업데이트 (데이터 로딩 완료 대기)
+            console.log('=== NewTestament 포커스 이벤트 ===');
+            forceRefresh();
             setTimeout(() => {
                 updateVisibleChapters();
-                setRefreshKey(prev => prev + 1);
-            }, 100);
+            }, 300);
         });
 
         return unsubscribe;
-    }, [navigation, loadPlan, loadReadingTableData, updateVisibleChapters]);
+    }, [navigation, forceRefresh, updateVisibleChapters]);
 
     // readState가 변경될 때마다 즉시 새로고침
     useEffect(() => {
-        // 즉시 업데이트
+        console.log('=== NewTestament readState 변경 감지 ===', readState?.length || 0);
         updateVisibleChapters();
-        setRefreshKey(prev => prev + 1);
     }, [readState, updateVisibleChapters]);
 
     // planData가 변경될 때마다 즉시 새로고침
     useEffect(() => {
-        // 즉시 업데이트
+        console.log('=== NewTestament planData 변경 감지 ===', planData ? planData.planName : '없음');
         updateVisibleChapters();
-        setRefreshKey(prev => prev + 1);
     }, [planData, updateVisibleChapters]);
+
+    // refreshKey 변경 감지
+    useEffect(() => {
+        console.log('=== NewTestament refreshKey 변경 감지 ===', refreshKey);
+        updateVisibleChapters();
+    }, [refreshKey, updateVisibleChapters]);
+
+    // readingTableData 변경 감지 추가
+    useEffect(() => {
+        console.log('=== NewTestament readingTableData 변경 감지 ===', Object.keys(readingTableData).length, '개 항목');
+    }, [readingTableData]);
 
     const getChapterStyle = useCallback((book: number, chapter: number) => {
         // 기본 스타일 (테두리만)
@@ -107,15 +118,13 @@ function NewTestament({ readState, menuIndex }: Props) {
         };
 
         try {
-            // 일독 계획이 없는 경우 - 기본 색상 처리
+            // 일독 계획이 없는 경우 - 🔥 isChapterReadSync 사용 (readState 포함)
             if (!planData) {
-                const isReadFromState = !isEmpty(readState) && readState?.find(
-                    (data: any) => data.book === book && data.jang === chapter
-                );
+                const isRead = isChapterReadSync(book, chapter);
 
                 return {
                     ...baseStyle,
-                    color: isReadFromState ? color.bible : color.black,
+                    color: isRead ? color.bible : color.black,
                 };
             }
 
@@ -180,7 +189,7 @@ function NewTestament({ readState, menuIndex }: Props) {
                 color: color.black,
             };
         }
-    }, [planData, isChapterReadSync, getChapterStatus, readState, color, visibleChapters, refreshKey]);
+    }, [planData, isChapterReadSync, getChapterStatus, color, visibleChapters, refreshKey, readingTableData]);
 
     const onNavigate = useCallback((book: number, chapter: number) => {
         try {
@@ -233,10 +242,8 @@ function NewTestament({ readState, menuIndex }: Props) {
                                     isRead = isChapterReadSync(book, chapter);
                                     status = getChapterStatus(book, chapter);
                                 } else {
-                                    // 일독 계획이 없을 때는 readState로 확인
-                                    isRead = !isEmpty(readState) && readState?.find(
-                                        (data: any) => data.book === book && data.jang === chapter
-                                    );
+                                    // 🔥 일독 계획이 없을 때도 isChapterReadSync 사용
+                                    isRead = isChapterReadSync(book, chapter);
                                 }
                             } catch (error) {
                                 console.error('장 상태 확인 오류:', error);
@@ -246,7 +253,7 @@ function NewTestament({ readState, menuIndex }: Props) {
 
                             return (
                                 <TouchableOpacity
-                                    key={`${book}-${chapter}-${refreshKey}`}
+                                    key={`${book}-${chapter}-${refreshKey}-${readState?.length || 0}`}
                                     activeOpacity={0.7}
                                     style={{
                                         margin: 2,
@@ -315,8 +322,8 @@ function NewTestament({ readState, menuIndex }: Props) {
             showsHorizontalScrollIndicator={true}
             estimatedItemSize={66}
             data={memoizedData}
-            extraData={`${refreshKey}-${planData?.id || 'no-plan'}-${readState?.length || 0}`} // 더 구체적인 extraData
-            keyExtractor={(item, index) => `${item.index}-${refreshKey}-${index}`}
+            extraData={`${refreshKey}-${planData?.id || 'no-plan'}-${readState?.length || 0}-${visibleChapters.size}-${Object.keys(readingTableData).length}`}
+            keyExtractor={(item, index) => `${item.index}-${refreshKey}-${readState?.length || 0}-${index}`}
         />
     );
 }

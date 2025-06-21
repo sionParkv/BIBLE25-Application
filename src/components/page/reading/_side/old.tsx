@@ -1,3 +1,5 @@
+// 디버깅이 강화된 OldTestament 컴포넌트
+
 import { FlashList } from '@shopify/flash-list';
 import { isEmpty } from 'lodash';
 import { Center, Text } from 'native-base';
@@ -12,7 +14,7 @@ import { useBibleReading } from "../../../../utils/useBibleReading";
 interface Props {
     readState: any;
     menuIndex: number;
-    filterBooks?: number[]; // 특정 책들만 필터링
+    filterBooks?: number[];
 }
 
 function OldTestament({ readState, menuIndex, filterBooks }: Props) {
@@ -24,15 +26,34 @@ function OldTestament({ readState, menuIndex, filterBooks }: Props) {
         isChapterReadSync,
         getChapterStatus,
         loadPlan,
-        loadReadingTableData,
+        loadAllReadingTableData,
         getTodayProgress,
-        getYesterdayProgress
-    } = useBibleReading();
+        getYesterdayProgress,
+        refreshKey,
+        forceRefresh,
+        readingTableData
+    } = useBibleReading(readState);
 
-    const [refreshKey, setRefreshKey] = useState(0);
     const [visibleChapters, setVisibleChapters] = useState<Set<string>>(new Set());
+    const [debugInfo, setDebugInfo] = useState<string>('');
 
-    // 표시할 장들 업데이트 (오늘 + 어제 못 읽은 장)
+    // 디버깅용 상태 로그
+    useEffect(() => {
+        const info = `
+planData: ${planData ? planData.planName : '없음'}
+refreshKey: ${refreshKey}
+readState 길이: ${readState?.length || 0}
+readingTableData 키 개수: ${Object.keys(readingTableData).length}
+창세기1장 readingTable: ${readingTableData['1_1'] ?? 'undefined'}
+창세기1장 readState: ${readState?.find((d: any) => d.book === 1 && d.jang === 1) ? '있음' : '없음'}
+창세기1장 isChapterReadSync: ${isChapterReadSync(1, 1)}
+`;
+        setDebugInfo(info);
+        console.log('=== Testament 상태 ===', info);
+    }, [planData, refreshKey, readState, readingTableData, isChapterReadSync]);
+
+
+    // 표시할 장들 업데이트
     const updateVisibleChapters = useCallback(() => {
         if (!planData) {
             setVisibleChapters(new Set());
@@ -42,7 +63,6 @@ function OldTestament({ readState, menuIndex, filterBooks }: Props) {
         try {
             const chaptersToShow = new Set<string>();
 
-            // 오늘 읽을 장들 추가
             const todayProgress = getTodayProgress();
             if (todayProgress && todayProgress.remainingChapters) {
                 todayProgress.remainingChapters.forEach(chapter => {
@@ -50,7 +70,6 @@ function OldTestament({ readState, menuIndex, filterBooks }: Props) {
                 });
             }
 
-            // 어제 못 읽은 장들 추가
             const yesterdayProgress = getYesterdayProgress();
             if (yesterdayProgress && yesterdayProgress.missedChapters) {
                 yesterdayProgress.missedChapters.forEach(chapter => {
@@ -59,6 +78,7 @@ function OldTestament({ readState, menuIndex, filterBooks }: Props) {
             }
 
             setVisibleChapters(chaptersToShow);
+            console.log('표시할 장들 업데이트:', chaptersToShow.size, '개');
         } catch (error) {
             console.error('표시할 장 업데이트 오류:', error);
             setVisibleChapters(new Set());
@@ -68,36 +88,41 @@ function OldTestament({ readState, menuIndex, filterBooks }: Props) {
     // 컴포넌트가 포커스될 때마다 데이터 새로고침
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
-            loadPlan();
-            loadReadingTableData();
-            // 약간의 지연 후 업데이트 (데이터 로딩 완료 대기)
+            console.log('=== Testament 포커스 이벤트 ===');
+            forceRefresh();
             setTimeout(() => {
                 updateVisibleChapters();
-                setRefreshKey(prev => prev + 1);
-            }, 100);
+            }, 300);
         });
 
         return unsubscribe;
-    }, [navigation, loadPlan, loadReadingTableData, updateVisibleChapters]);
+    }, [navigation, forceRefresh, updateVisibleChapters]);
 
-    // readState가 변경될 때마다 즉시 새로고침
+    // readState 변경 감지
     useEffect(() => {
-        // 즉시 업데이트
+        console.log('=== readState 변경 감지 ===', readState?.length || 0);
         updateVisibleChapters();
-        setRefreshKey(prev => prev + 1);
     }, [readState, updateVisibleChapters]);
 
-    // planData가 변경될 때마다 즉시 새로고침
+    // planData 변경 감지
     useEffect(() => {
-        // 즉시 업데이트
+        console.log('=== planData 변경 감지 ===', planData ? planData.planName : '없음');
         updateVisibleChapters();
-        setRefreshKey(prev => prev + 1);
     }, [planData, updateVisibleChapters]);
 
+    // refreshKey 변경 감지
+    useEffect(() => {
+        console.log('=== refreshKey 변경 감지 ===', refreshKey);
+        updateVisibleChapters();
+    }, [refreshKey, updateVisibleChapters]);
 
+    // readingTableData 변경 감지 추가
+    useEffect(() => {
+        console.log('=== readingTableData 변경 감지 ===', Object.keys(readingTableData).length, '개 항목');
+        // readingTableData가 변경되면 UI 업데이트 필요
+    }, [readingTableData]);
 
     const getChapterStyle = useCallback((book: number, chapter: number) => {
-        // 기본 스타일 (테두리만)
         const baseStyle = {
             borderRadius: 17.5,
             width: 35,
@@ -110,37 +135,44 @@ function OldTestament({ readState, menuIndex, filterBooks }: Props) {
         };
 
         try {
-            // 일독 계획이 없는 경우 - 기본 색상 처리
+            // 창세기 1장 특별 디버깅
+            if (book === 1 && chapter === 1) {
+                const syncValue = isChapterReadSync(book, chapter);
+                console.log('=== 창세기 1장 스타일 계산 ===', {
+                    planData: !!planData,
+                    readStateLength: readState?.length || 0,
+                    readingTableKeys: Object.keys(readingTableData).length,
+                    syncValue,
+                    refreshKey
+                });
+            }
+
+            // 일독 계획이 없는 경우
             if (!planData) {
-                const isReadFromState = !isEmpty(readState) && readState?.find(
-                    (data: any) => data.book === book && data.jang === chapter
-                );
+                const isRead = isChapterReadSync(book, chapter);
 
                 return {
                     ...baseStyle,
-                    color: isReadFromState ? color.bible : color.black,
+                    color: color.black,
                 };
             }
 
-            // 일독 계획이 있는 경우
+            // 일독 계획이 있는 경우의 로직...
             const chapterKey = `${book}_${chapter}`;
             const isVisible = visibleChapters.has(chapterKey);
 
-            // 표시되지 않는 장은 기본 스타일
             if (!isVisible) {
                 const isRead = isChapterReadSync(book, chapter);
                 return {
                     ...baseStyle,
-                    color: isRead ? '#4CAF50' : color.black, // 읽은 장은 초록색, 안 읽은 장은 검은색
+                    color: isRead ? '#4CAF50' : color.black,
                 };
             }
 
-            // 표시되는 장들의 상태별 스타일
             const isRead = isChapterReadSync(book, chapter);
             const status = getChapterStatus(book, chapter);
 
             if (isRead) {
-                // 읽은 장 - 초록색 글자
                 return {
                     ...baseStyle,
                     color: '#4CAF50',
@@ -149,28 +181,21 @@ function OldTestament({ readState, menuIndex, filterBooks }: Props) {
 
             switch (status) {
                 case 'today':
-                    // 오늘 읽을 장 - 빨간색 글자
                     return {
                         ...baseStyle,
                         color: '#F44336',
                     };
-
                 case 'yesterday':
-                    // 어제 읽을 장 - 파란색 글자
                     return {
                         ...baseStyle,
                         color: '#2196F3',
                     };
-
                 case 'missed':
-                    // 이전에 못 읽은 장 - 검은색 글자 (느낌표 아이콘 별도 표시)
                     return {
                         ...baseStyle,
                         color: '#333333',
                     };
-
                 default:
-                    // 기타 (미래 장) - 검은색 글자
                     return {
                         ...baseStyle,
                         color: color.black,
@@ -183,7 +208,7 @@ function OldTestament({ readState, menuIndex, filterBooks }: Props) {
                 color: color.black,
             };
         }
-    }, [planData, isChapterReadSync, getChapterStatus, readState, color, visibleChapters, refreshKey]);
+    }, [planData, isChapterReadSync, getChapterStatus, color, visibleChapters, refreshKey, readState, readingTableData]);
 
     const onNavigate = useCallback((book: number, chapter: number) => {
         try {
@@ -213,6 +238,12 @@ function OldTestament({ readState, menuIndex, filterBooks }: Props) {
                             {title}
                         </Text>
                     </Center>
+                    {/* 디버깅 정보 표시 (개발용 - 창세기만) */}
+                    {book === 1 && __DEV__ && (
+                        <Text style={{ fontSize: 10, color: 'red', textAlign: 'center', marginBottom: 5 }}>
+                            디버그: {debugInfo.split('\n')[3]} | {debugInfo.split('\n')[4]}
+                        </Text>
+                    )}
                     <View
                         style={{
                             flexDirection: 'row',
@@ -236,7 +267,6 @@ function OldTestament({ readState, menuIndex, filterBooks }: Props) {
                                     isRead = isChapterReadSync(book, chapter);
                                     status = getChapterStatus(book, chapter);
                                 } else {
-                                    // 일독 계획이 없을 때는 readState로 확인
                                     isRead = !isEmpty(readState) && readState?.find(
                                         (data: any) => data.book === book && data.jang === chapter
                                     );
@@ -249,7 +279,7 @@ function OldTestament({ readState, menuIndex, filterBooks }: Props) {
 
                             return (
                                 <TouchableOpacity
-                                    key={`${book}-${chapter}-${refreshKey}`}
+                                    key={`${book}-${chapter}-${refreshKey}-${readState?.length || 0}`}
                                     activeOpacity={0.7}
                                     style={{
                                         margin: 2,
@@ -269,7 +299,6 @@ function OldTestament({ readState, menuIndex, filterBooks }: Props) {
                                             {chapter}
                                         </Text>
                                     </View>
-                                    {/* 이전에 못 읽은 장 - 느낌표 아이콘 표시 */}
                                     {status === 'missed' && !isRead && isVisible && (
                                         <View
                                             style={{
@@ -298,10 +327,9 @@ function OldTestament({ readState, menuIndex, filterBooks }: Props) {
                 </View>
             );
         },
-        [getChapterStyle, isChapterReadSync, getChapterStatus, planData, onNavigate, visibleChapters, refreshKey, readState]
+        [getChapterStyle, isChapterReadSync, getChapterStatus, planData, onNavigate, visibleChapters, refreshKey, readState, debugInfo]
     );
 
-    // 데이터 필터링 (메모이제이션)
     const filteredData = useMemo(() => {
         return filterBooks
             ? OldBibleStep.filter(book => filterBooks.includes(book.index))
@@ -322,8 +350,8 @@ function OldTestament({ readState, menuIndex, filterBooks }: Props) {
             showsHorizontalScrollIndicator={true}
             estimatedItemSize={66}
             data={filteredData}
-            extraData={`${refreshKey}-${planData?.id || 'no-plan'}-${readState?.length || 0}`} // 더 구체적인 extraData
-            keyExtractor={(item, index) => `${item.index}-${refreshKey}-${index}`}
+            extraData={`${refreshKey}-${planData?.id || 'no-plan'}-${readState?.length || 0}-${visibleChapters.size}-${Object.keys(readingTableData).length}`}
+            keyExtractor={(item, index) => `${item.index}-${refreshKey}-${readState?.length || 0}-${index}`}
         />
     );
 }
