@@ -6,7 +6,7 @@ import { FloatingAction } from "react-native-floating-action";
 import { Toast } from "react-native-toast-message/lib/src/Toast";
 import { useDispatch, useSelector } from "react-redux";
 import useSWR from "swr";
-import TrackPlayer, { Event, useTrackPlayerEvents } from 'react-native-track-player';
+import TrackPlayer, { Event, State, useTrackPlayerEvents } from 'react-native-track-player';
 import { bFloating, gFloating } from "../../../constant/global";
 import { useNativeNavigation } from "../../../hooks";
 import useWebview from "../../../hooks/webview/useWebview";
@@ -36,80 +36,149 @@ export default function BibleConectionScreen() {
     const [sound, setSound] = useState(false);
     const [isPlaying, setIsPlaying] = useState(false);
     const [autoPlay, setAutoPlay] = useState<boolean>(false);
-    const [isAutoProgressEnabled, setIsAutoProgressEnabled] = useState(false); // 자동 진행 모드
     const { navigation } = useNativeNavigation();
     const book = defaultStorage.getNumber("bible_book_connec") ?? 1;
     const jang = defaultStorage.getNumber("bible_jang_connec") ?? 1;
     const audioPlayerRef = useRef(null);
     const { loadPlan, markChapterAsRead, isChapterReadSync } = useBibleReading();
 
-    // 컴포넌트 마운트 시 자동 진행 설정 로드
+    // 자동 진행 관련 상태 추가
+    const [isAutoProgressEnabled, setIsAutoProgressEnabled] = useState(false);
+    const [isAutoProcessing, setIsAutoProcessing] = useState(false);
+    const autoProgressTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+    const {
+        markChapterAsRead: markChapterAsReadHook,
+        isChapterReadSync: isChapterReadSyncHook,
+        planData,
+        updateReadingTableCache,
+    } = useBibleReading();
+
+    // 컴포넌트 마운트 시 자동 진행 기능 기본 활성화
     useEffect(() => {
-        const savedSetting = getAutoProgressSetting();
-        setIsAutoProgressEnabled(savedSetting);
+        setIsAutoProgressEnabled(true);
+        saveAutoProgressSetting(true);
     }, []);
 
-    // 자동 진행 설정 변경 시 저장
-    useEffect(() => {
-        saveAutoProgressSetting(isAutoProgressEnabled);
-    }, [isAutoProgressEnabled]);
+    // TrackPlayer 이벤트 리스너 - 오디오 재생 완료 감지
+    useTrackPlayerEvents([
+        Event.PlaybackQueueEnded,
+        Event.PlaybackState,
+        Event.PlaybackTrackChanged
+    ], async (event) => {
+        console.log('🎵 TrackPlayer Event:', event.type, 'AutoProgress:', isAutoProgressEnabled);
 
-    // 오디오 재생 완료 이벤트 리스너
-    useTrackPlayerEvents([Event.PlaybackQueueEnded, Event.PlaybackTrackChanged], async (event) => {
-        if (event.type === Event.PlaybackQueueEnded && isAutoProgressEnabled && sound) {
-            console.log('오디오 재생 완료 - 자동 진행 시작');
+        // 자동 진행이 비활성화되어 있거나 이미 처리 중이면 리턴
+        if (!isAutoProgressEnabled || isAutoProcessing || !sound) {
+            console.log('❌ Auto progress skipped:', {
+                enabled: isAutoProgressEnabled,
+                processing: isAutoProcessing,
+                sound: sound
+            });
+            return;
+        }
+
+        // 재생 완료 이벤트 처리
+        if (event.type === Event.PlaybackQueueEnded) {
+            console.log('🏁 Audio playback completed - starting auto progress');
             await handleAutoProgress();
+        }
+
+        // 재생 상태가 종료로 변경된 경우도 처리
+        else if (event.type === Event.PlaybackState && event.state === State.Ended) {
+            console.log('🎯 Audio state ended - starting auto progress');
+            // 약간의 지연을 두고 실행 (중복 호출 방지)
+            if (autoProgressTimeoutRef.current) {
+                clearTimeout(autoProgressTimeoutRef.current);
+            }
+            autoProgressTimeoutRef.current = setTimeout(async () => {
+                await handleAutoProgress();
+            }, 500);
         }
     });
 
-    // 자동 진행 로직
+    // 자동 진행 메인 로직
     const handleAutoProgress = useCallback(async () => {
+        // 중복 실행 방지
+        if (isAutoProcessing) {
+            console.log('⚠️ Auto progress already in progress, skipping');
+            return;
+        }
+
+        console.log(`🚀 Starting auto progress for ${BOOK}:${JANG}`);
+        setIsAutoProcessing(true);
+
         try {
-            console.log(`자동 진행 시작: ${BOOK}:${JANG}`);
-
-            // 1. 현재 장을 읽었음으로 자동 체크
-            await markCurrentChapterAsRead();
-
-            // 2. 사용자가 상태 변화를 인지할 수 있도록 잠시 대기
-            await new Promise(resolve => setTimeout(resolve, 1500));
-
-            // 3. 토스트 메시지 표시
+            // 1. 재생 완료 알림 (즉시 표시)
             Toast.show({
                 type: "success",
-                text1: "읽기 완료",
-                text2: "다음 장으로 이동합니다.",
+                text1: "🎵 오디오 재생 완료",
+                text2: "자동으로 읽었음 체크 후 다음 장으로 이동합니다.",
                 visibilityTime: 2000,
+                position: "top",
             });
 
-            // 4. 잠시 더 대기 후 다음 장으로 자동 이동
+            // 2. 짧은 대기 (사용자가 메시지를 확인할 수 있도록)
+            await new Promise(resolve => setTimeout(resolve, 800));
+
+            // 3. 현재 장을 읽었음으로 자동 체크
+            console.log(`📖 Marking chapter ${BOOK}:${JANG} as read`);
+            await markCurrentChapterAsRead();
+
+            // 4. 읽었음 체크 완료 알림
+            Toast.show({
+                type: "info",
+                text1: "✅ 읽었음 체크 완료",
+                text2: "잠시 후 다음 장으로 이동합니다.",
+                visibilityTime: 1500,
+                position: "top",
+            });
+
+            // 5. 추가 대기 후 다음 장으로 이동
             await new Promise(resolve => setTimeout(resolve, 1000));
+
+            console.log(`⏭️ Moving to next chapter from ${BOOK}:${JANG}`);
             onPressNext(JANG);
 
+            console.log('✅ Auto progress completed successfully');
+
         } catch (error) {
-            console.error('자동 진행 중 오류:', error);
+            console.error('❌ Auto progress error:', error);
             Toast.show({
                 type: "error",
                 text1: "자동 진행 오류",
-                text2: "수동으로 다음 장으로 이동해주세요.",
+                text2: "수동으로 읽었음 체크 후 다음 장으로 이동해주세요.",
+                visibilityTime: 3000,
+                position: "top",
             });
+        } finally {
+            // 처리 상태 초기화
+            setIsAutoProcessing(false);
+            if (autoProgressTimeoutRef.current) {
+                clearTimeout(autoProgressTimeoutRef.current);
+                autoProgressTimeoutRef.current = null;
+            }
         }
-    }, [JANG, BOOK]);
+    }, [BOOK, JANG, isAutoProcessing]);
 
     // 현재 장을 읽었음으로 표시하는 함수
     const markCurrentChapterAsRead = useCallback(async () => {
         try {
+            console.log(`📝 Marking chapter ${BOOK}:${JANG} as read`);
+
+            // reading_table SQL 쿼리 정의
             const settingSelectSql = `${defineSQL(['read'], 'SELECT', 'reading_table', {
                 WHERE: { BOOK: '?', JANG: '?' }
             })}`;
 
-            const settingInserttSql = `${defineSQL(
+            const settingInsertSql = `${defineSQL(
                 ['book', 'jang', 'read', 'time'],
                 'INSERT',
                 'reading_table',
                 {}
             )}`;
 
-            const settingUpdatetSql = `${defineSQL(
+            const settingUpdateSql = `${defineSQL(
                 ['read', 'time'],
                 'UPDATE',
                 'reading_table',
@@ -118,55 +187,62 @@ export default function BibleConectionScreen() {
                 }
             )}`;
 
+            // 기존 데이터 확인
             const result = await fetchSql(bibleSetting, settingSelectSql, [BOOK, JANG], 0);
 
-            // reading_table 업데이트
+            // reading_table 업데이트 또는 삽입
             if (result) {
-                await fetchSql(bibleSetting, settingUpdatetSql, [
+                await fetchSql(bibleSetting, settingUpdateSql, [
                     'true',
                     String(new Date())
                 ]);
+                console.log('✅ Updated existing reading record');
             } else {
-                await fetchSql(bibleSetting, settingInserttSql, [
+                await fetchSql(bibleSetting, settingInsertSql, [
                     BOOK,
                     JANG,
                     'true',
                     String(new Date())
                 ]);
+                console.log('✅ Created new reading record');
             }
 
-            // 일독 계획 데이터도 업데이트
-            await markChapterAsRead(BOOK, JANG);
+            // 캐시 업데이트
+            updateReadingTableCache(BOOK, JANG, true);
 
-            // 읽기 상태 변경 콜백 호출
+            // 일독 계획 데이터도 업데이트 (있는 경우)
+            if (planData) {
+                await markChapterAsReadHook(BOOK, JANG);
+                console.log('✅ Updated plan data');
+            }
+
+            // 상위 컴포넌트에 읽기 상태 변경 알림
             if (handleReadStatusChange) {
                 handleReadStatusChange(BOOK, JANG, true);
+                console.log('✅ Notified parent component');
             }
 
-            console.log(`자동으로 ${BOOK}:${JANG} 장을 읽었음으로 표시`);
+            console.log(`✅ Successfully marked chapter ${BOOK}:${JANG} as read`);
 
         } catch (error) {
-            console.error('자동 읽기 체크 오류:', error);
+            console.error('❌ Error marking chapter as read:', error);
             throw error;
         }
-    }, [BOOK, JANG]);
+    }, [BOOK, JANG, planData, markChapterAsReadHook, updateReadingTableCache, handleReadStatusChange]);
 
-    // 자동 진행 모드 토글 함수
-    const toggleAutoProgress = useCallback(() => {
-        const newState = !isAutoProgressEnabled;
-        setIsAutoProgressEnabled(newState);
-        Toast.show({
-            type: "info",
-            text1: newState ? "자동 진행 모드 활성화" : "자동 진행 모드 해제",
-            text2: newState ? "오디오 재생 완료 시 자동으로 다음 장으로 이동합니다." : "수동으로 페이지를 넘겨주세요.",
-        });
-    }, [isAutoProgressEnabled]);
+    // 컴포넌트 언마운트 시 타이머 정리
+    useEffect(() => {
+        return () => {
+            if (autoProgressTimeoutRef.current) {
+                clearTimeout(autoProgressTimeoutRef.current);
+            }
+        };
+    }, []);
 
     const onPressforward = useCallback(
         async (jang: number) => {
             const curJang = jang - 1;
 
-            // 이전 장 이동 로직
             if (curJang === 0) {
                 if (BOOK > 1) {
                     defaultStorage.set("bible_book_connec", BOOK - 1);
@@ -188,7 +264,6 @@ export default function BibleConectionScreen() {
                 );
             }
 
-            // 오디오 관련 처리
             if (sound) {
                 handleUpdateData();
                 setAutoPlay(true);
@@ -205,10 +280,8 @@ export default function BibleConectionScreen() {
             const curJang = jang + 1;
             const totalJang = BibleStep[BOOK - 1].count;
 
-            // 페이지 이동 로직
             if (curJang > totalJang) {
                 if (BOOK === 66) {
-                    // 성경 전체 완독 시 축하 메시지
                     Toast.show({
                         type: "success",
                         text1: "🎉 성경 전체 완독을 축하합니다!",
@@ -237,11 +310,9 @@ export default function BibleConectionScreen() {
                 );
             }
 
-            // 데이터 업데이트 및 상태 초기화
             handleUpdateData();
             dispatch(bibleTextSlice.actions.reset());
 
-            // 오디오 플레이어 처리
             if (sound && audioPlayerRef.current) {
                 setTimeout(() => {
                     audioPlayerRef.current.playCurrentPageAudio();
@@ -278,15 +349,9 @@ export default function BibleConectionScreen() {
         return mutate(selectSql, data);
     }, [BOOK, JANG]);
 
-    // 읽기 상태 변경 핸들러
     const handleReadStatusChange = useCallback((book: number, chapter: number, isRead: boolean) => {
-        // 마크 데이터 새로고침
         handleUpdateData();
-
-        // 일독 계획 데이터 새로고침
         loadPlan();
-
-        // console.log(`Chapter ${book}:${chapter} read status changed to ${isRead}`);
     }, [handleUpdateData, loadPlan]);
 
     const [menuIndex, setMenuIndex] = useState<number>(0);
@@ -332,11 +397,8 @@ export default function BibleConectionScreen() {
                     setOpen: setSound,
                     name: bibleName,
                     darkmode: false,
-                    isAutoProgressEnabled, // 자동 진행 상태 전달
-                    onToggleAutoProgress: toggleAutoProgress, // 토글 함수 전달
                 }}
             />
-
 
             {menuIndex === 0 ? (
                 <>
@@ -352,8 +414,8 @@ export default function BibleConectionScreen() {
                             autoPlay,
                             setAutoPlay,
                             onReadStatusChange: handleReadStatusChange,
-                            isAutoProgressEnabled, // 자동 진행 상태 전달
-                            sound, // 오디오 플레이어 상태 전달
+                            isAutoProgressEnabled,
+                            sound,
                         }}
                     />
                     {!sound && <BibleList vector={false} menuIndex={menuIndex} onPress={onMenuPress} />}
@@ -361,7 +423,6 @@ export default function BibleConectionScreen() {
                         ref={audioPlayerRef}
                         onTrigger={handleUpdateData}
                         openSound={sound}
-                        isAutoProgressEnabled={isAutoProgressEnabled}
                     />
                 </>
             ) : (
@@ -492,15 +553,15 @@ const getBibleSettingData = async (
 
     if (mmkv) {
         sqlQuery = `SELECT jul, content FROM bible_${book} WHERE  type in(${JSON.parse(
-            mmkv
+                mmkv
         )
-            .map((val: string) => (val = "'" + val + "'"))
-            .join(",")}) and jang = ${jang} and jul in (${totaljul.join(
-            ","
+                .map((val: string) => (val = "'" + val + "'"))
+                .join(",")}) and jang = ${jang} and jul in (${totaljul.join(
+                ","
         )}) order by jul;`;
     } else {
         sqlQuery = `SELECT jul, content FROM bible_${book} WHERE  type = "nkrv" and jang = ${jang} and jul in (${totaljul.join(
-            ","
+                ","
         )}) order by jul;`;
     }
 

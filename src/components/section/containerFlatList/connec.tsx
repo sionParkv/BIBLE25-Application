@@ -42,7 +42,7 @@ const ConectionContainerFlatList = ({
                                         autoPlay,
                                         setAutoPlay,
                                         onReadStatusChange,
-                                        isAutoProgressEnabled = false,
+                                        isAutoProgressEnabled = true,
                                         sound = false,
                                         ...rest
                                     }: Props) => {
@@ -67,7 +67,7 @@ const ConectionContainerFlatList = ({
     // 자동 진행 처리 중 상태 및 이전 상태 추적
     const [isAutoProcessing, setIsAutoProcessing] = useState(false);
     const [previousState, setPreviousState] = useState<State | null>(null);
-    const [hasQueueEnded, setHasQueueEnded] = useState(false);
+    const autoProcessingRef = useRef(false);
 
     useEffect(() => {
         scrollRef.current &&
@@ -76,10 +76,16 @@ const ConectionContainerFlatList = ({
 
     // 컴포넌트 마운트 시 상태 초기화
     useEffect(() => {
-        setIsAutoProcessing(false);
-        setHasQueueEnded(false);
+        console.log(`📚 ConectionContainer Component mounted/changed: ${BOOK}:${JANG}`);
+        console.log(`📊 ConectionContainer AutoProgress: ${isAutoProgressEnabled}, Sound: ${sound}`);
+
+        setTimeout(() => {
+            setIsAutoProcessing(false);
+            autoProcessingRef.current = false;
+            console.log('🔄 ConectionContainer: Force reset processing flags on page change');
+        }, 100);
         setPreviousState(null);
-    }, [BOOK, JANG]);
+    }, [BOOK, JANG, isAutoProgressEnabled, sound]);
 
     // TrackPlayer 이벤트 리스너
     useTrackPlayerEvents([
@@ -87,65 +93,58 @@ const ConectionContainerFlatList = ({
         Event.PlaybackQueueEnded,
         Event.PlaybackTrackChanged
     ], async (event) => {
-        console.log(`TrackPlayer Event: ${event.type}`, event);
+        console.log(`🎵 ConectionContainer TrackPlayer Event: ${event.type}`, event);
 
         // 자동 진행이 비활성화되어 있거나 오디오가 꺼져있으면 리턴
         if (!isAutoProgressEnabled || !sound) {
-            console.log(`Auto progress disabled or sound off: autoProgress=${isAutoProgressEnabled}, sound=${sound}`);
+            console.log(`❌ ConectionContainer: Auto progress disabled: autoProgress=${isAutoProgressEnabled}, sound=${sound}`);
             return;
         }
 
-        // 이미 처리 중이면 리턴
-        if (isAutoProcessing) {
-            console.log('Already processing auto progress, skipping...');
+        // PlaybackQueueEnded는 최고 우선순위 이벤트로 처리
+        if (event.type === Event.PlaybackQueueEnded) {
+            console.log('🏁 ConectionContainer: PlaybackQueueEnded - forcing auto progress (HIGH PRIORITY)');
+
+            if (isAutoProcessing || autoProcessingRef.current) {
+                console.log('⚠️ ConectionContainer: Overriding existing processing for critical queue ended event');
+                setIsAutoProcessing(false);
+                autoProcessingRef.current = false;
+
+                setTimeout(async () => {
+                    await handleAutoProgress();
+                }, 200);
+            } else {
+                await handleAutoProgress();
+            }
+            return;
+        }
+
+        // 다른 이벤트들은 처리 중이면 스킵
+        if (isAutoProcessing || autoProcessingRef.current) {
+            console.log(`⚠️ ConectionContainer: Skipping ${event.type} - processing in progress`);
             return;
         }
 
         switch (event.type) {
             case Event.PlaybackState:
-                console.log(`Playback state: ${event.state}, Previous: ${previousState}`);
+                console.log(`🎵 ConectionContainer: Playback state: ${event.state}, Previous: ${previousState}`);
+                setPreviousState(event.state);
 
-                // ended 상태에서 stopped로 변경되는 경우 (재생 완료)
-                if (previousState === State.Ended && event.state === State.Stopped) {
-                    console.log('Audio playback completed (ended -> stopped) - triggering auto progress');
+                if (event.state === State.Ended) {
+                    console.log('🎯 ConectionContainer: Audio playback ended - triggering auto progress');
                     await handleAutoProgress();
                 }
-                // ended 상태 자체로도 처리 (백업)
-                else if (event.state === State.Ended) {
-                    console.log('Audio playback ended - setting flag for auto progress');
-                    // 짧은 지연 후 자동 진행 실행
-                    setTimeout(async () => {
-                        if (!isAutoProcessing) {
-                            console.log('Executing delayed auto progress from ended state');
-                            await handleAutoProgress();
-                        }
-                    }, 500);
-                }
-
-                setPreviousState(event.state);
-                break;
-
-            case Event.PlaybackQueueEnded:
-                console.log('PlaybackQueueEnded - setting flag');
-                setHasQueueEnded(true);
-                // 큐 종료 후 잠시 대기 후 자동 진행
-                setTimeout(async () => {
-                    if (hasQueueEnded && !isAutoProcessing) {
-                        console.log('Executing auto progress from queue ended');
-                        await handleAutoProgress();
-                    }
-                }, 1000);
                 break;
 
             case Event.PlaybackTrackChanged:
-                // 트랙이 null이 되면 완전히 종료된 것
-                if (event.track === null && (hasQueueEnded || previousState === State.Ended)) {
-                    console.log('Track changed to null after completion - triggering auto progress');
+                console.log('🔄 ConectionContainer: Track changed:', event);
+                if (event.track === null && previousState === State.Ended) {
+                    console.log('🎯 ConectionContainer: Track changed to null after completion - triggering auto progress');
                     setTimeout(async () => {
-                        if (!isAutoProcessing) {
+                        if (!isAutoProcessing && !autoProcessingRef.current) {
                             await handleAutoProgress();
                         }
-                    }, 500);
+                    }, 300);
                 }
                 break;
         }
@@ -153,60 +152,71 @@ const ConectionContainerFlatList = ({
 
     // 자동 진행 로직
     const handleAutoProgress = useCallback(async () => {
-        if (isAutoProcessing) {
-            console.log('Auto progress already in progress, skipping...');
+        if (isAutoProcessing || autoProcessingRef.current) {
+            console.log('⚠️ ConectionContainer: Auto progress already in progress, skipping...');
             return;
         }
 
-        console.log(`Starting auto progress for ${BOOK}:${JANG}`);
+        console.log(`🚀 ConectionContainer: Starting auto progress for ${BOOK}:${JANG}`);
+
         setIsAutoProcessing(true);
+        autoProcessingRef.current = true;
 
         try {
-            // 1. 현재 장을 읽었음으로 자동 체크
-            console.log('Marking chapter as read...');
-            await markCurrentChapterAsRead();
-
-            // 2. 사용자가 상태 변화를 인지할 수 있도록 대기
-            console.log('Waiting for user recognition...');
-            await new Promise(resolve => setTimeout(resolve, 1500));
-
-            // 3. 토스트 메시지 표시
+            // 1. 토스트 메시지 표시 (즉시)
             Toast.show({
                 type: "success",
-                text1: "📖 읽기 완료",
-                text2: "다음 장으로 자동 이동합니다.",
+                text1: "🎵 재생 완료",
+                text2: "자동으로 읽었음 표시 후 다음 장으로 이동합니다.",
                 visibilityTime: 2000,
                 position: "top",
             });
 
-            // 4. 잠시 더 대기 후 다음 장으로 자동 이동
-            console.log('Moving to next chapter...');
-            await new Promise(resolve => setTimeout(resolve, 1000));
+            // 2. 짧은 대기 (사용자가 메시지를 볼 수 있도록)
+            await new Promise(resolve => setTimeout(resolve, 800));
+
+            // 3. 현재 장을 읽었음으로 자동 체크
+            console.log('📖 ConectionContainer: Marking chapter as read...');
+            await markCurrentChapterAsRead();
+
+            // 4. 읽었음 체크 완료 알림
+            Toast.show({
+                type: "info",
+                text1: "✅ 읽었음 체크 완료",
+                text2: "다음 장으로 이동합니다.",
+                visibilityTime: 1500,
+                position: "top",
+            });
+
+            // 5. 잠시 대기 후 다음 장으로 이동
+            await new Promise(resolve => setTimeout(resolve, 600));
+
+            console.log('⏭️ ConectionContainer: Moving to next chapter...');
             handleAutoNext();
 
-            console.log('Auto progress completed successfully');
+            console.log('✅ ConectionContainer: Auto progress completed successfully');
 
         } catch (error) {
-            console.error('Auto progress error:', error);
+            console.error('❌ ConectionContainer: Auto progress error:', error);
             Toast.show({
                 type: "error",
                 text1: "자동 진행 오류",
-                text2: "수동으로 다음 장으로 이동해주세요.",
+                text2: "수동으로 읽었음 체크 후 다음 장으로 이동해주세요.",
                 visibilityTime: 3000,
                 position: "top",
             });
         } finally {
-            // 상태 초기화
+            console.log('🔄 ConectionContainer: Resetting auto progress states');
             setIsAutoProcessing(false);
-            setHasQueueEnded(false);
+            autoProcessingRef.current = false;
             setPreviousState(null);
         }
-    }, [BOOK, JANG, isAutoProcessing]);
+    }, [BOOK, JANG]);
 
     // 현재 장을 읽었음으로 표시하는 함수
     const markCurrentChapterAsRead = useCallback(async () => {
         try {
-            console.log(`Marking chapter ${BOOK}:${JANG} as read`);
+            console.log(`📝 ConectionContainer: Marking chapter ${BOOK}:${JANG} as read`);
 
             const settingSelectSql = `${defineSQL(['read'], 'SELECT', 'reading_table', {
                 WHERE: { BOOK: '?', JANG: '?' }
@@ -230,13 +240,12 @@ const ConectionContainerFlatList = ({
 
             const result = await fetchSql(bibleSetting, settingSelectSql, [BOOK, JANG], 0);
 
-            // reading_table 업데이트
             if (result) {
                 await fetchSql(bibleSetting, settingUpdateSql, [
                     'true',
                     String(new Date())
                 ]);
-                console.log('Updated existing reading record');
+                console.log('✅ ConectionContainer: Updated existing reading record');
             } else {
                 await fetchSql(bibleSetting, settingInsertSql, [
                     BOOK,
@@ -244,28 +253,25 @@ const ConectionContainerFlatList = ({
                     'true',
                     String(new Date())
                 ]);
-                console.log('Created new reading record');
+                console.log('✅ ConectionContainer: Created new reading record');
             }
 
-            // 캐시 업데이트
             updateReadingTableCache(BOOK, JANG, true);
 
-            // 일독 계획 데이터도 업데이트 (있는 경우)
             if (planData) {
                 await markChapterAsRead(BOOK, JANG);
-                console.log('Updated plan data');
+                console.log('✅ ConectionContainer: Updated plan data');
             }
 
-            // 상위 컴포넌트에 알림
             if (onReadStatusChange) {
                 onReadStatusChange(BOOK, JANG, true);
-                console.log('Notified parent component');
+                console.log('✅ ConectionContainer: Notified parent component');
             }
 
-            console.log(`Successfully marked chapter ${BOOK}:${JANG} as read`);
+            console.log(`✅ ConectionContainer: Successfully marked chapter ${BOOK}:${JANG} as read`);
 
         } catch (error) {
-            console.error('Error marking chapter as read:', error);
+            console.error('❌ ConectionContainer: Error marking chapter as read:', error);
             throw error;
         }
     }, [BOOK, JANG, updateReadingTableCache, planData, markChapterAsRead, onReadStatusChange]);
@@ -273,18 +279,15 @@ const ConectionContainerFlatList = ({
     // 자동 다음 장 이동 함수
     const handleAutoNext = useCallback(() => {
         try {
-            console.log(`Auto-navigating to next chapter from ${BOOK}:${JANG}`);
+            console.log(`⏭️ ConectionContainer: Auto-navigating to next chapter from ${BOOK}:${JANG}`);
 
-            // 광고 리로드
             setAdKey((prev) => prev + 1);
-
-            // 다음 장으로 이동
             onPressNext(JANG);
 
-            console.log('Successfully navigated to next chapter');
+            console.log('✅ ConectionContainer: Successfully initiated navigation to next chapter');
 
         } catch (error) {
-            console.error('Error auto-navigating to next chapter:', error);
+            console.error('❌ ConectionContainer: Error auto-navigating to next chapter:', error);
         }
     }, [BOOK, JANG, onPressNext]);
 
@@ -300,7 +303,7 @@ const ConectionContainerFlatList = ({
 
     // 디버깅용 상태 로깅
     useEffect(() => {
-        console.log(`Current state - Book: ${BOOK}, Chapter: ${JANG}, AutoProgress: ${isAutoProgressEnabled}, Sound: ${sound}, Processing: ${isAutoProcessing}`);
+        console.log(`📊 ConectionContainer Current state - Book: ${BOOK}, Chapter: ${JANG}, AutoProgress: ${isAutoProgressEnabled}, Sound: ${sound}, Processing: ${isAutoProcessing}`);
     }, [BOOK, JANG, isAutoProgressEnabled, sound, isAutoProcessing]);
 
     return (
