@@ -22,6 +22,8 @@ import {
   type BiblePlanTypeDetail
 } from '../../../../utils/biblePlanCalculator';
 import {useBibleReading} from "../../../../utils/useBibleReading";
+import {bibleSelectSlice, bibleTextSlice, illdocSelectSlice} from "../../../../provider/redux/slice";
+import {store} from "../../../../provider/redux/store";
 
 interface Props {
   readState: any;
@@ -232,71 +234,88 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
             style: 'destructive',
             onPress: async () => {
               try {
-                console.log('=== 초기화 프로세스 시작 ===');
+                console.log('=== 설정 초기화 프로세스 시작 ===');
 
-                // 1. useBibleReading 훅의 완전 초기화 함수 호출
+                // 로딩 상태 표시
+                Toast.show({
+                  type: 'info',
+                  text1: '초기화 중...',
+                  text2: '잠시만 기다려주세요',
+                  autoHide: false
+                });
+
+                // 1. useBibleReading 훅의 완전 초기화
                 const resetSuccess = await resetAllData();
 
                 if (!resetSuccess) {
                   throw new Error('데이터 초기화 실패');
                 }
 
-                // 2. 로컬 상태 초기화
-                if (planData) {
-                  setPlanData(null);
-                  setMissedCount(0);
+                // 2. Redux 상태 초기화
+                try {
+                  store.dispatch(bibleSelectSlice.actions.reset());
+                  store.dispatch(illdocSelectSlice.actions.reset());
+                  store.dispatch(bibleTextSlice.actions.reset());
+                } catch (reduxError) {
+                  console.error('Redux 초기화 오류:', reduxError);
                 }
 
+                // 3. 로컬 컴포넌트 상태 초기화
+                setPlanData(null);
+                setMissedCount(0);
                 setSelectedPlanType('');
                 setCalculationResult(null);
 
-                // 3. 캘린더 상태를 오늘 날짜로 초기화
+                // 4. 캘린더 상태를 오늘 날짜로 초기화
                 const today = dayjs(new Date()).format('YYYY년MM월DD일');
                 setCalenderState({
                   start: today,
                   end: today
                 });
 
-                // 4. 바텀시트가 열려있다면 닫기
+                // 5. 바텀시트 닫기
                 if (isOpen) {
                   onClose();
                 }
 
-                // 5. 상위 컴포넌트에 변경사항 알림 (다중 호출로 확실한 전파)
-                console.log('상위 컴포넌트 트리거 시작');
+                // 6. 상위 컴포넌트에 강력한 새로고침 신호
+                // 다중 트리거로 확실한 전파
+                const triggerWithDelay = (delay: number) => {
+                  setTimeout(() => {
+                    console.log(`트리거 실행 (${delay}ms 후)`);
+                    onTrigger();
+                  }, delay);
+                };
+
+                // 즉시 실행
                 onTrigger();
 
-                // 6. 약간의 지연 후 추가 트리거들
-                setTimeout(() => {
-                  onTrigger();
-                  console.log('지연된 트리거 1 실행');
-                }, 100);
-
-                setTimeout(() => {
-                  onTrigger();
-                  console.log('지연된 트리거 2 실행');
-                }, 300);
-
-                setTimeout(() => {
-                  onTrigger();
-                  console.log('최종 트리거 실행');
-                }, 800);
-
-                // 7. 성공 메시지 표시
-                Toast.show({
-                  type: 'success',
-                  text1: '설정이 완전히 초기화되었습니다',
-                  text2: planData ? '일독 계획과 읽기 기록이 모두 삭제되었습니다' : '읽기 기록이 삭제되었습니다'
+                // 단계적 지연 실행
+                [100, 300, 500, 800, 1200].forEach(delay => {
+                  triggerWithDelay(delay);
                 });
 
-                console.log('=== 초기화 프로세스 완료 ===');
+                // 7. 성공 메시지 (지연 후 표시)
+                setTimeout(() => {
+                  Toast.hide();
+                  Toast.show({
+                    type: 'success',
+                    text1: '초기화 완료',
+                    text2: '모든 읽기 기록이 초기화되었습니다',
+                    visibilityTime: 3000
+                  });
+                }, 500);
+
+                console.log('=== 설정 초기화 프로세스 완료 ===');
 
               } catch (error) {
                 console.error('초기화 중 오류 발생:', error);
+                Toast.hide();
                 Toast.show({
                   type: 'error',
-                  text1: '초기화 중 오류가 발생했습니다',
-                  text2: '다시 시도해주세요'
+                  text1: '초기화 실패',
+                  text2: '다시 시도해주세요',
+                  visibilityTime: 3000
                 });
               }
             }

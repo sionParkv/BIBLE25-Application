@@ -11,6 +11,7 @@ import {
 } from "./biblePlanCalculator";
 import { bibleSetting, defineSQL, fetchSql } from "./index";
 import { defaultStorage } from "./mmkv";
+import { BibleStep } from "./define";
 
 interface ReadingStatus {
     book: number;
@@ -19,6 +20,40 @@ interface ReadingStatus {
     isRead: boolean;
     type: 'today' | 'yesterday' | 'missed' | 'completed' | 'future';
 }
+
+// 성경 전체 장 순서를 계산하는 헬퍼 함수
+const getGlobalChapterIndex = (book: number, chapter: number): number => {
+    let totalChapters = 0;
+
+    // 해당 책 이전까지의 모든 장 수를 더함
+    for (let i = 0; i < book - 1; i++) {
+        totalChapters += BibleStep[i].count;
+    }
+
+    // 현재 책의 장 번호를 더함
+    return totalChapters + chapter;
+};
+
+// 전역 장 인덱스로부터 책과 장을 계산하는 함수
+const getBookAndChapterFromGlobalIndex = (globalIndex: number): { book: number, chapter: number } => {
+    let remainingChapters = globalIndex;
+
+    for (let i = 0; i < BibleStep.length; i++) {
+        if (remainingChapters <= BibleStep[i].count) {
+            return {
+                book: i + 1,
+                chapter: remainingChapters
+            };
+        }
+        remainingChapters -= BibleStep[i].count;
+    }
+
+    // 마지막 장
+    return {
+        book: 66,
+        chapter: BibleStep[65].count
+    };
+};
 
 // 🔥 readState를 매개변수로 받도록 수정
 export const useBibleReading = (readState?: any) => {
@@ -141,7 +176,7 @@ export const useBibleReading = (readState?: any) => {
         }
     }, []);
 
-    const updateTodayReading = () => {
+    const updateTodayReading = useCallback(() => {
         if (!planData) {
             setTodayReading(null);
             return;
@@ -150,24 +185,45 @@ export const useBibleReading = (readState?: any) => {
         try {
             const startDate = new Date(planData.startDate);
             const currentDate = new Date();
+            currentDate.setHours(0, 0, 0, 0);
+            startDate.setHours(0, 0, 0, 0);
 
-            const dailyReading = getDailyReading(
-                planData.planType,
-                startDate,
-                currentDate,
-                planData.chaptersPerDay
-            );
+            const daysPassed = Math.floor((currentDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24));
+            const chaptersPerDay = planData.chaptersPerDay;
+
+            // 오늘 읽을 장들의 인덱스 범위
+            const todayStartIndex = daysPassed * chaptersPerDay + 1;
+            const todayEndIndex = Math.min(todayStartIndex + chaptersPerDay - 1, planData.totalChapters);
+
+            const todayChapters: ChapterReading[] = [];
+
+            for (let i = todayStartIndex; i <= todayEndIndex; i++) {
+                const { book, chapter } = getBookAndChapterFromGlobalIndex(i);
+                todayChapters.push({
+                    bookIndex: book,
+                    bookName: BibleStep[book - 1].name,
+                    chapter: chapter,
+                    estimatedMinutes: 3 // 평균 읽기 시간
+                });
+            }
+
+            const dailyReading: DailyReading = {
+                date: currentDate,
+                dayNumber: daysPassed + 1,
+                chapters: todayChapters,
+                totalMinutes: todayChapters.length * 3
+            };
 
             setTodayReading(dailyReading);
-            console.log('오늘 읽기 계획 업데이트:', dailyReading?.chapters.length || 0, '장');
+            console.log('오늘 읽기 계획 업데이트:', todayChapters.length, '장');
         } catch (error) {
             console.log('오늘 읽기 계획 로드 오류:', error);
             setTodayReading(null);
         }
-    };
+    }, [planData]);
 
     // 어제 읽기 계획 업데이트
-    const updateYesterdayReading = () => {
+    const updateYesterdayReading = useCallback(() => {
         if (!planData) {
             setYesterdayReading(null);
             return;
@@ -176,31 +232,49 @@ export const useBibleReading = (readState?: any) => {
         try {
             const startDate = new Date(planData.startDate);
             const currentDate = new Date();
+            currentDate.setHours(0, 0, 0, 0);
+            startDate.setHours(0, 0, 0, 0);
 
-            // 어제 날짜로 설정
-            const yesterdayDate = new Date(currentDate);
-            yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+            const daysPassed = Math.floor((currentDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24));
 
-            // 시작일보다 이전이면 어제 읽기 없음
-            if (yesterdayDate < startDate) {
+            // 첫날이면 어제 읽기 없음
+            if (daysPassed === 0) {
                 setYesterdayReading(null);
                 return;
             }
 
-            const dailyReading = getDailyReading(
-                planData.planType,
-                startDate,
-                yesterdayDate,
-                planData.chaptersPerDay
-            );
+            const chaptersPerDay = planData.chaptersPerDay;
+
+            // 어제 읽을 장들의 인덱스 범위
+            const yesterdayStartIndex = (daysPassed - 1) * chaptersPerDay + 1;
+            const yesterdayEndIndex = Math.min(yesterdayStartIndex + chaptersPerDay - 1, planData.totalChapters);
+
+            const yesterdayChapters: ChapterReading[] = [];
+
+            for (let i = yesterdayStartIndex; i <= yesterdayEndIndex; i++) {
+                const { book, chapter } = getBookAndChapterFromGlobalIndex(i);
+                yesterdayChapters.push({
+                    bookIndex: book,
+                    bookName: BibleStep[book - 1].name,
+                    chapter: chapter,
+                    estimatedMinutes: 3
+                });
+            }
+
+            const dailyReading: DailyReading = {
+                date: new Date(currentDate.getTime() - 24 * 60 * 60 * 1000),
+                dayNumber: daysPassed,
+                chapters: yesterdayChapters,
+                totalMinutes: yesterdayChapters.length * 3
+            };
 
             setYesterdayReading(dailyReading);
-            console.log('어제 읽기 계획 업데이트:', dailyReading?.chapters.length || 0, '장');
+            console.log('어제 읽기 계획 업데이트:', yesterdayChapters.length, '장');
         } catch (error) {
             console.log('어제 읽기 계획 로드 오류:', error);
             setYesterdayReading(null);
         }
-    };
+    }, [planData]);
 
     const updateProgressInfo = () => {
         if (!planData) {
@@ -394,7 +468,7 @@ export const useBibleReading = (readState?: any) => {
         }
     }, [planData, updateAppBadge]);
 
-    // 개선된 장 상태 확인 함수 (오늘/어제/놓친 장만 표시)
+    // 개선된 장 상태 확인 함수
     const getChapterStatus = useCallback((book: number, chapter: number): 'today' | 'yesterday' | 'missed' | 'completed' | 'future' | 'normal' => {
         if (!planData) return 'normal';
 
@@ -403,26 +477,43 @@ export const useBibleReading = (readState?: any) => {
             const isRead = isChapterReadSync(book, chapter);
             if (isRead) return 'completed';
 
+            const startDate = new Date(planData.startDate);
+            const currentDate = new Date();
+            currentDate.setHours(0, 0, 0, 0);
+            startDate.setHours(0, 0, 0, 0);
+
+            // 경과 일수 계산 (0부터 시작)
+            const daysPassed = Math.floor((currentDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24));
+
+            // 현재 장의 전체 인덱스 계산 (1부터 시작)
+            const globalChapterIndex = getGlobalChapterIndex(book, chapter);
+
+            // 하루 읽을 장 수
+            const chaptersPerDay = planData.chaptersPerDay;
+
+            // 오늘 읽을 장의 범위 계산
+            const todayStartIndex = daysPassed * chaptersPerDay + 1;
+            const todayEndIndex = todayStartIndex + chaptersPerDay - 1;
+
+            // 어제 읽을 장의 범위 계산
+            const yesterdayStartIndex = (daysPassed - 1) * chaptersPerDay + 1;
+            const yesterdayEndIndex = yesterdayStartIndex + chaptersPerDay - 1;
+
+            // console.log(`Chapter ${book}:${chapter} (global index: ${globalChapterIndex})`);
+            // console.log(`Days passed: ${daysPassed}, Today's range: ${todayStartIndex}-${todayEndIndex}`);
+
             // 오늘 읽을 장인지 확인
-            if (todayReading?.chapters.some(ch => ch.bookIndex === book && ch.chapter === chapter)) {
+            if (globalChapterIndex >= todayStartIndex && globalChapterIndex <= todayEndIndex) {
                 return 'today';
             }
 
             // 어제 읽을 장인지 확인
-            if (yesterdayReading?.chapters.some(ch => ch.bookIndex === book && ch.chapter === chapter)) {
+            if (daysPassed > 0 && globalChapterIndex >= yesterdayStartIndex && globalChapterIndex <= yesterdayEndIndex) {
                 return 'yesterday';
             }
 
-            // 정확한 일정 기반으로 놓친 장 판단
-            const startDate = new Date(planData.startDate);
-            const currentDate = new Date();
-            const daysPassed = Math.floor((currentDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1;
-
-            const chapterIndex = getChapterIndex(book, chapter, planData.planType);
-            const expectedDay = Math.ceil(chapterIndex / planData.chaptersPerDay);
-
-            // 이틀 전 이상에 읽어야 했던 장 = 놓친 장
-            if (expectedDay < daysPassed - 1) {
+            // 놓친 장인지 확인 (어제보다 이전)
+            if (globalChapterIndex < yesterdayStartIndex && daysPassed > 0) {
                 return 'missed';
             }
 
@@ -432,7 +523,7 @@ export const useBibleReading = (readState?: any) => {
             console.error('장 상태 확인 오류:', error);
             return 'normal';
         }
-    }, [planData, todayReading, yesterdayReading, isChapterReadSync]);
+    }, [planData, isChapterReadSync]);
 
     const getChapterIndex = (targetBook: number, targetChapter: number, planType: string): number => {
         const planTypeDetail = DETAILED_BIBLE_PLAN_TYPES.find(type => type.id === planType);

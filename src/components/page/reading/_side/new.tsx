@@ -118,92 +118,70 @@ function NewTestament({ readState, menuIndex }: Props) {
         };
 
         try {
-            // 일독 계획이 없는 경우 - 🔥 isChapterReadSync 사용 (readState 포함)
+            // 일독 계획이 없는 경우 - 모든 장을 검정색으로 표시
             if (!planData) {
-                const isRead = isChapterReadSync(book, chapter);
-
-                // 창세기 1장 특별 처리 - 강제로 검은색 적용
-                if (book === 1 && chapter === 1) {
-                    console.log('=== 창세기 1장 강제 검은색 적용 ===', {
-                        isRead,
-                        '원래 적용될 색상': isRead ? color.bible : color.black,
-                        '강제 적용 색상': '#000000'
-                    });
-
-                    return {
-                        ...baseStyle,
-                        color: '#000000', // 강제로 검은색 적용
-                    };
-                }
-
                 return {
                     ...baseStyle,
-                    color: '#000000',
+                    color: "#000000", // 일독 계획이 없으면 모두 검정색
+                    showExclamation: false
                 };
             }
 
             // 일독 계획이 있는 경우
-            const chapterKey = `${book}_${chapter}`;
-            const isVisible = visibleChapters.has(chapterKey);
-
-            // 표시되지 않는 장은 기본 스타일
-            if (!isVisible) {
-                const isRead = isChapterReadSync(book, chapter);
-                return {
-                    ...baseStyle,
-                    color: isRead ? '#4CAF50' : "#000000", // 읽은 장은 초록색, 안 읽은 장은 검은색
-                };
-            }
-
-            // 표시되는 장들의 상태별 스타일
             const isRead = isChapterReadSync(book, chapter);
             const status = getChapterStatus(book, chapter);
 
+            // 1. 읽은 장은 초록색 (최우선)
             if (isRead) {
-                // 읽은 장 - 초록색 글자
                 return {
                     ...baseStyle,
-                    color: '#4CAF50',
+                    color: '#4CAF50', // 초록색
+                    showExclamation: false
                 };
             }
 
-            switch (status) {
-                case 'today':
-                    // 오늘 읽을 장 - 빨간색 글자
-                    return {
-                        ...baseStyle,
-                        color: '#F44336',
-                    };
-
-                case 'yesterday':
-                    // 어제 읽을 장 - 파란색 글자
-                    return {
-                        ...baseStyle,
-                        color: '#2196F3',
-                    };
-
-                case 'missed':
-                    // 이전에 못 읽은 장 - 검은색 글자 (느낌표 아이콘 별도 표시)
-                    return {
-                        ...baseStyle,
-                        color: '#333333',
-                    };
-
-                default:
-                    // 기타 (미래 장) - 검은색 글자
-                    return {
-                        ...baseStyle,
-                        color: "#000000",
-                    };
+            // 2. 오늘 읽을 장은 빨간색
+            if (status === 'today') {
+                return {
+                    ...baseStyle,
+                    color: '#F44336', // 빨간색
+                    showExclamation: false
+                };
             }
+
+            // 3. 어제 읽어야 했던 장은 파란색
+            if (status === 'yesterday') {
+                return {
+                    ...baseStyle,
+                    color: '#2196F3', // 파란색
+                    showExclamation: false
+                };
+            }
+
+            // 4. 놓친 장(2일 이상 전)은 검정색 + 느낌표
+            if (status === 'missed') {
+                return {
+                    ...baseStyle,
+                    color: '#000000', // 검정색
+                    showExclamation: true // 느낌표 표시
+                };
+            }
+
+            // 5. 나머지 (미래 장 등)는 검정색
+            return {
+                ...baseStyle,
+                color: "#000000", // 검정색
+                showExclamation: false
+            };
         } catch (error) {
             console.error('장 스타일 계산 오류:', error);
             return {
                 ...baseStyle,
                 color: "#000000",
+                showExclamation: false
             };
         }
-    }, [planData, isChapterReadSync, getChapterStatus, color, visibleChapters, refreshKey, readingTableData]);
+    }, [planData, isChapterReadSync, getChapterStatus, refreshKey]);
 
     const onNavigate = useCallback((book: number, chapter: number) => {
         try {
@@ -252,12 +230,11 @@ function NewTestament({ readState, menuIndex }: Props) {
 
                             try {
                                 if (planData) {
-                                    isVisible = visibleChapters.has(chapterKey);
                                     isRead = isChapterReadSync(book, chapter);
                                     status = getChapterStatus(book, chapter);
                                 } else {
-                                    // 🔥 일독 계획이 없을 때도 isChapterReadSync 사용
-                                    isRead = isChapterReadSync(book, chapter);
+                                    // 일독 계획이 없을 때는 읽음 상태 체크하지 않고 모두 검정색
+                                    isRead = false;
                                 }
                             } catch (error) {
                                 console.error('장 상태 확인 오류:', error);
@@ -281,34 +258,12 @@ function NewTestament({ readState, menuIndex }: Props) {
                                             style={{
                                                 color: styleProps.color,
                                                 fontSize: 14,
-                                                fontWeight: (status === 'today' && isVisible) ? 'bold' : 'normal'
+                                                fontWeight: status === 'today' ? 'bold' : 'normal'
                                             }}
                                         >
                                             {chapter}
                                         </Text>
                                     </View>
-                                    {/* 이전에 못 읽은 장 - 느낌표 아이콘 표시 */}
-                                    {status === 'missed' && !isRead && isVisible && (
-                                        <View
-                                            style={{
-                                                position: 'absolute',
-                                                top: -3,
-                                                right: -3,
-                                                backgroundColor: '#F44336',
-                                                borderRadius: 8,
-                                                width: 16,
-                                                height: 16,
-                                                justifyContent: 'center',
-                                                alignItems: 'center'
-                                            }}
-                                        >
-                                            <Icon
-                                                name="priority-high"
-                                                size={10}
-                                                color="white"
-                                            />
-                                        </View>
-                                    )}
                                 </TouchableOpacity>
                             );
                         })}
