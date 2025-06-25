@@ -32,7 +32,8 @@ export default function ConectionPageBar({
         markChapterAsUnread,
         planData,
         updateReadingTableCache,
-        loadReadingTableData
+        loadReadingTableData,
+        forceRefresh
     } = useBibleReading();
 
     const BOOK = defaultStorage.getNumber('bible_book_connec') ?? 1;
@@ -61,7 +62,7 @@ export default function ConectionPageBar({
         try {
             const newReadStatus = !read;
 
-            console.log(`Changing read status for ${BOOK}:${JANG} from ${read} to ${newReadStatus}`);
+            //console.log(`🔄 ConectionPageBar: Changing read status for ${BOOK}:${JANG} from ${read} to ${newReadStatus}`);
 
             // 1. reading_table 업데이트
             const settingSelectSql = `${defineSQL(['read'], 'SELECT', 'reading_table', {
@@ -92,6 +93,7 @@ export default function ConectionPageBar({
                     String(newReadStatus),
                     String(new Date())
                 ]);
+                console.log('✅ ConectionPageBar: Updated existing reading_table record');
             } else {
                 await fetchSql(bibleSetting, settingInserttSql, [
                     BOOK,
@@ -99,37 +101,50 @@ export default function ConectionPageBar({
                     String(newReadStatus),
                     String(new Date())
                 ]);
+                console.log('✅ ConectionPageBar: Created new reading_table record');
             }
 
-            // 2. 캐시 업데이트
+            // 2. 캐시 업데이트 (이것이 리스트 표시에 중요!)
             updateReadingTableCache(BOOK, JANG, newReadStatus);
+            console.log('✅ ConectionPageBar: Updated reading table cache');
 
             // 3. 일독 계획 데이터도 업데이트 (있는 경우)
             if (planData) {
                 if (newReadStatus) {
                     await markChapterAsRead(BOOK, JANG);
+                    console.log('✅ ConectionPageBar: Marked chapter as read in plan data');
                 } else {
                     await markChapterAsUnread(BOOK, JANG);
+                    console.log('✅ ConectionPageBar: Marked chapter as unread in plan data');
                 }
             }
 
-            // 4. 상태 업데이트
+            // 4. 로컬 상태 업데이트
             setRead(newReadStatus);
+            console.log('✅ ConectionPageBar: Updated local read state');
 
-            // 5. 상위 컴포넌트에 알림
+            // 5. 🆕 훅의 강제 새로고침 실행 (리스트 업데이트를 위해)
+            setTimeout(() => {
+                console.log('🔄 ConectionPageBar: Triggering forceRefresh after state change');
+                forceRefresh();
+            }, 100);
+
+            // 6. 상위 컴포넌트에 알림 (기존 로직)
             if (onReadStatusChange) {
                 onReadStatusChange(BOOK, JANG, newReadStatus);
+                console.log('✅ ConectionPageBar: Notified parent component');
             }
 
-            // 6. 읽었을 때만 다음 장으로 이동
+            // 7. 읽었을 때만 다음 장으로 이동 (기존 로직)
             if (newReadStatus) {
+                console.log('➡️ ConectionPageBar: Moving to next chapter');
                 onPressNext(JANG);
             }
 
-            console.log(`Successfully updated read status to ${newReadStatus}`);
+            console.log(`✅ ConectionPageBar: Successfully updated read status to ${newReadStatus}`);
 
         } catch (error) {
-            console.log('읽기 상태 업데이트 오류:', error);
+            console.error('❌ ConectionPageBar: 읽기 상태 업데이트 오류:', error);
         }
     };
 

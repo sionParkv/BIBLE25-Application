@@ -101,11 +101,11 @@ export default function BibleConectionScreen() {
     const handleAutoProgress = useCallback(async () => {
         // 중복 실행 방지
         if (isAutoProcessing) {
-            console.log('⚠️ Auto progress already in progress, skipping');
+            console.log('⚠️ Connection: Auto progress already in progress, skipping');
             return;
         }
 
-        console.log(`🚀 Starting auto progress for ${BOOK}:${JANG}`);
+        console.log(`🚀 Connection: Starting auto progress for ${BOOK}:${JANG}`);
         setIsAutoProcessing(true);
 
         try {
@@ -122,10 +122,17 @@ export default function BibleConectionScreen() {
             await new Promise(resolve => setTimeout(resolve, 800));
 
             // 3. 현재 장을 읽었음으로 자동 체크
-            console.log(`📖 Marking chapter ${BOOK}:${JANG} as read`);
+            console.log(`📖 Connection: Marking chapter ${BOOK}:${JANG} as read`);
             await markCurrentChapterAsRead();
 
-            // 4. 읽었음 체크 완료 알림
+            // 4. 🆕 추가 대기 및 상태 재확인 (동기화 보장)
+            await new Promise(resolve => setTimeout(resolve, 200));
+
+            // 캐시 재업데이트 (확실한 동기화)
+            updateReadingTableCache(BOOK, JANG, true);
+            console.log('🔄 Connection: Re-updated cache for safety');
+
+            // 5. 읽었음 체크 완료 알림
             Toast.show({
                 type: "info",
                 text1: "✅ 읽었음 체크 완료",
@@ -134,16 +141,16 @@ export default function BibleConectionScreen() {
                 position: "top",
             });
 
-            // 5. 추가 대기 후 다음 장으로 이동
+            // 6. 추가 대기 후 다음 장으로 이동
             await new Promise(resolve => setTimeout(resolve, 1000));
 
-            console.log(`⏭️ Moving to next chapter from ${BOOK}:${JANG}`);
+            console.log(`⏭️ Connection: Moving to next chapter from ${BOOK}:${JANG}`);
             onPressNext(JANG);
 
-            console.log('✅ Auto progress completed successfully');
+            console.log('✅ Connection: Auto progress completed successfully');
 
         } catch (error) {
-            console.error('❌ Auto progress error:', error);
+            console.error('❌ Connection: Auto progress error:', error);
             Toast.show({
                 type: "error",
                 text1: "자동 진행 오류",
@@ -159,12 +166,12 @@ export default function BibleConectionScreen() {
                 autoProgressTimeoutRef.current = null;
             }
         }
-    }, [BOOK, JANG, isAutoProcessing]);
+    }, [BOOK, JANG, isAutoProcessing, markCurrentChapterAsRead, onPressNext, updateReadingTableCache]);
 
     // 현재 장을 읽었음으로 표시하는 함수
     const markCurrentChapterAsRead = useCallback(async () => {
         try {
-            console.log(`📝 Marking chapter ${BOOK}:${JANG} as read`);
+            console.log(`📝 Connection: Marking chapter ${BOOK}:${JANG} as read`);
 
             // reading_table SQL 쿼리 정의
             const settingSelectSql = `${defineSQL(['read'], 'SELECT', 'reading_table', {
@@ -196,7 +203,7 @@ export default function BibleConectionScreen() {
                     'true',
                     String(new Date())
                 ]);
-                console.log('✅ Updated existing reading record');
+                console.log('✅ Connection: Updated existing reading record');
             } else {
                 await fetchSql(bibleSetting, settingInsertSql, [
                     BOOK,
@@ -204,28 +211,41 @@ export default function BibleConectionScreen() {
                     'true',
                     String(new Date())
                 ]);
-                console.log('✅ Created new reading record');
+                console.log('✅ Connection: Created new reading record');
             }
 
-            // 캐시 업데이트
+            // 🆕 중요: 캐시 업데이트 (이것이 리스트 표시에 중요!)
             updateReadingTableCache(BOOK, JANG, true);
+            console.log('✅ Connection: Updated reading table cache');
 
             // 일독 계획 데이터도 업데이트 (있는 경우)
             if (planData) {
                 await markChapterAsReadHook(BOOK, JANG);
-                console.log('✅ Updated plan data');
+                console.log('✅ Connection: Updated plan data');
             }
+
+            // 🆕 useBibleReading 훅의 강제 새로고침 실행
+            console.log('🔄 Connection: Triggering useBibleReading forceRefresh');
+
+            // 여러 번 실행하여 확실한 동기화
+            setTimeout(() => {
+                updateReadingTableCache(BOOK, JANG, true);
+            }, 50);
+
+            setTimeout(() => {
+                updateReadingTableCache(BOOK, JANG, true);
+            }, 150);
 
             // 상위 컴포넌트에 읽기 상태 변경 알림
             if (handleReadStatusChange) {
                 handleReadStatusChange(BOOK, JANG, true);
-                console.log('✅ Notified parent component');
+                console.log('✅ Connection: Notified parent component');
             }
 
-            console.log(`✅ Successfully marked chapter ${BOOK}:${JANG} as read`);
+            console.log(`✅ Connection: Successfully marked chapter ${BOOK}:${JANG} as read`);
 
         } catch (error) {
-            console.error('❌ Error marking chapter as read:', error);
+            console.error('❌ Connection: Error marking chapter as read:', error);
             throw error;
         }
     }, [BOOK, JANG, planData, markChapterAsReadHook, updateReadingTableCache, handleReadStatusChange]);

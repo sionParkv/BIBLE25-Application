@@ -83,8 +83,20 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
       const progress = calculateProgress(planData);
       return progress.progressPercentage.toFixed(1);
     }
-    const result = (readState?.length / 1189) * 100;
-    return result ? result.toFixed(1) : 0;
+
+    // 🆕 일독 계획이 없을 때 - readState를 정확히 계산
+    if (!readState || !Array.isArray(readState)) {
+      return "0";
+    }
+
+    // readState에서 실제 읽은 장 수 계산
+    const readCount = readState.length;
+    const totalChapters = 1189; // 성경 전체 장 수
+
+    const result = (readCount / totalChapters) * 100;
+    console.log(`Progress calculation: ${readCount} / ${totalChapters} = ${result.toFixed(1)}%`);
+
+    return result ? result.toFixed(1) : "0";
   };
 
   useEffect(() => {
@@ -278,24 +290,34 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
                   onClose();
                 }
 
-                // 6. 상위 컴포넌트에 강력한 새로고침 신호
-                // 다중 트리거로 확실한 전파
-                const triggerWithDelay = (delay: number) => {
-                  setTimeout(() => {
-                    console.log(`트리거 실행 (${delay}ms 후)`);
-                    onTrigger();
-                  }, delay);
-                };
-
+                // 6. 🆕 강화된 상위 컴포넌트 새로고침 신호
                 // 즉시 실행
+                console.log('🔄 Setting: Triggering immediate refresh');
                 onTrigger();
 
-                // 단계적 지연 실행
-                [100, 300, 500, 800, 1200].forEach(delay => {
-                  triggerWithDelay(delay);
+                // 🆕 다중 지연 실행으로 확실한 전파
+                const delays = [50, 100, 200, 300, 500, 800, 1200, 2000];
+                delays.forEach((delay, index) => {
+                  setTimeout(() => {
+                    console.log(`🔄 Setting: Triggering refresh ${index + 1} (${delay}ms 후)`);
+                    onTrigger();
+                  }, delay);
                 });
 
-                // 7. 성공 메시지 (지연 후 표시)
+                // 🆕 7. 추가 안전장치 - 메모리 정리 후 재실행
+                setTimeout(() => {
+                  console.log('🔄 Setting: Final cleanup and refresh');
+
+                  // 가비지 컬렉션 힌트 (강제는 아님)
+                  if (global.gc) {
+                    global.gc();
+                  }
+
+                  // 최종 새로고침
+                  onTrigger();
+                }, 3000);
+
+                // 8. 성공 메시지 (지연 후 표시)
                 setTimeout(() => {
                   Toast.hide();
                   Toast.show({
@@ -304,7 +326,7 @@ export default function SettingSidePage({ readState, onTrigger }: Props) {
                     text2: '모든 읽기 기록이 초기화되었습니다',
                     visibilityTime: 3000
                   });
-                }, 500);
+                }, 1500);
 
                 console.log('=== 설정 초기화 프로세스 완료 ===');
 

@@ -20,6 +20,7 @@ import { useBaseStyle } from "../../../hooks";
 import { Alert } from "react-native";
 import { Toast } from "react-native-toast-message/lib/src/Toast";
 import { useNavigation } from "@react-navigation/native";
+import { useBibleReading } from "../../../utils/useBibleReading"; // 🆕 훅 추가
 
 export default function ReadingBibleScreen() {
   const [menuIndex, setMenuIndex] = useState<number>(2);
@@ -27,9 +28,13 @@ export default function ReadingBibleScreen() {
   const [planData, setPlanData] = useState<any>(null);
   const [menuList, setMenuList] = useState<string[]>(["구약", "신약", "설정"]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [forceUpdateKey, setForceUpdateKey] = useState<number>(0); // 🆕 강제 업데이트 키
   const isFocused = useIsFocused();
   const { color } = useBaseStyle();
   const navigation = useNavigation();
+
+  // 🆕 useBibleReading 훅 사용하여 전역 새로고침 등록
+  const { registerGlobalRefreshCallback, unregisterGlobalRefreshCallback } = useBibleReading(mark);
 
   const onMenuChange = useCallback(
       (index: number) => {
@@ -41,6 +46,35 @@ export default function ReadingBibleScreen() {
   const settingSelectSql = `${defineSQL(["*"], "SELECT", "reading_table", {
     WHERE: { read: "?" },
   })}`;
+
+  // 🆕 전역 새로고침 함수
+  const handleGlobalRefresh = useCallback(() => {
+    console.log('🔄 ReadingBibleScreen 전역 새로고침 실행');
+
+    // 강제 업데이트 키 변경 (모든 자식 컴포넌트 리렌더링)
+    setForceUpdateKey(prev => {
+      const newKey = prev + 1;
+      console.log('🔄 ForceUpdateKey 업데이트:', prev, '->', newKey);
+      return newKey;
+    });
+
+    // 읽기 상태 다시 로드
+    loadReadingState();
+
+    // 일독 데이터 다시 로드
+    updateMenuAndData();
+  }, []);
+
+  // 🆕 컴포넌트 마운트 시 전역 새로고침 콜백 등록
+  useEffect(() => {
+    console.log('🔄 ReadingBibleScreen 전역 새로고침 콜백 등록');
+    registerGlobalRefreshCallback(handleGlobalRefresh);
+
+    return () => {
+      console.log('🔄 ReadingBibleScreen 전역 새로고침 콜백 해제');
+      unregisterGlobalRefreshCallback();
+    };
+  }, [registerGlobalRefreshCallback, unregisterGlobalRefreshCallback, handleGlobalRefresh]);
 
   // 일독 데이터 로드 및 메뉴 설정
   const updateMenuAndData = useCallback(() => {
@@ -90,6 +124,7 @@ export default function ReadingBibleScreen() {
   const loadReadingState = useCallback(async () => {
     try {
       const res = await fetchSql(bibleSetting, settingSelectSql, ["true"]);
+      console.log('🔄 ReadingState 로드됨:', res?.length || 0, '개 항목');
       setMark(res);
     } catch (error) {
       console.error('읽기 상태 로드 오류:', error);
@@ -136,6 +171,10 @@ export default function ReadingBibleScreen() {
 
       // 일독 데이터 새로고침
       updateMenuAndData();
+
+      // 🆕 강제 업데이트 키 변경
+      setForceUpdateKey(prev => prev + 1);
+
     } catch (error) {
       console.error('데이터 업데이트 오류:', error);
       Toast.show({
@@ -186,6 +225,10 @@ export default function ReadingBibleScreen() {
                 try {
                   deleteBiblePlanData();
                   updateMenuAndData();
+
+                  // 🆕 강제 업데이트 트리거
+                  setForceUpdateKey(prev => prev + 1);
+
                   Toast.show({
                     type: 'success',
                     text1: '일독 계획이 초기화되었습니다'
@@ -352,20 +395,36 @@ export default function ReadingBibleScreen() {
 
     // 설정 탭
     if (currentMenuName === "설정") {
-      return <SettingSidePage readState={mark} onTrigger={handleChangeUpdateData} />;
+      return <SettingSidePage
+          key={`setting-${forceUpdateKey}`} // 🆕 키 추가
+          readState={mark}
+          onTrigger={handleChangeUpdateData}
+      />;
     }
 
     // 진도 탭
     if (currentMenuName === "진도") {
-      return <ProgressView />;
+      return <ProgressView key={`progress-${forceUpdateKey}`} />; // 🆕 키 추가
     }
 
     // 일독이 없는 경우 - 기본 구약/신약
     if (!planData) {
       if (menuIndex === 0) {
-        return isFocused && mark && <Old readState={mark} menuIndex={menuIndex} />;
+        return isFocused && mark && (
+            <Old
+                key={`old-${forceUpdateKey}-${mark?.length || 0}`} // 🆕 키 추가
+                readState={mark}
+                menuIndex={menuIndex}
+            />
+        );
       } else if (menuIndex === 1) {
-        return isFocused && mark && <New readState={mark} menuIndex={menuIndex} />;
+        return isFocused && mark && (
+            <New
+                key={`new-${forceUpdateKey}-${mark?.length || 0}`} // 🆕 키 추가
+                readState={mark}
+                menuIndex={menuIndex}
+            />
+        );
       }
     }
 
@@ -375,7 +434,10 @@ export default function ReadingBibleScreen() {
         case 'full_bible':
           // 맥체인: 구약 + 신약 모두 표시 (상단에 일독 진행 상태 표시)
           return (
-              <ScrollView style={{ backgroundColor: color.white }}>
+              <ScrollView
+                  key={`full-bible-${forceUpdateKey}-${mark?.length || 0}`} // 🆕 키 추가
+                  style={{ backgroundColor: color.white }}
+              >
                 {/* 일독 진행 상태 표시 */}
                 <Box bg="#E8F8F7" p={4} mx={4} mt={4} borderRadius="md">
                   <VStack alignItems="center" space={2}>
@@ -389,33 +451,75 @@ export default function ReadingBibleScreen() {
                 </Box>
 
                 <Box>
-                  {isFocused && mark && <Old readState={mark} menuIndex={menuIndex} />}
+                  {isFocused && mark && (
+                      <Old
+                          key={`plan-old-${forceUpdateKey}-${mark?.length || 0}`} // 🆕 키 추가
+                          readState={mark}
+                          menuIndex={menuIndex}
+                      />
+                  )}
                 </Box>
 
                 {/* 신약 섹션 */}
                 <Box>
-                  {isFocused && mark && <New readState={mark} menuIndex={menuIndex} />}
+                  {isFocused && mark && (
+                      <New
+                          key={`plan-new-${forceUpdateKey}-${mark?.length || 0}`} // 🆕 키 추가
+                          readState={mark}
+                          menuIndex={menuIndex}
+                      />
+                  )}
                 </Box>
               </ScrollView>
           );
 
         case 'old_testament':
-          return isFocused && mark && <Old readState={mark} menuIndex={menuIndex} />;
+          return isFocused && mark && (
+              <Old
+                  key={`plan-old-only-${forceUpdateKey}-${mark?.length || 0}`} // 🆕 키 추가
+                  readState={mark}
+                  menuIndex={menuIndex}
+              />
+          );
 
         case 'new_testament':
-          return isFocused && mark && <New readState={mark} menuIndex={menuIndex} />;
+          return isFocused && mark && (
+              <New
+                  key={`plan-new-only-${forceUpdateKey}-${mark?.length || 0}`} // 🆕 키 추가
+                  readState={mark}
+                  menuIndex={menuIndex}
+              />
+          );
 
         case 'pentateuch':
-          return isFocused && mark && <Old readState={mark} menuIndex={menuIndex} filterBooks={[1, 2, 3, 4, 5]} />;
+          return isFocused && mark && (
+              <Old
+                  key={`plan-pentateuch-${forceUpdateKey}-${mark?.length || 0}`} // 🆕 키 추가
+                  readState={mark}
+                  menuIndex={menuIndex}
+                  filterBooks={[1, 2, 3, 4, 5]}
+              />
+          );
 
         case 'psalms':
-          return isFocused && mark && <Old readState={mark} menuIndex={menuIndex} filterBooks={[19]} />;
+          return isFocused && mark && (
+              <Old
+                  key={`plan-psalms-${forceUpdateKey}-${mark?.length || 0}`} // 🆕 키 추가
+                  readState={mark}
+                  menuIndex={menuIndex}
+                  filterBooks={[19]}
+              />
+          );
       }
     }
 
     // 기본값
-    return <SettingSidePage readState={mark} onTrigger={handleChangeUpdateData} />;
-  }, [isLoading, menuList, menuIndex, mark, handleChangeUpdateData, ProgressView, planData, isFocused, color.white]);
+    return <SettingSidePage
+        key={`default-setting-${forceUpdateKey}`} // 🆕 키 추가
+        readState={mark}
+        onTrigger={handleChangeUpdateData}
+    />;
+  }, [isLoading, menuList, menuIndex, mark, handleChangeUpdateData, ProgressView, planData, isFocused, color.white, forceUpdateKey]);
 
   return (
       <>

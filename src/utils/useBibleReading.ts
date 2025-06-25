@@ -66,6 +66,9 @@ export const useBibleReading = (readState?: any) => {
     const [refreshKey, setRefreshKey] = useState(0);
     const appStateRef = useRef(AppState.currentState);
 
+    // 🆕 전역 새로고침 콜백 상태 추가
+    const [globalRefreshCallback, setGlobalRefreshCallback] = useState<(() => void) | null>(null);
+
     useEffect(() => {
         loadPlan();
 
@@ -92,6 +95,41 @@ export const useBibleReading = (readState?: any) => {
             updateAppBadge(0);
         }
     }, [planData]);
+
+    useEffect(() => {
+        const initializeData = async () => {
+            // 일독 계획 로드
+            loadPlan();
+
+            // 🆕 reading_table 전체 데이터 자동 로드
+            await loadAllReadingTableData();
+        };
+
+        initializeData();
+
+        // 앱 상태 변경 리스너 등록
+        const subscription = AppState.addEventListener('change', handleAppStateChange);
+
+        return () => {
+            subscription?.remove();
+        };
+    }, []);
+    useEffect(() => {
+        if (readState && Array.isArray(readState)) {
+            console.log('readState 변경 감지 - 캐시 업데이트 시작:', readState.length, '개 항목');
+
+            // readState를 캐시에 반영
+            const newReadingData: { [key: string]: boolean } = { ...readingTableData };
+
+            readState.forEach((item: any) => {
+                const key = `${item.book}_${item.jang}`;
+                newReadingData[key] = true;
+            });
+
+            setReadingTableData(newReadingData);
+            console.log('readState 기반 캐시 업데이트 완료:', Object.keys(newReadingData).length, '개 항목');
+        }
+    }, [readState]);
 
     // 앱 상태 변경 처리
     const handleAppStateChange = (nextAppState: string) => {
@@ -338,42 +376,28 @@ export const useBibleReading = (readState?: any) => {
         const key = `${book}_${chapter}`;
 
         try {
-            // 디버깅용 로그 (창세기 1장만)
+            // 디버깅용 로그
             if (book === 1 && chapter === 1) {
-                console.log('=== isChapterReadSync 디버깅 (창세기 1장) ===', {
-                    key,
-                    readingTableDataValue: readingTableData[key],
-                    readingTableDataExists: key in readingTableData,
-                    planDataExists: !!planData,
-                    readStateLength: readState?.length || 0,
-                    refreshKey
-                });
+                // console.log('=== isChapterReadSync 디버깅 (창세기 1장) ===', {
+                //     key,
+                //     readingTableDataValue: readingTableData[key],
+                //     readingTableDataExists: key in readingTableData,
+                //     planDataExists: !!planData,
+                //     readStateLength: readState?.length || 0,
+                //     refreshKey
+                // });
             }
 
-            // 1. 일독 계획이 있는 경우 - 일독 계획 데이터를 우선 확인
-            if (planData) {
-                const planRead = planData.readChapters.some(
-                    r => r.book === book && r.chapter === chapter && r.isRead
-                );
-
-                if (book === 1 && chapter === 1) {
-                    console.log('일독 계획에서 창세기 1장 확인:', planRead);
-                }
-
-                return planRead;
-            }
-
-            // 2. 일독 계획이 없는 경우
-
-            // 2-1. reading_table 캐시 먼저 확인
+            // 🆕 1. reading_table 캐시 우선 확인 (가장 신뢰할 수 있는 데이터)
             if (readingTableData[key] !== undefined) {
+                const tableRead = readingTableData[key];
                 if (book === 1 && chapter === 1) {
-                    console.log('reading_table에서 창세기 1장 확인:', readingTableData[key]);
+                    console.log('reading_table 캐시에서 창세기 1장 확인:', tableRead);
                 }
-                return readingTableData[key];
+                if (tableRead) return true; // 읽었다면 바로 반환
             }
 
-            // 2-2. 🔥 readState에서 확인 (이 부분이 누락되어 있었음!)
+            // 🆕 2. readState에서 확인 (일독 계획 없을 때 중요)
             if (readState && Array.isArray(readState)) {
                 const foundInReadState = readState.find(
                     (data: any) => data.book === book && data.jang === chapter
@@ -382,20 +406,32 @@ export const useBibleReading = (readState?: any) => {
                 if (book === 1 && chapter === 1) {
                     console.log('readState에서 창세기 1장 확인:', !!foundInReadState);
                 }
-
-                return !!foundInReadState;
+                if (foundInReadState) return true; // 읽었다면 바로 반환
             }
 
-            // 3. 기본값은 false
+            // 🆕 3. 일독 계획이 있는 경우에만 일독 계획 데이터 확인
+            if (planData) {
+                const planRead = planData.readChapters.some(
+                    r => r.book === book && r.chapter === chapter && r.isRead
+                );
+
+                if (book === 1 && chapter === 1) {
+                    console.log('일독 계획에서 창세기 1장 확인:', planRead);
+                }
+                if (planRead) return true; // 읽었다면 바로 반환
+            }
+
+            // 4. 모든 곳에서 읽지 않았다면 false
             if (book === 1 && chapter === 1) {
-                console.log('창세기 1장 기본값 반환: false');
+                console.log('창세기 1장 모든 소스에서 읽지 않음으로 확인됨');
             }
             return false;
+
         } catch (error) {
             console.error('isChapterReadSync 오류:', error);
             return false;
         }
-    }, [planData, readingTableData, refreshKey, readState]); // 🔥 readState를 의존성에 추가
+    }, [planData, readingTableData, refreshKey, readState]);
 
     const markChapterAsRead = useCallback(async (book: number, chapter: number) => {
         if (!planData) return false;
@@ -428,6 +464,12 @@ export const useBibleReading = (readState?: any) => {
             setPlanData(updatedPlanData);
             saveBiblePlanData(updatedPlanData);
 
+            // 🆕 전역 새로고침 트리거
+            if (globalRefreshCallback) {
+                console.log('🔄 전역 새로고침 콜백 호출 (markChapterAsRead)');
+                globalRefreshCallback();
+            }
+
             // 놓친 장수 재계산 및 뱃지 업데이트
             const newMissedCount = calculateMissedChapters(updatedPlanData);
             setMissedCount(newMissedCount);
@@ -438,7 +480,7 @@ export const useBibleReading = (readState?: any) => {
             console.log('장 읽기 표시 오류:', error);
             return false;
         }
-    }, [planData, updateAppBadge]);
+    }, [planData, updateAppBadge, globalRefreshCallback]);
 
     const markChapterAsUnread = useCallback(async (book: number, chapter: number) => {
         if (!planData) return false;
@@ -456,6 +498,12 @@ export const useBibleReading = (readState?: any) => {
             setPlanData(updatedPlanData);
             saveBiblePlanData(updatedPlanData);
 
+            // 🆕 전역 새로고침 트리거
+            if (globalRefreshCallback) {
+                console.log('🔄 전역 새로고침 콜백 호출 (markChapterAsUnread)');
+                globalRefreshCallback();
+            }
+
             // 놓친 장수 재계산 및 뱃지 업데이트
             const newMissedCount = calculateMissedChapters(updatedPlanData);
             setMissedCount(newMissedCount);
@@ -466,7 +514,7 @@ export const useBibleReading = (readState?: any) => {
             console.log('장 읽기 취소 오류:', error);
             return false;
         }
-    }, [planData, updateAppBadge]);
+    }, [planData, updateAppBadge, globalRefreshCallback]);
 
     // 개선된 장 상태 확인 함수
     const getChapterStatus = useCallback((book: number, chapter: number): 'today' | 'yesterday' | 'missed' | 'completed' | 'future' | 'normal' => {
@@ -602,16 +650,24 @@ export const useBibleReading = (readState?: any) => {
         };
     }, [yesterdayReading, isChapterReadSync]);
 
-    // reading_table 상태 업데이트 함수
+    // reading_table 상태 업데이트 함수 (🆕 전역 새로고침 트리거 추가)
     const updateReadingTableCache = useCallback((book: number, chapter: number, isRead: boolean) => {
         const key = `${book}_${chapter}`;
         setReadingTableData(prev => ({
             ...prev,
             [key]: isRead
         }));
-    }, []);
 
-    // 🆕 완전 초기화 함수 추가
+        // 🆕 전역 새로고침 트리거
+        if (globalRefreshCallback) {
+            console.log('🔄 전역 새로고침 콜백 호출 (updateReadingTableCache)');
+            setTimeout(() => {
+                globalRefreshCallback();
+            }, 100);
+        }
+    }, [globalRefreshCallback]);
+
+    // 🆕 완전 초기화 함수 개선
     const resetAllData = useCallback(async () => {
         try {
             console.log('=== useBibleReading 완전 초기화 시작 ===');
@@ -673,7 +729,18 @@ export const useBibleReading = (readState?: any) => {
                 return newKey;
             });
 
-            // 7. 약간의 지연 후 데이터 다시 로드 (빈 상태 확인)
+            // 🆕 7. 전역 새로고침 트리거 (여러 번 호출)
+            if (globalRefreshCallback) {
+                console.log('🔄 전역 새로고침 콜백 호출 (resetAllData)');
+                globalRefreshCallback();
+
+                // 지연 후에도 다시 호출
+                setTimeout(() => globalRefreshCallback(), 200);
+                setTimeout(() => globalRefreshCallback(), 500);
+                setTimeout(() => globalRefreshCallback(), 1000);
+            }
+
+            // 8. 약간의 지연 후 데이터 다시 로드 (빈 상태 확인)
             setTimeout(async () => {
                 await loadPlan();
                 await loadAllReadingTableData();
@@ -686,7 +753,7 @@ export const useBibleReading = (readState?: any) => {
             console.error('useBibleReading 초기화 오류:', error);
             return false;
         }
-    }, [updateAppBadge, loadPlan, loadAllReadingTableData]);
+    }, [updateAppBadge, loadPlan, loadAllReadingTableData, globalRefreshCallback]);
 
     // 🆕 강제 새로고침 함수 추가
     const forceRefresh = useCallback(async () => {
@@ -700,11 +767,29 @@ export const useBibleReading = (readState?: any) => {
             // 2. 새로고침 키 업데이트
             setRefreshKey(prev => prev + 1);
 
+            // 🆕 3. 전역 새로고침 트리거
+            if (globalRefreshCallback) {
+                console.log('🔄 전역 새로고침 콜백 호출 (forceRefresh)');
+                globalRefreshCallback();
+            }
+
             console.log('useBibleReading 강제 새로고침 완료');
         } catch (error) {
             console.error('강제 새로고침 오류:', error);
         }
-    }, [loadPlan, loadAllReadingTableData]);
+    }, [loadPlan, loadAllReadingTableData, globalRefreshCallback]);
+
+    // 🆕 전역 새로고침 콜백 등록 함수
+    const registerGlobalRefreshCallback = useCallback((callback: () => void) => {
+        console.log('🔄 전역 새로고침 콜백 등록');
+        setGlobalRefreshCallback(() => callback);
+    }, []);
+
+    // 🆕 전역 새로고침 콜백 해제 함수
+    const unregisterGlobalRefreshCallback = useCallback(() => {
+        console.log('🔄 전역 새로고침 콜백 해제');
+        setGlobalRefreshCallback(null);
+    }, []);
 
     return {
         planData,
@@ -726,6 +811,8 @@ export const useBibleReading = (readState?: any) => {
         updateReadingTableCache,
         updateMissedCountAndBadge,
         resetAllData, // 🆕 추가
-        forceRefresh // 🆕 추가
+        forceRefresh, // 🆕 추가
+        registerGlobalRefreshCallback, // 🆕 추가
+        unregisterGlobalRefreshCallback // 🆕 추가
     };
 };

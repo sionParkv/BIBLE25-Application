@@ -119,20 +119,15 @@ function OldTestament({ readState, menuIndex, filterBooks }: Props) {
         };
 
         try {
-            // 일독 계획이 없는 경우 - 모든 장을 검정색으로 표시
-            if (!planData) {
-                return {
-                    ...baseStyle,
-                    color: "#000000", // 일독 계획이 없으면 모두 검정색
-                    showExclamation: false
-                };
+            // 🆕 먼저 읽기 상태부터 확인 (최우선)
+            const isRead = isChapterReadSync(book, chapter);
+
+            // 디버깅용 로그 (창세기 1장만)
+            if (book === 1 && chapter === 1) {
+                console.log(`Old: 창세기 1장 읽기 상태 확인: ${isRead}`);
             }
 
-            // 일독 계획이 있는 경우
-            const isRead = isChapterReadSync(book, chapter);
-            const status = getChapterStatus(book, chapter);
-
-            // 1. 읽은 장은 초록색 (최우선)
+            // 읽은 장은 항상 초록색 (일독 계획 여부와 무관)
             if (isRead) {
                 return {
                     ...baseStyle,
@@ -141,39 +136,44 @@ function OldTestament({ readState, menuIndex, filterBooks }: Props) {
                 };
             }
 
-            // 2. 오늘 읽을 장은 빨간색
-            if (status === 'today') {
+            // 일독 계획이 없는 경우 - 읽지 않은 장은 검정색
+            if (!planData) {
                 return {
                     ...baseStyle,
-                    color: '#F44336', // 빨간색
+                    color: "#000000",
                     showExclamation: false
                 };
             }
 
-            // 3. 어제 읽어야 했던 장은 파란색
-            if (status === 'yesterday') {
-                return {
-                    ...baseStyle,
-                    color: '#2196F3', // 파란색
-                    showExclamation: false
-                };
-            }
+            // 일독 계획이 있는 경우 - 읽지 않은 장의 상태별 색상
+            const status = getChapterStatus(book, chapter);
 
-            // 4. 놓친 장(2일 이상 전)은 검정색 + 느낌표
-            if (status === 'missed') {
-                return {
-                    ...baseStyle,
-                    color: '#000000', // 검정색
-                    showExclamation: true // 느낌표 표시
-                };
+            switch (status) {
+                case 'today':
+                    return {
+                        ...baseStyle,
+                        color: '#F44336', // 빨간색 (오늘 읽을 장)
+                        showExclamation: false
+                    };
+                case 'yesterday':
+                    return {
+                        ...baseStyle,
+                        color: '#2196F3', // 파란색 (어제 읽어야 했던 장)
+                        showExclamation: false
+                    };
+                case 'missed':
+                    return {
+                        ...baseStyle,
+                        color: '#000000', // 검정색 (놓친 장)
+                        showExclamation: true
+                    };
+                default:
+                    return {
+                        ...baseStyle,
+                        color: "#000000", // 검정색 (미래 장 등)
+                        showExclamation: false
+                    };
             }
-
-            // 5. 나머지 (미래 장 등)는 검정색
-            return {
-                ...baseStyle,
-                color: "#000000", // 검정색
-                showExclamation: false
-            };
         } catch (error) {
             console.error('장 스타일 계산 오류:', error);
             return {
@@ -223,29 +223,21 @@ function OldTestament({ readState, menuIndex, filterBooks }: Props) {
                     >
                         {Array.from({ length }).map((_, index) => {
                             const chapter = index + 1;
-                            const chapterKey = `${book}_${chapter}`;
 
-                            let isVisible = true;
-                            let isRead = false;
-                            let status = 'normal';
+                            // 🆕 개선된 읽기 상태 확인
+                            const isRead = isChapterReadSync(book, chapter);
+                            const status = planData ? getChapterStatus(book, chapter) : 'normal';
 
-                            try {
-                                if (planData) {
-                                    isRead = isChapterReadSync(book, chapter);
-                                    status = getChapterStatus(book, chapter);
-                                } else {
-                                    // 일독 계획이 없을 때는 읽음 상태 체크하지 않고 모두 검정색
-                                    isRead = false;
-                                }
-                            } catch (error) {
-                                console.error('장 상태 확인 오류:', error);
+                            // 디버깅용 로그 (창세기 1장만)
+                            if (book === 1 && chapter === 1) {
+                                console.log(`Old RenderItems: 창세기 1장 - isRead: ${isRead}, status: ${status}`);
                             }
 
                             const styleProps = getChapterStyle(book, chapter);
 
                             return (
                                 <TouchableOpacity
-                                    key={`${book}-${chapter}-${refreshKey}-${readState?.length || 0}`}
+                                    key={`${book}-${chapter}-${refreshKey}-${readState?.length || 0}-${isRead ? 'read' : 'unread'}`}
                                     activeOpacity={0.7}
                                     style={{
                                         margin: 2,
@@ -272,7 +264,7 @@ function OldTestament({ readState, menuIndex, filterBooks }: Props) {
                 </View>
             );
         },
-        [getChapterStyle, isChapterReadSync, getChapterStatus, planData, onNavigate, visibleChapters, refreshKey, readState]
+        [getChapterStyle, isChapterReadSync, getChapterStatus, planData, onNavigate, refreshKey, readState]
     );
 
     // 데이터 메모이제이션
