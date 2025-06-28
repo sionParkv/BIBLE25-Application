@@ -608,6 +608,94 @@ export const useBibleReading = (readState?: any) => {
         }
     }, [globalRefreshCallback]);
 
+    // 🆕 완전 초기화 함수 개선
+    const resetAllData = useCallback(async () => {
+        try {
+            console.log('=== useBibleReading 완전 초기화 시작 ===');
+
+            // 1. 로컬 상태 모두 초기화
+            setPlanData(null);
+            setMissedCount(0);
+            setTodayReading(null);
+            setYesterdayReading(null);
+            setProgressInfo(null);
+            setReadingTableData({});  // 중요: 빈 객체로 초기화
+
+            // 2. 일독 계획 데이터 삭제
+            deleteBiblePlanData();
+
+            // 3. SQLite reading_table 완전 삭제 (먼저 실행)
+            try {
+                const deleteSql = `DELETE FROM reading_table`;
+                await fetchSql(bibleSetting, deleteSql, []);
+                console.log('SQLite reading_table 데이터 삭제 완료');
+
+                // 삭제 확인
+                const checkSql = `SELECT COUNT(*) as count FROM reading_table`;
+                const result = await fetchSql(bibleSetting, checkSql, []);
+                console.log('삭제 후 reading_table 행 수:', result?.count || 0);
+            } catch (sqlError) {
+                console.error('SQLite 삭제 오류:', sqlError);
+            }
+
+            // 4. MMKV에서 성경 관련 데이터 삭제
+            try {
+                const allKeys = defaultStorage.getAllKeys();
+                console.log('삭제 전 MMKV 키들:', allKeys);
+
+                allKeys.forEach(key => {
+                    if (key.startsWith('bible_') ||
+                        key.startsWith('reading_') ||
+                        key.includes('plan') ||
+                        key === 'calender') {
+                        defaultStorage.delete(key);
+                        console.log('MMKV 키 삭제:', key);
+                    }
+                });
+
+                // 삭제 확인
+                const remainingKeys = defaultStorage.getAllKeys();
+                console.log('삭제 후 MMKV 키들:', remainingKeys);
+            } catch (mmkvError) {
+                console.error('MMKV 삭제 오류:', mmkvError);
+            }
+
+            // 5. 앱 뱃지 초기화
+            updateAppBadge(0);
+
+            // 6. refreshKey 업데이트 (리렌더링 강제)
+            setRefreshKey(prev => {
+                const newKey = prev + 1;
+                console.log('refreshKey 업데이트:', prev, '->', newKey);
+                return newKey;
+            });
+
+            // 🆕 7. 전역 새로고침 트리거 (여러 번 호출)
+            if (globalRefreshCallback) {
+                console.log('🔄 전역 새로고침 콜백 호출 (resetAllData)');
+                globalRefreshCallback();
+
+                // 지연 후에도 다시 호출
+                setTimeout(() => globalRefreshCallback(), 200);
+                setTimeout(() => globalRefreshCallback(), 500);
+                setTimeout(() => globalRefreshCallback(), 1000);
+            }
+
+            // 8. 약간의 지연 후 데이터 다시 로드 (빈 상태 확인)
+            setTimeout(async () => {
+                await loadPlan();
+                await loadAllReadingTableData();
+                console.log('초기화 후 데이터 재로드 완료');
+            }, 100);
+
+            console.log('=== useBibleReading 완전 초기화 완료 ===');
+            return true;
+        } catch (error) {
+            console.error('useBibleReading 초기화 오류:', error);
+            return false;
+        }
+    }, [updateAppBadge, loadPlan, loadAllReadingTableData, globalRefreshCallback]);
+
     return {
         // 상태
         planData,
@@ -627,6 +715,7 @@ export const useBibleReading = (readState?: any) => {
         getChapterStatus,
         refreshData,
         updateProgressInfo,
+        resetAllData,  // 🔥 누락된 함수 추가
 
         // 🆕 전역 새로고침 관련
         registerGlobalRefreshCallback,
