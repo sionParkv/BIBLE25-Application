@@ -29,127 +29,171 @@ export default function ProgressScreen() {
 
   const dayPercent = (route.params?.parcent / route.params?.total) * 100;
 
+  // 전체 학습장수 계산
+  const totalChapters = data?.length ?? 0;
+  const totalPercent = (totalChapters / 1189) * 100;
+
   return (
-    <>
-      <BibleBackHeaderLayout title={'진도현황'} />
-      <ScrollView style={{ backgroundColor: color.white }}>
-        <VStack
-          h={'90px'}
-          borderBottomColor={color.status}
-          borderBottomWidth={1}
-        >
-          <HStack>
-            <Box w={'75%'} bg={color.white}>
-              <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                경과일수 {route.params?.parcent}/{route.params?.total}
-              </Text>
-              <Progress
-                _filledTrack={{
-                  bg: color.bible
-                }}
-                w={'60%'}
-                value={dayPercent ? dayPercent : 0}
-                marginTop={3}
-                marginLeft={3}
-              />
+      <>
+        <BibleBackHeaderLayout title={'진도현황'} />
+        <ScrollView style={{ backgroundColor: color.white }}>
+          <VStack
+              h={'90px'}
+              borderBottomColor={color.status}
+              borderBottomWidth={1}
+          >
+            <HStack>
+              <Box w={'75%'} bg={color.white}>
+                <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
+                  경과일수 {route.params?.parcent || 0}/{route.params?.total || 0}
+                </Text>
+                <Progress
+                    _filledTrack={{
+                      bg: color.bible
+                    }}
+                    w={'60%'}
+                    value={dayPercent ? dayPercent : 0}
+                    marginTop={3}
+                    marginLeft={3}
+                />
 
-              <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
-                {dayPercent ? dayPercent.toFixed(1) : 0}
-              </Text>
-            </Box>
+                <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
+                  {dayPercent ? dayPercent.toFixed(1) : 0}
+                </Text>
+              </Box>
 
-            <Box
-              w={'15%'}
-              height={'100%'}
-              flex={1}
-              justifyContent={'center'}
-              alignSelf={'center'}
-            >
-              <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
-                {(dayPercent ? dayPercent : 0).toFixed(1)}%
-              </Text>
-            </Box>
-          </HStack>
-        </VStack>
-        <VStack
-          h={'90px'}
-          borderBottomColor={color.status}
-          borderBottomWidth={1}
-        >
-          <HStack>
-            <Box w={'75%'} bg={color.white}>
-              <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                구약성경 {oldChapther}/929
-              </Text>
-              <Progress
-                _filledTrack={{
-                  bg: color.bible
-                }}
-                w={'60%'}
-                value={oldPercent}
-                marginTop={3}
-                marginLeft={3}
-              />
+              <Box
+                  w={'15%'}
+                  height={'100%'}
+                  flex={1}
+                  justifyContent={'center'}
+                  alignSelf={'center'}
+              >
+                <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
+                  {(dayPercent ? dayPercent : 0).toFixed(1)}%
+                </Text>
+              </Box>
+            </HStack>
+          </VStack>
 
-              <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
-                {oldChapther}
-              </Text>
-            </Box>
+          <VStack
+              h={'90px'}
+              borderBottomColor={color.status}
+              borderBottomWidth={1}
+          >
+            <HStack>
+              <Box w={'75%'} bg={color.white}>
+                <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
+                  구약성경 {oldChapther}/929
+                </Text>
+                <Progress
+                    _filledTrack={{
+                      bg: color.bible
+                    }}
+                    w={'60%'}
+                    value={oldPercent}
+                    marginTop={3}
+                    marginLeft={3}
+                />
 
-            <Box
-              w={'15%'}
-              height={'100%'}
-              flex={1}
-              justifyContent={'center'}
-              alignSelf={'center'}
-            >
-              <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
-                {oldPercent ? oldPercent.toFixed(1) : 0}%
-              </Text>
-            </Box>
-          </HStack>
-        </VStack>
-        <VStack
-          h={'90px'}
-          borderBottomColor={color.status}
-          borderBottomWidth={1}
-        >
-          <HStack>
-            <Box w={'75%'} bg={color.white}>
-              <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                신약성경 {newChapther}/260
-              </Text>
-              <Progress
-                _filledTrack={{
-                  bg: color.bible
-                }}
-                w={'60%'}
-                value={newPercent}
-                marginTop={3}
-                marginLeft={3}
-              />
+                <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
+                  {oldChapther}
+                </Text>
+              </Box>
 
-              <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
-                {newChapther}
-              </Text>
-            </Box>
+              <Box
+                  w={'15%'}
+                  height={'100%'}
+                  flex={1}
+                  justifyContent={'center'}
+                  alignSelf={'center'}
+              >
+                <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
+                  {oldPercent ? oldPercent.toFixed(1) : 0}%
+                </Text>
+              </Box>
+            </HStack>
+          </VStack>
+          <VStack
+              h={'90px'}
+              borderBottomColor={color.status}
+              borderBottomWidth={1}
+          >
+            <HStack>
+              <Box w={'75%'} bg={color.white}>
+                <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
+                  신약성경 {newChapther}/260
+                </Text>
+                <Progress
+                    _filledTrack={{
+                      bg: color.bible
+                    }}
+                    w={'60%'}
+                    value={newPercent}
+                    marginTop={3}
+                    marginLeft={3}
+                />
 
-            <Box
-              w={'15%'}
-              height={'100%'}
-              flex={1}
-              justifyContent={'center'}
-              alignSelf={'center'}
-            >
-              <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
-                {newPercent ? newPercent.toFixed(1) : 0}%
-              </Text>
-            </Box>
-          </HStack>
-        </VStack>
-        {/*  </Box> */}
-      </ScrollView>
-      <FooterLayout />
-    </>
+                <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
+                  {newChapther}
+                </Text>
+              </Box>
+
+              <Box
+                  w={'15%'}
+                  height={'100%'}
+                  flex={1}
+                  justifyContent={'center'}
+                  alignSelf={'center'}
+              >
+                <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
+                  {newPercent ? newPercent.toFixed(1) : 0}%
+                </Text>
+              </Box>
+            </HStack>
+          </VStack>
+
+          <VStack
+              h={'90px'}
+              borderBottomColor={color.status}
+              borderBottomWidth={1}
+          >
+            <HStack>
+              <Box w={'75%'} bg={color.white}>
+                <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
+                  학습장수 {totalChapters}/1189
+                </Text>
+                <Progress
+                    _filledTrack={{
+                      bg: color.bible
+                    }}
+                    w={'60%'}
+                    value={totalPercent}
+                    marginTop={3}
+                    marginLeft={3}
+                />
+
+                <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
+                  {totalChapters}
+                </Text>
+              </Box>
+
+              <Box
+                  w={'15%'}
+                  height={'100%'}
+                  flex={1}
+                  justifyContent={'center'}
+                  alignSelf={'center'}
+              >
+                <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
+                  {totalPercent ? totalPercent.toFixed(1) : 0}%
+                </Text>
+              </Box>
+            </HStack>
+          </VStack>
+          {/*  </Box> */}
+        </ScrollView>
+        <FooterLayout />
+      </>
   );
 }

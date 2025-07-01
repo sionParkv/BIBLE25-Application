@@ -9647,6 +9647,11 @@ react-is@^17.0.1:
   resolved "https://registry.npmjs.org/react-is/-/react-is-17.0.2.tgz"
   integrity sha512-w2GsyukL62IJnlaff/nRegPQR94C/XXamvMWmSHRJ4y7Ts/4ocGRmTHvOs8PSE6pB3dWOrD/nueuU5sduBsQ4w==
 
+react-native-badge@^1.0.0:
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/react-native-badge/-/react-native-badge-1.0.0.tgz#318883b8d48654115b46dc46ce84bcbdac347715"
+  integrity sha512-D7ep9SYKchntn2FQB3iTHG3Ja4B+CxXy/lHE4wph7krol/tn7FKxfgmrpUZnuL2HkXqNXH3Nr/Hi7zOkNJi11g==
+
 react-native-calendars@^1.1299.0:
   version "1.1299.0"
   resolved "https://registry.npmjs.org/react-native-calendars/-/react-native-calendars-1.1299.0.tgz"

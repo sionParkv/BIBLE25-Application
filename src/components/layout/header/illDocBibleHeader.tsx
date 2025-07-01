@@ -3,7 +3,7 @@ import { Box, Button, IconButton, StatusBar, Text } from 'native-base';
 import { memo } from 'react';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import SettingOff from '../../../assets/svg/SettingOff.svg';
 import SoundOff from '../../../assets/svg/SoundOff.svg';
@@ -18,16 +18,18 @@ import Svg from '../../Svg';
 interface Props {
   name: string;
   darkmode: boolean;
+  open: boolean;
+  setOpen: (open: boolean) => void;
 }
 
-function IllDocBibleHeaderLayout({ name, darkmode, ...props }: any) {
+function IllDocBibleHeaderLayout({ name, darkmode, open, setOpen, ...props }: Props) {
   const dispatch = useDispatch();
 
   const illBook = defaultStorage.getNumber('bible_book_connec') ?? 1;
   const illJang = defaultStorage.getNumber('bible_jang_connec') ?? 1;
 
   dispatch(
-    illdocSelectSlice.actions.changePage({ book: illBook, jang: illJang })
+      illdocSelectSlice.actions.changePage({ book: illBook, jang: illJang })
   );
 
   const { color } = useBaseStyle();
@@ -43,10 +45,10 @@ function IllDocBibleHeaderLayout({ name, darkmode, ...props }: any) {
   };
 
   const onPressSound = () => {
-    // dispatch(menuSlice.actions.change({ option: result }));
+    setOpen(!open);
   };
+
   const onPressSetting = () => {
-    // dispatch(menuSlice.actions.change({ option: result }));
     navigation.navigate('IllDocSettingScreen', {});
   };
 
@@ -55,77 +57,60 @@ function IllDocBibleHeaderLayout({ name, darkmode, ...props }: any) {
   };
 
   return (
-    <>
-      <StatusBar barStyle="light-content" />
-      <Box safeAreaTop bg={color.status} />
+      <>
+        <StatusBar barStyle="light-content" />
+        <Box safeAreaTop bg={color.status} />
 
-      <View style={styles.container}>
-        <View style={styles.firstView}>
-          <IconButton
-            icon={
-              <Icon
-                name="arrow-back-ios"
-                color="black"
-                size={24}
-                // style={
-                //   {
-                //     // paddingLeft: 6
-                //   }
-                // }
-              />
-            }
-            onPress={() => onGoBack()}
-          />
+        <View style={styles.container}>
+          <View style={styles.firstView}>
+            <IconButton
+                icon={
+                  <Icon
+                      name="arrow-back-ios"
+                      color="black"
+                      size={24}
+                  />
+                }
+                onPress={() => onGoBack()}
+            />
 
-          <TouchableOpacity onPress={() => onPressTitle()}>
-            <Text
-              // marginLeft={2}
+            <TouchableOpacity onPress={() => onPressTitle()}>
+              <Text
+                  style={{
+                    color: darkmode ? color.white : color.black
+                  }}
+                  fontSize={18}
+                  fontFamily={gFontTitle}
+              >
+                {name}
+              </Text>
+            </TouchableOpacity>
+          </View>
 
-              style={{
-                color: darkmode ? color.white : color.black
-              }}
-              fontSize={18}
-              fontFamily={gFontTitle}
-            >
-              {name}
-            </Text>
-          </TouchableOpacity>
+          <View style={styles.secondView}>
+            {/* 오디오 토글 버튼 - 자동 진행 기능을 위해 유지 */}
+            <TouchableOpacity onPress={onPressSound}>
+              <View style={styles.soundIcon}>
+                {open ? (
+                    <Svg width={24} height={24} Svg={SoundOn} />
+                ) : (
+                    <Svg width={24} height={24} Svg={SoundOff} />
+                )}
+              </View>
+            </TouchableOpacity>
+
+            {/* 설정 버튼 */}
+            <TouchableOpacity onPress={() => onPressSetting()}>
+              <View style={styles.settingIcon}>
+                <Svg width={24} height={24} Svg={SettingOff} />
+              </View>
+            </TouchableOpacity>
+          </View>
         </View>
-
-        <View style={styles.secondView}>
-          <Button
-            bg={color.status}
-            size={0}
-            w={'65px'}
-            h={8}
-            onPress={onNavigate}
-            _pressed={{ bg: color.white }}
-          >
-            <Text fontSize={14} color={color.bible}>
-              개역개정
-            </Text>
-          </Button>
-          <TouchableOpacity
-            onPress={() => props.setOpen((pre: boolean) => !pre)}
-          >
-            <View style={styles.soundIcon}>
-              {props.open ? (
-                <Svg width={24} height={24} Svg={SoundOn} />
-              ) : (
-                <Svg width={24} height={24} Svg={SoundOff} />
-              )}
-            </View>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => onPressSetting()}>
-            <View style={styles.settingIcon}>
-              <Svg width={24} height={24} Svg={SettingOff} />
-            </View>
-          </TouchableOpacity>
-        </View>
-      </View>
-    </>
+      </>
   );
 }
+
 export default memo(IllDocBibleHeaderLayout);
 
 const styles = StyleSheet.create({
@@ -152,7 +137,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     padding: 10
-    // flexDirection: 'row'
   },
   settingIcon: {
     justifyContent: 'center',
