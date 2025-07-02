@@ -207,12 +207,9 @@ export default function ChapterScreen({ route }: any) {
         setMenuIndex(1);
     };
 
-    // 수정된 onPressJang 함수 - 장 선택만 하고 화면 이동하지 않음
+    // 수정된 onPressJang 함수 - 장 선택 후 바로 BibleScreen으로 이동
     const onPressJang = (jang: number) => {
         try {
-            // 선택된 장 상태 업데이트
-            setSelectedJang(jang);
-
             // MMKV 업데이트
             defaultStorage.set('bible_jang', Number(jang));
 
@@ -225,7 +222,8 @@ export default function ChapterScreen({ route }: any) {
 
             console.log(`[CHAPTER_SCREEN] 장 선택: ${BOOK}권 ${jang}장`);
 
-            // 화면 이동하지 않고 선택 상태만 유지
+            // 바로 BibleScreen으로 이동
+            navigation.navigate('BibleScreen');
         } catch (error) {
             console.error('장 선택 MMKV 오류:', error);
         }
@@ -285,27 +283,6 @@ export default function ChapterScreen({ route }: any) {
                 </Button>
             </HStack>
 
-            {/* 선택된 장 정보 표시 */}
-            {menuIndex === 1 && selectedJang && (
-                <Box bg={color.bible} p={3} mx={4} mt={2} borderRadius="md">
-                    <HStack justifyContent="space-between" alignItems="center">
-                        <Text color={color.white} fontSize={16} fontWeight="500">
-                            {BibleStep[BOOK - 1]?.name} {selectedJang}장 선택됨
-                        </Text>
-                        <Button
-                            size="sm"
-                            bg={color.white}
-                            _pressed={{ bg: color.gray9 }}
-                            onPress={goToBibleScreen}
-                        >
-                            <Text color={color.bible} fontSize={14} fontWeight="600">
-                                본문 보기
-                            </Text>
-                        </Button>
-                    </HStack>
-                </Box>
-            )}
-
             <Box
                 h={'100%'}
                 bg={color.white}
@@ -320,7 +297,6 @@ export default function ChapterScreen({ route }: any) {
                         bookNumber={BOOK}
                         setActive={setMenuIndex}
                         onPressJang={onPressJang}
-                        selectedJang={selectedJang}
                     />
                 )}
             </Box>
