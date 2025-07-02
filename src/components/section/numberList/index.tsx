@@ -58,31 +58,26 @@ function NumberList({ count, bookNumber, setActive, onPressJang }: Props) {
               marginBottom={100}
           >
             {Array.from({ length: count }).map((_, index) => {
-              const jangNumber = index + 1;
-
               return (
                   <Pressable
                       key={index}
                       borderRadius={'full'}
                       bg={color.white}
-                      borderWidth={1}
-                      borderColor={color.gray9}
                       _pressed={{
                         bg: color.bible
                       }}
-                      onPress={() => handleJangPress(jangNumber)}
+                      onPress={() => handleJangPress(index + 1)}
                   >
                     <Text
                         minW={9}
                         minH={7}
                         style={{
                           textAlign: 'center',
-                          fontSize: 18,
-                          color: 'black'
+                          fontSize: 18
                         }}
                         lineHeight={20}
                     >
-                      {jangNumber}
+                      {index + 1}
                     </Text>
                   </Pressable>
               );

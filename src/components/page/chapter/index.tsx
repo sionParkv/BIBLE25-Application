@@ -155,7 +155,6 @@ export default function ChapterScreen({ route }: any) {
     };
 
     const [menuIndex, setMenuIndex] = useState<number>(getInitialMenuIndex());
-    const [selectedJang, setSelectedJang] = useState<number | null>(null); // 선택된 장 상태 추가
     const { color } = useBaseStyle();
     const { navigation } = useNativeNavigation();
     const dispatch = useDispatch();
@@ -167,7 +166,6 @@ export default function ChapterScreen({ route }: any) {
     useEffect(() => {
         if (defaultTab === 'bible') {
             setMenuIndex(0);
-            setSelectedJang(null);
         } else if (defaultTab === 'chapter') {
             setMenuIndex(1);
         }
@@ -175,10 +173,8 @@ export default function ChapterScreen({ route }: any) {
 
     const onPressBook = (index: number, active: number) => {
         const newBook = index + 1;
-
         // 성경 선택 후 장탭으로 자동 이동
-        setMenuIndex(1); // active 대신 1로 고정하여 장탭으로 이동
-        setSelectedJang(null); // 새로운 성경 선택 시 선택된 장 초기화
+        setMenuIndex(1);
 
         try {
             // MMKV 업데이트 (타입 확실히 하기)
@@ -200,14 +196,12 @@ export default function ChapterScreen({ route }: any) {
 
     const pressBible = () => {
         setMenuIndex(0);
-        setSelectedJang(null); // 성경탭으로 돌아갈 때 선택된 장 초기화
     };
 
     const pressJang = () => {
         setMenuIndex(1);
     };
 
-    // 수정된 onPressJang 함수 - 장 선택 후 바로 BibleScreen으로 이동
     const onPressJang = (jang: number) => {
         try {
             // MMKV 업데이트
@@ -220,19 +214,12 @@ export default function ChapterScreen({ route }: any) {
             }));
             dispatch(bibleTextSlice.actions.reset());
 
-            console.log(`[CHAPTER_SCREEN] 장 선택: ${BOOK}권 ${jang}장`);
+            console.log(`[CHAPTER_SCREEN] 장 변경: ${BOOK}권 ${jang}장`);
 
-            // 바로 BibleScreen으로 이동
+            // BibleScreen으로 돌아가기
             navigation.navigate('BibleScreen');
         } catch (error) {
             console.error('장 선택 MMKV 오류:', error);
-        }
-    };
-
-    // 성경 본문으로 이동하는 함수
-    const goToBibleScreen = () => {
-        if (selectedJang) {
-            navigation.navigate('BibleScreen');
         }
     };
 
@@ -282,7 +269,6 @@ export default function ChapterScreen({ route }: any) {
                     </Text>
                 </Button>
             </HStack>
-
             <Box
                 h={'100%'}
                 bg={color.white}
