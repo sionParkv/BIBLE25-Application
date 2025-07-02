@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Box, Button, Center, HStack, Text, View } from 'native-base';
 import { useBaseStyle, useNativeNavigation } from '../../../hooks';
 import { BibleStep } from '../../../utils/define';
@@ -143,8 +143,19 @@ export function ChapterScreen2() {
     );
 }
 
-export default function ChapterScreen() {
-    const [menuIndex, setMenuIndex] = useState<number>(0);
+export default function ChapterScreen({ route }: any) {
+    // 라우트 파라미터에서 기본 탭 설정 가져오기
+    const defaultTab = route?.params?.defaultTab;
+
+    // 기본 탭에 따라 초기 menuIndex 설정
+    const getInitialMenuIndex = () => {
+        if (defaultTab === 'bible') return 0; // 성경탭
+        if (defaultTab === 'chapter') return 1; // 장탭
+        return 0; // 기본값은 성경탭
+    };
+
+    const [menuIndex, setMenuIndex] = useState<number>(getInitialMenuIndex());
+    const [selectedJang, setSelectedJang] = useState<number | null>(null); // 선택된 장 상태 추가
     const { color } = useBaseStyle();
     const { navigation } = useNativeNavigation();
     const dispatch = useDispatch();
@@ -152,9 +163,22 @@ export default function ChapterScreen() {
     // MMKV에서 현재 값 읽기
     const BOOK = defaultStorage.getNumber('bible_book') ?? 1;
 
+    // 라우트 파라미터 변경 시 탭 업데이트
+    useEffect(() => {
+        if (defaultTab === 'bible') {
+            setMenuIndex(0);
+            setSelectedJang(null);
+        } else if (defaultTab === 'chapter') {
+            setMenuIndex(1);
+        }
+    }, [defaultTab]);
+
     const onPressBook = (index: number, active: number) => {
         const newBook = index + 1;
-        setMenuIndex(active);
+
+        // 성경 선택 후 장탭으로 자동 이동
+        setMenuIndex(1); // active 대신 1로 고정하여 장탭으로 이동
+        setSelectedJang(null); // 새로운 성경 선택 시 선택된 장 초기화
 
         try {
             // MMKV 업데이트 (타입 확실히 하기)
@@ -176,14 +200,19 @@ export default function ChapterScreen() {
 
     const pressBible = () => {
         setMenuIndex(0);
+        setSelectedJang(null); // 성경탭으로 돌아갈 때 선택된 장 초기화
     };
 
     const pressJang = () => {
         setMenuIndex(1);
     };
 
+    // 수정된 onPressJang 함수 - 장 선택만 하고 화면 이동하지 않음
     const onPressJang = (jang: number) => {
         try {
+            // 선택된 장 상태 업데이트
+            setSelectedJang(jang);
+
             // MMKV 업데이트
             defaultStorage.set('bible_jang', Number(jang));
 
@@ -194,12 +223,18 @@ export default function ChapterScreen() {
             }));
             dispatch(bibleTextSlice.actions.reset());
 
-            console.log(`[CHAPTER_SCREEN] 장 변경: ${BOOK}권 ${jang}장`);
+            console.log(`[CHAPTER_SCREEN] 장 선택: ${BOOK}권 ${jang}장`);
 
-            // BibleScreen으로 돌아가기
-            navigation.navigate('BibleScreen');
+            // 화면 이동하지 않고 선택 상태만 유지
         } catch (error) {
             console.error('장 선택 MMKV 오류:', error);
+        }
+    };
+
+    // 성경 본문으로 이동하는 함수
+    const goToBibleScreen = () => {
+        if (selectedJang) {
+            navigation.navigate('BibleScreen');
         }
     };
 
@@ -249,6 +284,28 @@ export default function ChapterScreen() {
                     </Text>
                 </Button>
             </HStack>
+
+            {/* 선택된 장 정보 표시 */}
+            {menuIndex === 1 && selectedJang && (
+                <Box bg={color.bible} p={3} mx={4} mt={2} borderRadius="md">
+                    <HStack justifyContent="space-between" alignItems="center">
+                        <Text color={color.white} fontSize={16} fontWeight="500">
+                            {BibleStep[BOOK - 1]?.name} {selectedJang}장 선택됨
+                        </Text>
+                        <Button
+                            size="sm"
+                            bg={color.white}
+                            _pressed={{ bg: color.gray9 }}
+                            onPress={goToBibleScreen}
+                        >
+                            <Text color={color.bible} fontSize={14} fontWeight="600">
+                                본문 보기
+                            </Text>
+                        </Button>
+                    </HStack>
+                </Box>
+            )}
+
             <Box
                 h={'100%'}
                 bg={color.white}
@@ -263,6 +320,7 @@ export default function ChapterScreen() {
                         bookNumber={BOOK}
                         setActive={setMenuIndex}
                         onPressJang={onPressJang}
+                        selectedJang={selectedJang}
                     />
                 )}
             </Box>
