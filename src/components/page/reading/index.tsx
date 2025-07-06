@@ -78,8 +78,9 @@ export default function ReadingBibleScreen() {
   }, [safeMenuList, planData]);
 
   const settingSelectSql = `${defineSQL(["*"], "SELECT", "reading_table", {
-    WHERE: { read: "?" }
-  })}`;
+    WHERE: {
+      read: "?"
+    }})}`;
 
   // 전역 새로고침 함수
   const handleGlobalRefresh = useCallback(() => {
@@ -203,8 +204,8 @@ export default function ReadingBibleScreen() {
       }, [updateMenuAndData, loadReadingState])
   );
 
-  // 데이터 업데이트 함수
-  const handleChangeUpdateData = useCallback(async () => {
+  // 🔥 수정된 데이터 업데이트 함수 - 탭 인덱스도 받을 수 있도록 수정
+  const handleChangeUpdateData = useCallback(async (targetTabIndex?: number) => {
     try {
       setIsLoading(true);
 
@@ -217,6 +218,12 @@ export default function ReadingBibleScreen() {
       // 강제 업데이트 키 변경
       setForceUpdateKey(prev => prev + 1);
 
+      // 🔥 추가: 특정 탭으로 이동이 요청된 경우
+      if (typeof targetTabIndex === 'number' && targetTabIndex >= 0) {
+        setMenuIndex(targetTabIndex);
+        console.log(`탭 이동 요청: 인덱스 ${targetTabIndex}`);
+      }
+
     } catch (error) {
       console.error('데이터 업데이트 오류:', error);
       Toast.show({
@@ -226,7 +233,7 @@ export default function ReadingBibleScreen() {
     } finally {
       setIsLoading(false);
     }
-  }, [loadReadingState, updateMenuAndData]);
+  }, [loadReadingState, updateMenuAndData, setMenuIndex]);
 
   // 진도현황 화면으로 이동
   const navigateToProgress = useCallback(() => {
@@ -317,7 +324,199 @@ export default function ReadingBibleScreen() {
     }
   };
 
-  // 메뉴에 따른 컴포넌트 렌더링
+  // ProgressView 컴포넌트 정의 (기존 디자인 유지)
+  const ProgressView = useCallback(() => {
+    if (!planData) {
+      return <ProgressScreen key={`progress-${forceUpdateKey}`} />;
+    }
+
+    const progress = calculateProgress(planData);
+    const missedCount = calculateMissedChapters(planData);
+
+    const getDaysRemaining = () => {
+      const endDate = new Date(planData.endDate || planData.targetDate);
+      const today = new Date();
+      const diffTime = endDate.getTime() - today.getTime();
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      return Math.max(0, diffDays);
+    };
+
+    const getStatusColor = (percentage: number) => {
+      if (percentage >= 80) return '#4CAF50';
+      if (percentage >= 60) return '#FF9800';
+      return '#F44336';
+    };
+
+    // 🔥 추가: 예상시간 계산 함수
+    const getEstimatedMinutes = () => {
+      if (planData.minutesPerDay) {
+        return planData.minutesPerDay;
+      }
+
+      // minutesPerDay가 없는 경우 계산
+      // 평균적으로 성경 1장당 4-5분 소요
+      const averageMinutesPerChapter = 4.5;
+      return Math.round(planData.chaptersPerDay * averageMinutesPerChapter);
+    };
+
+    // 🔥 수정: handleDirectReset 사용
+    const handleResetPlan = () => {
+      Alert.alert(
+          '일독 초기화',
+          '현재 일독 계획을 초기화하시겠습니까?\n\n⚠️ 이 작업은 되돌릴 수 없습니다.',
+          [
+            { text: '취소', style: 'cancel' },
+            {
+              text: '초기화',
+              style: 'destructive',
+              onPress: handleDirectReset // 🔥 직접 초기화 함수 사용
+            }
+          ]
+      );
+    };
+
+    return (
+        <ScrollView style={{ backgroundColor: color.white, flex: 1 }}>
+          {/* 진행률 카드 */}
+          <Box bg="white" mx={4} mt={4} p={4} borderRadius="md" shadow={1}>
+            <VStack space={3}>
+              <Text fontSize="22" fontWeight="600" color="#333">
+                📊 일독 진행 현황
+              </Text>
+
+              {/* 진행률 바 */}
+              <Box>
+                <HStack justifyContent="space-between" mb={2}>
+                  <Text fontSize="18" color="#666">
+                    진행률
+                  </Text>
+                  <Text fontSize="18" fontWeight="600" color={getStatusColor(progress.progressPercentage)}>
+                    {progress.progressPercentage.toFixed(1)}%
+                  </Text>
+                </HStack>
+                <Progress
+                    value={progress.progressPercentage}
+                    bg="#E0E0E0"
+                    _filledTrack={{ bg: getStatusColor(progress.progressPercentage) }}
+                    size="md"
+                    borderRadius="full"
+                />
+              </Box>
+
+              {/* 통계 정보 */}
+              <HStack justifyContent="space-around" pt={2}>
+                <VStack alignItems="center">
+                  <Text fontSize="24" fontWeight="600" color="#37C4B9">
+                    {progress.readChapters || progress.completedChapters || 0}
+                  </Text>
+                  <Text fontSize="16" color="#666">
+                    읽은 장
+                  </Text>
+                </VStack>
+                <VStack alignItems="center">
+                  <Text fontSize="24" fontWeight="600" color="#666">
+                    {planData.totalChapters || progress.totalChapters || 0}
+                  </Text>
+                  <Text fontSize="16" color="#666">
+                    전체 장
+                  </Text>
+                </VStack>
+                <VStack alignItems="center">
+                  <Text fontSize="24" fontWeight="600" color="#F44336">
+                    {missedCount || 0}
+                  </Text>
+                  <Text fontSize="16" color="#666">
+                    놓친 장
+                  </Text>
+                </VStack>
+              </HStack>
+            </VStack>
+          </Box>
+
+          {/* 일정 정보 카드 */}
+          <Box bg="white" mx={4} mt={4} p={4} borderRadius="md" shadow={1}>
+            <VStack space={3}>
+              <Text fontSize="22" fontWeight="600" color="#333">
+                📅 일독 정보
+              </Text>
+              <VStack space={2}>
+                <HStack justifyContent="space-between">
+                  <Text fontSize="18" color="#666">계획 유형</Text>
+                  <Text fontSize="18" fontWeight="500">{getPlanTypeName(planData.planType)}</Text>
+                </HStack>
+                <HStack justifyContent="space-between">
+                  <Text fontSize="18" color="#666">하루 목표</Text>
+                  <Text fontSize="18" fontWeight="500">{planData.chaptersPerDay}장</Text>
+                </HStack>
+                <HStack justifyContent="space-between">
+                  <Text fontSize="18" color="#666">예상 시간</Text>
+                  <Text fontSize="18" fontWeight="500">{getEstimatedMinutes()}분</Text>
+                </HStack>
+                <HStack justifyContent="space-between">
+                  <Text fontSize="18" color="#666">남은 일수</Text>
+                  <Text fontSize="18" fontWeight="500">{getDaysRemaining()}일</Text>
+                </HStack>
+              </VStack>
+            </VStack>
+          </Box>
+
+          {/* 액션 버튼들 */}
+          <VStack space={3} mx={4} mt={4} mb={6}>
+            <Button
+                onPress={() => {
+                  // 🔥 수정: ProgressScreen으로 네비게이션하여 상세 진도현황 표시
+                  const today = new Date();
+                  const startDate = new Date(planData.startDate);
+                  const daysPassed = Math.floor((today.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1;
+
+                  navigation.navigate('ProgressScreen', {
+                    parcent: daysPassed,
+                    total: planData.totalDays
+                  });
+                }}
+                bg="#37C4B9"
+                _pressed={{ bg: "#2BA89E" }}
+                borderRadius="md"
+                py={3}
+            >
+              <Text color="white" fontSize="20" fontWeight="600">
+                📈 상세 진도 보기
+              </Text>
+            </Button>
+
+            <Button
+                onPress={() => {
+                  // 첫 번째 탭 (일독 읽기)으로 이동
+                  setMenuIndex(0);
+                }}
+                bg="#4CAF50"
+                _pressed={{ bg: "#45A049" }}
+                borderRadius="md"
+                py={3}
+            >
+              <Text color="white" fontSize="20" fontWeight="600">
+                📖 일독 계속하기
+              </Text>
+            </Button>
+
+            <Button
+                onPress={handleResetPlan}
+                variant="outline"
+                borderColor="#FF5722"
+                _pressed={{ bg: "#FFEBEE" }}
+                borderRadius="md"
+                py={3}
+            >
+              <Text color="#FF5722" fontSize="20" fontWeight="600">
+                🔄 일독 계획 초기화
+              </Text>
+            </Button>
+          </VStack>
+        </ScrollView>
+    );
+  }, [planData, color.white, navigation, handleDirectReset, setMenuIndex, getPlanTypeName, calculateProgress, calculateMissedChapters, forceUpdateKey]);
+
+  // 🔥 수정된 메뉴에 따른 컴포넌트 렌더링
   const renderContent = useCallback(() => {
     if (isLoading) {
       return (
@@ -334,13 +533,13 @@ export default function ReadingBibleScreen() {
       return <SettingSidePage
           key={`setting-${forceUpdateKey}`}
           readState={mark}
-          onTrigger={handleChangeUpdateData}
+          onTrigger={handleChangeUpdateData} // 🔥 수정된 함수 전달
       />;
     }
 
-    // 진도 탭
+    // 🔥 수정: 진도 탭 처리 - 일독이 설정된 경우와 아닌 경우 구분
     if (currentMenuName === "진도") {
-      return <ProgressScreen key={`progress-${forceUpdateKey}`} />;
+      return <ProgressView key={`progress-${forceUpdateKey}`} />;
     }
 
     // 일독이 있는 경우 - 각 타입별 컨텐츠 렌더링
@@ -511,7 +710,7 @@ export default function ReadingBibleScreen() {
     }
 
     return null;
-  }, [isLoading, safeMenuList, menuIndex, mark, planData, forceUpdateKey, color.white, handleChangeUpdateData, isFocused]);
+  }, [isLoading, safeMenuList, menuIndex, mark, planData, forceUpdateKey, color.white, handleChangeUpdateData, isFocused, navigation, setMenuIndex, calculateProgress, getPlanTypeName]);
 
   return (
       <View style={styles.container}>
