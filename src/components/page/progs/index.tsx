@@ -55,8 +55,8 @@ export default function ProgressScreen() {
           >
             <HStack>
               <Box w={'75%'} bg={color.white}>
-                <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                  경과일수 {route.params?.parcent || 0}/{route.params?.total || 0}
+                <Text fontSize={19} marginTop={3} marginLeft={3} fontWeight={600}>
+                  일독 경과일수 {route.params?.parcent || 0}/{route.params?.total || 0}
                 </Text>
                 <Progress
                     _filledTrack={{
@@ -69,7 +69,7 @@ export default function ProgressScreen() {
                 />
 
                 <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
-                  {dayPercent ? dayPercent.toFixed(1) : 0}%
+                  {/*{dayPercent ? dayPercent.toFixed(1) : 0}%*/}
                 </Text>
               </Box>
 
@@ -80,7 +80,7 @@ export default function ProgressScreen() {
                   justifyContent={'center'}
                   alignSelf={'center'}
               >
-                <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
+                <Text fontSize={26} marginLeft={3} style={{ color: color.black }}>
                   {(dayPercent ? dayPercent.toFixed(1) : 0)}%
                 </Text>
               </Box>
@@ -95,7 +95,7 @@ export default function ProgressScreen() {
           >
             <HStack>
               <Box w={'75%'} bg={color.white}>
-                <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
+                <Text fontSize={19} marginTop={3} marginLeft={3} fontWeight={600}>
                   구약 {oldChapther || 0}/929
                 </Text>
                 <Progress
@@ -109,7 +109,7 @@ export default function ProgressScreen() {
                 />
 
                 <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
-                  {oldChapther || 0}
+                  {/*{oldChapther || 0}*/}
                 </Text>
               </Box>
 
@@ -120,7 +120,7 @@ export default function ProgressScreen() {
                   justifyContent={'center'}
                   alignSelf={'center'}
               >
-                <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
+                <Text fontSize={26} marginLeft={3} style={{ color: color.black }}>
                   {oldPercent ? oldPercent.toFixed(1) : 0}%
                 </Text>
               </Box>
@@ -135,7 +135,7 @@ export default function ProgressScreen() {
           >
             <HStack>
               <Box w={'75%'} bg={color.white}>
-                <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
+                <Text fontSize={19} marginTop={3} marginLeft={3} fontWeight={600}>
                   신약 {newChapther || 0}/260
                 </Text>
                 <Progress
@@ -149,7 +149,7 @@ export default function ProgressScreen() {
                 />
 
                 <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
-                  {newChapther || 0}
+                  {/*{newChapther || 0}*/}
                 </Text>
               </Box>
 
@@ -160,7 +160,7 @@ export default function ProgressScreen() {
                   justifyContent={'center'}
                   alignSelf={'center'}
               >
-                <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
+                <Text fontSize={26} marginLeft={3} style={{ color: color.black }}>
                   {newPercent ? newPercent.toFixed(1) : 0}%
                 </Text>
               </Box>
@@ -175,7 +175,7 @@ export default function ProgressScreen() {
           >
             <HStack>
               <Box w={'75%'} bg={color.white}>
-                <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
+                <Text fontSize={19} marginTop={3} marginLeft={3} fontWeight={600}>
                   모세오경 {pentateuchChapters || 0}/187
                 </Text>
                 <Progress
@@ -189,7 +189,7 @@ export default function ProgressScreen() {
                 />
 
                 <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
-                  {pentateuchChapters || 0}
+                  {/*{pentateuchChapters || 0}*/}
                 </Text>
               </Box>
 
@@ -200,7 +200,7 @@ export default function ProgressScreen() {
                   justifyContent={'center'}
                   alignSelf={'center'}
               >
-                <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
+                <Text fontSize={26} marginLeft={3} style={{ color: color.black }}>
                   {pentateuchPercent ? pentateuchPercent.toFixed(1) : 0}%
                 </Text>
               </Box>
@@ -215,7 +215,7 @@ export default function ProgressScreen() {
           >
             <HStack>
               <Box w={'75%'} bg={color.white}>
-                <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
+                <Text fontSize={19} marginTop={3} marginLeft={3} fontWeight={600}>
                   시편 {psalmsChapters || 0}/150
                 </Text>
                 <Progress
@@ -229,7 +229,7 @@ export default function ProgressScreen() {
                 />
 
                 <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
-                  {psalmsChapters || 0}
+                  {/*{psalmsChapters || 0}*/}
                 </Text>
               </Box>
 
@@ -240,7 +240,7 @@ export default function ProgressScreen() {
                   justifyContent={'center'}
                   alignSelf={'center'}
               >
-                <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
+                <Text fontSize={26} marginLeft={3} style={{ color: color.black }}>
                   {psalmsPercent ? psalmsPercent.toFixed(1) : 0}%
                 </Text>
               </Box>
@@ -255,8 +255,8 @@ export default function ProgressScreen() {
           >
             <HStack>
               <Box w={'75%'} bg={color.white}>
-                <Text fontSize={16} marginTop={3} marginLeft={3} fontWeight={600}>
-                  학습장수 {totalChapters}/1189
+                <Text fontSize={19} marginTop={3} marginLeft={3} fontWeight={600}>
+                  전체성경 {totalChapters}/1189
                 </Text>
                 <Progress
                     _filledTrack={{
@@ -269,7 +269,7 @@ export default function ProgressScreen() {
                 />
 
                 <Text fontSize={14} marginLeft={3} style={{ color: color.bible }}>
-                  {totalChapters}
+                  {/*{totalChapters}*/}
                 </Text>
               </Box>
 
@@ -280,7 +280,7 @@ export default function ProgressScreen() {
                   justifyContent={'center'}
                   alignSelf={'center'}
               >
-                <Text fontSize={20} marginLeft={3} style={{ color: color.black }}>
+                <Text fontSize={26} marginLeft={3} style={{ color: color.black }}>
                   {totalPercent ? totalPercent.toFixed(1) : 0}%
                 </Text>
               </Box>
