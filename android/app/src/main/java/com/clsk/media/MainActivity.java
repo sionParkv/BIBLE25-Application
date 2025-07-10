@@ -16,8 +16,10 @@ public class MainActivity extends ReactActivity {
    */
   @Override
   protected void onCreate(Bundle savedInstanceState) {
-      SplashScreen.show(this);  // here 
-      super.onCreate(savedInstanceState);
+      // react-native-screens 라이브러리 충돌 방지
+      // savedInstanceState를 null로 전달하여 Fragment 복원을 방지
+      super.onCreate(null);
+      SplashScreen.show(this);
   }
 
   @Override
