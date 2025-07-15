@@ -286,18 +286,10 @@ export default function DrawerLayout({ props }: Props) {
       };
 
       // API 호출
-      const response = await axios.post(
-        `${DAWU_API_CONFIG.BASE_URL}/v1/npay/members/nid`,
-        requestData,
-        {
-          headers: {
-            "Content-Type": "application/json",
-            "pointbox-partner-code": DAWU_API_CONFIG.PARTNER_CODE,
-            Authorization: `Bearer ${accessToken}`,
-          },
-        }
+      const response = await axios.get(
+        `https://dev25backend.givemeprice.co.kr/point/nid?uniqueId=${uniqueId}`
       );
-
+      console.log("response", response.data);
       return response.data;
     } catch (error) {
       console.error(
@@ -337,22 +329,13 @@ export default function DrawerLayout({ props }: Props) {
 
       // API 요청 데이터 구성
       const requestData = {
-        userKey: encryptedUserKey,
-        partnerTxNo: partnerTxNo,
-        point: APP_CONFIG.MINIMUM_POINTS_REQUIRED, // 항상 최소 금액 사용
+        userKey: userKey,
       };
 
       // API 호출
       const response = await axios.post(
-        `${DAWU_API_CONFIG.BASE_URL}/v1/npay/point`,
+        `https://dev25backend.givemeprice.co.kr/point/addnaver`,
         requestData,
-        {
-          headers: {
-            "Content-Type": "application/json",
-            "pointbox-partner-code": DAWU_API_CONFIG.PARTNER_CODE,
-            Authorization: `Bearer ${accessToken}`,
-          },
-        }
       );
 
       // 응답 확인

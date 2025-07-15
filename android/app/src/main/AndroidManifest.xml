@@ -110,6 +110,7 @@
                 android:name="com.doublesymmetry.trackplayer.service.MusicService"
                 android:exported="false"
                 android:foregroundServiceType="mediaPlayback"
+                tools:replace="android:exported"
                 android:stopWithTask="true">
             <intent-filter>
                 <action android:name="android.intent.action.MEDIA_BUTTON" />
