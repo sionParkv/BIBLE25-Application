@@ -72,6 +72,10 @@ const safeSetTimeout = (callback, delay) => {
 
 // 다음 장으로 이동하는 함수
 const moveToNextChapter = async () => {
+  if (AppState.currentState !== 'active') {
+    console.log('App is not active, skipping next chapter');
+    return;
+  }
   const now = Date.now();
 
   if (processingChapter && now - lastProcessTimestamp > 5000) {
@@ -240,38 +244,41 @@ module.exports = async function() {
     const queueEndListener = TrackPlayer.addEventListener(Event.PlaybackQueueEnded, async () => {
       console.log("PlaybackQueueEnded event");
 
+      // 앱이 백그라운드 상태면 다음 장 재생 안 함
+      if (AppState.currentState !== 'active') {
+        console.log('App is in background, not starting next chapter');
+        return;
+      }
+
       // 성경일독 플레이어인지 확인
       const isIlldocPlayer = defaultStorage.getBoolean("is_illdoc_player") ?? false;
 
-      console.log("Player type:", isIlldocPlayer ? "IllDoc" : "Bible");
-
       if (isIlldocPlayer) {
-        console.log("🎯 IllDoc player - auto progress handled by component");
-        // 성경일독에서는 컴포넌트 레벨에서 자동 진행 처리
+        console.log("일독 플레이어에서는 자동 다음 장 기능 비활성화");
         return;
       }
 
-      // 일반 성경 플레이어의 경우 기존 로직 유지
+      // 자동 다음 장 기능이 활성화되어 있는지 확인
       const autoNextEnabled = defaultStorage.getBoolean("auto_next_chapter_enabled") ?? false;
+
       if (!autoNextEnabled) {
-        console.log("Auto next chapter disabled");
+        console.log("자동 다음 장 기능이 비활성화됨");
         return;
       }
 
-      if (appState === 'background') {
-        backgroundEventCount++;
-        if (backgroundEventCount > 1) {
-          console.log(`Ignoring duplicate background event #${backgroundEventCount}`);
-          return;
-        }
+      // 백그라운드 이벤트 카운트 확인
+      backgroundEventCount++;
+
+      if (backgroundEventCount > 3) {
+        console.log("너무 많은 백그라운드 이벤트, 중지");
+        return;
       }
 
-      moveToNextChapter();
-
-      if (appState === 'background') {
-        setTimeout(() => {
-          backgroundEventCount = 0;
-        }, 3000);
+      // 다음 장으로 이동
+      try {
+        await moveToNextChapter();
+      } catch (error) {
+        console.error("Error in auto next chapter:", error);
       }
     });
 
