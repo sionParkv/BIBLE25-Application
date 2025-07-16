@@ -326,7 +326,7 @@ export default function DrawerLayout({ props }: Props) {
       const formattedDate = format(now, "yyMMddHHmmss");
       const randomString = Math.random().toString(36).substring(2, 10);
       const partnerTxNo = `${formattedDate}${DAWU_API_CONFIG.PARTNER_CODE}${randomString}`;
-
+      console.log("userKey",userKey)
       // API 요청 데이터 구성
       const requestData = {
         userKey: userKey,
