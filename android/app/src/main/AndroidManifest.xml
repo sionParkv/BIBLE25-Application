@@ -108,10 +108,9 @@
         <!-- react-native-track-player 서비스 추가 -->
         <service
                 android:name="com.doublesymmetry.trackplayer.service.MusicService"
-                android:exported="false"
+                android:exported="true"
                 android:foregroundServiceType="mediaPlayback"
-                tools:replace="android:exported"
-                android:stopWithTask="true">
+                >
             <intent-filter>
                 <action android:name="android.intent.action.MEDIA_BUTTON" />
             </intent-filter>
