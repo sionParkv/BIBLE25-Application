@@ -10,6 +10,7 @@ import {
   Linking,
   NativeModules,
   Platform,
+  Alert,
 } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Toast from "react-native-toast-message";
@@ -39,6 +40,36 @@ const adUnitId = "ca-app-pub-1162719494234001/2683008272";
 const interstitial = InterstitialAd.createForAdRequest(adUnitId);
 const RNAdPopcornRewardModule = NativeModules.RNAdPopcornRewardModule;
 
+// 안드로이드 광고 ID 설정 화면으로 이동하는 함수
+const openAdvertisingIdSettings = () => {
+  if (Platform.OS === 'android') {
+    // 안드로이드 설정 > Google > 광고 화면으로 이동
+    Linking.openURL('android.settings.PRIVACY_SETTINGS')
+        .catch(() => {
+          // Google 설정으로 이동 (대안 1)
+          Linking.openURL('android.settings.APPLICATION_DETAILS_SETTINGS');
+        });
+  }
+};
+
+// 광고 ID 알림 창을 표시하는 함수
+const showAdvertisingIdAlert = () => {
+  Alert.alert(
+      "휴대폰 설정에서 '광고' 검색 후 들어가셔서 '새 광고 ID 받기' 후 이용 바랍니다",
+      [
+        {
+          text: "확인",
+          onPress: () => {
+            // 안드로이드에서만 설정 화면으로 이동
+            if (Platform.OS === 'android') {
+              openAdvertisingIdSettings();
+            }
+          }
+        }
+      ]
+  );
+};
+
 function App(): JSX.Element {
   const { isUpdating, syncProgress, codePushAppVersion } = useCodePush();
   const [point, setPoint] = useState(null);
@@ -48,19 +79,19 @@ function App(): JSX.Element {
   useEffect(() => {
     if (Platform.OS === "android") {
       const backHandler = BackHandler.addEventListener(
-        "hardwareBackPress",
-        () => {
-          // 메인 화면에서 뒤로가기 (앱 종료) 시 오디오 정리
-          if (!RootNavigation.navigationRef.current?.canGoBack()) {
-            TrackPlayer.pause()
-              .then(() => TrackPlayer.reset())
-              .catch((e) =>
-                console.log("앱 종료 시 TrackPlayer 정리 오류:", e)
-              );
+          "hardwareBackPress",
+          () => {
+            // 메인 화면에서 뒤로가기 (앱 종료) 시 오디오 정리
+            if (!RootNavigation.navigationRef.current?.canGoBack()) {
+              TrackPlayer.pause()
+                  .then(() => TrackPlayer.reset())
+                  .catch((e) =>
+                      console.log("앱 종료 시 TrackPlayer 정리 오류:", e)
+                  );
+            }
+            // 기본 뒤로가기 동작은 계속 진행
+            return false;
           }
-          // 기본 뒤로가기 동작은 계속 진행
-          return false;
-        }
       );
 
       return () => backHandler.remove();
@@ -84,23 +115,30 @@ function App(): JSX.Element {
           }
         }
 
+        // adid가 null이거나 빈 문자열인 경우 알림창 표시 후 설정 화면으로 이동
+        if (adid.id === null || adid.id === "" || adid.id === "00000000-0000-0000-0000-000000000000") {
+          console.log("광고 ID가 없습니다. 알림창을 표시합니다.");
+          showAdvertisingIdAlert();
+          return;
+        }
+
         const response = await axios.get(
-          `https://bible25backend.givemeprice.co.kr/login/finduser`,
-          { params: { adid: adid.id } }
+            `https://bible25backend.givemeprice.co.kr/login/finduser`,
+            { params: { adid: adid.id } }
         );
 
         console.log(response.data);
 
         if (response.data && response.data.userId) {
           const response1 = await axios.get(
-            `https://bible25backend.givemeprice.co.kr/point`,
-            {
-              params: {
-                userId: response.data.userId,
-                type: "all",
-                period: "all",
-              },
-            }
+              `https://bible25backend.givemeprice.co.kr/point`,
+              {
+                params: {
+                  userId: response.data.userId,
+                  type: "all",
+                  period: "all",
+                },
+              }
           );
 
           setPoint(response.data);
@@ -117,12 +155,13 @@ function App(): JSX.Element {
 
     fetchData();
   }, []);
+
   useEffect(() => {
     const unsubscribe = interstitial.addAdEventListener(
-      AdEventType.LOADED,
-      () => {
-        console.log("Ad preloaded and ready to show");
-      }
+        AdEventType.LOADED,
+        () => {
+          console.log("Ad preloaded and ready to show");
+        }
     );
 
     // 미리 로드 시작
@@ -130,36 +169,38 @@ function App(): JSX.Element {
 
     return unsubscribe;
   }, []);
+
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       MobileAds()
-        .initialize()
-        .then(() => {
-          console.log("Mobile Ads initialized successfully");
-        })
-        .catch((error) => {
-          console.error("Mobile Ads initialization failed:", error);
-        });
+          .initialize()
+          .then(() => {
+            console.log("Mobile Ads initialized successfully");
+          })
+          .catch((error) => {
+            console.error("Mobile Ads initialization failed:", error);
+          });
     });
 
     return () => {
       task.cancel();
     };
   }, []);
+
   useEffect(() => {
     // SDK 초기화
     if (point?.userId) {
       if (Platform.OS === "android") {
         NativeModules.GreenpModule.initialized(
-          "E2AUb4tZJ6",
-          point?.userId || "",
-          (result: boolean, message: string) => {
-            if (result) {
-              console.log("Greenp 초기화 성공");
-            } else {
-              console.log("Greenp 초기화 실패:", message);
+            "E2AUb4tZJ6",
+            point?.userId || "",
+            (result: boolean, message: string) => {
+              if (result) {
+                console.log("Greenp 초기화 성공");
+              } else {
+                console.log("Greenp 초기화 실패:", message);
+              }
             }
-          }
         );
       }
     }
@@ -173,7 +214,7 @@ function App(): JSX.Element {
     const checkForcedClose = async () => {
       try {
         const wasForcedClosed = await defaultStorage.getBoolean(
-          "app_was_force_closed"
+            "app_was_force_closed"
         );
 
         if (wasForcedClosed) {
@@ -197,36 +238,37 @@ function App(): JSX.Element {
 
     // 네이티브 이벤트 리스너 설정
     const resetSubscription = DeviceEventEmitter.addListener(
-      "TrackPlayerReset",
-      async () => {
-        console.log("네이티브에서 TrackPlayer 리셋 요청 받음");
-        if (isMounted) {
-          try {
-            await TrackPlayer.reset();
-            console.log("네이티브 요청으로 트랙 리셋 완료");
-          } catch (error) {
-            console.log("네이티브 요청으로 트랙 리셋 중 오류:", error);
+        "TrackPlayerReset",
+        async () => {
+          console.log("네이티브에서 TrackPlayer 리셋 요청 받음");
+          if (isMounted) {
+            try {
+              await TrackPlayer.reset();
+              console.log("네이티브 요청으로 트랙 리셋 완료");
+            } catch (error) {
+              console.log("네이티브 요청으로 트랙 리셋 중 오류:", error);
+            }
           }
         }
-      }
     );
 
     // 앱 종료 이벤트 리스너
     const destroySubscription = DeviceEventEmitter.addListener(
-      "AppDestroyed",
-      async () => {
-        console.log("네이티브에서 앱 종료 이벤트 받음");
-        if (isMounted) {
-          try {
-            await TrackPlayer.pause();
-            await TrackPlayer.reset();
-            console.log("앱 종료 전 오디오 정리 완료");
-          } catch (error) {
-            console.log("앱 종료 이벤트 처리 중 오류:", error);
+        "AppDestroyed",
+        async () => {
+          console.log("네이티브에서 앱 종료 이벤트 받음");
+          if (isMounted) {
+            try {
+              await TrackPlayer.pause();
+              await TrackPlayer.reset();
+              console.log("앱 종료 전 오디오 정리 완료");
+            } catch (error) {
+              console.log("앱 종료 이벤트 처리 중 오류:", error);
+            }
           }
         }
-      }
     );
+
     const setupTrackPlayer = async () => {
       try {
         // 1초 지연 후 설정 시도 (안정성 향상)
@@ -259,11 +301,11 @@ function App(): JSX.Element {
                 console.log("새 TrackPlayer 서비스 설정 완료");
               } catch (setupError) {
                 if (
-                  setupError.code ===
-                  "android_cannot_setup_player_in_background"
+                    setupError.code ===
+                    "android_cannot_setup_player_in_background"
                 ) {
                   console.log(
-                    "백그라운드에서 설정 불가, 앱이 포그라운드로 돌아오면 재시도 예정"
+                      "백그라운드에서 설정 불가, 앱이 포그라운드로 돌아오면 재시도 예정"
                   );
                   return;
                 }
@@ -287,7 +329,7 @@ function App(): JSX.Element {
               ],
               android: {
                 appKilledPlaybackBehavior:
-                  AppKilledPlaybackBehavior.StopPlaybackAndRemoveNotification,
+                AppKilledPlaybackBehavior.StopPlaybackAndRemoveNotification,
                 alwaysPauseOnInterruption: true,
                 stoppingAppPausesPlayback: true,
               },
@@ -319,19 +361,19 @@ function App(): JSX.Element {
 
     // 앱 상태 변화 감지 - 백그라운드에서 돌아왔을 때 재확인
     const appStateSubscription = AppState.addEventListener(
-      "change",
-      (nextAppState) => {
-        if (nextAppState === "active" && !playerInitialized) {
-          console.log("앱이 활성화되었고 플레이어가 초기화되지 않음, 재시도");
-          setupTrackPlayer();
-        } else if (nextAppState === "background") {
-          // 앱이 백그라운드로 갈 때 플래그 설정
-          defaultStorage.set("app_was_force_closed", true);
-        } else if (nextAppState === "active") {
-          // 정상적으로 포그라운드로 돌아왔을 때 플래그 해제
-          defaultStorage.set("app_was_force_closed", false);
+        "change",
+        (nextAppState) => {
+          if (nextAppState === "active" && !playerInitialized) {
+            console.log("앱이 활성화되었고 플레이어가 초기화되지 않음, 재시도");
+            setupTrackPlayer();
+          } else if (nextAppState === "background") {
+            // 앱이 백그라운드로 갈 때 플래그 설정
+            defaultStorage.set("app_was_force_closed", true);
+          } else if (nextAppState === "active") {
+            // 정상적으로 포그라운드로 돌아왔을 때 플래그 해제
+            defaultStorage.set("app_was_force_closed", false);
+          }
         }
-      }
     );
 
     // 클린업
@@ -344,18 +386,18 @@ function App(): JSX.Element {
       // 앱 종료 시 TrackPlayer 리소스 정리
       if (playerInitialized) {
         TrackPlayer.pause()
-          .then(() => TrackPlayer.reset())
-          .catch((e) => console.log("TrackPlayer 정리 중 오류:", e));
+            .then(() => TrackPlayer.reset())
+            .catch((e) => console.log("TrackPlayer 정리 중 오류:", e));
       }
     };
   }, []);
 
   useEffect(() => {
     const unsubscribe = interstitial.addAdEventListener(
-      AdEventType.LOADED,
-      () => {
-        console.log("Ad preloaded and ready to show");
-      }
+        AdEventType.LOADED,
+        () => {
+          console.log("Ad preloaded and ready to show");
+        }
     );
 
     // 미리 로드 시작
@@ -367,13 +409,13 @@ function App(): JSX.Element {
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       MobileAds()
-        .initialize()
-        .then(() => {
-          console.log("Mobile Ads initialized successfully");
-        })
-        .catch((error) => {
-          console.error("Mobile Ads initialization failed:", error);
-        });
+          .initialize()
+          .then(() => {
+            console.log("Mobile Ads initialized successfully");
+          })
+          .catch((error) => {
+            console.error("Mobile Ads initialization failed:", error);
+          });
     });
 
     return () => {
@@ -399,15 +441,15 @@ function App(): JSX.Element {
     const message = (await notifee.getInitialNotification()) as any;
 
     if (
-      message?.notification?.data?.url &&
-      !message?.notification?.data?.localUrl
+        message?.notification?.data?.url &&
+        !message?.notification?.data?.localUrl
     ) {
       moveUrl(message?.notification?.data?.url);
     }
 
     if (
-      !message?.notification?.data?.url &&
-      message?.notification?.data?.localUrl
+        !message?.notification?.data?.url &&
+        message?.notification?.data?.localUrl
     ) {
       localMoveUrl(message?.notification?.data?.localUrl);
     }
@@ -462,7 +504,7 @@ function App(): JSX.Element {
 
     mmkvKey.forEach((name, index) => {
       !machingKey.includes(name) &&
-        defaultStorage.set(name, JSON.stringify(mmkvValue[index]));
+      defaultStorage.set(name, JSON.stringify(mmkvValue[index]));
     });
 
     requestUserPermission();
@@ -470,17 +512,17 @@ function App(): JSX.Element {
 
     const firebaseUnsubscribe = messaging().onMessage(async (remoteMessage) => {
       notifee.onForegroundEvent(
-        ({ type, detail }: { type: EventType; detail: any }) => {
-          if (type === EventType.PRESS) {
-            if (remoteMessage?.data?.url && !remoteMessage?.data?.localUrl) {
-              moveUrl(remoteMessage?.data?.url);
-            }
+          ({ type, detail }: { type: EventType; detail: any }) => {
+            if (type === EventType.PRESS) {
+              if (remoteMessage?.data?.url && !remoteMessage?.data?.localUrl) {
+                moveUrl(remoteMessage?.data?.url);
+              }
 
-            if (!remoteMessage?.data?.url && remoteMessage?.data?.localUrl) {
-              localMoveUrl(remoteMessage?.data?.localUrl);
+              if (!remoteMessage?.data?.url && remoteMessage?.data?.localUrl) {
+                localMoveUrl(remoteMessage?.data?.localUrl);
+              }
             }
           }
-        }
       );
     });
 
@@ -496,26 +538,26 @@ function App(): JSX.Element {
   }, []);
 
   return (
-    <>
-      <CustomStatusBar barStyle="dark-content" backgroundColor={color.bible} />
-      {isUpdating ? (
-        <AppCodePushUpdateScreen
-          appVersion={codePushAppVersion}
-          syncProgress={syncProgress}
-        />
-      ) : (
-        <GestureHandlerRootView style={{ flex: 1 }}>
-          <NavigationContainer ref={RootNavigation.navigationRef}>
-            <FrameProvider>
-              <ReduxProvider>
-                <AppNavigator />
-              </ReduxProvider>
-            </FrameProvider>
-            <Toast />
-          </NavigationContainer>
-        </GestureHandlerRootView>
-      )}
-    </>
+      <>
+        <CustomStatusBar barStyle="dark-content" backgroundColor={color.bible} />
+        {isUpdating ? (
+            <AppCodePushUpdateScreen
+                appVersion={codePushAppVersion}
+                syncProgress={syncProgress}
+            />
+        ) : (
+            <GestureHandlerRootView style={{ flex: 1 }}>
+              <NavigationContainer ref={RootNavigation.navigationRef}>
+                <FrameProvider>
+                  <ReduxProvider>
+                    <AppNavigator />
+                  </ReduxProvider>
+                </FrameProvider>
+                <Toast />
+              </NavigationContainer>
+            </GestureHandlerRootView>
+        )}
+      </>
   );
 }
 
