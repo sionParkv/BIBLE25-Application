@@ -51,23 +51,29 @@ const openAdvertisingIdSettings = () => {
   }
 };
 
+// 광고 ID 알림 창을 표시하는 함수
+const showAdvertisingIdAlert = () => {
+  Alert.alert(
+    "휴대폰 설정에서 '광고' 검색 후 들어가셔서 '새 광고 ID 받기' 후 이용 바랍니다",
+    [
+      {
+        text: "확인",
+        onPress: () => {
+          // 안드로이드에서만 설정 화면으로 이동
+          if (Platform.OS === "android") {
+            openAdvertisingIdSettings();
+          }
+        },
+      },
+    ]
+  );
+};
+
 function App(): JSX.Element {
   const { isUpdating, syncProgress, codePushAppVersion } = useCodePush();
   const [point, setPoint] = useState(null);
   const [user, setUser] = useState([]);
   const [playerInitialized, setPlayerInitialized] = useState(false);
-
-  useEffect(() => {
-    const initializeApp = async () => {
-      try {
-        console.log("📱 앱 초기화 시작...");
-        console.log("✅ 앱 초기화 완료");
-      } catch (error) {
-        console.error("❌ 앱 초기화 실패:", error);
-      }
-    };
-    initializeApp();
-  }, []);
 
   useEffect(() => {
     if (Platform.OS === "android") {
@@ -108,14 +114,14 @@ function App(): JSX.Element {
           }
         }
 
-        // adid가 null이거나 빈 문자열인 경우 설정 화면으로 이동
+        // adid가 null이거나 빈 문자열인 경우 알림창 표시 후 설정 화면으로 이동
         if (
           adid.id === null ||
           adid.id === "" ||
           adid.id === "00000000-0000-0000-0000-000000000000"
         ) {
-          console.log("광고 ID가 없습니다. 설정 화면으로 이동합니다.");
-          openAdvertisingIdSettings();
+          console.log("광고 ID가 없습니다. 알림창을 표시합니다.");
+          showAdvertisingIdAlert();
           return;
         }
 
