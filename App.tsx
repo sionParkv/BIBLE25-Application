@@ -10,6 +10,7 @@ import {
   Linking,
   NativeModules,
   Platform,
+  Alert,
 } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Toast from "react-native-toast-message";
@@ -39,11 +40,34 @@ const adUnitId = "ca-app-pub-1162719494234001/2683008272";
 const interstitial = InterstitialAd.createForAdRequest(adUnitId);
 const RNAdPopcornRewardModule = NativeModules.RNAdPopcornRewardModule;
 
+// 안드로이드 광고 ID 설정 화면으로 이동하는 함수
+const openAdvertisingIdSettings = () => {
+  if (Platform.OS === "android") {
+    // 안드로이드 설정 > Google > 광고 화면으로 이동
+    Linking.openURL("android.settings.PRIVACY_SETTINGS").catch(() => {
+      // Google 설정으로 이동 (대안 1)
+      Linking.openURL("android.settings.APPLICATION_DETAILS_SETTINGS");
+    });
+  }
+};
+
 function App(): JSX.Element {
   const { isUpdating, syncProgress, codePushAppVersion } = useCodePush();
   const [point, setPoint] = useState(null);
   const [user, setUser] = useState([]);
   const [playerInitialized, setPlayerInitialized] = useState(false);
+
+  useEffect(() => {
+    const initializeApp = async () => {
+      try {
+        console.log("📱 앱 초기화 시작...");
+        console.log("✅ 앱 초기화 완료");
+      } catch (error) {
+        console.error("❌ 앱 초기화 실패:", error);
+      }
+    };
+    initializeApp();
+  }, []);
 
   useEffect(() => {
     if (Platform.OS === "android") {
@@ -84,6 +108,17 @@ function App(): JSX.Element {
           }
         }
 
+        // adid가 null이거나 빈 문자열인 경우 설정 화면으로 이동
+        if (
+          adid.id === null ||
+          adid.id === "" ||
+          adid.id === "00000000-0000-0000-0000-000000000000"
+        ) {
+          console.log("광고 ID가 없습니다. 설정 화면으로 이동합니다.");
+          openAdvertisingIdSettings();
+          return;
+        }
+
         const response = await axios.get(
           `https://bible25backend.givemeprice.co.kr/login/finduser`,
           { params: { adid: adid.id } }
@@ -117,6 +152,7 @@ function App(): JSX.Element {
 
     fetchData();
   }, []);
+
   useEffect(() => {
     const unsubscribe = interstitial.addAdEventListener(
       AdEventType.LOADED,
@@ -130,6 +166,7 @@ function App(): JSX.Element {
 
     return unsubscribe;
   }, []);
+
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       MobileAds()
@@ -146,6 +183,7 @@ function App(): JSX.Element {
       task.cancel();
     };
   }, []);
+
   useEffect(() => {
     // SDK 초기화
     if (point?.userId) {
@@ -227,6 +265,7 @@ function App(): JSX.Element {
         }
       }
     );
+
     const setupTrackPlayer = async () => {
       try {
         // 1초 지연 후 설정 시도 (안정성 향상)
