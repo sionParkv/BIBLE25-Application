@@ -10,7 +10,6 @@ import {
   Linking,
   NativeModules,
   Platform,
-  Alert,
 } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Toast from "react-native-toast-message";
@@ -31,50 +30,19 @@ import { defaultStorage } from "./src/utils/mmkv";
 import ReactNativeIdfaAaid from "@sparkfabrik/react-native-idfa-aaid";
 import axios from "axios";
 import {
-  InterstitialAd,
   AdEventType,
+  InterstitialAd,
   MobileAds,
 } from "react-native-google-mobile-ads";
 
 const adUnitId = "ca-app-pub-1162719494234001/2683008272";
 const interstitial = InterstitialAd.createForAdRequest(adUnitId);
-const RNAdPopcornRewardModule = NativeModules.RNAdPopcornRewardModule;
-
-// 안드로이드 광고 ID 설정 화면으로 이동하는 함수
-const openAdvertisingIdSettings = () => {
-  if (Platform.OS === "android") {
-    // 안드로이드 설정 > Google > 광고 화면으로 이동
-    Linking.openURL("android.settings.PRIVACY_SETTINGS").catch(() => {
-      // Google 설정으로 이동 (대안 1)
-      Linking.openURL("android.settings.APPLICATION_DETAILS_SETTINGS");
-    });
-  }
-};
-
-// 광고 ID 알림 창을 표시하는 함수
-const showAdvertisingIdAlert = () => {
-  Alert.alert(
-    "휴대폰 설정에서 '광고' 검색 후 들어가셔서 '새 광고 ID 받기' 후 이용 바랍니다",
-    [
-      {
-        text: "확인",
-        onPress: () => {
-          // 안드로이드에서만 설정 화면으로 이동
-          if (Platform.OS === "android") {
-            openAdvertisingIdSettings();
-          }
-        },
-      },
-    ]
-  );
-};
 
 function App(): JSX.Element {
   const { isUpdating, syncProgress, codePushAppVersion } = useCodePush();
   const [point, setPoint] = useState(null);
   const [user, setUser] = useState([]);
   const [playerInitialized, setPlayerInitialized] = useState(false);
-
   useEffect(() => {
     if (Platform.OS === "android") {
       const backHandler = BackHandler.addEventListener(
@@ -114,17 +82,6 @@ function App(): JSX.Element {
           }
         }
 
-        // adid가 null이거나 빈 문자열인 경우 알림창 표시 후 설정 화면으로 이동
-        if (
-          adid.id === null ||
-          adid.id === "" ||
-          adid.id === "00000000-0000-0000-0000-000000000000"
-        ) {
-          console.log("광고 ID가 없습니다. 알림창을 표시합니다.");
-          showAdvertisingIdAlert();
-          return;
-        }
-
         const response = await axios.get(
           `https://bible25backend.givemeprice.co.kr/login/finduser`,
           { params: { adid: adid.id } }
@@ -158,56 +115,6 @@ function App(): JSX.Element {
 
     fetchData();
   }, []);
-
-  useEffect(() => {
-    const unsubscribe = interstitial.addAdEventListener(
-      AdEventType.LOADED,
-      () => {
-        console.log("Ad preloaded and ready to show");
-      }
-    );
-
-    // 미리 로드 시작
-    interstitial.load();
-
-    return unsubscribe;
-  }, []);
-
-  useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      MobileAds()
-        .initialize()
-        .then(() => {
-          console.log("Mobile Ads initialized successfully");
-        })
-        .catch((error) => {
-          console.error("Mobile Ads initialization failed:", error);
-        });
-    });
-
-    return () => {
-      task.cancel();
-    };
-  }, []);
-
-  useEffect(() => {
-    // SDK 초기화
-    if (point?.userId) {
-      if (Platform.OS === "android") {
-        NativeModules.GreenpModule.initialized(
-          "E2AUb4tZJ6",
-          point?.userId || "",
-          (result: boolean, message: string) => {
-            if (result) {
-              console.log("Greenp 초기화 성공");
-            } else {
-              console.log("Greenp 초기화 실패:", message);
-            }
-          }
-        );
-      }
-    }
-  }, [point?.userId]);
 
   // TrackPlayer 초기화 - 안정적인 설정을 위한 로직 개선
   useEffect(() => {
@@ -426,49 +333,42 @@ function App(): JSX.Element {
     };
   }, []);
 
-  const moveUrl = useCallback((url: string) => {
-    setTimeout(() => {
-      Linking.openURL(`${url}`);
-    }, 1000);
-  }, []);
+  // URL 이동 공통 처리 함수
+  const handleNotificationNavigation = useCallback(
+    (data: { url?: string; localUrl?: string }) => {
+      if (data?.url && !data?.localUrl) {
+        setTimeout(() => {
+          Linking.openURL(data.url!);
+        }, 1000);
+      } else if (!data?.url && data?.localUrl) {
+        try {
+          const { screen } = JSON.parse(data.localUrl!);
+          setTimeout(() => {
+            RootNavigation.navigate(screen);
+          }, 2500);
+        } catch (error) {
+          console.error("localUrl 파싱 오류:", error);
+        }
+      }
+    },
+    []
+  );
 
-  const localMoveUrl = useCallback((localUrl: any) => {
-    const parseLocalUrl = JSON.parse(localUrl);
-    const screen = parseLocalUrl.screen;
-    setTimeout(() => {
-      RootNavigation.navigate(`${screen}`);
-    }, 2500);
-  }, []);
-
+  // 알림 클릭 시 처리 (iOS)
   const iosRemoteMessage = useCallback(async () => {
     const message = (await notifee.getInitialNotification()) as any;
-
-    if (
-      message?.notification?.data?.url &&
-      !message?.notification?.data?.localUrl
-    ) {
-      moveUrl(message?.notification?.data?.url);
+    if (message?.notification?.data) {
+      handleNotificationNavigation(message.notification.data);
     }
+  }, [handleNotificationNavigation]);
 
-    if (
-      !message?.notification?.data?.url &&
-      message?.notification?.data?.localUrl
-    ) {
-      localMoveUrl(message?.notification?.data?.localUrl);
-    }
-  }, []);
-
+  // 알림 클릭 시 처리 (Android)
   const androidRemoteMessage = useCallback(async () => {
     const message = await messaging().getInitialNotification();
-
-    if (message?.data?.url && !message?.data?.localUrl) {
-      moveUrl(message?.data?.url);
+    if (message?.data) {
+      handleNotificationNavigation(message.data);
     }
-
-    if (!message?.data?.url && message?.data?.localUrl) {
-      localMoveUrl(message?.data?.localUrl);
-    }
-  }, []);
+  }, [handleNotificationNavigation]);
 
   useEffect(() => {
     const bibleNames = ["nkrv"];
@@ -514,19 +414,11 @@ function App(): JSX.Element {
     TrackPlayer.setupPlayer();
 
     const firebaseUnsubscribe = messaging().onMessage(async (remoteMessage) => {
-      notifee.onForegroundEvent(
-        ({ type, detail }: { type: EventType; detail: any }) => {
-          if (type === EventType.PRESS) {
-            if (remoteMessage?.data?.url && !remoteMessage?.data?.localUrl) {
-              moveUrl(remoteMessage?.data?.url);
-            }
-
-            if (!remoteMessage?.data?.url && remoteMessage?.data?.localUrl) {
-              localMoveUrl(remoteMessage?.data?.localUrl);
-            }
-          }
+      notifee.onForegroundEvent(({ type }) => {
+        if (type === EventType.PRESS && remoteMessage?.data) {
+          handleNotificationNavigation(remoteMessage.data);
         }
-      );
+      });
     });
 
     if (Platform.OS === "ios") {

@@ -100,8 +100,8 @@ android {
         applicationId "com.clsk.media"
         minSdk 24
         targetSdk 34
-        versionCode 160
-        versionName "5.3.9"
+        versionCode 161
+        versionName "5.4.0"
 //        signingConfig signingConfigs.release
     }
     dexOptions {
