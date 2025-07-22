@@ -17,6 +17,9 @@
     <!-- react-native-track-player 권한 추가 -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 
+    <!-- Firebase Messaging 권한 추가 -->
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+
     <application
             android:name=".MainApplication"
             android:label="@string/app_name"
@@ -40,6 +43,14 @@
         <meta-data
                 android:name="buzzvil_app_id"
                 android:value="YOUR_BUZZVIL_APP_ID" />
+
+        <!-- Firebase 자동 초기화 설정 -->
+        <meta-data
+                android:name="firebase_messaging_auto_init_enabled"
+                android:value="true" />
+        <meta-data
+                android:name="firebase_analytics_collection_enabled"
+                android:value="false" />
 
         <activity
                 android:name=".MainActivity"
@@ -75,6 +86,46 @@
                 android:exported="false"
                 android:theme="@android:style/Theme.NoTitleBar.Fullscreen" />
 
+        <!-- Firebase Messaging Service -->
+        <service
+                android:name="io.invertase.firebase.messaging.RNFirebaseMessagingService"
+                android:exported="false"
+                tools:replace="android:exported">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!-- Firebase Messaging Receiver - 누락된 부분 추가 -->
+        <receiver
+                android:name="io.invertase.firebase.messaging.RNFirebaseMessagingReceiver"
+                android:exported="true"
+                tools:replace="android:exported">
+            <intent-filter android:priority="500">
+                <action android:name="com.google.firebase.messaging.RECEIVE" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Notifee Service -->
+        <service
+                android:name="app.notifee.core.NotifeeApiService"
+                android:exported="false" />
+
+        <!-- Notifee Receiver - 누락된 부분 추가 -->
+        <receiver
+                android:name="app.notifee.core.NotificationReceiver"
+                android:exported="false"
+                tools:replace="android:exported">
+            <intent-filter>
+                <action android:name="app.notifee.core.NotificationEvent" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Notifee Background Service -->
+        <service
+                android:name="app.notifee.core.ForegroundService"
+                android:exported="false" />
+
         <!-- 버즈빌 SDK 서비스 및 리시버 -->
         <service
                 android:name="com.buzzvil.buzzbenefit.core.service.BuzzBenefitBackgroundService"
@@ -105,25 +156,31 @@
                 android:screenOrientation="portrait"
                 android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
 
-        <!-- react-native-track-player 서비스 추가 -->
+        <!-- react-native-track-player 서비스 수정 -->
         <service
                 android:name="com.doublesymmetry.trackplayer.service.MusicService"
                 android:exported="true"
                 android:foregroundServiceType="mediaPlayback"
-                >
+                tools:replace="android:exported">
             <intent-filter>
                 <action android:name="android.intent.action.MEDIA_BUTTON" />
             </intent-filter>
         </service>
 
-        <!-- react-native-track-player 리시버 추가 -->
+        <!-- react-native-track-player 리시버 수정 -->
         <receiver
-                android:name="com.doublesymmetry.trackplayer.receivers.MediaButtonReceiver"
+                android:name="androidx.media.session.MediaButtonReceiver"
                 android:exported="true">
-            <intent-filter>
+            <intent-filter android:priority="1000">
                 <action android:name="android.intent.action.MEDIA_BUTTON" />
             </intent-filter>
         </receiver>
+
+        <!-- Google Mobile Ads Service 추가 -->
+        <service
+                android:name="com.google.android.gms.ads.AdService"
+                android:enabled="true"
+                android:exported="false" />
 
     </application>
 
