@@ -273,19 +273,10 @@ const showAdvertisingIdAlert = () => {
                 text: "확인",
                 onPress: () => {
                   console.log("사용자가 수동 설정 안내 확인 후 앱 종료");
-                  exitApp();
                 },
               },
             ]
           );
-        },
-      },
-      {
-        text: "나중에",
-        style: "cancel",
-        onPress: () => {
-          console.log("사용자가 나중에 선택 후 앱 종료");
-          exitApp();
         },
       },
     ]
