@@ -27,6 +27,12 @@ import com.clsk.media.adpopcorn.RNAdPopcornSSPPackage;
 import com.clsk.media.greenp.GreenpPackage;
 import com.clsk.media.adpopcorn.RNAdPopcornRewardPackage;
 import com.clsk.media.ReactWrapperPackage;
+import com.clsk.media.SettingsModule;
+import com.facebook.react.bridge.NativeModule;
+import com.facebook.react.bridge.ReactApplicationContext;
+import com.facebook.react.uimanager.ViewManager;
+import java.util.Arrays;
+import java.util.Collections;
 
 public class MainApplication extends Application implements ReactApplication {
 
@@ -49,6 +55,18 @@ public class MainApplication extends Application implements ReactApplication {
                 packages.add(new MottoWebPackage());
                 // Buzzvil 패키지 추가
                 packages.add(new BuzzvilPackage());
+                // SettingsModule 패키지 추가
+                packages.add(new ReactPackage() {
+                    @Override
+                    public List<NativeModule> createNativeModules(ReactApplicationContext reactContext) {
+                        return Arrays.<NativeModule>asList(new SettingsModule(reactContext));
+                    }
+
+                    @Override
+                    public List<ViewManager> createViewManagers(ReactApplicationContext reactContext) {
+                        return Collections.emptyList();
+                    }
+                });
                 // Packages that cannot be autolinked yet can be added manually here, for example:
                 // packages.add(new MyReactNativePackage());
                 return packages;

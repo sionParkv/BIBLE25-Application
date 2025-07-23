@@ -12,9 +12,13 @@ import {
 } from "react-native";
 import BackMypageHeaderLayout from "../../layout/header/backMypageHeaer";
 import {
+  
   useFocusEffect,
+ 
   useNavigation,
+ 
   useRoute,
+,
 } from "@react-navigation/native";
 import { useCallback, useEffect, useState, useMemo } from "react";
 import DropDownPicker from "react-native-dropdown-picker";
@@ -613,7 +617,6 @@ export default function PointHistoryScreen() {
       if (!points || isNaN(points) || points <= 0) {
         throw new Error("적립할 포인트는 양수여야 합니다.");
       }
-
       // API 요청 데이터 구성
       const requestData = {
         userKey: userKey,
@@ -625,7 +628,6 @@ export default function PointHistoryScreen() {
         `https://dev25backend.givemeprice.co.kr/point/addnaver`,
         requestData
       );
-
       // 응답 확인
       console.log("포인트 적립 응답 결과:", response.data);
 

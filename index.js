@@ -11,9 +11,9 @@ import { PlaybackService } from './src/services';
 import { FbBackgrdMsgHandler } from './src/utils/firebase';
 
 import notifee from '@notifee/react-native';
-import { firebase } from '@react-native-firebase/messaging';
+import messaging from '@react-native-firebase/messaging';
 
-// 앱 시작 시 TrackPlayer 서비스 초기화 시도
+// 앱 시작 시 TrackPlayer 서비스 초기화 시도 - 더 안전하게 수정
 const setupTrackPlayer = async () => {
   if (Platform.OS === 'android') {
     try {
@@ -37,6 +37,7 @@ setupTrackPlayer();
 // App 컴포넌트를 SafeAreaProvider로 감싸기
 function HeadlessCheck({ isHeadless }) {
   if (isHeadless) {
+    // 헤드리스 모드에서 Firebase 메시지만 처리
     return null;
   }
 
@@ -47,26 +48,76 @@ function HeadlessCheck({ isHeadless }) {
   );
 }
 
-// 백그라운드 메시지 핸들러 등록
-firebase.messaging().setBackgroundMessageHandler(async (remoteMessage) => {
-  FbBackgrdMsgHandler();
+// 백그라운드 메시지 핸들러 등록 - StackOverflowError 방지를 위한 수정
+messaging().setBackgroundMessageHandler(async (remoteMessage) => {
+  console.log('백그라운드 메시지 수신:', remoteMessage);
+  try {
+    // 직접 알림 처리 - FbBackgrdMsgHandler 호출하지 않음 (무한 루프 방지)
+    const { DisplayNotifee, SetBadgeNotifee } = require('./src/utils/notifee');
+    await DisplayNotifee(remoteMessage);
+    await SetBadgeNotifee();
+  } catch (error) {
+    console.error('백그라운드 메시지 처리 오류:', error);
+  }
+  return Promise.resolve();
 });
 
-// Notifee 백그라운드 이벤트 핸들러
-notifee.onBackgroundEvent(async (message) => {
-  const { detail, headless, type } = message;
-  // DisplayNotifee(MessageParams(detail))
-  return true;
+// Notifee 백그라운드 이벤트 핸들러 - 더 안전한 처리
+notifee.onBackgroundEvent(async ({ type, detail }) => {
+  console.log('Notifee 백그라운드 이벤트 수신:', { type, detail });
+  try {
+    // 백그라운드에서 필요한 처리만 수행
+    if (type === 1) { // EventType.PRESS
+      console.log('백그라운드에서 알림 탭됨');
+    }
+    return Promise.resolve();
+  } catch (error) {
+    console.error('Notifee 백그라운드 이벤트 처리 오류:', error);
+    return Promise.resolve();
+  }
 });
 
-// 컴포넌트 등록
+// 메인 앱 컴포넌트 등록
 AppRegistry.registerComponent(appName[Platform.OS].name, () => HeadlessCheck);
 
-// 헤드리스 태스크 등록
-AppRegistry.registerHeadlessTask(
-    appName[Platform.OS].name,
-    async () => await FbBackgrdMsgHandler()
-);
+// 헤드리스 태스크 등록 수정 - 컴포넌트 이름과 다르게 설정하여 충돌 방지
+if (Platform.OS === 'android') {
+  const backgroundTaskName = `${appName.android.name}HeadlessTask`;
 
-// TrackPlayer 서비스 등록 - 마지막에 실행
-TrackPlayer.registerPlaybackService(() => require('./src/services/PlaybackService'));
+  AppRegistry.registerHeadlessTask(
+      backgroundTaskName,
+      () => () => {
+        return new Promise((resolve) => {
+          console.log('헤드리스 태스크 실행');
+          try {
+            // 백그라운드에서 필요한 최소한의 작업만 수행
+            setTimeout(() => {
+              console.log('헤드리스 태스크 완료');
+              resolve();
+            }, 1000);
+          } catch (error) {
+            console.error('헤드리스 태스크 오류:', error);
+            resolve();
+          }
+        });
+      }
+  );
+}
+
+// TrackPlayer 서비스 등록 - 마지막에 실행, 더 안전한 로드
+try {
+  TrackPlayer.registerPlaybackService(() => {
+    try {
+      const PlaybackServiceModule = require('./src/services/PlaybackService');
+      return PlaybackServiceModule.PlaybackService || PlaybackServiceModule;
+    } catch (error) {
+      console.error('PlaybackService 로드 오류:', error);
+      // 기본 서비스 반환
+      return async () => {
+        console.log('기본 PlaybackService 실행');
+      };
+    }
+  });
+} catch (error) {
+  console.error('TrackPlayer 서비스 등록 오류:', error);
+}

@@ -256,6 +256,10 @@ export default function DrawerLayout({ props }: Props) {
   //! 네이버페이 회원 정보 조회 함수
   const getNaverPayMemberInfo = async (uniqueId) => {
     try {
+      if (!uniqueId) {
+        throw new Error("네이버 유니크 아이디가 누락되었습니다.");
+      }
+
       // API 호출
       const response = await axios.get(
         `https://dev25backend.givemeprice.co.kr/point/nid?uniqueId=${uniqueId}`
@@ -285,7 +289,6 @@ export default function DrawerLayout({ props }: Props) {
       if (!points || isNaN(points) || points <= 0) {
         throw new Error("적립할 포인트는 양수여야 합니다.");
       }
-
       // API 요청 데이터 구성
       const requestData = {
         userKey: userKey,
