@@ -7,7 +7,6 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import TrackPlayer from 'react-native-track-player';
 import App from './App';
 import appName from './app.json';
-import { PlaybackService } from './src/services';
 import { FbBackgrdMsgHandler } from './src/utils/firebase';
 
 import notifee from '@notifee/react-native';
@@ -48,68 +47,41 @@ function HeadlessCheck({ isHeadless }) {
   );
 }
 
-// 백그라운드 메시지 핸들러 등록 - StackOverflowError 방지를 위한 수정
+// 백그라운드 메시지 핸들러 등록 - 완전히 단순화하여 StackOverflowError 방지
 messaging().setBackgroundMessageHandler(async (remoteMessage) => {
   console.log('백그라운드 메시지 수신:', remoteMessage);
+
+  // 직접 notifee를 사용하여 알림 표시 (최소한의 처리만)
   try {
-    // 직접 알림 처리 - FbBackgrdMsgHandler 호출하지 않음 (무한 루프 방지)
-    const { DisplayNotifee, SetBadgeNotifee } = require('./src/utils/notifee');
+    const { DisplayNotifee } = require('./src/utils/notifee');
     await DisplayNotifee(remoteMessage);
-    await SetBadgeNotifee();
   } catch (error) {
-    console.error('백그라운드 메시지 처리 오류:', error);
+    console.error('백그라운드 알림 표시 실패:', error);
   }
+
   return Promise.resolve();
 });
 
-// Notifee 백그라운드 이벤트 핸들러 - 더 안전한 처리
+// Notifee 백그라운드 이벤트 핸들러 - 최대한 단순화
 notifee.onBackgroundEvent(async ({ type, detail }) => {
-  console.log('Notifee 백그라운드 이벤트 수신:', { type, detail });
-  try {
-    // 백그라운드에서 필요한 처리만 수행
-    if (type === 1) { // EventType.PRESS
-      console.log('백그라운드에서 알림 탭됨');
-    }
-    return Promise.resolve();
-  } catch (error) {
-    console.error('Notifee 백그라운드 이벤트 처리 오류:', error);
-    return Promise.resolve();
-  }
+  console.log('Notifee 백그라운드 이벤트:', type);
+  // 최소한의 처리만 수행
+  return Promise.resolve();
 });
 
 // 메인 앱 컴포넌트 등록
 AppRegistry.registerComponent(appName[Platform.OS].name, () => HeadlessCheck);
 
-// 헤드리스 태스크 등록 수정 - 컴포넌트 이름과 다르게 설정하여 충돌 방지
-if (Platform.OS === 'android') {
-  const backgroundTaskName = `${appName.android.name}HeadlessTask`;
+// 헤드리스 태스크 등록 - 완전히 제거하여 충돌 방지
+// Android의 헤드리스 태스크는 Firebase가 자동으로 처리하도록 함
+// AppRegistry.registerHeadlessTask 제거
 
-  AppRegistry.registerHeadlessTask(
-      backgroundTaskName,
-      () => () => {
-        return new Promise((resolve) => {
-          console.log('헤드리스 태스크 실행');
-          try {
-            // 백그라운드에서 필요한 최소한의 작업만 수행
-            setTimeout(() => {
-              console.log('헤드리스 태스크 완료');
-              resolve();
-            }, 1000);
-          } catch (error) {
-            console.error('헤드리스 태스크 오류:', error);
-            resolve();
-          }
-        });
-      }
-  );
-}
-
-// TrackPlayer 서비스 등록 - 마지막에 실행, 더 안전한 로드
+// TrackPlayer 서비스 등록 - PlaybackService import 문제 수정
 try {
   TrackPlayer.registerPlaybackService(() => {
     try {
-      const PlaybackServiceModule = require('./src/services/PlaybackService');
-      return PlaybackServiceModule.PlaybackService || PlaybackServiceModule;
+      // 동적 import 대신 직접 require 사용
+      return require('./src/services/PlaybackService').default || require('./src/services/PlaybackService');
     } catch (error) {
       console.error('PlaybackService 로드 오류:', error);
       // 기본 서비스 반환
