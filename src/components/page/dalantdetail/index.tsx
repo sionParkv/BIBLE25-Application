@@ -12,13 +12,9 @@ import {
 } from "react-native";
 import BackMypageHeaderLayout from "../../layout/header/backMypageHeaer";
 import {
-  
   useFocusEffect,
- 
   useNavigation,
- 
   useRoute,
-,
 } from "@react-navigation/native";
 import { useCallback, useEffect, useState, useMemo } from "react";
 import DropDownPicker from "react-native-dropdown-picker";
