@@ -1,421 +1,381 @@
-// biblePlanCalculator.ts 수정된 버전
+// src/utils/biblePlanCalculator.ts
+// 성경 일독 계획 계산 로직 - CSV 데이터 전용 버전
 
-// 성경일독 타입별 상세 데이터
-import {NewBibleStep, OldBibleStep} from "./define";
+import { BibleStep } from './define';
+import { getChapterTimeDataForPlan } from './csvDataLoader';
+
+// 타입 정의
+export interface BibleReadingPlanCalculation {
+    planType: string;
+    totalDays: number;
+    totalChapters: number;
+    chaptersPerDay: number;
+    chaptersPerDayExact: number;  // 정확한 소수점 값
+    estimatedEndDate?: Date;
+
+    // 시간 기반 필드
+    targetMinutesPerDay?: number;
+    minutesPerDay?: number;
+    minutesPerDayExact?: number;
+    isTimeBasedCalculation?: boolean;
+    averageTimePerDay?: string;
+    totalReadingTime?: string;
+    hasActualTimeData?: boolean;
+    totalTimeSeconds?: number;
+    totalTimeMinutes?: number;
+}
 
 export interface BiblePlanTypeDetail {
     id: string;
     name: string;
     description: string;
     totalChapters: number;
-    totalMinutes: number;
-    totalSeconds: number;
-    books: Array<{
-        index: number;
-        name: string;
-        chapters: number;
-        estimatedMinutes: number;
-    }>;
+    estimatedDays: number;
+    books: number[];
+    bookRange?: [number, number];
 }
 
-// 실제 성경 데이터를 기반으로 한 정확한 계산
+// 성경 일독 계획 타입 상세 정보
 export const DETAILED_BIBLE_PLAN_TYPES: BiblePlanTypeDetail[] = [
     {
         id: 'full_bible',
-        name: '성경',
-        description: '창세기 1장 ~ 요한계시록 22장',
-        totalChapters: calculateTotalChapters([...OldBibleStep, ...NewBibleStep]),
-        totalMinutes: 4715,
-        totalSeconds: 29,
-        books: [...OldBibleStep, ...NewBibleStep].map(book => ({
-            index: book.index,
-            name: book.name,
-            chapters: book.count,
-            estimatedMinutes: estimateBookMinutes(book.count, book.index <= 39)
-        }))
+        name: '성경 전체',
+        description: '창세기부터 요한계시록까지',
+        totalChapters: 1189,
+        estimatedDays: 365,
+        books: Array.from({ length: 66 }, (_, i) => i + 1),
+        bookRange: [1, 66]
     },
     {
         id: 'old_testament',
         name: '구약',
-        description: '창세기 1장 ~ 말라기 4장',
-        totalChapters: calculateTotalChapters(OldBibleStep),
-        totalMinutes: 3677,
-        totalSeconds: 25,
-        books: OldBibleStep.map(book => ({
-            index: book.index,
-            name: book.name,
-            chapters: book.count,
-            estimatedMinutes: estimateBookMinutes(book.count, true)
-        }))
+        description: '창세기부터 말라기까지',
+        totalChapters: 929,
+        estimatedDays: 270,
+        books: Array.from({ length: 39 }, (_, i) => i + 1),
+        bookRange: [1, 39]
     },
     {
         id: 'new_testament',
         name: '신약',
-        description: '마태복음 1장 ~ 요한계시록 22장',
-        totalChapters: calculateTotalChapters(NewBibleStep),
-        totalMinutes: 1038,
-        totalSeconds: 4,
-        books: NewBibleStep.map(book => ({
-            index: book.index,
-            name: book.name,
-            chapters: book.count,
-            estimatedMinutes: estimateBookMinutes(book.count, false)
-        }))
+        description: '마태복음부터 요한계시록까지',
+        totalChapters: 260,
+        estimatedDays: 90,
+        books: Array.from({ length: 27 }, (_, i) => i + 40),
+        bookRange: [40, 66]
     },
     {
         id: 'pentateuch',
         name: '모세오경',
-        description: '창세기 1장 ~ 신명기 34장',
-        totalChapters: calculateTotalChapters(OldBibleStep.slice(0, 5)),
-        totalMinutes: 910,
-        totalSeconds: 17,
-        books: OldBibleStep.slice(0, 5).map(book => ({
-            index: book.index,
-            name: book.name,
-            chapters: book.count,
-            estimatedMinutes: estimateBookMinutes(book.count, true)
-        }))
+        description: '창세기부터 신명기까지',
+        totalChapters: 187,
+        estimatedDays: 60,
+        books: [1, 2, 3, 4, 5],
+        bookRange: [1, 5]
     },
     {
         id: 'psalms',
         name: '시편',
-        description: '시편 1장 ~ 시편 150장',
+        description: '시편 전체',
         totalChapters: 150,
-        totalMinutes: 326,
-        totalSeconds: 29,
-        books: [{
-            index: 19, // 시편의 인덱스
-            name: '시편',
-            chapters: 150,
-            estimatedMinutes: 326
-        }]
+        estimatedDays: 30,
+        books: [19],
+        bookRange: [19, 19]
     }
 ];
 
-// 총 장수 계산
-function calculateTotalChapters(books: Array<{ count: number }>): number {
-    return books.reduce((total, book) => total + book.count, 0);
-}
-
-// 책별 예상 읽기 시간 계산 (구약/신약에 따라 다름)
-function estimateBookMinutes(chapters: number, isOldTestament: boolean): number {
-    // 구약은 평균 4분/장, 신약은 평균 4.2분/장
-    const avgMinutesPerChapter = isOldTestament ? 4.0 : 4.2;
-    return Math.round(chapters * avgMinutesPerChapter);
-}
-
-// 일독 계획 계산 결과
-export interface ReadingPlanCalculation {
-    totalDays: number;
-    chaptersPerDay: number;
-    minutesPerDay: number;
-    dailySchedule: DailyReading[];
-    weeklyBreakdown: WeeklyBreakdown[];
-}
-
-export interface DailyReading {
-    day: number;
-    date: string;
-    chapters: ChapterReading[];
-    totalChapters: number;
-    estimatedMinutes: number;
-}
-
-export interface ChapterReading {
-    bookIndex: number;
-    bookName: string;
-    chapter: number;
-    estimatedMinutes: number;
-}
-
-export interface WeeklyBreakdown {
-    week: number;
-    startDate: string;
-    endDate: string;
-    totalChapters: number;
-    estimatedHours: number;
-}
-
 /**
- * 성경일독 계획을 계산하는 메인 함수
+ * 🔥 CSV 데이터 기반 계산 - 메인 함수 (CSV 데이터 필수)
  */
 export function calculateReadingPlan(
-    planTypeId: string,
-    startDate: Date,
-    endDate: Date
-): ReadingPlanCalculation {
-    const planType = DETAILED_BIBLE_PLAN_TYPES.find(type => type.id === planTypeId);
-    if (!planType) {
-        throw new Error(`Invalid plan type: ${planTypeId}`);
-    }
-
-    const totalDays = Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1;
-
-    if (totalDays <= 0) {
-        throw new Error('End date must be after start date');
-    }
-
-    // 기본 계산
-    const chaptersPerDay = Math.ceil(planType.totalChapters / totalDays);
-    const totalMinutes = planType.totalMinutes + (planType.totalSeconds / 60);
-    const minutesPerDay = Math.ceil(totalMinutes / totalDays);
-
-    // 상세 일정 생성
-    const dailySchedule = generateDailySchedule(planType, startDate, totalDays, chaptersPerDay);
-    const weeklyBreakdown = generateWeeklyBreakdown(dailySchedule);
-
-    return {
-        totalDays,
-        chaptersPerDay,
-        minutesPerDay,
-        dailySchedule,
-        weeklyBreakdown
-    };
-}
-
-/**
- * 일별 상세 일정 생성
- */
-function generateDailySchedule(
-    planType: BiblePlanTypeDetail,
-    startDate: Date,
-    totalDays: number,
-    chaptersPerDay: number
-): DailyReading[] {
-    const dailySchedule: DailyReading[] = [];
-    let currentChapterIndex = 0;
-
-    // 모든 장을 순서대로 배열 생성
-    const allChapters: ChapterReading[] = [];
-    for (const book of planType.books) {
-        const minutesPerChapter = book.estimatedMinutes / book.chapters;
-        for (let chapter = 1; chapter <= book.chapters; chapter++) {
-            allChapters.push({
-                bookIndex: book.index,
-                bookName: book.name,
-                chapter,
-                estimatedMinutes: Math.round(minutesPerChapter)
-            });
-        }
-    }
-
-    // 일별로 장 배분
-    for (let day = 1; day <= totalDays; day++) {
-        const currentDate = new Date(startDate);
-        currentDate.setDate(startDate.getDate() + day - 1);
-
-        const dayChapters: ChapterReading[] = [];
-        let remainingChapters = Math.min(chaptersPerDay, allChapters.length - currentChapterIndex);
-
-        // 마지막 날에는 남은 모든 장을 배정
-        if (day === totalDays) {
-            remainingChapters = allChapters.length - currentChapterIndex;
-        }
-
-        for (let i = 0; i < remainingChapters && currentChapterIndex < allChapters.length; i++) {
-            dayChapters.push(allChapters[currentChapterIndex]);
-            currentChapterIndex++;
-        }
-
-        const totalMinutes = dayChapters.reduce((sum, chapter) => sum + chapter.estimatedMinutes, 0);
-
-        dailySchedule.push({
-            day,
-            date: currentDate.toISOString().split('T')[0],
-            chapters: dayChapters,
-            totalChapters: dayChapters.length,
-            estimatedMinutes: totalMinutes
-        });
-
-        // 모든 장을 배정했으면 중단
-        if (currentChapterIndex >= allChapters.length) {
-            break;
-        }
-    }
-
-    return dailySchedule;
-}
-
-/**
- * 주별 요약 생성
- */
-function generateWeeklyBreakdown(dailySchedule: DailyReading[]): WeeklyBreakdown[] {
-    const weeklyBreakdown: WeeklyBreakdown[] = [];
-
-    for (let i = 0; i < dailySchedule.length; i += 7) {
-        const weekDays = dailySchedule.slice(i, i + 7);
-        const week = Math.floor(i / 7) + 1;
-
-        const totalChapters = weekDays.reduce((sum, day) => sum + day.totalChapters, 0);
-        const totalMinutes = weekDays.reduce((sum, day) => sum + day.estimatedMinutes, 0);
-
-        weeklyBreakdown.push({
-            week,
-            startDate: weekDays[0].date,
-            endDate: weekDays[weekDays.length - 1].date,
-            totalChapters,
-            estimatedHours: Math.round(totalMinutes / 60 * 10) / 10
-        });
-    }
-
-    return weeklyBreakdown;
-}
-
-/**
- * 특정 날짜의 읽기 계획 조회
- */
-export function getDailyReading(
     planType: string,
     startDate: Date,
-    currentDate: Date,
-    chaptersPerDay: number
-): DailyReading | null {
-    const daysDiff = Math.floor((currentDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24));
+    endDate: Date,
+    targetMinutesPerDay?: number
+): BibleReadingPlanCalculation | null {
+    const plan = DETAILED_BIBLE_PLAN_TYPES.find(p => p.id === planType);
+    if (!plan) {
+        console.error(`Invalid plan type: ${planType}`);
+        return null;
+    }
 
-    if (daysDiff < 0) return null;
+    // 총 일수 계산 (시작일과 종료일 모두 포함)
+    const totalDays = Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1;
+
+    console.log(`\n📅 일독 계획 계산 시작:
+        - 계획 유형: ${plan.name}
+        - 시작일: ${startDate.toLocaleDateString()}
+        - 종료일: ${endDate.toLocaleDateString()}
+        - 총 일수: ${totalDays}일
+    `);
 
     try {
-        const plan = calculateReadingPlan(planType, startDate, currentDate);
-        return plan.dailySchedule[daysDiff] || null;
+        // CSV에서 실제 시간 데이터 가져오기 (필수)
+        const timeData = getChapterTimeDataForPlan(
+            plan.bookRange![0],
+            plan.bookRange![1]
+        );
+
+        if (!timeData || timeData.length === 0) {
+            console.error('❌ CSV 데이터를 찾을 수 없습니다. CSV 파일을 먼저 로드해주세요.');
+            return null;
+        }
+
+        // 실제 총 시간 계산 (초 단위)
+        const totalSeconds = timeData.reduce((sum, chapter) => sum + chapter.totalSeconds, 0);
+        const totalMinutes = totalSeconds / 60;
+
+        // 실제 장수 (CSV 데이터 기반)
+        const totalChapters = timeData.length;
+
+        // 정확한 하루 평균 계산
+        const chaptersPerDayExact = totalChapters / totalDays;
+        const chaptersPerDay = Math.ceil(chaptersPerDayExact);  // 올림 처리
+
+        // 하루 평균 시간 계산
+        const minutesPerDayExact = totalMinutes / totalDays;
+        const minutesPerDay = Math.ceil(minutesPerDayExact);
+
+        const result: BibleReadingPlanCalculation = {
+            planType,
+            totalDays,
+            totalChapters,
+            chaptersPerDay,
+            chaptersPerDayExact,
+            minutesPerDay,
+            minutesPerDayExact,
+            totalTimeMinutes: Math.round(totalMinutes),
+            totalTimeSeconds: totalSeconds,
+            estimatedEndDate: endDate,
+            isTimeBasedCalculation: true,
+            hasActualTimeData: true,
+            averageTimePerDay: formatMinutes(minutesPerDayExact),
+            totalReadingTime: formatMinutes(totalMinutes)
+        };
+
+        // 시간 목표가 있는 경우 추가 처리
+        if (targetMinutesPerDay) {
+            result.targetMinutesPerDay = targetMinutesPerDay;
+
+            // 목표 시간으로 읽을 수 있는 장수 재계산
+            const avgMinutesPerChapter = totalMinutes / totalChapters;
+            const chaptersBasedOnTime = targetMinutesPerDay / avgMinutesPerChapter;
+
+            // 시간 기반으로 재계산된 일수
+            const actualDaysNeeded = Math.ceil(totalChapters / chaptersBasedOnTime);
+            const actualEndDate = new Date(startDate);
+            actualEndDate.setDate(actualEndDate.getDate() + actualDaysNeeded - 1);
+
+            result.estimatedEndDate = actualEndDate;
+            result.chaptersPerDayExact = chaptersBasedOnTime;
+            result.chaptersPerDay = Math.ceil(chaptersBasedOnTime);
+        }
+
+        console.log(`📊 CSV 기반 일독 계산 완료:
+            - 계획: ${plan.name} (${totalChapters}장)
+            - 총 기간: ${totalDays}일
+            - 전체 시간: ${Math.round(totalMinutes)}분 (${Math.round(totalMinutes / 60)}시간 ${Math.round(totalMinutes % 60)}분)
+            - 하루 평균: ${chaptersPerDayExact.toFixed(2)}장 → ${chaptersPerDay}장
+            - 예상 시간: ${minutesPerDayExact.toFixed(1)}분 → ${minutesPerDay}분/일
+        `);
+
+        return result;
+
     } catch (error) {
-        console.error(`getDailyReading 오류: ${error.message}`);
+        console.error('❌ CSV 데이터 처리 오류:', error);
         return null;
     }
 }
 
 /**
- * 🔥 읽기 진도율 계산 - 수정된 버전 (planType 문자열 받음)
+ * 분을 시간:분 형식으로 변환
  */
-export function calculateProgressWithPlanType(
+function formatMinutes(minutes: number): string {
+    const hours = Math.floor(minutes / 60);
+    const mins = Math.round(minutes % 60);
+
+    if (hours > 0) {
+        return mins > 0 ? `${hours}시간 ${mins}분` : `${hours}시간`;
+    }
+    return `${mins}분`;
+}
+
+/**
+ * 계획별 성경 범위 반환
+ */
+export function getSelectedBooksForPlanType(planType: string): [number, number] {
+    const plan = DETAILED_BIBLE_PLAN_TYPES.find(p => p.id === planType);
+    return plan?.bookRange || [1, 66];
+}
+
+/**
+ * 계획별 총 장수 반환
+ */
+export function getTotalChaptersForPlanType(planType: string): number {
+    const plan = DETAILED_BIBLE_PLAN_TYPES.find(p => p.id === planType);
+    return plan?.totalChapters || 1189;
+}
+
+/**
+ * 오늘 읽어야 할 장수 계산 (누적 방식)
+ */
+export function calculateTodayTarget(
+    planData: any,
+    currentDay: number
+): { chapters: number; minutes: number } | null {
+    if (!planData || !planData.totalTimeMinutes) {
+        console.error('❌ CSV 데이터가 없어 계산할 수 없습니다.');
+        return null;
+    }
+
+    // 오늘까지의 누적 목표
+    const cumulativeTarget = Math.min(
+        currentDay * planData.chaptersPerDayExact,
+        planData.totalChapters
+    );
+
+    // 이미 읽은 장수
+    const readChapters = planData.readChapters?.filter((r: any) => r.isRead).length || 0;
+
+    // 오늘 읽어야 할 장수
+    const todayChapters = Math.max(0, Math.ceil(cumulativeTarget) - readChapters);
+
+    // 예상 시간 (CSV 데이터 기반)
+    const avgMinutesPerChapter = planData.totalTimeMinutes / planData.totalChapters;
+    const todayMinutes = Math.ceil(todayChapters * avgMinutesPerChapter);
+
+    return {
+        chapters: todayChapters,
+        minutes: todayMinutes
+    };
+}
+
+/**
+ * CSV 데이터 검증 함수
+ */
+export function validateCSVData(planType: string): boolean {
+    const plan = DETAILED_BIBLE_PLAN_TYPES.find(p => p.id === planType);
+    if (!plan) {
+        return false;
+    }
+
+    try {
+        const timeData = getChapterTimeDataForPlan(
+            plan.bookRange![0],
+            plan.bookRange![1]
+        );
+
+        if (!timeData || timeData.length === 0) {
+            console.warn(`⚠️ ${plan.name}에 대한 CSV 데이터가 없습니다.`);
+            return false;
+        }
+
+        console.log(`✅ ${plan.name} CSV 데이터 확인: ${timeData.length}장`);
+        return true;
+
+    } catch (error) {
+        console.error('CSV 데이터 검증 실패:', error);
+        return false;
+    }
+}
+
+/**
+ * 모든 계획의 CSV 데이터 상태 확인
+ */
+export function checkAllPlansCSVStatus(): { [key: string]: boolean } {
+    const status: { [key: string]: boolean } = {};
+
+    DETAILED_BIBLE_PLAN_TYPES.forEach(plan => {
+        status[plan.id] = validateCSVData(plan.id);
+    });
+
+    console.log('📋 CSV 데이터 상태:', status);
+    return status;
+}
+
+// 추가 타입 정의
+export interface ChapterReading {
+    bookIndex: number;
+    bookName: string;
+    chapter: number;
+    isCompleted?: boolean;
+}
+
+export interface DailyReading {
+    date: Date;
+    dayNumber: number;
+    chapters: ChapterReading[];
+    totalChapters: number;
+    completedChapters?: number;
+}
+
+/**
+ * 특정 날짜의 읽기 계획 가져오기 - CSV 데이터 기반
+ */
+export function getDailyReading(
     planType: string,
     startDate: Date,
-    currentDate: Date,
-    readChapters: Array<{ book: number; chapter: number; isRead: boolean }>
-): {
-    scheduledProgress: number;
-    actualProgress: number;
-    isAhead: boolean;
-    daysBehind: number;
-} {
-    const plan = DETAILED_BIBLE_PLAN_TYPES.find(type => type.id === planType);
-    if (!plan) throw new Error(`Invalid plan type: ${planType}`);
-
-    const daysPassed = Math.floor((currentDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1;
+    targetDate: Date
+): DailyReading | null {
+    const plan = DETAILED_BIBLE_PLAN_TYPES.find(p => p.id === planType);
+    if (!plan) {
+        console.error(`Invalid plan type: ${planType}`);
+        return null;
+    }
 
     try {
-        const calculation = calculateReadingPlan(planType, startDate, currentDate);
-
-        // 예정된 진도
-        const scheduledChapters = Math.min(
-            daysPassed * calculation.chaptersPerDay,
-            plan.totalChapters
+        // CSV 데이터 가져오기
+        const timeData = getChapterTimeDataForPlan(
+            plan.bookRange![0],
+            plan.bookRange![1]
         );
-        const scheduledProgress = (scheduledChapters / plan.totalChapters) * 100;
 
-        // 실제 진도
-        const completedChapters = readChapters.filter(ch => ch.isRead).length;
-        const actualProgress = (completedChapters / plan.totalChapters) * 100;
+        if (!timeData || timeData.length === 0) {
+            console.error('❌ CSV 데이터를 찾을 수 없습니다.');
+            return null;
+        }
 
-        // 진도 비교
-        const isAhead = completedChapters >= scheduledChapters;
-        const chaptersBehind = Math.max(0, scheduledChapters - completedChapters);
-        const daysBehind = Math.ceil(chaptersBehind / calculation.chaptersPerDay);
+        // 날짜 차이 계산
+        const dayNumber = Math.floor((targetDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1;
 
-        return {
-            scheduledProgress,
-            actualProgress,
-            isAhead,
-            daysBehind
-        };
-    } catch (error) {
-        console.error(`calculateProgressWithPlanType 오류: ${error.message}`);
-        // 오류 발생 시 기본값 반환
-        return {
-            scheduledProgress: 0,
-            actualProgress: 0,
-            isAhead: false,
-            daysBehind: 0
-        };
-    }
-}
+        // 전체 기간 계산 (임시로 365일로 설정, 실제로는 계획 데이터에서 가져와야 함)
+        const endDate = new Date(startDate);
+        endDate.setDate(endDate.getDate() + 364); // 365일 계획
 
-/**
- * 🔥 BiblePlanData 객체를 받는 진도 계산 함수 (biblePlanUtils와 호환)
- */
-export function calculateProgressWithPlanData(
-    planData: {
-        planType: string;
-        startDate: string;
-        readChapters: Array<{ book: number; chapter: number; isRead: boolean }>;
-        totalChapters: number;
-    }
-): {
-    scheduledProgress: number;
-    actualProgress: number;
-    isAhead: boolean;
-    daysBehind: number;
-} {
-    try {
-        const startDate = new Date(planData.startDate);
-        const currentDate = new Date();
+        const totalDays = Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1;
+        const chaptersPerDay = Math.ceil(timeData.length / totalDays);
 
-        return calculateProgressWithPlanType(
-            planData.planType,
-            startDate,
-            currentDate,
-            planData.readChapters
-        );
-    } catch (error) {
-        console.error(`calculateProgressWithPlanData 오류: ${error.message}`);
-        // 오류 발생 시 기본값 반환
-        return {
-            scheduledProgress: 0,
-            actualProgress: 0,
-            isAhead: false,
-            daysBehind: 0
-        };
-    }
-}
+        // 해당 날짜의 시작 장과 끝 장 인덱스 계산
+        const startChapterIndex = (dayNumber - 1) * chaptersPerDay;
+        const endChapterIndex = Math.min(startChapterIndex + chaptersPerDay, timeData.length);
 
-/**
- * 🔥 기존 calculateProgress 함수를 wrapper로 유지 (하위 호환성)
- * @deprecated calculateProgressWithPlanType 또는 calculateProgressWithPlanData 사용 권장
- */
-export function calculateProgress(
-    planTypeOrData: string | object,
-    startDate?: Date,
-    currentDate?: Date,
-    readChapters?: Array<{ book: number; chapter: number; isRead: boolean }>
-): {
-    scheduledProgress: number;
-    actualProgress: number;
-    isAhead: boolean;
-    daysBehind: number;
-} {
-    try {
-        // planTypeOrData가 문자열인 경우 (기존 방식)
-        if (typeof planTypeOrData === 'string') {
-            if (!startDate || !currentDate || !readChapters) {
-                throw new Error('startDate, currentDate, readChapters are required when planType is string');
+        const chapters: ChapterReading[] = [];
+
+        // 해당 범위의 장들 추가
+        for (let i = startChapterIndex; i < endChapterIndex; i++) {
+            const chapterData = timeData[i];
+            if (chapterData) {
+                const bookInfo = BibleStep.find(b => b.index === chapterData.book);
+                chapters.push({
+                    bookIndex: chapterData.book,
+                    bookName: bookInfo?.name || chapterData.bookName,
+                    chapter: chapterData.chapter,
+                    isCompleted: false
+                });
             }
-            return calculateProgressWithPlanType(planTypeOrData, startDate, currentDate, readChapters);
         }
-        // planTypeOrData가 객체인 경우 (BiblePlanData)
-        else if (typeof planTypeOrData === 'object' && planTypeOrData !== null) {
-            return calculateProgressWithPlanData(planTypeOrData as any);
-        }
-        else {
-            throw new Error(`Invalid argument type: ${typeof planTypeOrData}`);
-        }
-    } catch (error) {
-        console.error(`calculateProgress wrapper 오류: ${error.message}`);
-        // 오류 발생 시 기본값 반환
+
         return {
-            scheduledProgress: 0,
-            actualProgress: 0,
-            isAhead: false,
-            daysBehind: 0
+            date: targetDate,
+            dayNumber,
+            chapters,
+            totalChapters: chapters.length,
+            completedChapters: 0
         };
+
+    } catch (error) {
+        console.error('getDailyReading 오류:', error);
+        return null;
     }
 }
 
@@ -423,39 +383,28 @@ export function calculateProgress(
  * 예상 완료일 계산
  */
 export function estimateCompletionDate(
-    planType: string,
-    startDate: Date,
-    currentDate: Date,
-    readChapters: Array<{ book: number; chapter: number; isRead: boolean }>
-): Date {
-    const plan = DETAILED_BIBLE_PLAN_TYPES.find(type => type.id === planType);
-    if (!plan) throw new Error(`Invalid plan type: ${planType}`);
-
-    const completedChapters = readChapters.filter(ch => ch.isRead).length;
-    const remainingChapters = plan.totalChapters - completedChapters;
-
-    if (remainingChapters <= 0) return currentDate;
-
-    try {
-        // 최근 7일간의 평균 읽기 속도 계산
-        const recentReadings = readChapters.filter(ch => {
-            const readDate = new Date(ch.isRead ? new Date() : startDate); // 실제로는 읽은 날짜 정보가 필요
-            const daysDiff = (currentDate.getTime() - readDate.getTime()) / (1000 * 60 * 60 * 24);
-            return daysDiff <= 7 && ch.isRead;
-        });
-
-        const avgChaptersPerDay = recentReadings.length > 0 ? recentReadings.length / 7 : 1;
-        const estimatedDaysToComplete = Math.ceil(remainingChapters / Math.max(avgChaptersPerDay, 1));
-
-        const completionDate = new Date(currentDate);
-        completionDate.setDate(completionDate.getDate() + estimatedDaysToComplete);
-
-        return completionDate;
-    } catch (error) {
-        console.error(`estimateCompletionDate 오류: ${error.message}`);
-        // 오류 발생 시 현재 날짜 + 30일 반환
-        const fallbackDate = new Date(currentDate);
-        fallbackDate.setDate(fallbackDate.getDate() + 30);
-        return fallbackDate;
+    planData: any,
+    progressPercentage: number
+): Date | null {
+    if (!planData || progressPercentage === 0) {
+        return null;
     }
+
+    const startDate = new Date(planData.startDate);
+    const today = new Date();
+    const daysElapsed = Math.floor((today.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1;
+
+    // 현재 진행 속도 계산
+    const dailyProgressRate = progressPercentage / daysElapsed;
+
+    // 남은 진행률
+    const remainingProgress = 100 - progressPercentage;
+
+    // 예상 소요 일수
+    const estimatedDaysRemaining = Math.ceil(remainingProgress / dailyProgressRate);
+
+    const estimatedDate = new Date();
+    estimatedDate.setDate(estimatedDate.getDate() + estimatedDaysRemaining);
+
+    return estimatedDate;
 }
