@@ -437,7 +437,7 @@ export default function ReadingBibleScreen() {
                 <HStack justifyContent="space-between">
                   <Text fontSize="18" color="#666">오늘 목표</Text>
                   <Text fontSize="18" fontWeight="500">
-                    {dailyTarget.chapters}장 ({dailyTarget.time})
+                    {dailyTarget.chapters}장 /{dailyTarget.time.toString().split('.')[0]}분
                   </Text>
                 </HStack>
 
@@ -618,22 +618,10 @@ export default function ReadingBibleScreen() {
                     {todayInfo.chapters}장
                   </Text>
                   <Text fontSize="18" color="#37C4B9" ml={1} fontWeight="700">
-                    / {todayInfo.time}
+                    / {todayInfo.time.toString().split('.')[0]}분
                   </Text>
                 </HStack>
               </HStack>
-
-              {/* 🔥 개발 디버그 정보 (프로덕션에서는 제거) */}
-              {__DEV__ && (
-                  <VStack space={1} mt={2} p={2} bg="rgba(0,0,0,0.05)" borderRadius="md">
-                    <Text fontSize="10" color="#999">
-                      [디버그] 정확한 값: {planData.chaptersPerDayExact?.toFixed(2)}장/일
-                    </Text>
-                    <Text fontSize="10" color="#999">
-                      [디버그] 시간: {planData.minutesPerDayExact?.toFixed(1)}분/일
-                    </Text>
-                  </VStack>
-              )}
             </VStack>
           </VStack>
         </Box>

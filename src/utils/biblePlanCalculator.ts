@@ -41,7 +41,7 @@ export const DETAILED_BIBLE_PLAN_TYPES: BiblePlanTypeDetail[] = [
         id: 'full_bible',
         name: '성경 전체',
         description: '창세기부터 요한계시록까지',
-        totalChapters: 1189,
+        totalChapters: 1189,  // 실제: 921(구약) + 268(신약) = 1,189
         estimatedDays: 365,
         books: Array.from({ length: 66 }, (_, i) => i + 1),
         bookRange: [1, 66]
@@ -50,7 +50,7 @@ export const DETAILED_BIBLE_PLAN_TYPES: BiblePlanTypeDetail[] = [
         id: 'old_testament',
         name: '구약',
         description: '창세기부터 말라기까지',
-        totalChapters: 929,
+        totalChapters: 921,  // 🔥 수정: 929 → 921
         estimatedDays: 270,
         books: Array.from({ length: 39 }, (_, i) => i + 1),
         bookRange: [1, 39]
@@ -59,7 +59,7 @@ export const DETAILED_BIBLE_PLAN_TYPES: BiblePlanTypeDetail[] = [
         id: 'new_testament',
         name: '신약',
         description: '마태복음부터 요한계시록까지',
-        totalChapters: 260,
+        totalChapters: 268,  // 🔥 수정: 260 → 268
         estimatedDays: 90,
         books: Array.from({ length: 27 }, (_, i) => i + 40),
         bookRange: [40, 66]
@@ -68,7 +68,7 @@ export const DETAILED_BIBLE_PLAN_TYPES: BiblePlanTypeDetail[] = [
         id: 'pentateuch',
         name: '모세오경',
         description: '창세기부터 신명기까지',
-        totalChapters: 187,
+        totalChapters: 187,  // 정확함
         estimatedDays: 60,
         books: [1, 2, 3, 4, 5],
         bookRange: [1, 5]
@@ -77,7 +77,7 @@ export const DETAILED_BIBLE_PLAN_TYPES: BiblePlanTypeDetail[] = [
         id: 'psalms',
         name: '시편',
         description: '시편 전체',
-        totalChapters: 150,
+        totalChapters: 150,  // 정확함
         estimatedDays: 30,
         books: [19],
         bookRange: [19, 19]
@@ -132,9 +132,9 @@ export function calculateReadingPlan(
         const chaptersPerDayExact = totalChapters / totalDays;
         const chaptersPerDay = Math.ceil(chaptersPerDayExact);  // 올림 처리
 
-        // 하루 평균 시간 계산
+        // 하루 평균 시간 계산 (반올림/반내림 없이 정확한 값)
         const minutesPerDayExact = totalMinutes / totalDays;
-        const minutesPerDay = Math.ceil(minutesPerDayExact);
+        const minutesPerDay = minutesPerDayExact;  // 🔥 수정: 올림 제거
 
         const result: BibleReadingPlanCalculation = {
             planType,
@@ -142,9 +142,9 @@ export function calculateReadingPlan(
             totalChapters,
             chaptersPerDay,
             chaptersPerDayExact,
-            minutesPerDay,
+            minutesPerDay,  // 🔥 정확한 값 사용
             minutesPerDayExact,
-            totalTimeMinutes: Math.round(totalMinutes),
+            totalTimeMinutes: totalMinutes,  // 🔥 반올림 제거
             totalTimeSeconds: totalSeconds,
             estimatedEndDate: endDate,
             isTimeBasedCalculation: true,
@@ -188,16 +188,19 @@ export function calculateReadingPlan(
 }
 
 /**
- * 분을 시간:분 형식으로 변환
+ * 분을 시간:분 형식으로 변환 (정확한 값 표시)
  */
 function formatMinutes(minutes: number): string {
     const hours = Math.floor(minutes / 60);
-    const mins = Math.round(minutes % 60);
+    const mins = minutes % 60;  // 🔥 수정: 반올림 제거
+
+    // 소수점 처리
+    const minsDisplay = mins % 1 === 0 ? mins.toString() : mins.toFixed(1);
 
     if (hours > 0) {
-        return mins > 0 ? `${hours}시간 ${mins}분` : `${hours}시간`;
+        return mins > 0 ? `${hours}시간 ${minsDisplay}분` : `${hours}시간`;
     }
-    return `${mins}분`;
+    return `${minsDisplay}분`;
 }
 
 /**
